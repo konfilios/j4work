@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-chm-readable</artifactId>
+  <name>j4work-collections-chm-readable</name>
+  <description>A readable equivalent of java.util.concurrent.ConcurrentHashMap on the table of j4work-collections. It offers nothing the JDK's class does not; it exists to be read, to be tested against the original and to be measured against it.</description>
+
+  <licenses>
+    <license>
+      <name>GNU General Public License, version 2, with the Classpath Exception</name>
+      <url>https://openjdk.org/legal/gplv2+ce.html</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+    <!-- The main code and the tests compile for the lowest Java release the code needs, as the module they build on. -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.testRelease>17</maven.compiler.testRelease>
+    <!--
+      Lint policy of j4work-collections-chm-readable. Every main source is compiled with -Xlint:all -Werror and Error
+      Prone's default checks as errors (Error Prone reports through javac, so -Werror covers it); the only javac
+      categories turned off are this-escape, as in j4work-collections, whose class this one extends, and
+      classfile. Tests are not held to it. The lint-report profile lists every finding as a warning (mvn -P
+      lint-report clean compile).
+    -->
+    <j4work.werror>-Werror</j4work.werror>
+    <j4work.maxwarns>100</j4work.maxwarns>
+  </properties>
+
+  <profiles>
+    <profile>
+      <!-- Lists every javac lint category and Error Prone finding as a warning instead of failing on the first one. -->
+      <id>lint-report</id>
+      <properties>
+        <j4work.werror>-Xlint:all,-this-escape,-classfile</j4work.werror>
+        <j4work.maxwarns>100000</j4work.maxwarns>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Strict compilation of the main sources: every javac lint category and Error Prone finding is an error. -->
+            <id>default-compile</id>
+            <configuration>
+              <compilerArgs combine.children="append">
+                <arg>-Xlint:all,-this-escape,-classfile</arg>
+                <arg>${j4work.werror}</arg>
+                <arg>-Xmaxwarns</arg>
+                <arg>${j4work.maxwarns}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into the module. -->
+              <useModulePath>false</useModulePath>
+              <compileSourceRoots>
+                <root>${project.basedir}/src/test/java</root>
+                <root>${project.basedir}/src/test/generated/tck/j4work</root>
+              </compileSourceRoots>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The tests (and the JSR166 TCK port, package org.j4work.collections.chm.tck.j4work) run on the class path. -->
+          <useModulePath>false</useModulePath>
+          <!-- Every *Test.java runs; the base classes of the TCK port are excluded by name, as in j4work-collections. -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+          <excludes>
+            <exclude>**/tck/**/MapTest.java</exclude>
+            <exclude>**/tck/**/CollectionTest.java</exclude>
+            <exclude>**/tck/**/Collection8Test.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- The readability rules (docs/contributing/readability-rules.md) in fail mode on the whole package, with the default suppressions of the parent. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-checks</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+              <includes>org/j4work/collections/chm/readable/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The verbatim extraction: the differential tests of the readable map run against it. -->
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-chm-reference</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- The JSR166 TCK port (JUnit 3 style TestCase). -->
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- The layouts of the instance sizes (FootprintParityTest, SiblingStructureTest). -->
+      <groupId>org.openjdk.jol</groupId>
+      <artifactId>jol-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- Runs the JUnit 3 and 4 tests of the TCK port. -->
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

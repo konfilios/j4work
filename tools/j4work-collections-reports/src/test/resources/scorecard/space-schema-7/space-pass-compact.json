@@ -1,0 +1,486 @@
+{
+  "schema": "j4work-collections-space-pass-1",
+  "model": "COMPACT",
+  "java": "25.0.5.1",
+  "vendor": "Eclipse Adoptium",
+  "jol": "0.17",
+  "hugeIncluded": false,
+  "only": "^(JDK HashMap|JDK ConcurrentHashMap|JDK WeakHashMap|j4work IntIntConcurrentHashMap|j4work IntConcurrentHashSet|JDK ArrayList|Scala TrieMap)$",
+  "sizeClasses": [
+    {
+      "id": "EMPTY",
+      "label": "EMPTY",
+      "fillLevel": 0
+    },
+    {
+      "id": "ONE",
+      "label": "ONE",
+      "fillLevel": 1
+    },
+    {
+      "id": "TINY",
+      "label": "TINY",
+      "fillLevel": 4
+    },
+    {
+      "id": "SMALL",
+      "label": "SMALL",
+      "fillLevel": 16
+    },
+    {
+      "id": "MEDIUM",
+      "label": "MEDIUM",
+      "fillLevel": 256
+    },
+    {
+      "id": "LARGE",
+      "label": "LARGE",
+      "fillLevel": 65536
+    },
+    {
+      "id": "HUGE",
+      "label": "HUGE",
+      "fillLevel": 1048576
+    }
+  ],
+  "clearedFrom": [
+    {
+      "id": "MEDIUM",
+      "label": "cleared from MEDIUM (256)",
+      "fillLevel": 256
+    },
+    {
+      "id": "LARGE",
+      "label": "cleared from LARGE (65,536)",
+      "fillLevel": 65536
+    }
+  ],
+  "keyKinds": [
+    {
+      "id": "OBJECT",
+      "label": "object keys",
+      "material": "distinct String keys of equal length (8 characters), values are separate Strings"
+    },
+    {
+      "id": "INT",
+      "label": "int keys",
+      "material": "int keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures as distinct boxed Integer objects outside the box cache; values (maps) are Integer objects for every row"
+    },
+    {
+      "id": "LONG",
+      "label": "long keys",
+      "material": "long keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures as distinct boxed Long objects outside the box cache; values (maps) are Integer objects for every row"
+    },
+    {
+      "id": "ENUM",
+      "label": "enum keys",
+      "material": "the constants of a 16-constant enum; no more than 16 entries exist"
+    }
+  ],
+  "valueKinds": [
+    {
+      "id": "OBJECT",
+      "label": "object values",
+      "material": "separate objects, one per entry, as stated for the key kind"
+    },
+    {
+      "id": "INT",
+      "label": "int values",
+      "material": "int values equal to the key, stored as primitives by the specialised maps and as distinct boxed Integer objects by the generic maps"
+    },
+    {
+      "id": "LONG",
+      "label": "long values",
+      "material": "long values equal to the key, stored as primitives by the specialised maps and as distinct boxed Long objects by the generic maps"
+    },
+    {
+      "id": "DOUBLE",
+      "label": "double values",
+      "material": "double values equal to the key, stored as primitives by the specialised maps and as distinct boxed Double objects by the generic maps"
+    }
+  ],
+  "rows": [
+    {
+      "implementation": "JDK",
+      "name": "HashMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": false,
+      "lookupObjects": "4: map, table, node, key",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "constant DEFAULT_INITIAL_CAPACITY = 16 slots on first put; constructor argument",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[40,40,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[240,144,7,3]}},"TINY":{"slots":16,"models":{"COMPACT":[600,216,22,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[2104,568,82,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[32824,8248,1282,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[8388664,2097208,327682,65538]}}},"int-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[40,40,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[176,144,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[344,216,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1080,568,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16440,8248,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194360,2097208,196610,65538]}}},"long-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[40,40,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[176,144,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[344,216,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1080,568,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16440,8248,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194360,2097208,196610,65538]}}}},
+      "cleared": {"MEDIUM":{"object-keys":{"slots":512,"models":{"COMPACT":[2104,2104,2,2]}},"int-keys":{"slots":512,"models":{"COMPACT":[2104,2104,2,2]}},"long-keys":{"slots":512,"models":{"COMPACT":[2104,2104,2,2]}}},"LARGE":{"object-keys":{"slots":131072,"models":{"COMPACT":[524344,524344,2,2]}},"int-keys":{"slots":131072,"models":{"COMPACT":[524344,524344,2,2]}},"long-keys":{"slots":131072,"models":{"COMPACT":[524344,524344,2,2]}}}}
+    },
+    {
+      "implementation": "JDK",
+      "name": "ConcurrentHashMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": false,
+      "lookupObjects": "4: map, table, node, key",
+      "valueKinds": ["OBJECT","INT","LONG","DOUBLE"],
+      "minCapacity": "constant DEFAULT_CAPACITY = 16 slots on first put; constructor argument",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[264,168,7,3]}},"TINY":{"slots":16,"models":{"COMPACT":[624,240,22,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[2128,592,82,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[32848,8272,1282,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[8388688,2097232,327682,65538]}}},"int-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"int-keys-int-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"int-keys-long-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"int-keys-double-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"long-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"long-keys-int-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"long-keys-long-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}},"long-keys-double-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[64,64,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[200,168,5,3]}},"TINY":{"slots":16,"models":{"COMPACT":[368,240,14,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[1104,592,50,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[16464,8272,770,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[4194384,2097232,196610,65538]}}}},
+      "cleared": {"MEDIUM":{"object-keys":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"int-keys":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"int-keys-int-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"int-keys-long-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"int-keys-double-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"long-keys":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"long-keys-int-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"long-keys-long-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}},"long-keys-double-values":{"slots":512,"models":{"COMPACT":[2128,2128,2,2]}}},"LARGE":{"object-keys":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"int-keys":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"int-keys-int-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"int-keys-long-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"int-keys-double-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"long-keys":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"long-keys-int-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"long-keys-long-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}},"long-keys-double-values":{"slots":131072,"models":{"COMPACT":[524368,524368,2,2]}}}}
+    },
+    {
+      "implementation": "JDK",
+      "name": "WeakHashMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": false,
+      "lookupObjects": "4: map, table, entry, key (reached through a reference object)",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "constant DEFAULT_INITIAL_CAPACITY = 16 slots allocated at construction, plus a reference queue",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":16,"models":{"COMPACT":[160,160,4,4]}},"ONE":{"slots":16,"models":{"COMPACT":[296,200,9,5]}},"TINY":{"slots":16,"models":{"COMPACT":[704,320,24,8]}},"SMALL":{"slots":32,"models":{"COMPACT":[2400,864,84,20]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[36960,12384,1284,260]}},"LARGE":{"slots":131072,"models":{"COMPACT":[9437280,3145824,327684,65540]}}},"int-keys":{"EMPTY":{"slots":16,"models":{"COMPACT":[160,160,4,4]}},"ONE":{"slots":16,"models":{"COMPACT":[232,200,7,5]}},"TINY":{"slots":16,"models":{"COMPACT":[448,320,16,8]}},"SMALL":{"slots":32,"models":{"COMPACT":[1376,864,52,20]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[20576,12384,772,260]}},"LARGE":{"slots":131072,"models":{"COMPACT":[5242976,3145824,196612,65540]}}},"long-keys":{"EMPTY":{"slots":16,"models":{"COMPACT":[160,160,4,4]}},"ONE":{"slots":16,"models":{"COMPACT":[232,200,7,5]}},"TINY":{"slots":16,"models":{"COMPACT":[448,320,16,8]}},"SMALL":{"slots":32,"models":{"COMPACT":[1376,864,52,20]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[20576,12384,772,260]}},"LARGE":{"slots":131072,"models":{"COMPACT":[5242976,3145824,196612,65540]}}}},
+      "cleared": {"MEDIUM":{"object-keys":{"slots":512,"models":{"COMPACT":[2144,2144,4,4]}},"int-keys":{"slots":512,"models":{"COMPACT":[2144,2144,4,4]}},"long-keys":{"slots":512,"models":{"COMPACT":[2144,2144,4,4]}}},"LARGE":{"object-keys":{"slots":131072,"models":{"COMPACT":[524384,524384,4,4]}},"int-keys":{"slots":131072,"models":{"COMPACT":[524384,524384,4,4]}},"long-keys":{"slots":131072,"models":{"COMPACT":[524384,524384,4,4]}}}}
+    },
+    {
+      "implementation": "JDK",
+      "name": "ArrayList",
+      "family": "list",
+      "computed": false,
+      "primitiveKeys": false,
+      "lookupObjects": "linear scan of the elements: list, array, then the keys",
+      "valueKinds": [],
+      "minCapacity": "constant DEFAULT_CAPACITY = 10 on first add; a shared empty array before that",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[40,40,2,2]}},"ONE":{"slots":10,"models":{"COMPACT":[128,80,4,2]}},"TINY":{"slots":10,"models":{"COMPACT":[272,80,10,2]}},"SMALL":{"slots":22,"models":{"COMPACT":[896,128,34,2]}},"MEDIUM":{"slots":366,"models":{"COMPACT":[13792,1504,514,2]}},"LARGE":{"slots":71140,"models":{"COMPACT":[3430328,284600,131074,2]}}}},
+      "cleared": {"MEDIUM":{"object-keys":{"slots":366,"models":{"COMPACT":[1504,1504,2,2]}}},"LARGE":{"object-keys":{"slots":71140,"models":{"COMPACT":[284600,284600,2,2]}}}}
+    },
+    {
+      "implementation": "j4work",
+      "name": "IntIntConcurrentHashMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": true,
+      "lookupObjects": "3: map, table, node",
+      "valueKinds": ["INT"],
+      "minCapacity": "policy initialTableLength = 16 (the default) slots on first put; constructor argument",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"int-keys-int-values":{"EMPTY":{"slots":0,"models":{"COMPACT":[48,48,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[152,152,3,3]}},"TINY":{"slots":16,"models":{"COMPACT":[224,224,6,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[576,576,18,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[8256,8256,258,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[2097216,2097216,65538,65538]}}}},
+      "cleared": {"MEDIUM":{"int-keys-int-values":{"slots":512,"models":{"COMPACT":[2112,2112,2,2]}}},"LARGE":{"int-keys-int-values":{"slots":131072,"models":{"COMPACT":[524352,524352,2,2]}}}}
+    },
+    {
+      "implementation": "j4work",
+      "name": "IntConcurrentHashSet",
+      "family": "set",
+      "computed": false,
+      "primitiveKeys": true,
+      "lookupObjects": "3: set, table, node",
+      "valueKinds": [],
+      "minCapacity": "policy initialTableLength = 16 (the default) slots on first add; constructor argument",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"int-keys":{"EMPTY":{"slots":0,"models":{"COMPACT":[48,48,1,1]}},"ONE":{"slots":16,"models":{"COMPACT":[152,152,3,3]}},"TINY":{"slots":16,"models":{"COMPACT":[224,224,6,6]}},"SMALL":{"slots":32,"models":{"COMPACT":[576,576,18,18]}},"MEDIUM":{"slots":512,"models":{"COMPACT":[8256,8256,258,258]}},"LARGE":{"slots":131072,"models":{"COMPACT":[2097216,2097216,65538,65538]}}}},
+      "cleared": {"MEDIUM":{"int-keys":{"slots":512,"models":{"COMPACT":[2112,2112,2,2]}}},"LARGE":{"int-keys":{"slots":131072,"models":{"COMPACT":[524352,524352,2,2]}}}}
+    },
+    {
+      "implementation": "Scala",
+      "name": "TrieMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": false,
+      "lookupObjects": "about 5: map, root indirection node, branch node (one level per five hash bits), entry node, key",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "structural: a root indirection node and an empty branch node, no table",
+      "note": "",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[152,152,8,8]}},"ONE":{"slots":-1,"models":{"COMPACT":[272,176,13,9]}},"TINY":{"slots":-1,"models":{"COMPACT":[648,264,28,12]}},"SMALL":{"slots":-1,"models":{"COMPACT":[2208,672,91,27]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[36904,12328,1489,465]}},"LARGE":{"slots":-1,"models":{"COMPACT":[9910224,3618768,399349,137205]}}}},
+      "cleared": {"MEDIUM":{"object-keys":{"slots":-1,"models":{"COMPACT":[152,152,8,8]}}},"LARGE":{"object-keys":{"slots":-1,"models":{"COMPACT":[152,152,8,8]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: set, holder reference (computed)",
+      "family": "set",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,20,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,36,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,84,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1044,-1,1]}}},"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,20,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,36,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,84,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1044,-1,1]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,20,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,36,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,84,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1044,-1,1]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: set, holder object (computed)",
+      "family": "set",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder object plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,32,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,48,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,96,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1056,-1,2]}}},"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,32,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,48,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,96,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1056,-1,2]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,32,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,48,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,96,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1056,-1,2]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: set, holder reference, primitive keys (computed)",
+      "family": "set",
+      "computed": true,
+      "primitiveKeys": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,20,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,36,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,84,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1044,-1,1]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,28,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,52,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,148,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2068,-1,1]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: set, holder object, primitive keys (computed)",
+      "family": "set",
+      "computed": true,
+      "primitiveKeys": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder object plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,32,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,48,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,96,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1056,-1,2]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,40,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,64,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,160,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2080,-1,2]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder reference (computed)",
+      "family": "map",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,28,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,52,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,148,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2068,-1,1]}}},"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,28,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,52,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,148,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2068,-1,1]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,28,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,52,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,148,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2068,-1,1]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder object (computed)",
+      "family": "map",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder object plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,40,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,64,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,160,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2080,-1,2]}}},"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,40,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,64,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,160,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2080,-1,2]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,40,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,64,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,160,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2080,-1,2]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder reference, primitive keys (computed)",
+      "family": "map",
+      "computed": true,
+      "primitiveKeys": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,36,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,68,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,164,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2084,-1,2]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,44,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,84,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,228,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,3108,-1,2]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder object, primitive keys (computed)",
+      "family": "map",
+      "computed": true,
+      "primitiveKeys": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": ["OBJECT"],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder object plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"int-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,48,-1,3]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,80,-1,3]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,176,-1,3]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,2096,-1,3]}}},"long-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,56,-1,3]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,96,-1,3]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,240,-1,3]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,3120,-1,3]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: list, holder reference (computed)",
+      "family": "list",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,4,-1,0]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,20,-1,1]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,36,-1,1]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,84,-1,1]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1044,-1,1]}}}}
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: list, holder object (computed)",
+      "family": "list",
+      "computed": true,
+      "primitiveKeys": false,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "valueKinds": [],
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder object plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "noCounterpart": "",
+      "cells": {"object-keys":{"EMPTY":{"slots":-1,"models":{"COMPACT":[-1,16,-1,1]}},"ONE":{"slots":-1,"models":{"COMPACT":[-1,32,-1,2]}},"TINY":{"slots":-1,"models":{"COMPACT":[-1,48,-1,2]}},"SMALL":{"slots":-1,"models":{"COMPACT":[-1,96,-1,2]}},"MEDIUM":{"slots":-1,"models":{"COMPACT":[-1,1056,-1,2]}}}}
+    }
+  ],
+  "instanceSizes": {
+    "java.util.HashMap": {
+      "COMPACT": 40
+    },
+    "java.util.HashMap$Node": {
+      "COMPACT": 24
+    },
+    "java.util.HashMap$TreeNode": {
+      "COMPACT": 56
+    },
+    "java.util.LinkedHashMap$Entry": {
+      "COMPACT": 32
+    },
+    "java.util.HashSet": {
+      "COMPACT": 16
+    },
+    "java.util.TreeMap": {
+      "COMPACT": 48
+    },
+    "java.util.TreeMap$Entry": {
+      "COMPACT": 32
+    },
+    "java.util.concurrent.ConcurrentSkipListMap": {
+      "COMPACT": 48
+    },
+    "java.util.concurrent.ConcurrentSkipListMap$Node": {
+      "COMPACT": 24
+    },
+    "java.util.concurrent.ConcurrentSkipListMap$Index": {
+      "COMPACT": 24
+    },
+    "java.util.concurrent.CopyOnWriteArrayList": {
+      "COMPACT": 16
+    },
+    "java.util.concurrent.CopyOnWriteArraySet": {
+      "COMPACT": 16
+    },
+    "java.util.concurrent.ConcurrentHashMap": {
+      "COMPACT": 64
+    },
+    "java.util.concurrent.ConcurrentHashMap$Node": {
+      "COMPACT": 24
+    },
+    "java.util.concurrent.ConcurrentHashMap$TreeNode": {
+      "COMPACT": 48
+    },
+    "java.util.concurrent.ConcurrentHashMap$TreeBin": {
+      "COMPACT": 40
+    },
+    "java.util.concurrent.ConcurrentHashMap$ForwardingNode": {
+      "COMPACT": 32
+    },
+    "java.util.concurrent.ConcurrentHashMap$ReservationNode": {
+      "COMPACT": 24
+    },
+    "java.util.concurrent.ConcurrentHashMap$CounterCell": {
+      "COMPACT": 144
+    },
+    "java.util.concurrent.ConcurrentHashMap$KeySetView": {
+      "COMPACT": 16
+    },
+    "java.util.concurrent.ConcurrentHashMap$Traverser": {
+      "COMPACT": 40
+    },
+    "org.j4work.collections.reference.chm.ConcurrentHashMap": {
+      "COMPACT": 64
+    },
+    "org.j4work.collections.reference.chm.ConcurrentHashMap$Node": {
+      "COMPACT": 24
+    },
+    "org.j4work.collections.reference.chm.ConcurrentHashMap$TreeNode": {
+      "COMPACT": 48
+    },
+    "org.j4work.collections.reference.chm.ConcurrentHashMap$TreeBin": {
+      "COMPACT": 40
+    },
+    "org.j4work.collections.chm.generic.map.ObjectObjectConcurrentHashMap": {
+      "COMPACT": 56
+    },
+    "org.j4work.collections.chm.generic.map.ConcurrentHashMapKeySetView": {
+      "COMPACT": 16
+    },
+    "org.j4work.collections.chm.generic.set.ObjectConcurrentHashSet": {
+      "COMPACT": 48
+    },
+    "org.j4work.collections.chm.internal.table.ConcurrentHashTable": {
+      "COMPACT": 48
+    },
+    "org.j4work.collections.chm.generic.map.MapNode": {
+      "COMPACT": 24
+    },
+    "org.j4work.collections.chm.generic.map.MapTreeNode": {
+      "COMPACT": 48
+    },
+    "org.j4work.collections.chm.generic.set.SetNode": {
+      "COMPACT": 24
+    },
+    "org.j4work.collections.chm.generic.set.SetTreeNode": {
+      "COMPACT": 40
+    },
+    "org.j4work.collections.chm.internal.bin.TreeBin": {
+      "COMPACT": 32
+    },
+    "org.j4work.collections.chm.internal.bin.ForwardingNode": {
+      "COMPACT": 24
+    },
+    "org.j4work.collections.chm.internal.bin.ReservationNode": {
+      "COMPACT": 16
+    },
+    "org.j4work.collections.chm.internal.table.CounterCell": {
+      "COMPACT": 144
+    },
+    "org.j4work.collections.chm.internal.table.Traverser": {
+      "COMPACT": 40
+    }
+  },
+  "notCrossChecked": [
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "sizeClass": "EMPTY",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    },
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "sizeClass": "ONE",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    },
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "sizeClass": "TINY",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    },
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "sizeClass": "SMALL",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    },
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "sizeClass": "MEDIUM",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    },
+    {
+      "row": "Scala TrieMap",
+      "shape": "object-keys",
+      "clearedFrom": "MEDIUM",
+      "reason": "can't get field offset on a record class: private final java.lang.ClassValue java.lang.ClassValue$Version.classValue"
+    }
+  ]
+}

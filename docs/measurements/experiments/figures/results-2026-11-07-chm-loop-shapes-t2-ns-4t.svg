@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="872" viewBox="0 0 760 872" font-family="monospace" font-size="12" role="img">
+<title>Nanoseconds per operation by arm, 4 threads</title>
+<desc>Nanoseconds per operation by arm, 4 threads: 6 operations with one bar per arm, from 53.4 ns (j4work) to 418 ns (j4work)</desc>
+<rect width="760" height="872" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Nanoseconds per operation by arm, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="154" y="35" width="10" height="10" fill="#9ca3af"/>
+<text x="170" y="44" text-anchor="start" fill="#111827" font-size="12">extracted</text>
+<line x1="89" y1="58" x2="89" y2="838" stroke="#e5e7eb"/>
+<text x="89" y="854" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="209" y1="58" x2="209" y2="838" stroke="#e5e7eb"/>
+<text x="209" y="854" text-anchor="middle" fill="#6b7280" font-size="11">100 ns</text>
+<line x1="328" y1="58" x2="328" y2="838" stroke="#e5e7eb"/>
+<text x="328" y="854" text-anchor="middle" fill="#6b7280" font-size="11">200 ns</text>
+<line x1="448" y1="58" x2="448" y2="838" stroke="#e5e7eb"/>
+<text x="448" y="854" text-anchor="middle" fill="#6b7280" font-size="11">300 ns</text>
+<line x1="567" y1="58" x2="567" y2="838" stroke="#e5e7eb"/>
+<text x="567" y="854" text-anchor="middle" fill="#6b7280" font-size="11">400 ns</text>
+<line x1="687" y1="58" x2="687" y2="838" stroke="#e5e7eb"/>
+<text x="687" y="854" text-anchor="middle" fill="#6b7280" font-size="11">500 ns</text>
+<text x="16" y="72" text-anchor="start" fill="#6b7280" font-size="12">getHit</text>
+<rect x="89" y="86" width="155" height="16" fill="#2563eb"/>
+<text x="81" y="98" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="250" y="98" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">130 ns</text>
+<rect x="89" y="108" width="156" height="16" fill="#2563eb"/>
+<text x="81" y="120" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="251" y="120" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">130 ns</text>
+<rect x="89" y="130" width="155" height="16" fill="#6b7280"/>
+<text x="81" y="142" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="250" y="142" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">129 ns</text>
+<rect x="89" y="152" width="153" height="16" fill="#9ca3af"/>
+<text x="81" y="164" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="248" y="164" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">128 ns</text>
+<line x1="16" y1="184" x2="744" y2="184" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="204" text-anchor="start" fill="#6b7280" font-size="12">getMiss</text>
+<rect x="89" y="218" width="82" height="16" fill="#2563eb"/>
+<text x="81" y="230" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="177" y="230" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">68.3 ns</text>
+<rect x="89" y="240" width="92" height="16" fill="#2563eb"/>
+<text x="81" y="252" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="187" y="252" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">76.9 ns</text>
+<rect x="89" y="262" width="85" height="16" fill="#6b7280"/>
+<text x="81" y="274" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="180" y="274" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">70.7 ns</text>
+<rect x="89" y="284" width="82" height="16" fill="#9ca3af"/>
+<text x="81" y="296" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="177" y="296" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">68.2 ns</text>
+<line x1="16" y1="316" x2="744" y2="316" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="336" text-anchor="start" fill="#6b7280" font-size="12">computeIfAbsentHit</text>
+<rect x="89" y="350" width="156" height="16" fill="#2563eb"/>
+<text x="81" y="362" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="251" y="362" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">130 ns</text>
+<rect x="89" y="372" width="190" height="16" fill="#2563eb"/>
+<text x="81" y="384" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="285" y="384" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">159 ns</text>
+<rect x="89" y="394" width="195" height="16" fill="#6b7280"/>
+<text x="81" y="406" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="290" y="406" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">163 ns</text>
+<rect x="89" y="416" width="194" height="16" fill="#9ca3af"/>
+<text x="81" y="428" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="289" y="428" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">162 ns</text>
+<line x1="16" y1="448" x2="744" y2="448" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="468" text-anchor="start" fill="#6b7280" font-size="12">getHitDependent</text>
+<rect x="89" y="482" width="471" height="16" fill="#2563eb"/>
+<text x="81" y="494" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="566" y="494" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">393 ns</text>
+<rect x="89" y="504" width="485" height="16" fill="#2563eb"/>
+<text x="81" y="516" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="580" y="516" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">406 ns</text>
+<rect x="89" y="526" width="485" height="16" fill="#6b7280"/>
+<text x="81" y="538" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="580" y="538" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">406 ns</text>
+<rect x="89" y="548" width="475" height="16" fill="#9ca3af"/>
+<text x="81" y="560" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="570" y="560" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">397 ns</text>
+<line x1="16" y1="580" x2="744" y2="580" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="600" text-anchor="start" fill="#6b7280" font-size="12">getMissDependent</text>
+<rect x="89" y="614" width="68" height="16" fill="#2563eb"/>
+<text x="81" y="626" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="163" y="626" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">57.2 ns</text>
+<rect x="89" y="636" width="64" height="16" fill="#2563eb"/>
+<text x="81" y="648" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="159" y="648" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">53.4 ns</text>
+<rect x="89" y="658" width="67" height="16" fill="#6b7280"/>
+<text x="81" y="670" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="162" y="670" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56.2 ns</text>
+<rect x="89" y="680" width="67" height="16" fill="#9ca3af"/>
+<text x="81" y="692" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="162" y="692" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56.0 ns</text>
+<line x1="16" y1="712" x2="744" y2="712" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="732" text-anchor="start" fill="#6b7280" font-size="12">computeIfAbsentHitDependent</text>
+<rect x="89" y="746" width="490" height="16" fill="#2563eb"/>
+<text x="81" y="758" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="585" y="758" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">410 ns</text>
+<rect x="89" y="768" width="500" height="16" fill="#2563eb"/>
+<text x="81" y="780" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="595" y="780" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">418 ns</text>
+<rect x="89" y="790" width="473" height="16" fill="#6b7280"/>
+<text x="81" y="802" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="568" y="802" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">395 ns</text>
+<rect x="89" y="812" width="497" height="16" fill="#9ca3af"/>
+<text x="81" y="824" text-anchor="end" fill="#111827" font-size="12">extracted</text>
+<text x="592" y="824" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">415 ns</text>
+</svg>

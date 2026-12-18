@@ -1,0 +1,892 @@
+Comparison of the compiled methods of the module j4work-collections-chm, before and after the API cut.
+Old: build 20261124-open-classes-old (147 class files). New: build 20261124-open-classes-new (150 class files).
+Each side is the output of javap -c -p of every class of the module, compiled in the build container.
+Dumps: old.txt (20261124-open-classes-old), new.txt (20261124-open-classes-new), compiled with JDK 21, image maven:3.9-eclipse-temurin-21 (the log prints no version line).
+Date: 2026-11-24.
+Command: javap-compare.py old.txt new.txt --rename "CollectionView#AbstractJavaUtilConcurrentHashMap<K, V> getMap()=CollectionView#java.util.concurrent.ConcurrentMap<K, V> getMap()" --rename "ConcurrentHashMapKeySetView#AbstractJavaUtilConcurrentHashMap getMap()=ConcurrentHashMapKeySetView#java.util.concurrent.ConcurrentMap getMap()"
+Renames: both pair the same getMap() whose return type changed from the old abstract map class to java.util.concurrent.ConcurrentMap.
+javap without -v does not print the synthetic and bridge flags: erased-signature members of ConcurrentHashMap, ViewlessConcurrentHashMap and ConcurrentHashMapKeySetView listed as only in new are of that kind.
+
+(a) counts (members include one <class> entry per class)
+classes: old 147, new 150
+members: old 2288, new 2453 (without the <class> entries)
+only in old: 1, only in new: 169
+on both sides: 2434, identical bodies: 2404, differing bodies: 30
+modifier set changed: 360
+
+(b) only in old
+  ConcurrentHashTable#TablePolicy policy()
+
+only in new
+  AbstractConcurrentHashSet#<class>
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet()
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet(TablePolicy)
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet(int)
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet(int, float, int)
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet(int, float, int, TablePolicy)
+  AbstractConcurrentHashSet#TablePolicy policy()
+  AbstractIntConcurrentHashSet#<class>
+  AbstractIntConcurrentHashSet#AbstractIntConcurrentHashSet()
+  AbstractIntConcurrentHashSet#AbstractIntConcurrentHashSet(TablePolicy)
+  AbstractIntConcurrentHashSet#AbstractIntConcurrentHashSet(int)
+  AbstractIntConcurrentHashSet#AbstractIntConcurrentHashSet(int, float, int, TablePolicy)
+  AbstractIntConcurrentHashSet#TablePolicy policy()
+  AbstractIntDoubleConcurrentHashMap#TablePolicy policy()
+  AbstractIntIntConcurrentHashMap#TablePolicy policy()
+  AbstractIntLongConcurrentHashMap#TablePolicy policy()
+  AbstractIntObjectConcurrentHashMap#TablePolicy policy()
+  AbstractJavaUtilConcurrentHashMap#TablePolicy policy()
+  AbstractLongConcurrentHashSet#<class>
+  AbstractLongConcurrentHashSet#AbstractLongConcurrentHashSet()
+  AbstractLongConcurrentHashSet#AbstractLongConcurrentHashSet(TablePolicy)
+  AbstractLongConcurrentHashSet#AbstractLongConcurrentHashSet(int)
+  AbstractLongConcurrentHashSet#AbstractLongConcurrentHashSet(int, float, int, TablePolicy)
+  AbstractLongConcurrentHashSet#TablePolicy policy()
+  AbstractLongDoubleConcurrentHashMap#TablePolicy policy()
+  AbstractLongIntConcurrentHashMap#TablePolicy policy()
+  AbstractLongLongConcurrentHashMap#TablePolicy policy()
+  AbstractLongObjectConcurrentHashMap#TablePolicy policy()
+  ConcurrentHashMap#ConcurrentHashMapKeySetView keySet(java.lang.Object)
+  ConcurrentHashMap#TablePolicy policy()
+  ConcurrentHashMap#boolean contains(java.lang.Object)
+  ConcurrentHashMap#boolean containsKey(java.lang.Object)
+  ConcurrentHashMap#boolean containsValue(java.lang.Object)
+  ConcurrentHashMap#boolean equals(java.lang.Object)
+  ConcurrentHashMap#boolean isEmpty()
+  ConcurrentHashMap#boolean remove(java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#boolean replace(java.lang.Object, java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#double reduceEntriesToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ConcurrentHashMap#double reduceKeysToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ConcurrentHashMap#double reduceToDouble(long, java.util.function.ToDoubleBiFunction, double, java.util.function.DoubleBinaryOperator)
+  ConcurrentHashMap#double reduceValuesToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ConcurrentHashMap#int hashCode()
+  ConcurrentHashMap#int reduceEntriesToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ConcurrentHashMap#int reduceKeysToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ConcurrentHashMap#int reduceToInt(long, java.util.function.ToIntBiFunction, int, java.util.function.IntBinaryOperator)
+  ConcurrentHashMap#int reduceValuesToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ConcurrentHashMap#int size()
+  ConcurrentHashMap#java.lang.Object compute(java.lang.Object, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object computeIfAbsent(java.lang.Object, java.util.function.Function)
+  ConcurrentHashMap#java.lang.Object computeIfPresent(java.lang.Object, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object get(java.lang.Object)
+  ConcurrentHashMap#java.lang.Object getOrDefault(java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#java.lang.Object merge(java.lang.Object, java.lang.Object, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object put(java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#java.lang.Object putIfAbsent(java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#java.lang.Object reduce(long, java.util.function.BiFunction, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object reduceEntries(long, java.util.function.Function, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object reduceKeys(long, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object reduceKeys(long, java.util.function.Function, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object reduceValues(long, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object reduceValues(long, java.util.function.Function, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object remove(java.lang.Object)
+  ConcurrentHashMap#java.lang.Object replace(java.lang.Object, java.lang.Object)
+  ConcurrentHashMap#java.lang.Object search(long, java.util.function.BiFunction)
+  ConcurrentHashMap#java.lang.Object searchEntries(long, java.util.function.Function)
+  ConcurrentHashMap#java.lang.Object searchKeys(long, java.util.function.Function)
+  ConcurrentHashMap#java.lang.Object searchValues(long, java.util.function.Function)
+  ConcurrentHashMap#java.lang.String toString()
+  ConcurrentHashMap#java.util.Enumeration elements()
+  ConcurrentHashMap#java.util.Enumeration keys()
+  ConcurrentHashMap#java.util.Map$Entry reduceEntries(long, java.util.function.BiFunction)
+  ConcurrentHashMap#long mappingCount()
+  ConcurrentHashMap#long reduceEntriesToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ConcurrentHashMap#long reduceKeysToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ConcurrentHashMap#long reduceToLong(long, java.util.function.ToLongBiFunction, long, java.util.function.LongBinaryOperator)
+  ConcurrentHashMap#long reduceValuesToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ConcurrentHashMap#void clear()
+  ConcurrentHashMap#void forEach(java.util.function.BiConsumer)
+  ConcurrentHashMap#void forEach(long, java.util.function.BiConsumer)
+  ConcurrentHashMap#void forEach(long, java.util.function.BiFunction, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachEntry(long, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachEntry(long, java.util.function.Function, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachKey(long, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachKey(long, java.util.function.Function, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachValue(long, java.util.function.Consumer)
+  ConcurrentHashMap#void forEachValue(long, java.util.function.Function, java.util.function.Consumer)
+  ConcurrentHashMap#void putAll(java.util.Map)
+  ConcurrentHashMap#void replaceAll(java.util.function.BiFunction)
+  ConcurrentHashMapKeySetView#boolean containsAll(java.util.Collection)
+  ConcurrentHashMapKeySetView#boolean isEmpty()
+  ConcurrentHashMapKeySetView#boolean retainAll(java.util.Collection)
+  ConcurrentHashMapKeySetView#int size()
+  ConcurrentHashMapKeySetView#java.lang.Object[] toArray()
+  ConcurrentHashMapKeySetView#java.lang.Object[] toArray(java.lang.Object[])
+  ConcurrentHashMapKeySetView#java.lang.String toString()
+  ConcurrentHashMapKeySetView#void clear()
+  ConcurrentHashSet#TablePolicy policy()
+  ConcurrentHashTable#int countAsInt(long)
+  IntConcurrentHashSet#TablePolicy policy()
+  IntDoubleConcurrentHashMap#TablePolicy policy()
+  IntIntConcurrentHashMap#TablePolicy policy()
+  IntLongConcurrentHashMap#TablePolicy policy()
+  IntObjectConcurrentHashMap#TablePolicy policy()
+  LongConcurrentHashSet#TablePolicy policy()
+  LongDoubleConcurrentHashMap#TablePolicy policy()
+  LongIntConcurrentHashMap#TablePolicy policy()
+  LongLongConcurrentHashMap#TablePolicy policy()
+  LongObjectConcurrentHashMap#TablePolicy policy()
+  TablePolicy#int MAX_INITIAL_TABLE_LENGTH
+  ViewlessConcurrentHashMap#ConcurrentHashMapKeySetView keySet(java.lang.Object)
+  ViewlessConcurrentHashMap#TablePolicy policy()
+  ViewlessConcurrentHashMap#boolean contains(java.lang.Object)
+  ViewlessConcurrentHashMap#boolean containsKey(java.lang.Object)
+  ViewlessConcurrentHashMap#boolean containsValue(java.lang.Object)
+  ViewlessConcurrentHashMap#boolean equals(java.lang.Object)
+  ViewlessConcurrentHashMap#boolean isEmpty()
+  ViewlessConcurrentHashMap#boolean remove(java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#boolean replace(java.lang.Object, java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#double reduceEntriesToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ViewlessConcurrentHashMap#double reduceKeysToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ViewlessConcurrentHashMap#double reduceToDouble(long, java.util.function.ToDoubleBiFunction, double, java.util.function.DoubleBinaryOperator)
+  ViewlessConcurrentHashMap#double reduceValuesToDouble(long, java.util.function.ToDoubleFunction, double, java.util.function.DoubleBinaryOperator)
+  ViewlessConcurrentHashMap#int hashCode()
+  ViewlessConcurrentHashMap#int reduceEntriesToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ViewlessConcurrentHashMap#int reduceKeysToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ViewlessConcurrentHashMap#int reduceToInt(long, java.util.function.ToIntBiFunction, int, java.util.function.IntBinaryOperator)
+  ViewlessConcurrentHashMap#int reduceValuesToInt(long, java.util.function.ToIntFunction, int, java.util.function.IntBinaryOperator)
+  ViewlessConcurrentHashMap#int size()
+  ViewlessConcurrentHashMap#java.lang.Object compute(java.lang.Object, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object computeIfAbsent(java.lang.Object, java.util.function.Function)
+  ViewlessConcurrentHashMap#java.lang.Object computeIfPresent(java.lang.Object, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object get(java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object getOrDefault(java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object merge(java.lang.Object, java.lang.Object, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object put(java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object putIfAbsent(java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object reduce(long, java.util.function.BiFunction, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object reduceEntries(long, java.util.function.Function, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object reduceKeys(long, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object reduceKeys(long, java.util.function.Function, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object reduceValues(long, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object reduceValues(long, java.util.function.Function, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object remove(java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object replace(java.lang.Object, java.lang.Object)
+  ViewlessConcurrentHashMap#java.lang.Object search(long, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#java.lang.Object searchEntries(long, java.util.function.Function)
+  ViewlessConcurrentHashMap#java.lang.Object searchKeys(long, java.util.function.Function)
+  ViewlessConcurrentHashMap#java.lang.Object searchValues(long, java.util.function.Function)
+  ViewlessConcurrentHashMap#java.lang.String toString()
+  ViewlessConcurrentHashMap#java.util.Enumeration elements()
+  ViewlessConcurrentHashMap#java.util.Enumeration keys()
+  ViewlessConcurrentHashMap#java.util.Map$Entry reduceEntries(long, java.util.function.BiFunction)
+  ViewlessConcurrentHashMap#long mappingCount()
+  ViewlessConcurrentHashMap#long reduceEntriesToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ViewlessConcurrentHashMap#long reduceKeysToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ViewlessConcurrentHashMap#long reduceToLong(long, java.util.function.ToLongBiFunction, long, java.util.function.LongBinaryOperator)
+  ViewlessConcurrentHashMap#long reduceValuesToLong(long, java.util.function.ToLongFunction, long, java.util.function.LongBinaryOperator)
+  ViewlessConcurrentHashMap#void clear()
+  ViewlessConcurrentHashMap#void forEach(java.util.function.BiConsumer)
+  ViewlessConcurrentHashMap#void forEach(long, java.util.function.BiConsumer)
+  ViewlessConcurrentHashMap#void forEach(long, java.util.function.BiFunction, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachEntry(long, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachEntry(long, java.util.function.Function, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachKey(long, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachKey(long, java.util.function.Function, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachValue(long, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void forEachValue(long, java.util.function.Function, java.util.function.Consumer)
+  ViewlessConcurrentHashMap#void putAll(java.util.Map)
+  ViewlessConcurrentHashMap#void replaceAll(java.util.function.BiFunction)
+
+(c) modifier changes
+  AbstractConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractConcurrentHashMap#V computeEntry(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>): final protected -> protected
+  AbstractConcurrentHashMap#V computeEntryIfAbsent(K, java.util.function.Function<? super K, ? extends V>): final protected -> protected
+  AbstractConcurrentHashMap#V computeEntryIfPresent(K, java.util.function.BiFunction<? super K, ? super V, ? extends V>): final protected -> protected
+  AbstractConcurrentHashMap#V findEntryValue(java.lang.Object): final protected -> protected
+  AbstractConcurrentHashMap#V findEntryValue(java.lang.Object, V): final protected -> protected
+  AbstractConcurrentHashMap#V mergeEntry(K, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>): final protected -> protected
+  AbstractConcurrentHashMap#V putEntry(K, V, boolean): final protected -> protected
+  AbstractConcurrentHashMap#V removeEntry(java.lang.Object): final protected -> protected
+  AbstractConcurrentHashMap#V removeEntry(java.lang.Object, java.lang.Object): final protected -> protected
+  AbstractConcurrentHashMap#V replaceEntry(K, V): final protected -> protected
+  AbstractConcurrentHashMap#V replaceEntry(K, V, V): final protected -> protected
+  AbstractConcurrentHashMap#boolean containsEntry(java.lang.Object): final protected -> protected
+  AbstractConcurrentHashMap#boolean containsEntryValue(java.lang.Object): final protected -> protected
+  AbstractConcurrentHashMap#boolean forEachEntryWhile(java.util.function.BiPredicate<? super K, ? super V>): final protected -> protected
+  AbstractConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractConcurrentHashMap#boolean hasSameEntriesAs(AbstractConcurrentHashMap<?, ?>): final protected -> protected
+  AbstractConcurrentHashMap#boolean removeEntriesIf(java.util.function.BiPredicate<? super K, ? super V>): final protected -> protected
+  AbstractConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractConcurrentHashMap#void forEachEntry(java.util.function.BiConsumer<? super K, ? super V>): final protected -> protected
+  AbstractConcurrentHashMap#void replaceAllEntries(java.util.function.BiFunction<? super K, ? super V, ? extends V>): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractIntDoubleConcurrentHashMap#DoubleWriteOutcome putEntryOutcome(int, double, boolean): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#DoubleWriteOutcome removeEntryOutcome(int): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#DoubleWriteOutcome removeEntryOutcome(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#DoubleWriteOutcome replaceEntryOutcome(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#DoubleWriteOutcome replaceEntryOutcome(int, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean containsEntry(int): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean containsEntryValue(double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.IntDoublePredicate): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean hasSameEntriesAs(AbstractIntDoubleConcurrentHashMap): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean putEntry(int, double, boolean): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.IntDoublePredicate): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean removeEntry(int): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean removeEntry(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean replaceEntry(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#boolean replaceEntry(int, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double addToEntry(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double computeEntryIfAbsent(int, java.util.function.IntToDoubleFunction): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double computeEntryIfPresentValue(int, double, org.j4work.collections.function.IntDoubleToDoubleFunction): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double computeEntryValue(int, double, org.j4work.collections.function.IntDoubleToDoubleFunction): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double findEntryValue(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double getAndAddToEntry(int, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double mergeEntry(int, double, java.util.function.DoubleBinaryOperator): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double putEntryValue(int, double, boolean, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double removeEntryValue(int, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double removeEntryValue(int, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double replaceEntryValue(int, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double replaceEntryValue(int, double, double, double): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#double updateEntry(int, double, org.j4work.collections.function.IntDoubleToDoubleFunction): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#java.util.OptionalDouble computeEntryOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#java.util.OptionalDouble findEntryOptional(int): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#java.util.PrimitiveIterator$OfDouble newValueIterator(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#java.util.PrimitiveIterator$OfInt newKeyIterator(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#void forEachEntry(org.j4work.collections.function.IntDoubleConsumer): final protected -> protected
+  AbstractIntDoubleConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntDoubleToDoubleFunction): final protected -> protected
+  AbstractIntIntConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractIntIntConcurrentHashMap#IntWriteOutcome putEntryOutcome(int, int, boolean): final protected -> protected
+  AbstractIntIntConcurrentHashMap#IntWriteOutcome removeEntryOutcome(int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#IntWriteOutcome removeEntryOutcome(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#IntWriteOutcome replaceEntryOutcome(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#IntWriteOutcome replaceEntryOutcome(int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean containsEntry(int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean containsEntryValue(int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.IntIntPredicate): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean hasSameEntriesAs(AbstractIntIntConcurrentHashMap): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean putEntry(int, int, boolean): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.IntIntPredicate): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean removeEntry(int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean removeEntry(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean replaceEntry(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#boolean replaceEntry(int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int addToEntry(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int computeEntryIfAbsent(int, java.util.function.IntUnaryOperator): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int computeEntryIfPresentValue(int, int, org.j4work.collections.function.IntIntToIntFunction): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int computeEntryValue(int, int, org.j4work.collections.function.IntIntToIntFunction): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int findEntryValue(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int getAndAddToEntry(int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int mergeEntry(int, int, java.util.function.IntBinaryOperator): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int putEntryValue(int, int, boolean, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int removeEntryValue(int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int removeEntryValue(int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int replaceEntryValue(int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int replaceEntryValue(int, int, int, int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#int updateEntry(int, int, org.j4work.collections.function.IntIntToIntFunction): final protected -> protected
+  AbstractIntIntConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#java.util.OptionalInt computeEntryOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>): final protected -> protected
+  AbstractIntIntConcurrentHashMap#java.util.OptionalInt findEntryOptional(int): final protected -> protected
+  AbstractIntIntConcurrentHashMap#java.util.PrimitiveIterator$OfInt newKeyIterator(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#java.util.PrimitiveIterator$OfInt newValueIterator(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractIntIntConcurrentHashMap#void forEachEntry(org.j4work.collections.function.IntIntConsumer): final protected -> protected
+  AbstractIntIntConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntIntToIntFunction): final protected -> protected
+  AbstractIntLongConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractIntLongConcurrentHashMap#LongWriteOutcome putEntryOutcome(int, long, boolean): final protected -> protected
+  AbstractIntLongConcurrentHashMap#LongWriteOutcome removeEntryOutcome(int): final protected -> protected
+  AbstractIntLongConcurrentHashMap#LongWriteOutcome removeEntryOutcome(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#LongWriteOutcome replaceEntryOutcome(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#LongWriteOutcome replaceEntryOutcome(int, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean containsEntry(int): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean containsEntryValue(long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.IntLongPredicate): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean hasSameEntriesAs(AbstractIntLongConcurrentHashMap): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean putEntry(int, long, boolean): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.IntLongPredicate): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean removeEntry(int): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean removeEntry(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean replaceEntry(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#boolean replaceEntry(int, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#java.util.OptionalLong computeEntryOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>): final protected -> protected
+  AbstractIntLongConcurrentHashMap#java.util.OptionalLong findEntryOptional(int): final protected -> protected
+  AbstractIntLongConcurrentHashMap#java.util.PrimitiveIterator$OfInt newKeyIterator(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#java.util.PrimitiveIterator$OfLong newValueIterator(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long addToEntry(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long computeEntryIfAbsent(int, java.util.function.IntToLongFunction): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long computeEntryIfPresentValue(int, long, org.j4work.collections.function.IntLongToLongFunction): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long computeEntryValue(int, long, org.j4work.collections.function.IntLongToLongFunction): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long findEntryValue(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long getAndAddToEntry(int, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long mergeEntry(int, long, java.util.function.LongBinaryOperator): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long putEntryValue(int, long, boolean, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long removeEntryValue(int, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long removeEntryValue(int, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long replaceEntryValue(int, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long replaceEntryValue(int, long, long, long): final protected -> protected
+  AbstractIntLongConcurrentHashMap#long updateEntry(int, long, org.j4work.collections.function.IntLongToLongFunction): final protected -> protected
+  AbstractIntLongConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractIntLongConcurrentHashMap#void forEachEntry(org.j4work.collections.function.IntLongConsumer): final protected -> protected
+  AbstractIntLongConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntLongToLongFunction): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractIntObjectConcurrentHashMap#V computeEntry(int, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V computeEntryIfAbsent(int, java.util.function.IntFunction<? extends V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V computeEntryIfPresent(int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V findEntryValue(int): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V findEntryValue(int, V): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V mergeEntry(int, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V putEntry(int, V, boolean): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V removeEntry(int): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V removeEntry(int, java.lang.Object): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V replaceEntry(int, V): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#V replaceEntry(int, V, V): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean containsEntry(int): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean containsEntryValue(java.lang.Object): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.IntObjectPredicate<? super V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean hasSameEntriesAs(AbstractIntObjectConcurrentHashMap<?>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.IntObjectPredicate<? super V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#java.util.Iterator<V> newValueIterator(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#java.util.PrimitiveIterator$OfInt newKeyIterator(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#void forEachEntry(org.j4work.collections.function.IntObjectConsumer<? super V>): final protected -> protected
+  AbstractIntObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>): final protected -> protected
+  AbstractJavaUtilConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractLongDoubleConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractLongDoubleConcurrentHashMap#DoubleWriteOutcome putEntryOutcome(long, double, boolean): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#DoubleWriteOutcome removeEntryOutcome(long): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#DoubleWriteOutcome removeEntryOutcome(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#DoubleWriteOutcome replaceEntryOutcome(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#DoubleWriteOutcome replaceEntryOutcome(long, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean containsEntry(long): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean containsEntryValue(double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.LongDoublePredicate): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean hasSameEntriesAs(AbstractLongDoubleConcurrentHashMap): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean putEntry(long, double, boolean): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.LongDoublePredicate): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean removeEntry(long): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean removeEntry(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean replaceEntry(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#boolean replaceEntry(long, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double addToEntry(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double computeEntryIfAbsent(long, java.util.function.LongToDoubleFunction): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double computeEntryIfPresentValue(long, double, org.j4work.collections.function.LongDoubleToDoubleFunction): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double computeEntryValue(long, double, org.j4work.collections.function.LongDoubleToDoubleFunction): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double findEntryValue(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double getAndAddToEntry(long, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double mergeEntry(long, double, java.util.function.DoubleBinaryOperator): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double putEntryValue(long, double, boolean, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double removeEntryValue(long, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double removeEntryValue(long, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double replaceEntryValue(long, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double replaceEntryValue(long, double, double, double): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#double updateEntry(long, double, org.j4work.collections.function.LongDoubleToDoubleFunction): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#java.util.OptionalDouble computeEntryOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#java.util.OptionalDouble findEntryOptional(long): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#java.util.PrimitiveIterator$OfDouble newValueIterator(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#java.util.PrimitiveIterator$OfLong newKeyIterator(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#void forEachEntry(org.j4work.collections.function.LongDoubleConsumer): final protected -> protected
+  AbstractLongDoubleConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongDoubleToDoubleFunction): final protected -> protected
+  AbstractLongIntConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractLongIntConcurrentHashMap#IntWriteOutcome putEntryOutcome(long, int, boolean): final protected -> protected
+  AbstractLongIntConcurrentHashMap#IntWriteOutcome removeEntryOutcome(long): final protected -> protected
+  AbstractLongIntConcurrentHashMap#IntWriteOutcome removeEntryOutcome(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#IntWriteOutcome replaceEntryOutcome(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#IntWriteOutcome replaceEntryOutcome(long, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean containsEntry(long): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean containsEntryValue(int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.LongIntPredicate): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean hasSameEntriesAs(AbstractLongIntConcurrentHashMap): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean putEntry(long, int, boolean): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.LongIntPredicate): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean removeEntry(long): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean removeEntry(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean replaceEntry(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#boolean replaceEntry(long, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int addToEntry(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int computeEntryIfAbsent(long, java.util.function.LongToIntFunction): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int computeEntryIfPresentValue(long, int, org.j4work.collections.function.LongIntToIntFunction): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int computeEntryValue(long, int, org.j4work.collections.function.LongIntToIntFunction): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int findEntryValue(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int getAndAddToEntry(long, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int mergeEntry(long, int, java.util.function.IntBinaryOperator): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int putEntryValue(long, int, boolean, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int removeEntryValue(long, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int removeEntryValue(long, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int replaceEntryValue(long, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int replaceEntryValue(long, int, int, int): final protected -> protected
+  AbstractLongIntConcurrentHashMap#int updateEntry(long, int, org.j4work.collections.function.LongIntToIntFunction): final protected -> protected
+  AbstractLongIntConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#java.util.OptionalInt computeEntryOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>): final protected -> protected
+  AbstractLongIntConcurrentHashMap#java.util.OptionalInt findEntryOptional(long): final protected -> protected
+  AbstractLongIntConcurrentHashMap#java.util.PrimitiveIterator$OfInt newValueIterator(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#java.util.PrimitiveIterator$OfLong newKeyIterator(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractLongIntConcurrentHashMap#void forEachEntry(org.j4work.collections.function.LongIntConsumer): final protected -> protected
+  AbstractLongIntConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongIntToIntFunction): final protected -> protected
+  AbstractLongLongConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractLongLongConcurrentHashMap#LongWriteOutcome putEntryOutcome(long, long, boolean): final protected -> protected
+  AbstractLongLongConcurrentHashMap#LongWriteOutcome removeEntryOutcome(long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#LongWriteOutcome removeEntryOutcome(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#LongWriteOutcome replaceEntryOutcome(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#LongWriteOutcome replaceEntryOutcome(long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean containsEntry(long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean containsEntryValue(long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.LongLongPredicate): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean hasSameEntriesAs(AbstractLongLongConcurrentHashMap): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean putEntry(long, long, boolean): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.LongLongPredicate): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean removeEntry(long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean removeEntry(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean replaceEntry(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#boolean replaceEntry(long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#java.util.OptionalLong computeEntryOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>): final protected -> protected
+  AbstractLongLongConcurrentHashMap#java.util.OptionalLong findEntryOptional(long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#java.util.PrimitiveIterator$OfLong newKeyIterator(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#java.util.PrimitiveIterator$OfLong newValueIterator(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long addToEntry(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long computeEntryIfAbsent(long, java.util.function.LongUnaryOperator): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long computeEntryIfPresentValue(long, long, org.j4work.collections.function.LongLongToLongFunction): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long computeEntryValue(long, long, org.j4work.collections.function.LongLongToLongFunction): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long findEntryValue(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long getAndAddToEntry(long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long mergeEntry(long, long, java.util.function.LongBinaryOperator): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long putEntryValue(long, long, boolean, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long removeEntryValue(long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long removeEntryValue(long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long replaceEntryValue(long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long replaceEntryValue(long, long, long, long): final protected -> protected
+  AbstractLongLongConcurrentHashMap#long updateEntry(long, long, org.j4work.collections.function.LongLongToLongFunction): final protected -> protected
+  AbstractLongLongConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractLongLongConcurrentHashMap#void forEachEntry(org.j4work.collections.function.LongLongConsumer): final protected -> protected
+  AbstractLongLongConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongLongToLongFunction): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#<class>: abstract public -> abstract
+  AbstractLongObjectConcurrentHashMap#V computeEntry(long, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V computeEntryIfAbsent(long, java.util.function.LongFunction<? extends V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V computeEntryIfPresent(long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V findEntryValue(long): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V findEntryValue(long, V): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V mergeEntry(long, V, java.util.function.BiFunction<? super V, ? super V, ? extends V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V putEntry(long, V, boolean): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V removeEntry(long): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V removeEntry(long, java.lang.Object): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V replaceEntry(long, V): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#V replaceEntry(long, V, V): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean containsEntry(long): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean containsEntryValue(java.lang.Object): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean forEachEntryWhile(org.j4work.collections.function.LongObjectPredicate<? super V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean hasNoEntries(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean hasSameEntriesAs(AbstractLongObjectConcurrentHashMap<?>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#boolean removeEntriesIf(org.j4work.collections.function.LongObjectPredicate<? super V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#int entriesHashCode(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#int entryCount(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#java.lang.String entriesToString(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#java.util.Iterator<V> newValueIterator(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#java.util.PrimitiveIterator$OfLong newKeyIterator(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#long longEntryCount(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#void clearEntries(): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#void forEachEntry(org.j4work.collections.function.LongObjectConsumer<? super V>): final protected -> protected
+  AbstractLongObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>): final protected -> protected
+  CollectionView#<T> T[] toArray(T[]): final public -> public
+  CollectionView#boolean containsAll(java.util.Collection<?>): final public -> public
+  CollectionView#boolean isEmpty(): final public -> public
+  CollectionView#boolean retainAll(java.util.Collection<?>): final public -> public
+  CollectionView#int size(): final public -> public
+  CollectionView#java.lang.Object[] toArray(): final public -> public
+  CollectionView#java.lang.String toString(): final public -> public
+  CollectionView#void clear(): final public -> public
+  ConcurrentHashMap#<class>: final public -> public
+  ConcurrentHashSet#<class>: final public -> public
+  ConcurrentHashTable#HashNode[] helpTransfer(HashNode[], HashNode): final protected -> protected
+  ConcurrentHashTable#HashNode[] initTable(): final protected -> protected
+  ConcurrentHashTable#HashNode[] tableToWalk(): final protected -> protected
+  ConcurrentHashTable#Traverser newTraverser(): final protected -> protected
+  ConcurrentHashTable#int detachedTableLengthFor(long): final protected -> protected
+  ConcurrentHashTable#long sumCount(): final protected -> protected
+  ConcurrentHashTable#void abandonDetachedBuild(): final protected -> protected
+  ConcurrentHashTable#void addCount(long, int): final protected -> protected
+  ConcurrentHashTable#void beginDetachedBuild(): final protected -> protected
+  ConcurrentHashTable#void clearTable(): final protected -> protected
+  ConcurrentHashTable#void finishInsertion(HashNode[], int, BinUpdate<?>): final protected -> protected
+  ConcurrentHashTable#void publishDetachedTable(HashNode[], long): final protected -> protected
+  ConcurrentHashTable#void tryPresize(int): final protected -> protected
+  IntConcurrentHashSet#<class>: final public -> public
+  IntDoubleConcurrentHashMap#<class>: final public -> public
+  IntIntConcurrentHashMap#<class>: final public -> public
+  IntLongConcurrentHashMap#<class>: final public -> public
+  IntObjectConcurrentHashMap#<class>: final public -> public
+  LongConcurrentHashSet#<class>: final public -> public
+  LongDoubleConcurrentHashMap#<class>: final public -> public
+  LongIntConcurrentHashMap#<class>: final public -> public
+  LongLongConcurrentHashMap#<class>: final public -> public
+  LongObjectConcurrentHashMap#<class>: final public -> public
+  ViewlessConcurrentHashMap#<class>: final public -> public
+
+(d) differing members
+
+=== AbstractConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractIntDoubleConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractIntIntConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractIntLongConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractIntObjectConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractLongDoubleConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractLongIntConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractLongLongConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== AbstractLongObjectConcurrentHashMap#int entryCount()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== ConcurrentHashMapKeySetView#java.util.concurrent.ConcurrentMap getMap()
+--- old
++++ new
+@@ -1,4 +1,4 @@
+ Code:
+ aload_0
+-invokespecial // Method CollectionView.getMap:()LAbstractJavaUtilConcurrentHashMap;
++invokespecial // Method CollectionView.getMap:()Ljava/util/concurrent/ConcurrentMap;
+ areturn
+
+=== ConcurrentHashSet#<class>
+--- old
++++ new
+@@ -1 +1 @@
+-class ConcurrentHashSet<E> extends ConcurrentHashTable implements java.util.Set<E>, java.io.Serializable
++class ConcurrentHashSet<E> extends AbstractConcurrentHashSet<E> implements java.util.Set<E>, java.io.Serializable
+
+=== ConcurrentHashSet#ConcurrentHashSet()
+--- old
++++ new
+@@ -1,4 +1,4 @@
+ Code:
+ aload_0
+-invokespecial // Method ConcurrentHashTable."<init>":()V
++invokespecial // Method AbstractConcurrentHashSet."<init>":()V
+ return
+
+=== ConcurrentHashSet#ConcurrentHashSet(TablePolicy)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ aload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(LTablePolicy;)V
++invokespecial // Method AbstractConcurrentHashSet."<init>":(LTablePolicy;)V
+ return
+
+=== ConcurrentHashSet#ConcurrentHashSet(int)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ iload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(I)V
++invokespecial // Method AbstractConcurrentHashSet."<init>":(I)V
+ return
+
+=== ConcurrentHashSet#ConcurrentHashSet(int, float, int)
+--- old
++++ new
+@@ -3,5 +3,5 @@
+ iload_1
+ fload_2
+ iload_3
+-invokespecial // Method ConcurrentHashTable."<init>":(IFI)V
++invokespecial // Method AbstractConcurrentHashSet."<init>":(IFI)V
+ return
+
+=== ConcurrentHashSet#ConcurrentHashSet(int, float, int, TablePolicy)
+--- old
++++ new
+@@ -4,5 +4,5 @@
+ fload_2
+ iload_3
+ aload 4
+-invokespecial // Method ConcurrentHashTable."<init>":(IFILTablePolicy;)V
++invokespecial // Method AbstractConcurrentHashSet."<init>":(IFILTablePolicy;)V
+ return
+
+=== ConcurrentHashSet#ConcurrentHashSet(java.util.Collection<? extends E>)
+--- old
++++ new
+@@ -1,6 +1,6 @@
+ Code:
+ aload_0
+-invokespecial // Method ConcurrentHashTable."<init>":()V
++invokespecial // Method AbstractConcurrentHashSet."<init>":()V
+ aload_0
+ invokevirtual // Method startWithDefaultTableSize:()V
+ aload_0
+
+=== ConcurrentHashSet#int size()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== IntConcurrentHashSet#<class>
+--- old
++++ new
+@@ -1 +1 @@
+-class IntConcurrentHashSet extends ConcurrentHashTable
++class IntConcurrentHashSet extends AbstractIntConcurrentHashSet
+
+=== IntConcurrentHashSet#IntConcurrentHashSet()
+--- old
++++ new
+@@ -1,4 +1,4 @@
+ Code:
+ aload_0
+-invokespecial // Method ConcurrentHashTable."<init>":()V
++invokespecial // Method AbstractIntConcurrentHashSet."<init>":()V
+ return
+
+=== IntConcurrentHashSet#IntConcurrentHashSet(TablePolicy)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ aload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(LTablePolicy;)V
++invokespecial // Method AbstractIntConcurrentHashSet."<init>":(LTablePolicy;)V
+ return
+
+=== IntConcurrentHashSet#IntConcurrentHashSet(int)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ iload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(I)V
++invokespecial // Method AbstractIntConcurrentHashSet."<init>":(I)V
+ return
+
+=== IntConcurrentHashSet#IntConcurrentHashSet(int, TablePolicy)
+--- old
++++ new
+@@ -5,5 +5,5 @@
+ invokevirtual // Method TablePolicy.growthLoadFactor:()F
+ iconst_1
+ aload_2
+-invokespecial // Method ConcurrentHashTable."<init>":(IFILTablePolicy;)V
++invokespecial // Method AbstractIntConcurrentHashSet."<init>":(IFILTablePolicy;)V
+ return
+
+=== IntConcurrentHashSet#int size()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn
+
+=== LongConcurrentHashSet#<class>
+--- old
++++ new
+@@ -1 +1 @@
+-class LongConcurrentHashSet extends ConcurrentHashTable
++class LongConcurrentHashSet extends AbstractLongConcurrentHashSet
+
+=== LongConcurrentHashSet#LongConcurrentHashSet()
+--- old
++++ new
+@@ -1,4 +1,4 @@
+ Code:
+ aload_0
+-invokespecial // Method ConcurrentHashTable."<init>":()V
++invokespecial // Method AbstractLongConcurrentHashSet."<init>":()V
+ return
+
+=== LongConcurrentHashSet#LongConcurrentHashSet(TablePolicy)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ aload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(LTablePolicy;)V
++invokespecial // Method AbstractLongConcurrentHashSet."<init>":(LTablePolicy;)V
+ return
+
+=== LongConcurrentHashSet#LongConcurrentHashSet(int)
+--- old
++++ new
+@@ -1,5 +1,5 @@
+ Code:
+ aload_0
+ iload_1
+-invokespecial // Method ConcurrentHashTable."<init>":(I)V
++invokespecial // Method AbstractLongConcurrentHashSet."<init>":(I)V
+ return
+
+=== LongConcurrentHashSet#LongConcurrentHashSet(int, TablePolicy)
+--- old
++++ new
+@@ -5,5 +5,5 @@
+ invokevirtual // Method TablePolicy.growthLoadFactor:()F
+ iconst_1
+ aload_2
+-invokespecial // Method ConcurrentHashTable."<init>":(IFILTablePolicy;)V
++invokespecial // Method AbstractLongConcurrentHashSet."<init>":(IFILTablePolicy;)V
+ return
+
+=== LongConcurrentHashSet#int size()
+--- old
++++ new
+@@ -1,7 +1,5 @@
+ Code:
+ aload_0
+ invokevirtual // Method sumCount:()J
+-iconst_0
+-ldc // int 2147483647
+-invokestatic // Method java/lang/Math.clamp:(JII)I
++invokestatic // Method countAsInt:(J)I
+ ireturn

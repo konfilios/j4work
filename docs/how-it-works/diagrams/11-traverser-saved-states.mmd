@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Start
+  Start: Start table, savedStates is null, the walk is plain ascending slot order
+  One: One level, savedStates holds the table left through one forwarding node
+  Two: Two levels, the same bucket of the next table was a forwarding node too
+  Start --> One: the head of a bucket is a forwarding node, pushState
+  One --> One: index + length is still inside the table, the upper half of the split bin is read
+  One --> Two: the bucket of the next table is a forwarding node too, pushState
+  Two --> One: index + length ran past the table, the top state is popped
+  One --> Start: index + length ran past the table and no state is left, moveToNextBin
+  Start --> [*]: isExhausted

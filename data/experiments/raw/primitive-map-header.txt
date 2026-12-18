@@ -1,0 +1,7 @@
+host: quiet-host-a
+date: 2026-11-10
+suite: primitive-map
+rounds: 3
+threads: 1,4
+loadavg before: 0.10 0.09 0.09 1/672 2040184
+loadavg after: 3.94 3.25 2.52 3/679 2058439

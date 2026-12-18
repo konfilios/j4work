@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  The one rule that applies to every Java source of the repository, main and test, in every module except
+  j4work-collections-chm-reference (the verbatim JDK copy, never touched): code and comments end at column 120.
+  The readability rules of j4work-collections-checks.xml apply to the production code of j4work-collections only.
+-->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="error"/>
+  <!--
+    Code and comments end at column 120. Only package and import lines and a comment line that is a bare URL are
+    exempt: nothing else is, comments included.
+  -->
+  <module name="LineLength">
+    <property name="max" value="120"/>
+    <property name="ignorePattern" value="^(package|import) .*$|^\s*(\*|//)?\s*https?://\S+$"/>
+    <message key="maxLineLen" value="[line-length] line is {1,number,integer} characters, more than the {0,number,integer} allowed: wrap code and comments at 120"/>
+  </module>
+</module>

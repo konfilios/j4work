@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="131" viewBox="0 0 760 131" font-family="monospace" font-size="12" role="img">
+<title>stored / set by operation, 4 threads</title>
+<desc>stored / set by operation, 4 threads: 1 bars, from 1.83× (findHitDependent) to 1.83× (findHitDependent)</desc>
+<rect width="760" height="131" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">stored / set by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="140" y1="71" x2="140" y2="97" stroke="#e5e7eb"/>
+<text x="140" y="113" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="281" y1="71" x2="281" y2="97" stroke="#e5e7eb"/>
+<text x="281" y="113" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="421" y1="71" x2="421" y2="97" stroke="#e5e7eb"/>
+<text x="421" y="113" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="562" y1="71" x2="562" y2="97" stroke="#e5e7eb"/>
+<text x="562" y="113" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="702" y1="71" x2="702" y2="97" stroke="#e5e7eb"/>
+<text x="702" y="113" text-anchor="middle" fill="#6b7280" font-size="11">2.00×</text>
+<line x1="421" y1="69" x2="421" y2="97" stroke="#111827" stroke-width="1"/>
+<text x="421" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="140" y="71" width="515" height="16" fill="#2563eb"/>
+<text x="132" y="83" text-anchor="end" fill="#111827" font-size="12">findHitDependent</text>
+<text x="661" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.83×</text>
+</svg>

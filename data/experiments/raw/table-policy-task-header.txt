@@ -1,0 +1,7 @@
+host: quiet-host-a
+date: 2026-11-11
+suite: chm
+rounds: 3
+threads: 1,4
+loadavg before: 2.27 3.22 2.88 1/675 2505696
+loadavg after: 3.89 3.46 2.88 1/684 2527125

@@ -1,0 +1,11 @@
+host: quiet-host-a
+date: 2026-12-13
+suite: profile
+run: 20261213T094306Z
+benchmark: PrimitiveMapBenchmark.removeThenPut
+arms: fillValueMeasureValue,fillVoidMeasureVoid,fillVoidMeasureValue
+threads: 1
+profiler: stack
+jvm args appended: -XX:+UnlockDiagnosticVMOptions,-XX:+PrintCompilation,-XX:+PrintInlining
+loadavg before: 4.64 4.91 4.33 1/689 1860808
+loadavg after: 4.79 4.95 4.38 11/737 1861866

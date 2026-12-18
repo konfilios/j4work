@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-11
+suite: primitive-collect
+run: 20261211T075311Z
+rounds: 9
+threads: 1
+loadavg before: 0.38 1.46 2.55 1/678 3898514
+loadavg after: 6.36 6.06 4.75 1/682 3904583

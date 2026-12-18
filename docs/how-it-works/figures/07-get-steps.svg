@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1168" viewBox="0 0 960 1168" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 14 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: get(key): hash = spreadHash(key.hashCode()); read: read table once (volatile); allocated: table null or empty? (a question); absent: return null; slot: first = nodeAt(table, tableIndex(hash, length)) (acquire); empty: first is null? (a question); sign: first.hash is normal (not negative)? (a question); chain: valueInChain: walk next, hash then equals; control: first.find(hash, key); hit: return value of the match, or null at the end; kind: kind of the control head (a question); forward: follow nextTable, then search that bin; tree: scan the list form or search the tree, by lockState; reserved: return null. Edges: start to read; read to allocated; allocated to absent (yes); allocated to slot (no); slot to empty; empty to absent (yes); empty to sign (no); sign to chain (yes); sign to control (no); chain to hit; control to kind; kind to forward (forwarding node); kind to tree (tree bin); kind to reserved (reservation node); forward to hit; tree to hit.</desc>
+<rect width="960" height="1168" fill="#ffffff"/>
+<g><title>Edge start to read</title>
+<polyline points="286,58 286,97" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="286,106 282,97 290,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge read to allocated</title>
+<polyline points="286,136 286,175" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="286,184 282,175 290,175" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge allocated to absent</title>
+<polyline points="286,264 286,301 227,301 227,419 236,419 236,530 246,530 246,598" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="246,607 242,598 250,598" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge allocated to slot</title>
+<polyline points="286,264 286,326 345,326 345,329" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="345,338 341,329 349,329" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge slot to empty</title>
+<polyline points="345,395 345,419 336,419 336,434" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="336,443 332,434 340,434" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to absent</title>
+<polyline points="336,493 336,530 246,530 246,598" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="246,607 242,598 250,598" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to sign</title>
+<polyline points="336,493 336,555 405,555 405,558" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="405,567 401,558 409,558" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge sign to chain</title>
+<polyline points="405,677 405,714 248,714 248,742" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="248,751 244,742 252,742" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge sign to control</title>
+<polyline points="405,677 405,739 563,739 563,748" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="563,757 559,748 567,748" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge chain to hit</title>
+<polyline points="248,793 248,1086 393,1086 393,1101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="393,1110 389,1101 397,1101" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge control to kind</title>
+<polyline points="563,787 563,832" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="563,841 559,832 567,832" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to forward</title>
+<polyline points="562,921 562,958 355,958 355,1011" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="355,1020 351,1011 359,1011" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to tree</title>
+<polyline points="562,921 562,983 576,983 576,1011" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="576,1020 572,1011 580,1011" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to reserved</title>
+<polyline points="562,921 562,1008 757,1008 757,1017" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="757,1026 753,1017 761,1017" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forward to hit</title>
+<polyline points="355,1062 355,1086 393,1086 393,1101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="393,1110 389,1101 397,1101" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge tree to hit</title>
+<polyline points="576,1062 576,1086 393,1086 393,1101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="393,1110 389,1101 397,1101" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>get(key): hash = spreadHash(key.hashCode())</title>
+<rect x="184" y="16" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="286" y="33" font-size="12" text-anchor="middle" fill="#111827">get(key): hash =</text>
+<text x="286" y="48" font-size="12" text-anchor="middle" fill="#111827">spreadHash(key.hashCode())</text>
+</g>
+<g><title>read table once (volatile)</title>
+<rect x="184" y="106" width="204" height="30" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="286" y="125" font-size="12" text-anchor="middle" fill="#111827">read table once (volatile)</text>
+</g>
+<g><title>table null or empty?</title>
+<polygon points="286,184 369,224 286,264 203,224" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="286" y="220" font-size="12" text-anchor="middle" fill="#111827">table null or</text>
+<text x="286" y="235" font-size="12" text-anchor="middle" fill="#111827">empty?</text>
+</g>
+<g><title>return null</title>
+<rect x="198" y="607" width="96" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="246" y="626" font-size="12" text-anchor="middle" fill="#111827">return null</text>
+</g>
+<g><title>first = nodeAt(table, tableIndex(hash, length)) (acquire)</title>
+<rect x="247" y="338" width="196" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="345" y="355" font-size="12" text-anchor="middle" fill="#111827">first = nodeAt(table,</text>
+<text x="345" y="370" font-size="12" text-anchor="middle" fill="#111827">tableIndex(hash, length))</text>
+<text x="345" y="385" font-size="12" text-anchor="middle" fill="#111827">(acquire)</text>
+</g>
+<g><title>first is null?</title>
+<polygon points="336,443 416,468 336,493 256,468" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="336" y="472" font-size="12" text-anchor="middle" fill="#111827">first is null?</text>
+</g>
+<g><title>first.hash is normal (not negative)?</title>
+<polygon points="405,567 493,622 405,677 318,622" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="405" y="611" font-size="12" text-anchor="middle" fill="#111827">first.hash is</text>
+<text x="405" y="626" font-size="12" text-anchor="middle" fill="#111827">normal (not</text>
+<text x="405" y="641" font-size="12" text-anchor="middle" fill="#111827">negative)?</text>
+</g>
+<g><title>valueInChain: walk next, hash then equals</title>
+<rect x="154" y="751" width="189" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="248" y="768" font-size="12" text-anchor="middle" fill="#111827">valueInChain: walk next,</text>
+<text x="248" y="783" font-size="12" text-anchor="middle" fill="#111827">hash then equals</text>
+</g>
+<g><title>first.find(hash, key)</title>
+<rect x="479" y="757" width="168" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="563" y="776" font-size="12" text-anchor="middle" fill="#111827">first.find(hash, key)</text>
+</g>
+<g><title>return value of the match, or null at the end</title>
+<rect x="291" y="1110" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="393" y="1127" font-size="12" text-anchor="middle" fill="#111827">return value of the match,</text>
+<text x="393" y="1142" font-size="12" text-anchor="middle" fill="#111827">or null at the end</text>
+</g>
+<g><title>kind of the control head</title>
+<polygon points="562,841 640,881 562,921 485,881" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="562" y="877" font-size="12" text-anchor="middle" fill="#111827">kind of the</text>
+<text x="562" y="892" font-size="12" text-anchor="middle" fill="#111827">control head</text>
+</g>
+<g><title>follow nextTable, then search that bin</title>
+<rect x="268" y="1020" width="175" height="42" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="355" y="1037" font-size="12" text-anchor="middle" fill="#111827">follow nextTable, then</text>
+<text x="355" y="1052" font-size="12" text-anchor="middle" fill="#111827">search that bin</text>
+</g>
+<g><title>scan the list form or search the tree, by lockState</title>
+<rect x="467" y="1020" width="218" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="576" y="1037" font-size="12" text-anchor="middle" fill="#111827">scan the list form or search</text>
+<text x="576" y="1052" font-size="12" text-anchor="middle" fill="#111827">the tree, by lockState</text>
+</g>
+<g><title>return null</title>
+<rect x="709" y="1026" width="96" height="30" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="757" y="1045" font-size="12" text-anchor="middle" fill="#111827">return null</text>
+</g>
+<text x="260" y="294" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="309" y="319" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="310" y="523" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="364" y="548" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="379" y="707" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="477" y="732" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="450" y="951" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">forwarding node</text>
+<text x="582" y="998" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">tree bin</text>
+<text x="440" y="1000" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">reservation node</text>
+</svg>

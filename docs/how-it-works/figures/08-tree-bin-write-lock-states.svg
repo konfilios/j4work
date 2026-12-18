@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="331" viewBox="0 0 960 331" font-family="monospace" font-size="12" role="img">
+<title>State diagram of 5 nodes</title>
+<desc>State diagram, top to bottom. States: Free: Free, lockState is 0; Inside: Readers inside, lockState counts READER (4) for each of them; Waiting: Waiting, WAITER (2) is set, this writer is registered in waiter and parked; Held: Held, WRITER (1) is set, this writer rebalances. Transitions: the start to Free; Free to Held (lockRoot, compare-and-set UNLOCKED to WRITER); Inside to Waiting (contendedLock sets WAITER, registers as waiter, parks); Waiting to Held (the last reader out unparks the waiter, which sets WRITER); Held to Free (unlockRoot stores UNLOCKED).</desc>
+<rect width="960" height="331" fill="#ffffff"/>
+<g><title>Edge [*]start to Free</title>
+<polyline points="417,52 417,141" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="417,150 413,141 421,141" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Free to Held</title>
+<polyline points="417,180 417,261 522,261 522,264" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="522,273 518,264 526,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Inside to Waiting</title>
+<polyline points="630,73 630,128" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="630,137 626,128 634,128" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Waiting to Held</title>
+<polyline points="630,194 630,261 522,261 522,264" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="522,273 518,264 526,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Held to Free</title>
+<polyline points="428,294 129,294 129,165 328,165" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="337,165 328,169 328,161" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>start or end</title>
+<ellipse cx="417" cy="44" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<g><title>Free, lockState is 0</title>
+<rect x="337" y="150" width="160" height="30" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="417" y="169" font-size="12" text-anchor="middle" fill="#111827">Free, lockState is 0</text>
+</g>
+<g><title>Readers inside, lockState counts READER (4) for each of them</title>
+<rect x="528" y="16" width="204" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="630" y="33" font-size="12" text-anchor="middle" fill="#111827">Readers inside, lockState</text>
+<text x="630" y="48" font-size="12" text-anchor="middle" fill="#111827">counts READER (4) for each</text>
+<text x="630" y="63" font-size="12" text-anchor="middle" fill="#111827">of them</text>
+</g>
+<g><title>Waiting, WAITER (2) is set, this writer is registered in waiter and parked</title>
+<rect x="521" y="137" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="630" y="154" font-size="12" text-anchor="middle" fill="#111827">Waiting, WAITER (2) is set,</text>
+<text x="630" y="169" font-size="12" text-anchor="middle" fill="#111827">this writer is registered in</text>
+<text x="630" y="184" font-size="12" text-anchor="middle" fill="#111827">waiter and parked</text>
+</g>
+<g><title>Held, WRITER (1) is set, this writer rebalances</title>
+<rect x="428" y="273" width="189" height="42" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="522" y="290" font-size="12" text-anchor="middle" fill="#111827">Held, WRITER (1) is set,</text>
+<text x="522" y="305" font-size="12" text-anchor="middle" fill="#111827">this writer rebalances</text>
+</g>
+<text x="423" y="216" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">lockRoot, compare-and-set</text>
+<text x="423" y="231" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">UNLOCKED to WRITER</text>
+<text x="636" y="88" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">contendedLock sets WAITER,</text>
+<text x="636" y="103" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">registers as waiter, parks</text>
+<text x="636" y="209" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the last reader out unparks</text>
+<text x="636" y="224" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the waiter, which sets</text>
+<text x="636" y="239" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">WRITER</text>
+<text x="236" y="287" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">unlockRoot stores UNLOCKED</text>
+</svg>

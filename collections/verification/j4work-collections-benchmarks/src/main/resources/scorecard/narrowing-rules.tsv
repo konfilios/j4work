@@ -1,0 +1,136 @@
+# Narrowing and drop candidates for the layout audit (one rule per line, tab separated).
+# Column 1: field keys joined by '+'. A key 'Host.field' drops the field; 'Host.field:short' narrows it to that type.
+# Column 2: the restriction the change imposes. Column 3: the limitation that names a variant (Compact<Class> <limitation>), if any.
+# A key is the declaring class (outer name, no package) and the field name.
+AbstractMap.keySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+AbstractMap.values	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+AbstractMap.keySet+AbstractMap.values	Stop extending AbstractMap, or give up its cached key-set and values views: the class provides its own toString, equals, hashCode and clone (the j4work map already does), or allocates the two views per call.	
+HashMap.size:short	A short count limits the map to 32,767 entries; size() and the resize arithmetic work on a narrower type.	limited to 32,767 entries
+HashMap.modCount	No fail-fast iteration: structural modification during iteration is no longer detected, so iterators can misbehave silently instead of throwing ConcurrentModificationException.	
+HashMap.threshold:short	A short threshold caps the table at 32,768 slots (24,576 entries at load factor 0.75).	limited to 24,576 entries
+HashMap.loadFactor	The load factor is fixed at 0.75: the constructor argument is ignored or must be rejected.	
+HashMap.table	Not droppable in a hash table; a variant without a table (a single inline entry, or a scanned array) is a different representation, the small-container stream.	
+HashMap.entrySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+HashMap.size:short+HashMap.threshold:short	Both counters become shorts: at most 24,576 entries (the threshold of a 32,768-slot table).	limited to 24,576 entries
+HashMap.Node.hash	Resize recomputes the hash code of every key; chain walks call equals without the cheap hash pre-check; tree bins are impossible (they order by hash).	
+HashMap.Node.key	Not droppable: the key is the element.	
+HashMap.Node.value	The node becomes a set node: usable by a set, not by a map (HashSet shares one dummy value instead).	
+HashMap.Node.next	No chaining: collisions need open addressing or another bucket structure (a different structure, not a patch).	
+LinkedHashMap.Entry.before	A singly linked order: removal from the order list has to walk from the head.	
+LinkedHashMap.Entry.after	The order list can be walked only backwards; iteration from the eldest entry needs another way to find it.	
+LinkedHashMap.Entry.before+LinkedHashMap.Entry.after	No insertion order: the entry becomes a plain HashMap node (the cost of order, 8 bytes, is what this removes).	
+HashMap.TreeNode.red	Another balancing scheme is needed (for example a treap or an AA tree), or the colour is encoded elsewhere; a bit cannot be stolen from a Java reference.	
+HashMap.TreeNode.parent	No parent link: rebalancing and iteration need an explicit stack or recursion.	
+HashMap.TreeNode.left	Not droppable in a binary tree.	
+HashMap.TreeNode.right	Not droppable in a binary tree.	
+HashMap.TreeNode.prev	No predecessor link: unlinking a node from the bin's list needs a walk from the first node.	
+HashSet.map	Not droppable: the set is its map; a map-free set is a different class (the j4work set).	
+TreeMap.size:short	A short count limits the map to 32,767 entries.	limited to 32,767 entries
+TreeMap.modCount	No fail-fast iteration.	
+TreeMap.comparator	Natural ordering only: no comparator-ordered maps.	
+TreeMap.root	Not droppable.	
+TreeMap.entrySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+TreeMap.navigableKeySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+TreeMap.descendingMap	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+TreeMap.Entry.color	Another balancing scheme is needed (for example a treap or an AA tree), or the colour is encoded elsewhere; a bit cannot be stolen from a Java reference.	
+TreeMap.Entry.key	Not droppable: the key is the element.	
+TreeMap.Entry.value	The entry becomes a set entry: usable by a set, not by a map.	
+TreeMap.Entry.left	Not droppable in a binary tree.	
+TreeMap.Entry.right	Not droppable in a binary tree.	
+TreeMap.Entry.parent	No parent link: successor search and rebalancing need an explicit stack, allocated per iterator.	
+ConcurrentSkipListMap.comparator	Natural ordering only.	
+ConcurrentSkipListMap.head	Not droppable: the entry point of the index.	
+ConcurrentSkipListMap.adder	size() can no longer be answered from a counter; it has to count the nodes (linear time).	
+ConcurrentSkipListMap.keySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentSkipListMap.values	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentSkipListMap.entrySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentSkipListMap.descendingMap	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentSkipListMap.Node.key	Not droppable: the key is the element.	
+ConcurrentSkipListMap.Node.val	The node becomes a set node: usable by a set, not by a map.	
+ConcurrentSkipListMap.Node.next	Not droppable: the base level is a linked list.	
+ConcurrentSkipListMap.Index.node	Not droppable: an index node points at its base node.	
+ConcurrentSkipListMap.Index.down	A single index level: the skip list degenerates towards a linked list with one express lane.	
+ConcurrentSkipListMap.Index.right	Not droppable: the index level is a linked list.	
+CopyOnWriteArrayList.lock	Writers synchronize on the list itself, exposing the lock to callers (the lock object is also a separate 16-byte allocation that this audit does not count).	
+CopyOnWriteArrayList.array	Not droppable: the array is the list.	
+CopyOnWriteArraySet.al	Not droppable: the set is its list.	
+ConcurrentHashMap.sizeCtl:short	A short control word limits the table to 32,767 slots and cannot hold the resize stamp and the resizer count together.	limited to a 32,768-slot table
+ConcurrentHashMap.baseCount:int	An int count limits the element count to 2^31 - 1, which size() already does; a long mappingCount() would no longer be meaningful beyond it.	limited to 2^31 - 1 entries
+ConcurrentHashMap.transferIndex:short	A short index limits the table to 32,767 slots.	limited to a 32,768-slot table
+ConcurrentHashMap.cellsBusy	The flag is claimed with a compare-and-set on an int; narrowing it changes the lock protocol, which is a concurrency change and not a layout change.	
+ConcurrentHashMap.table	Not droppable in a hash table.	
+ConcurrentHashMap.nextTable	The next table lives in a resize-state object allocated only while a resize runs: one more indirection during a resize and a publication protocol for the object.	
+ConcurrentHashMap.counterCells	No striped counting: one contended count under write contention, or a lazily allocated statistics object behind one more reference.	
+ConcurrentHashMap.keySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentHashMap.values	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentHashMap.entrySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ConcurrentHashMap.keySet+ConcurrentHashMap.values+ConcurrentHashMap.entrySet	No cached views: an allocation per keySet(), values() and entrySet() call.	
+ObjectObjectConcurrentHashMap.keySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ObjectObjectConcurrentHashMap.values	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ObjectObjectConcurrentHashMap.entrySet	A new view object is allocated on every call of the view method (an allocation per call, and successive calls no longer return the same object); the view is a stateless wrapper, so nothing else changes.	
+ObjectObjectConcurrentHashMap.keySet+ObjectObjectConcurrentHashMap.values+ObjectObjectConcurrentHashMap.entrySet	No cached views: an allocation per keySet(), values() and entrySet() call.	
+ConcurrentHashMap.sizeCtl:short+ConcurrentHashMap.transferIndex:short+ConcurrentHashMap.baseCount:int	At most 2^31 - 1 entries and a 32,768-slot table, with a resize protocol that does not rely on the packed stamp.	limited to a 32,768-slot table
+ConcurrentHashMap.Node.hash	Resize recomputes the hash code of every key; chain walks call equals without the cheap hash pre-check; tree bins are impossible (they order by hash).	
+ConcurrentHashMap.Node.key	Not droppable: the key is the element.	
+ConcurrentHashMap.Node.val	The node becomes a set node: usable by a set, not by a map.	
+ConcurrentHashMap.Node.next	No chaining: collisions need open addressing or another bucket structure (a different structure, not a patch).	
+ConcurrentHashMap.TreeNode.red	Another balancing scheme is needed (for example a treap or an AA tree), or the colour is encoded elsewhere; a bit cannot be stolen from a Java reference.	
+ConcurrentHashMap.TreeNode.parent	No parent link: rebalancing and iteration need an explicit stack or recursion.	
+ConcurrentHashMap.TreeNode.left	Not droppable in a binary tree.	
+ConcurrentHashMap.TreeNode.right	Not droppable in a binary tree.	
+ConcurrentHashMap.TreeNode.prev	No predecessor link: unlinking a node from the bin's list needs a walk from the first node.	
+ConcurrentHashMap.TreeBin.lockState	Tree bins need another reader-writer protocol; the packed lock word is what lets readers run beside a restructuring writer.	
+ConcurrentHashMap.TreeBin.root	Not droppable: the root of the tree.	
+ConcurrentHashMap.TreeBin.first	Readers cannot fall back to the list while a writer restructures the tree.	
+ConcurrentHashMap.TreeBin.waiter	A writer waiting for readers cannot park; it has to spin.	
+ConcurrentHashMap.ForwardingNode.nextTable	Not droppable: it tells a reader where the moved bin lives.	
+ConcurrentHashMap.CollectionView.map	Not droppable: the view reads through to its map.	
+ConcurrentHashMap.KeySetView.value	The key set becomes read-only: add() needs the mapped value that this field holds.	
+ConcurrentHashMap.Traverser.index:short	A short index limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+ConcurrentHashMap.Traverser.baseIndex:short	A short index limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+ConcurrentHashMap.Traverser.baseLimit:short	A short limit limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+ConcurrentHashMap.Traverser.baseSize:short	A short size limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+ConcurrentHashMap.Traverser.tab	Not droppable: the table being walked.	
+ConcurrentHashMap.Traverser.next	Not droppable: the next node to return.	
+ConcurrentHashMap.Traverser.stack	A traversal through forwarding nodes (during a resize) cannot save its place; it would restart.	
+ConcurrentHashMap.Traverser.spare	Saved-state records are allocated on each forwarding step instead of recycled.	
+ConcurrentHashMap.Traverser.index:short+ConcurrentHashMap.Traverser.baseIndex:short+ConcurrentHashMap.Traverser.baseLimit:short+ConcurrentHashMap.Traverser.baseSize:short	All four traversal counters become shorts: a 32,767-slot table at most.	limited to a 32,768-slot table
+ConcurrentHashTable.sizeControl:short	A short control word limits the table to 32,767 slots and cannot hold the resize stamp and the resizer count together.	limited to a 32,768-slot table
+ConcurrentHashTable.baseCount:int	An int count limits the element count to 2^31 - 1, which size() already does; a long mappingCount() would no longer be meaningful beyond it.	limited to 2^31 - 1 entries
+ConcurrentHashTable.transferIndex:short	A short index limits the table to 32,767 slots.	limited to a 32,768-slot table
+ConcurrentHashTable.counterCellsLock	The flag is claimed with a compare-and-set on an int; narrowing it changes the lock protocol, which is a concurrency change and not a layout change.	
+ConcurrentHashTable.table	Not droppable in a hash table.	
+ConcurrentHashTable.nextTable	The next table lives in a resize-state object allocated only while a resize runs: one more indirection during a resize and a publication protocol for the object.	
+ConcurrentHashTable.counterCells	No striped counting: one contended count under write contention, or a lazily allocated statistics object behind one more reference.	
+ConcurrentHashTable.policy	Not droppable as a reference: it holds the variation points the table obeys (growth load factor, tree thresholds, transfer stride); a table without it has the JDK values written into its code, which is a different class (the small-and-many stream), or copies the values it reads into narrower fields of its own, which the design keeps out of the core until a measurement asks for it.	
+ConcurrentHashTable.sizeControl:short+ConcurrentHashTable.transferIndex:short+ConcurrentHashTable.baseCount:int	At most 2^31 - 1 entries and a 32,768-slot table, with a resize protocol that does not rely on the packed stamp.	limited to a 32,768-slot table
+ConcurrentHashTable.counterCells+ConcurrentHashTable.nextTable	No striped counting and the next table kept in a resize-state object: the hot path keeps a single count, resizes pay one more indirection.	with a single count and a resize-state object
+HashNode.hash	Resize recomputes the hash code of every key; chain walks call equals without the cheap hash pre-check; tree bins are impossible (they order by hash).	
+HashNode.next	No chaining: collisions need open addressing or another bucket structure (a different structure, not a patch).	
+KeyedNode.key	Not droppable: the key is the element.	
+MapNode.value	The node becomes a set node (24 bytes under the default header): usable by a set, not by a map.	
+MapTreeNode.value	The tree node becomes a set tree node: usable by a set, not by a map.	
+TreeNode.red	Another balancing scheme is needed (for example a treap or an AA tree), or the colour is encoded elsewhere; a bit cannot be stolen from a Java reference.	
+TreeNode.parent	No parent link: rebalancing and iteration need an explicit stack or recursion.	
+TreeNode.left	Not droppable in a binary tree.	
+TreeNode.right	Not droppable in a binary tree.	
+TreeNode.prev	No predecessor link: unlinking a node from the bin's list needs a walk from the first node.	
+TreeBin.lockState	Tree bins need another reader-writer protocol; the packed lock word is what lets readers run beside a restructuring writer.	
+TreeBin.root	Not droppable: the root of the tree.	
+TreeBin.first	Readers cannot fall back to the list while a writer restructures the tree.	
+TreeBin.waiter	A writer waiting for readers cannot park; it has to spin.	
+ForwardingNode.nextTable	Not droppable: it tells a reader where the moved bin lives.	
+CollectionView.map	Not droppable: the view reads through to its map.	
+ConcurrentHashMapKeySetView.value	The key set becomes read-only: add() needs the mapped value that this field holds.	
+CounterCellLeadingPadding.before0+CounterCellLeadingPadding.before1+CounterCellLeadingPadding.before2+CounterCellLeadingPadding.before3+CounterCellLeadingPadding.before4+CounterCellLeadingPadding.before5+CounterCellLeadingPadding.before6+CounterCellLeadingPadding.before7	Neighbouring cells can share a cache line with the one before them: false sharing slows contended counting. The padding is a cost paid only under contention, because cells are allocated only then.	
+CounterCellValueHolder.value	Not droppable: the count.	
+CounterCell.after0+CounterCell.after1+CounterCell.after2+CounterCell.after3+CounterCell.after4+CounterCell.after5+CounterCell.after6+CounterCell.after7	Neighbouring cells can share a cache line with the one after them: false sharing slows contended counting.	
+Traverser.index:short	A short index limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+Traverser.baseIndex:short	A short index limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+Traverser.baseLimit:short	A short limit limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+Traverser.baseSize:short	A short size limits traversal to a 32,767-slot table.	limited to a 32,768-slot table
+Traverser.table	Not droppable: the table being walked.	
+Traverser.nextNode	Not droppable: the next node to return.	
+Traverser.savedStates	A traversal through forwarding nodes (during a resize) cannot save its place; it would restart.	
+Traverser.spareStates	Saved-state records are allocated on each forwarding step instead of recycled.	
+Traverser.index:short+Traverser.baseIndex:short+Traverser.baseLimit:short+Traverser.baseSize:short	All four traversal counters become shorts: a 32,767-slot table at most.	limited to a 32,768-slot table

@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-10
+suite: primitive-stream
+run: 20261210T145654Z
+rounds: 9
+threads: 1
+loadavg before: 0.35 1.35 1.77 1/681 2623154
+loadavg after: 1.04 1.05 1.09 2/685 2641986

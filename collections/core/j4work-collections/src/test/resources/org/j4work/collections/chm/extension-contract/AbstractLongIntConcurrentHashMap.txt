@@ -1,0 +1,43 @@
+protected <T> java.util.Spliterator<T> org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.newMappedSpliterator(org.j4work.function.LongIntToObjectFunction<? extends T>) | returns java.util.Spliterator<T> | params org.j4work.function.LongIntToObjectFunction<? extends T>
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.containsEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.containsEntryValue(int) | returns boolean | params int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.forEachEntryWhile(org.j4work.function.LongIntPredicate) | returns boolean | params org.j4work.function.LongIntPredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.hasNoEntries() | returns boolean | params -
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.hasSameEntriesAs(org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap) | returns boolean | params org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.putEntry(long,int,boolean) | returns boolean | params long, int, boolean
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.removeEntriesIf(org.j4work.function.LongIntPredicate) | returns boolean | params org.j4work.function.LongIntPredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.removeEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.removeEntry(long,int) | returns boolean | params long, int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.replaceEntry(long,int) | returns boolean | params long, int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.replaceEntry(long,int,int) | returns boolean | params long, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.addToEntry(long,int) | returns int | params long, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.computeEntryIfAbsent(long,java.util.function.LongToIntFunction) | returns int | params long, java.util.function.LongToIntFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.computeEntryIfPresentValue(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.computeEntryValue(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.entriesHashCode() | returns int | params -
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.entryCount() | returns int | params -
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.findEntryValue(long,int) | returns int | params long, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.getAndAddToEntry(long,int,int) | returns int | params long, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.mergeEntry(long,int,java.util.function.IntBinaryOperator) | returns int | params long, int, java.util.function.IntBinaryOperator
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.putEntryValue(long,int,boolean,int) | returns int | params long, int, boolean, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.removeEntryValue(long,int) | returns int | params long, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.replaceEntryValue(long,int,int) | returns int | params long, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.updateEntry(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected java.lang.String org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.entriesToString() | returns java.lang.String | params -
+protected java.util.OptionalInt org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.computeEntryOptional(long,org.j4work.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>) | returns java.util.OptionalInt | params long, org.j4work.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>
+protected java.util.OptionalInt org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.findEntryOptional(long) | returns java.util.OptionalInt | params long
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.newValueIterator() | returns java.util.PrimitiveIterator$OfInt | params -
+protected java.util.PrimitiveIterator$OfLong org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.newKeyIterator() | returns java.util.PrimitiveIterator$OfLong | params -
+protected java.util.Spliterator$OfInt org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.newValueSpliterator() | returns java.util.Spliterator$OfInt | params -
+protected java.util.Spliterator$OfLong org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.newKeySpliterator() | returns java.util.Spliterator$OfLong | params -
+protected long org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.longEntryCount() | returns long | params -
+protected org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap() | params -
+protected org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap(int) | params int
+protected org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap(int,org.j4work.collections.chm.TablePolicy) | params int, org.j4work.collections.chm.TablePolicy
+protected org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap(org.j4work.collections.chm.TablePolicy) | params org.j4work.collections.chm.TablePolicy
+protected void org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.clearEntries() | returns void | params -
+protected void org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.forEachEntry(org.j4work.function.LongIntConsumer) | returns void | params org.j4work.function.LongIntConsumer
+protected void org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.readEntries(java.io.ObjectInputStream) throws java.io.IOException | returns void | params java.io.ObjectInputStream
+protected void org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.replaceAllEntries(org.j4work.function.LongIntToIntFunction) | returns void | params org.j4work.function.LongIntToIntFunction
+protected void org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.writeEntries(java.io.ObjectOutputStream) throws java.io.IOException | returns void | params java.io.ObjectOutputStream
+public org.j4work.collections.chm.TablePolicy org.j4work.collections.chm.primitive.map.AbstractLongIntConcurrentHashMap.policy() | returns org.j4work.collections.chm.TablePolicy | params -

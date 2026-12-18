@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="226" viewBox="0 0 760 226" font-family="monospace" font-size="12" role="img">
+<title>Total bytes at MEDIUM (256 entries), long keys, int values, default headers, measured (12 bytes; arrays 16)</title>
+<desc>Total bytes at MEDIUM (256 entries), long keys, int values, default headers, measured (12 bytes; arrays 16): 4 rows, from 6.22 KB (LongIntHashMap) to 20.6 KB (ConcurrentHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="226" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Total bytes at MEDIUM (256 entries), long keys, int values, default headers,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
+<rect x="445" y="53" width="10" height="10" fill="#6b7280"/>
+<text x="461" y="62" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="503" y="53" width="10" height="10" fill="#2563eb"/>
+<text x="519" y="62" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="583" y="53" width="10" height="10" fill="#16a34a"/>
+<text x="599" y="62" text-anchor="start" fill="#111827" font-size="12">Eclipse</text>
+<rect x="670" y="53" width="10" height="10" fill="#d97706"/>
+<text x="686" y="62" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
+<rect x="61" y="76" width="3" height="12" fill="#111827"/>
+<text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
+<line x1="204" y1="100" x2="204" y2="192" stroke="#e5e7eb"/>
+<text x="204" y="208" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="301" y1="100" x2="301" y2="192" stroke="#e5e7eb"/>
+<text x="301" y="208" text-anchor="middle" fill="#6b7280" font-size="11">5.00 KB</text>
+<line x1="397" y1="100" x2="397" y2="192" stroke="#e5e7eb"/>
+<text x="397" y="208" text-anchor="middle" fill="#6b7280" font-size="11">10.0 KB</text>
+<line x1="494" y1="100" x2="494" y2="192" stroke="#e5e7eb"/>
+<text x="494" y="208" text-anchor="middle" fill="#6b7280" font-size="11">15.0 KB</text>
+<line x1="590" y1="100" x2="590" y2="192" stroke="#e5e7eb"/>
+<text x="590" y="208" text-anchor="middle" fill="#6b7280" font-size="11">20.0 KB</text>
+<line x1="687" y1="100" x2="687" y2="192" stroke="#e5e7eb"/>
+<text x="687" y="208" text-anchor="middle" fill="#6b7280" font-size="11">25.0 KB</text>
+<rect x="204" y="100" width="120" height="16" fill="#16a34a"/>
+<rect x="323" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="112" text-anchor="end" fill="#111827" font-size="12">LongIntHashMap</text>
+<text x="330" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.22 KB</text>
+<rect x="204" y="122" width="121" height="16" fill="#d97706"/>
+<rect x="324" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="134" text-anchor="end" fill="#111827" font-size="12">Long2IntOpenHashMap</text>
+<text x="331" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.26 KB</text>
+<rect x="204" y="144" width="199" height="16" fill="#2563eb"/>
+<rect x="402" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="156" text-anchor="end" fill="#111827" font-size="12">LongIntConcurrentHashMap</text>
+<text x="409" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">10.3 KB</text>
+<rect x="204" y="166" width="397" height="16" fill="#6b7280"/>
+<rect x="521" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="178" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="607" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
+</svg>

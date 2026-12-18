@@ -1,0 +1,1426 @@
+{
+  "runId": "space-fixture",
+  "schema": "j4work-collections-space-scorecard-6",
+  "java": "21.0.12.1",
+  "jol": "0.17",
+  "hugeIncluded": true,
+  "headerModels": [
+    {
+      "id": "CURRENT",
+      "label": "default header (12 bytes; arrays 16)"
+    },
+    {
+      "id": "COMPACT",
+      "label": "compact headers, simulated (8 bytes; arrays 12)"
+    }
+  ],
+  "sizeClasses": [
+    {
+      "id": "EMPTY",
+      "label": "EMPTY",
+      "fillLevel": 0
+    },
+    {
+      "id": "ONE",
+      "label": "ONE",
+      "fillLevel": 1
+    },
+    {
+      "id": "TINY",
+      "label": "TINY",
+      "fillLevel": 4
+    },
+    {
+      "id": "SMALL",
+      "label": "SMALL",
+      "fillLevel": 16
+    },
+    {
+      "id": "MEDIUM",
+      "label": "MEDIUM",
+      "fillLevel": 256
+    },
+    {
+      "id": "LARGE",
+      "label": "LARGE",
+      "fillLevel": 65536
+    },
+    {
+      "id": "HUGE",
+      "label": "HUGE",
+      "fillLevel": 1048576
+    }
+  ],
+  "clearedFrom": [
+    {
+      "id": "MEDIUM",
+      "label": "cleared from MEDIUM (256)",
+      "fillLevel": 256
+    },
+    {
+      "id": "LARGE",
+      "label": "cleared from LARGE (65,536)",
+      "fillLevel": 65536
+    }
+  ],
+  "keyKinds": [
+    {
+      "id": "OBJECT",
+      "label": "object keys",
+      "material": "distinct String keys of equal length (8 characters), values are separate Strings"
+    },
+    {
+      "id": "INT",
+      "label": "int keys",
+      "material": "int keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures as distinct boxed Integer objects outside the box cache; values (maps) are Integer objects for every row"
+    }
+  ],
+  "rows": [
+    {
+      "implementation": "JDK",
+      "name": "HashMap",
+      "family": "map",
+      "computed": false,
+      "lookupObjects": "4: map, table, node, key",
+      "minCapacity": "constant DEFAULT_INITIAL_CAPACITY = 16 slots on first put; constructor argument",
+      "note": "",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": 0,
+            "models": {
+              "CURRENT": [
+                48,
+                48,
+                1,
+                1
+              ],
+              "COMPACT": [
+                40,
+                40,
+                1,
+                1
+              ]
+            }
+          },
+          "ONE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                256,
+                160,
+                7,
+                3
+              ],
+              "COMPACT": [
+                240,
+                144,
+                7,
+                3
+              ]
+            }
+          },
+          "TINY": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                640,
+                256,
+                22,
+                6
+              ],
+              "COMPACT": [
+                600,
+                216,
+                22,
+                6
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": 32,
+            "models": {
+              "CURRENT": [
+                2240,
+                704,
+                82,
+                18
+              ],
+              "COMPACT": [
+                2104,
+                568,
+                82,
+                18
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": 512,
+            "models": {
+              "CURRENT": [
+                34880,
+                10304,
+                1282,
+                258
+              ],
+              "COMPACT": [
+                32824,
+                8248,
+                1282,
+                258
+              ]
+            }
+          },
+          "LARGE": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                8912960,
+                2621504,
+                327682,
+                65538
+              ],
+              "COMPACT": [
+                8388664,
+                2097208,
+                327682,
+                65538
+              ]
+            }
+          },
+          "HUGE": {
+            "slots": 2097152,
+            "models": {
+              "CURRENT": [
+                142606400,
+                41943104,
+                5242882,
+                1048578
+              ],
+              "COMPACT": [
+                134217784,
+                33554488,
+                5242882,
+                1048578
+              ]
+            }
+          }
+        },
+        "INT": {
+          "EMPTY": {
+            "slots": 0,
+            "models": {
+              "CURRENT": [
+                48,
+                48,
+                1,
+                1
+              ],
+              "COMPACT": [
+                40,
+                40,
+                1,
+                1
+              ]
+            }
+          },
+          "ONE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                192,
+                160,
+                5,
+                3
+              ],
+              "COMPACT": [
+                176,
+                144,
+                5,
+                3
+              ]
+            }
+          },
+          "TINY": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                384,
+                256,
+                14,
+                6
+              ],
+              "COMPACT": [
+                344,
+                216,
+                14,
+                6
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": 32,
+            "models": {
+              "CURRENT": [
+                1216,
+                704,
+                50,
+                18
+              ],
+              "COMPACT": [
+                1080,
+                568,
+                50,
+                18
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": 512,
+            "models": {
+              "CURRENT": [
+                18496,
+                10304,
+                770,
+                258
+              ],
+              "COMPACT": [
+                16440,
+                8248,
+                770,
+                258
+              ]
+            }
+          },
+          "LARGE": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                4718656,
+                2621504,
+                196610,
+                65538
+              ],
+              "COMPACT": [
+                4194360,
+                2097208,
+                196610,
+                65538
+              ]
+            }
+          },
+          "HUGE": {
+            "slots": 2097152,
+            "models": {
+              "CURRENT": [
+                75497536,
+                41943104,
+                3145730,
+                1048578
+              ],
+              "COMPACT": [
+                67108920,
+                33554488,
+                3145730,
+                1048578
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": 2048,
+            "models": {
+              "CURRENT": [
+                8256,
+                8256,
+                2,
+                2
+              ],
+              "COMPACT": [
+                8248,
+                8248,
+                2,
+                2
+              ]
+            }
+          },
+          "INT": {
+            "slots": 2048,
+            "models": {
+              "CURRENT": [
+                8256,
+                8256,
+                2,
+                2
+              ],
+              "COMPACT": [
+                8248,
+                8248,
+                2,
+                2
+              ]
+            }
+          }
+        },
+        "LARGE": {
+          "OBJECT": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                8912960,
+                2621504,
+                327682,
+                65538
+              ],
+              "COMPACT": [
+                8388664,
+                2097208,
+                327682,
+                65538
+              ]
+            }
+          },
+          "INT": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                8912960,
+                2621504,
+                327682,
+                65538
+              ],
+              "COMPACT": [
+                8388664,
+                2097208,
+                327682,
+                65538
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    },
+    {
+      "implementation": "j4work",
+      "name": "IntObjectConcurrentHashMap",
+      "family": "map",
+      "computed": false,
+      "primitiveKeys": true,
+      "lookupObjects": "3: map, table, value",
+      "minCapacity": "constant: 16 slots on first put; constructor argument",
+      "note": "",
+      "cells": {
+        "INT": {
+          "EMPTY": {
+            "slots": 0,
+            "models": {
+              "CURRENT": [
+                48,
+                48,
+                1,
+                1
+              ],
+              "COMPACT": [
+                40,
+                40,
+                1,
+                1
+              ]
+            }
+          },
+          "ONE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                84,
+                68,
+                2,
+                1
+              ],
+              "COMPACT": [
+                76,
+                60,
+                2,
+                1
+              ]
+            }
+          },
+          "TINY": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                168,
+                104,
+                5,
+                1
+              ],
+              "COMPACT": [
+                160,
+                96,
+                5,
+                1
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                504,
+                248,
+                17,
+                1
+              ],
+              "COMPACT": [
+                496,
+                240,
+                17,
+                1
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                7224,
+                3128,
+                257,
+                1
+              ],
+              "COMPACT": [
+                7216,
+                3120,
+                257,
+                1
+              ]
+            }
+          },
+          "LARGE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                1835064,
+                786488,
+                65537,
+                1
+              ],
+              "COMPACT": [
+                1835056,
+                786480,
+                65537,
+                1
+              ]
+            }
+          },
+          "HUGE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                29360184,
+                12582968,
+                1048577,
+                1
+              ],
+              "COMPACT": [
+                29360176,
+                12582960,
+                1048577,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "INT": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                3128,
+                3128,
+                2,
+                2
+              ],
+              "COMPACT": [
+                3120,
+                3120,
+                2,
+                2
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "implementation": "j4work",
+      "name": "ConcurrentHashSet",
+      "family": "set",
+      "computed": false,
+      "lookupObjects": "4: set, table, node, key",
+      "minCapacity": "constant: 16 slots on first add; constructor argument",
+      "note": "",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": 0,
+            "models": {
+              "CURRENT": [
+                48,
+                48,
+                1,
+                1
+              ],
+              "COMPACT": [
+                40,
+                40,
+                1,
+                1
+              ]
+            }
+          },
+          "ONE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                200,
+                152,
+                5,
+                3
+              ],
+              "COMPACT": [
+                192,
+                144,
+                5,
+                3
+              ]
+            }
+          },
+          "TINY": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                416,
+                224,
+                14,
+                6
+              ],
+              "COMPACT": [
+                408,
+                216,
+                14,
+                6
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": 32,
+            "models": {
+              "CURRENT": [
+                1344,
+                576,
+                50,
+                18
+              ],
+              "COMPACT": [
+                1336,
+                568,
+                50,
+                18
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": 512,
+            "models": {
+              "CURRENT": [
+                20544,
+                8256,
+                770,
+                258
+              ],
+              "COMPACT": [
+                20536,
+                8248,
+                770,
+                258
+              ]
+            }
+          },
+          "LARGE": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                5242944,
+                2097216,
+                196610,
+                65538
+              ],
+              "COMPACT": [
+                5242936,
+                2097208,
+                196610,
+                65538
+              ]
+            }
+          },
+          "HUGE": {
+            "slots": 2097152,
+            "models": {
+              "CURRENT": [
+                83886144,
+                33554496,
+                3145730,
+                1048578
+              ],
+              "COMPACT": [
+                83886136,
+                33554488,
+                3145730,
+                1048578
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": 2048,
+            "models": {
+              "CURRENT": [
+                8256,
+                8256,
+                2,
+                2
+              ],
+              "COMPACT": [
+                8248,
+                8248,
+                2,
+                2
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: set, holder reference (computed)",
+      "family": "set",
+      "computed": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          },
+          "ONE": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                28,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                20,
+                -1,
+                1
+              ]
+            }
+          },
+          "TINY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                36,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                36,
+                -1,
+                1
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                84,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                84,
+                -1,
+                1
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                1044,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                1044,
+                -1,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder reference (computed)",
+      "family": "map",
+      "computed": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          },
+          "ONE": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                28,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                28,
+                -1,
+                1
+              ]
+            }
+          },
+          "TINY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                52,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                52,
+                -1,
+                1
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                148,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                148,
+                -1,
+                1
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                2068,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                2068,
+                -1,
+                1
+              ]
+            }
+          }
+        },
+        "INT": {
+          "EMPTY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          },
+          "ONE": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                28,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                28,
+                -1,
+                1
+              ]
+            }
+          },
+          "TINY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                52,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                52,
+                -1,
+                1
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                148,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                148,
+                -1,
+                1
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                2068,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                2068,
+                -1,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: map, holder reference, primitive keys (computed)",
+      "family": "map",
+      "computed": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "cells": {
+        "INT": {
+          "EMPTY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          },
+          "ONE": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                36,
+                -1,
+                2
+              ],
+              "COMPACT": [
+                -1,
+                28,
+                -1,
+                2
+              ]
+            }
+          },
+          "TINY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                60,
+                -1,
+                2
+              ],
+              "COMPACT": [
+                -1,
+                52,
+                -1,
+                2
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                156,
+                -1,
+                2
+              ],
+              "COMPACT": [
+                -1,
+                148,
+                -1,
+                2
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                2076,
+                -1,
+                2
+              ],
+              "COMPACT": [
+                -1,
+                2068,
+                -1,
+                2
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": true
+    },
+    {
+      "implementation": "JDK",
+      "name": "ArrayList",
+      "family": "list",
+      "computed": false,
+      "lookupObjects": "3: list, array, key",
+      "minCapacity": "constant: 10 slots on first add",
+      "note": "",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": 0,
+            "models": {
+              "CURRENT": [
+                48,
+                48,
+                1,
+                1
+              ],
+              "COMPACT": [
+                40,
+                40,
+                1,
+                1
+              ]
+            }
+          },
+          "ONE": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                200,
+                152,
+                5,
+                3
+              ],
+              "COMPACT": [
+                192,
+                144,
+                5,
+                3
+              ]
+            }
+          },
+          "TINY": {
+            "slots": 16,
+            "models": {
+              "CURRENT": [
+                416,
+                224,
+                14,
+                6
+              ],
+              "COMPACT": [
+                408,
+                216,
+                14,
+                6
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": 32,
+            "models": {
+              "CURRENT": [
+                1344,
+                576,
+                50,
+                18
+              ],
+              "COMPACT": [
+                1336,
+                568,
+                50,
+                18
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": 512,
+            "models": {
+              "CURRENT": [
+                20544,
+                8256,
+                770,
+                258
+              ],
+              "COMPACT": [
+                20536,
+                8248,
+                770,
+                258
+              ]
+            }
+          },
+          "LARGE": {
+            "slots": 131072,
+            "models": {
+              "CURRENT": [
+                5242944,
+                2097216,
+                196610,
+                65538
+              ],
+              "COMPACT": [
+                5242936,
+                2097208,
+                196610,
+                65538
+              ]
+            }
+          },
+          "HUGE": {
+            "slots": 2097152,
+            "models": {
+              "CURRENT": [
+                83886144,
+                33554496,
+                3145730,
+                1048578
+              ],
+              "COMPACT": [
+                83886136,
+                33554488,
+                3145730,
+                1048578
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": 2048,
+            "models": {
+              "CURRENT": [
+                8256,
+                8256,
+                2,
+                2
+              ],
+              "COMPACT": [
+                8248,
+                8248,
+                2,
+                2
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    },
+    {
+      "implementation": "floor",
+      "name": "COW floor: list, holder reference (computed)",
+      "family": "list",
+      "computed": true,
+      "lookupObjects": "1 to 2: the holder, then the array",
+      "minCapacity": "structural: exact-size arrays",
+      "note": "Computed, not built: holder reference plus exact-size arrays; EMPTY shares a constant empty array; reported up to MEDIUM.",
+      "cells": {
+        "OBJECT": {
+          "EMPTY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          },
+          "ONE": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                28,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                20,
+                -1,
+                1
+              ]
+            }
+          },
+          "TINY": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                36,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                36,
+                -1,
+                1
+              ]
+            }
+          },
+          "SMALL": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                84,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                84,
+                -1,
+                1
+              ]
+            }
+          },
+          "MEDIUM": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                1044,
+                -1,
+                1
+              ],
+              "COMPACT": [
+                -1,
+                1044,
+                -1,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "cleared": {
+        "MEDIUM": {
+          "OBJECT": {
+            "slots": -1,
+            "models": {
+              "CURRENT": [
+                -1,
+                4,
+                -1,
+                0
+              ],
+              "COMPACT": [
+                -1,
+                4,
+                -1,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "primitiveKeys": false
+    }
+  ],
+  "instanceSizes": {
+    "java.util.HashMap": {
+      "CURRENT": 48,
+      "COMPACT": 40
+    },
+    "java.util.HashMap$Node": {
+      "CURRENT": 32,
+      "COMPACT": 24
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 6 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: half: one half of a split tree bin; small: length at most UNTREEIFY_THRESHOLD? (a question); chain: a plain chain: ListBin.untreeify of the half (an empty half is a null slot); other: is the other half empty? (a question); reuse: the old TreeBin is reused as it is; newtree: a new TreeBin built from the half. Edges: half to small; small to chain (yes); small to other (no); other to reuse (yes); other to newtree (no).</desc>
+<rect width="960" height="460" fill="#ffffff"/>
+<g><title>Edge half to small</title>
+<polyline points="412,46 412,85" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="412,94 408,85 416,85" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge small to chain</title>
+<polyline points="412,174 412,211 299,211 299,243" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="299,252 295,243 303,243" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge small to other</title>
+<polyline points="412,174 412,236 524,236 524,239" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="524,248 520,239 528,239" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge other to reuse</title>
+<polyline points="524,328 524,365 403,365 403,393" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="403,402 399,393 407,393" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge other to newtree</title>
+<polyline points="524,328 524,390 645,390 645,393" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="645,402 641,393 649,393" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>one half of a split tree bin</title>
+<rect x="303" y="16" width="218" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="412" y="35" font-size="12" text-anchor="middle" fill="#111827">one half of a split tree bin</text>
+</g>
+<g><title>length at most UNTREEIFY_THRESHOLD?</title>
+<polygon points="412,94 535,134 412,174 289,134" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="412" y="130" font-size="12" text-anchor="middle" fill="#111827">length at most</text>
+<text x="412" y="145" font-size="12" text-anchor="middle" fill="#111827">UNTREEIFY_THRESHOLD?</text>
+</g>
+<g><title>a plain chain: ListBin.untreeify of the half (an empty half is a null slot)</title>
+<rect x="205" y="252" width="189" height="72" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="299" y="269" font-size="12" text-anchor="middle" fill="#111827">a plain chain:</text>
+<text x="299" y="284" font-size="12" text-anchor="middle" fill="#111827">ListBin.untreeify of the</text>
+<text x="299" y="299" font-size="12" text-anchor="middle" fill="#111827">half (an empty half is a</text>
+<text x="299" y="314" font-size="12" text-anchor="middle" fill="#111827">null slot)</text>
+</g>
+<g><title>is the other half empty?</title>
+<polygon points="524,248 630,288 524,328 418,288" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="524" y="284" font-size="12" text-anchor="middle" fill="#111827">is the other half</text>
+<text x="524" y="299" font-size="12" text-anchor="middle" fill="#111827">empty?</text>
+</g>
+<g><title>the old TreeBin is reused as it is</title>
+<rect x="294" y="402" width="218" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="403" y="419" font-size="12" text-anchor="middle" fill="#111827">the old TreeBin is reused as</text>
+<text x="403" y="434" font-size="12" text-anchor="middle" fill="#111827">it is</text>
+</g>
+<g><title>a new TreeBin built from the half</title>
+<rect x="536" y="402" width="218" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="645" y="419" font-size="12" text-anchor="middle" fill="#111827">a new TreeBin built from the</text>
+<text x="645" y="434" font-size="12" text-anchor="middle" fill="#111827">half</text>
+</g>
+<text x="386" y="204" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="461" y="229" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="498" y="358" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="577" y="383" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+</svg>

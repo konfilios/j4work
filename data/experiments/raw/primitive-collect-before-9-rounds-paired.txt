@@ -1,0 +1,24 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.45 -> 4.53
+  round 2: load1 4.53 -> 4.61
+  round 3: load1 4.61 -> 6.16
+  round 4: load1 6.16 -> 6.44
+  round 5: load1 6.44 -> 6.85
+  round 6: load1 6.85 -> 7.23
+  round 7: load1 7.23 -> 6.16
+  round 8: load1 6.16 -> 6.23
+  round 9: load1 6.23 -> 6.98
+
+Reported, not a build gate: each ratio is the time of the arm over the time of the JDK's toConcurrentMap collecting the same keys, so a value below 1 is faster than the JDK. The three collector arms run a parallel stream on the common fork-join pool of the host; putLoop uses one thread.
+
+operation            threads ratio                   median     min     max  gate
+collectMap:size=1000000       1 objectCollector/jdkToConcurrentMap   0.835   0.806   0.874  
+collectMap:size=1000000       1 primitiveCollector/jdkToConcurrentMap   2.823   2.687   2.926  
+collectMap:size=1000000       1 putLoop/jdkToConcurrentMap   0.960   0.916   1.020  
+collectMap:size=1000000       1 jdkToConcurrentMap/jdkToConcurrentMap   0.996   0.960   1.086  
+collectMap:size=10000       1 objectCollector/jdkToConcurrentMap   1.120   1.088   1.135  
+collectMap:size=10000       1 primitiveCollector/jdkToConcurrentMap   6.263   6.019   6.403  
+collectMap:size=10000       1 putLoop/jdkToConcurrentMap   0.834   0.823   0.850  
+collectMap:size=10000       1 jdkToConcurrentMap/jdkToConcurrentMap   0.994   0.985   1.019  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

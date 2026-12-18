@@ -1,0 +1,9 @@
+flowchart TD
+  op["an operation on one bucket"] --> read{"a lookup, a contains or an iterator step?"}
+  read -- yes --> lockfree["lock-free: an acquire read of the slot, volatile reads of next and value"]
+  read -- no --> empty{"an insert into an empty slot?"}
+  empty -- yes --> cas["one compare-and-set into the slot"]
+  empty -- no --> lock["the monitor of the first node of the bucket"]
+  lock --> tree{"is the bucket a tree?"}
+  tree -- no --> chain["the bucket monitor only"]
+  tree -- yes --> root["the bucket monitor, and the root write lock of the tree bin while it rebalances"]

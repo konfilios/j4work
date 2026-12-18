@@ -1,0 +1,26 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.45 -> 0.90
+  round 2: load1 0.90 -> 1.20
+  round 3: load1 1.20 -> 1.58
+  round 4: load1 1.58 -> 1.74
+  round 5: load1 1.74 -> 1.38
+  round 6: load1 1.38 -> 1.24
+  round 7: load1 1.24 -> 1.16
+  round 8: load1 1.16 -> 1.08
+  round 9: load1 1.08 -> 1.06
+
+Reported, not a build gate: each ratio is the time of the arm over the time of the primitive iterator visiting the same contents on one thread, so a value below 1 is faster than the iterator. The parallel stream uses the common fork-join pool of the host.
+
+operation            threads ratio                   median     min     max  gate
+setSum:size=1000000        1 forEach/iterator         1.298   1.123   1.321  
+setSum:size=1000000        1 spliterator/iterator     1.376   1.177   1.478  
+setSum:size=1000000        1 directSpliterator/iterator   1.369   1.181   1.397  
+setSum:size=1000000        1 streamForEach/iterator   1.316   1.185   1.442  
+setSum:size=1000000        1 iterator/iterator        0.990   0.868   1.155  
+setSum:size=10000          1 forEach/iterator         1.039   1.012   1.057  
+setSum:size=10000          1 spliterator/iterator     1.185   1.150   1.230  
+setSum:size=10000          1 directSpliterator/iterator   1.061   1.023   1.070  
+setSum:size=10000          1 streamForEach/iterator   1.185   1.146   1.194  
+setSum:size=10000          1 iterator/iterator        1.005   0.992   1.025  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="197" viewBox="0 0 760 197" font-family="monospace" font-size="12" role="img">
+<title>Result of run 3: median ratio by pair</title>
+<desc>Result of run 3: median ratio by pair: 4 bars, from 0.957× (set/jdk (real pair, gate 1.00)) to 1.22× (keyset/jdk (reported))</desc>
+<rect width="760" height="197" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Result of run 3: median ratio by pair</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="240" y1="71" x2="240" y2="163" stroke="#e5e7eb"/>
+<text x="240" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="391" y1="71" x2="391" y2="163" stroke="#e5e7eb"/>
+<text x="391" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="543" y1="71" x2="543" y2="163" stroke="#e5e7eb"/>
+<text x="543" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="163" stroke="#e5e7eb"/>
+<text x="694" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="543" y1="69" x2="543" y2="163" stroke="#111827" stroke-width="1"/>
+<text x="543" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="240" y="71" width="290" height="16" fill="#2563eb"/>
+<text x="232" y="83" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair, gate 1.00)</text>
+<text x="536" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.957×</text>
+<rect x="240" y="93" width="295" height="16" fill="#6b7280"/>
+<text x="232" y="105" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A control)</text>
+<text x="541" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.976×</text>
+<rect x="240" y="115" width="295" height="16" fill="#2563eb"/>
+<text x="232" y="127" text-anchor="end" fill="#111827" font-size="12">set/set (A/A control)</text>
+<text x="541" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.976×</text>
+<rect x="240" y="137" width="369" height="16" fill="#2563eb"/>
+<text x="232" y="149" text-anchor="end" fill="#111827" font-size="12">keyset/jdk (reported)</text>
+<text x="615" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.22×</text>
+</svg>

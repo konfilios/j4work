@@ -1,0 +1,10 @@
+flowchart TD
+  start["compute() of a forEach task"] --> split{"canSplit(): batch above 0 and more than one bucket?"}
+  split -- yes --> pend["addToPendingCount(1)"]
+  pend --> off["upperLimit = splitOff(): keep the lower half, halve batch"]
+  off --> fork["new task(this, batch, lowerLimit(), upperLimit, currentTable()), fork()"]
+  fork --> split
+  split -- no --> walk["advance() over the kept range, the action on each key"]
+  walk --> done["propagateCompletion()"]
+  class fork forwarding_node
+  class walk list_node

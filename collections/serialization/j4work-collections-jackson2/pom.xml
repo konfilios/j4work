@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <groupId>org.j4work.collections</groupId>
+  <artifactId>j4work-collections-jackson2</artifactId>
+  <name>j4work-collections-jackson2</name>
+  <description>A Jackson 2 module that writes and reads the concurrent primitive maps and sets (keys int and long, values int, long, double and object) as JSON objects and arrays without boxing.</description>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <!-- The release profile builds the Javadoc jar of this module (see the profile release in the parent POM). -->
+    <j4work.javadoc.skip>false</j4work.javadoc.skip>
+    <!-- The main code and the tests of the library compile for the lowest Java release the code needs, because the tests
+         also run on a Java 17 runtime (see the test-java-17 execution in the parent POM). -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.testRelease>17</maven.compiler.testRelease>
+    <!-- The tests of this module also run on a Java 17 runtime (test-java-17 in the parent POM). -->
+    <j4work.java17.skip>false</j4work.java17.skip>
+    <!--
+      Lint policy of j4work-collections-jackson2. Every main source is compiled with -Xlint:all -Werror and Error
+      Prone's default checks as errors (Error Prone reports through javac, so -Werror covers it); the javac
+      categories turned off are this-escape, as in the other published modules, module: the module name
+      org.j4work.collections.jackson2 carries the major version of Jackson on purpose, as the artifactId does, and
+      javac's module category reports "module name component jackson2 should avoid terminal digits" for it, so the
+      category's other findings cannot be had without this one. The serial category is turned off as well: Jackson 2's
+      StdSerializer and StdDeserializer implement java.io.Serializable, the serializers and deserializers of this
+      module inherit it, hold state that is not serializable and are never written to an object stream, so the lint
+      would ask each for a serialVersionUID and for transient fields and pretend a serial form that does not exist.
+      No Error Prone check is turned off. Tests are not held to it. The lint-report profile lists every finding as a warning (mvn -P lint-report clean compile).
+    -->
+    <j4work.werror>-Werror</j4work.werror>
+    <j4work.maxwarns>100</j4work.maxwarns>
+  </properties>
+
+  <profiles>
+    <profile>
+      <!-- Lists every javac lint category and Error Prone finding as a warning instead of failing on the first one. -->
+      <id>lint-report</id>
+      <properties>
+        <j4work.werror>-Xlint:all,-this-escape,-module,-serial</j4work.werror>
+        <j4work.maxwarns>100000</j4work.maxwarns>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Strict compilation of the main sources: every javac lint category and Error Prone finding is an error. -->
+            <id>default-compile</id>
+            <configuration>
+              <compilerArgs combine.children="append">
+                <arg>-Xlint:all,-this-escape,-module,-serial</arg>
+                <arg>${j4work.werror}</arg>
+                <arg>-Xmaxwarns</arg>
+                <arg>${j4work.maxwarns}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into the module. -->
+              <useModulePath>false</useModulePath>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The tests run on the class path, like most consumers of the jar; the service file is what they discover. -->
+          <useModulePath>false</useModulePath>
+          <!-- Test discovery: every *Test.java under src/test/java runs by this pattern, so a new test class needs no edit here. -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+          <systemPropertyVariables>
+            <!-- The version test compares the hand-written version constant of the module with the project version. -->
+            <j4work.project.version>${project.version}</j4work.project.version>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- The readability rules (docs/contributing/readability-rules.md) in fail mode on the whole package, with the default suppressions of the parent. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-checks</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+              <includes>org/j4work/collections/jackson2/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

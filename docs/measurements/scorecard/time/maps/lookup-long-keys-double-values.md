@@ -1,0 +1,53 @@
+# Maps: lookups, long keys, double values
+
+Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
+`space-4b82e8f1ee48`.
+
+Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
+[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+
+The values are the same for every row: double values, boxed by the generic rows. The generic alternative is
+`JDK ConcurrentHashMap` over boxed keys and values.
+
+How does the time of each operation scale with the number of entries, for long keys, double values? One chart per
+operation, one line per structure. **Both axes are logarithmic** (this page's scaling charts are one of the three places
+the [presentation rules](../../../../contributing/measurement-presentation.md) allow a log axis), so a slope is a growth
+rate: flat is constant time, a slope of one is linear. A gap in a line is a cell without a number, never interpolated.
+Time is for one operation on a container of that many entries, one thread, with the dependent chain of the
+[benchmark method](../../../method.md); building and walking cells are per entry (the whole build or walk divided by the
+entries).
+
+### getHit (B1)
+
+![Scaling chart of getHit: time in nanoseconds against the number of entries on logarithmic axes, one line per map structure, long keys, double values.](figures/lookup-long-keys-double-values-get-hit.svg)
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap` | 15 ns | 15 ns | 15 ns | 19 ns | 130 ns | 480 ns |
+| j4work | `LongDoubleConcurrentHashMap` | 10 ns | 10 ns | 10 ns | 11 ns | 54 ns | 300 ns |
+| fastutil | `Long2DoubleOpenHashMap` | 10 ns | 10 ns | 11 ns | 11 ns | 45 ns | 180 ns |
+| Eclipse | `LongDoubleHashMap` | 7.0 ns | 7.0 ns | 7.0 ns | 7.1 ns | 31 ns | 170 ns |
+
+### getMiss (B2)
+
+![Scaling chart of getMiss: time in nanoseconds against the number of entries on logarithmic axes, one line per map structure, long keys, double values.](figures/lookup-long-keys-double-values-get-miss.svg)
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap` | 7.0 ns | 7.1 ns | 7.0 ns | 7.0 ns | 17 ns | 74 ns |
+| j4work | `LongDoubleConcurrentHashMap` | 3.3 ns | 3.3 ns | 3.3 ns | 3.3 ns | 5.6 ns | 34 ns |
+| fastutil | `Long2DoubleOpenHashMap` | 3.7 ns | 3.7 ns | 5.9 ns | 6.6 ns | 27 ns | 69 ns |
+| Eclipse | `LongDoubleHashMap` | 4.0 ns | 4.0 ns | 4.0 ns | 3.8 ns | 5.6 ns | 41 ns |
+
+### containsHit (B1)
+
+![Scaling chart of containsHit: time in nanoseconds against the number of entries on logarithmic axes, one line per map structure, long keys, double values.](figures/lookup-long-keys-double-values-contains-hit.svg)
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap` | 7.4 ns | 7.4 ns | 7.4 ns | 7.8 ns | 43 ns | 130 ns |
+| j4work | `LongDoubleConcurrentHashMap` | 4.9 ns | 4.9 ns | 4.9 ns | 4.9 ns | 14 ns | 82 ns |
+| fastutil | `Long2DoubleOpenHashMap` | 3.8 ns | 3.8 ns | 5.3 ns | 6.1 ns | 15 ns | 47 ns |
+| Eclipse | `LongDoubleHashMap` | 3.5 ns | 3.5 ns | 3.5 ns | 4.1 ns | 5.9 ns | 49 ns |
+

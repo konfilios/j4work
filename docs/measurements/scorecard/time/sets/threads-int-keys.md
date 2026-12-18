@@ -1,0 +1,41 @@
+# Sets: scaling from one to four threads, int keys
+
+Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
+`space-4b82e8f1ee48`.
+
+Up: [sets](README.md), [time scorecard](../README.md). Other families: [maps](../maps/README.md). Data:
+[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+
+How much faster do four threads make a shared structure? **Speedup** is four times the one-thread time divided by the
+four-thread time of the same cell: 4 is perfect scaling, 1 is no gain, below 1 is slower in total. Only structures that
+document themselves as thread-safe are run at four threads. At ONE and TINY the four threads share one to four keys, a
+hot-key case.
+
+### containsHit
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap.newKeySet()` | 3.98× | 4.00× | 4.01× | 4.01× | 3.44× | 4.63× |
+| j4work | `ObjectConcurrentHashSet` | 4.00× | 4.00× | 4.00× | 4.01× | 3.17× | 3.98× |
+| j4work | `IntConcurrentHashSet` | 4.00× | 4.00× | 4.00× | 4.07× | 3.01× | 4.64× |
+| JCTools | `NonBlockingHashSet` | 4.00× | 4.00× | 3.99× | 4.00× | 3.85× | 4.42× |
+
+### putNewChurn
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap.newKeySet()` | 2.06× | 0.47× | 0.52× | 1.90× | 2.50× | 5.41× |
+| j4work | `ObjectConcurrentHashSet` | 1.54× | 0.31× | 0.43× | 1.26× | 2.10× | 5.39× |
+| j4work | `IntConcurrentHashSet` | 1.51× | 0.39× | 0.62× | 1.47× | 2.37× | 2.92× |
+| JCTools | `NonBlockingHashSet` | 0.76× | 0.31× | 0.46× | 1.04× | 2.30× | 3.17× |
+
+### mixed90To10
+
+| implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|---|---|--:|--:|--:|--:|--:|--:|
+| JDK | `ConcurrentHashMap.newKeySet()` | 3.94× | 3.97× | 4.01× | 4.03× | 3.58× | 4.60× |
+| j4work | `ObjectConcurrentHashSet` | 4.00× | 4.02× | 4.00× | 3.89× | 3.87× | 4.56× |
+| j4work | `IntConcurrentHashSet` | 4.00× | 4.00× | 3.99× | 4.00× | 2.96× | 5.22× |
+| JCTools | `NonBlockingHashSet` | 4.00× | 3.99× | 4.00× | 3.95× | 3.98× | 4.51× |
+

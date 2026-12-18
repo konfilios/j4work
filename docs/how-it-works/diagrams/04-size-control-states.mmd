@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Unallocated
+  Unallocated: Unallocated, table is null, sizeControl is 0 or the capacity to allocate
+  Initializing: Initializing, sizeControl is -1
+  Steady: Steady, table exists, sizeControl is the threshold, zero or more
+  Resizing: Resizing, sizeControl is below -1, stamp in the high bits and resizers plus one in the low bits
+  Unallocated --> Initializing: CAS to -1 wins in initTable
+  Initializing --> Steady: sizeControl set to the threshold of the new table
+  Steady --> Resizing: count reaches the threshold, CAS to the first resizer value
+  Resizing --> Steady: last resizer commits, sizeControl set to the threshold of the doubled table

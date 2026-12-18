@@ -1,0 +1,10 @@
+host: quiet-host-a
+date: 2026-12-06
+suite: profile
+run: 20261206T115752Z
+benchmark: StoredInstanceBenchmark.removePresent
+arms: set,stored
+threads: 1
+profiler: gc
+loadavg before: 0.85 2.03 2.29 1/678 1480006
+loadavg after: 0.89 1.90 2.24 1/684 1480520

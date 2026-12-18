@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" font-family="monospace" font-size="12" role="img">
+<title>Nanoseconds per operation by arm, 4 threads</title>
+<desc>Nanoseconds per operation by arm, 4 threads: 4 operations with one bar per arm, from 57.8 ns (jdk) to 159 ns (jdk)</desc>
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Nanoseconds per operation by arm, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="68" y1="58" x2="68" y2="486" stroke="#e5e7eb"/>
+<text x="68" y="502" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="223" y1="58" x2="223" y2="486" stroke="#e5e7eb"/>
+<text x="223" y="502" text-anchor="middle" fill="#6b7280" font-size="11">50.0 ns</text>
+<line x1="378" y1="58" x2="378" y2="486" stroke="#e5e7eb"/>
+<text x="378" y="502" text-anchor="middle" fill="#6b7280" font-size="11">100 ns</text>
+<line x1="532" y1="58" x2="532" y2="486" stroke="#e5e7eb"/>
+<text x="532" y="502" text-anchor="middle" fill="#6b7280" font-size="11">150 ns</text>
+<line x1="687" y1="58" x2="687" y2="486" stroke="#e5e7eb"/>
+<text x="687" y="502" text-anchor="middle" fill="#6b7280" font-size="11">200 ns</text>
+<text x="16" y="72" text-anchor="start" fill="#6b7280" font-size="12">containsHit</text>
+<rect x="68" y="86" width="492" height="16" fill="#6b7280"/>
+<text x="60" y="98" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="566" y="98" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">159 ns</text>
+<rect x="68" y="108" width="410" height="16" fill="#2563eb"/>
+<text x="60" y="120" text-anchor="end" fill="#111827" font-size="12">keyset</text>
+<text x="484" y="120" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">132 ns</text>
+<rect x="68" y="130" width="394" height="16" fill="#2563eb"/>
+<text x="60" y="142" text-anchor="end" fill="#111827" font-size="12">set</text>
+<text x="468" y="142" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">127 ns</text>
+<line x1="16" y1="162" x2="744" y2="162" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="182" text-anchor="start" fill="#6b7280" font-size="12">containsMiss</text>
+<rect x="68" y="196" width="229" height="16" fill="#6b7280"/>
+<text x="60" y="208" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="303" y="208" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">73.9 ns</text>
+<rect x="68" y="218" width="238" height="16" fill="#2563eb"/>
+<text x="60" y="230" text-anchor="end" fill="#111827" font-size="12">keyset</text>
+<text x="312" y="230" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">77.0 ns</text>
+<rect x="68" y="240" width="212" height="16" fill="#2563eb"/>
+<text x="60" y="252" text-anchor="end" fill="#111827" font-size="12">set</text>
+<text x="286" y="252" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">68.4 ns</text>
+<line x1="16" y1="272" x2="744" y2="272" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="292" text-anchor="start" fill="#6b7280" font-size="12">containsHitDependent</text>
+<rect x="68" y="306" width="344" height="16" fill="#6b7280"/>
+<text x="60" y="318" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="418" y="318" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">111 ns</text>
+<rect x="68" y="328" width="343" height="16" fill="#2563eb"/>
+<text x="60" y="340" text-anchor="end" fill="#111827" font-size="12">keyset</text>
+<text x="417" y="340" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">111 ns</text>
+<rect x="68" y="350" width="325" height="16" fill="#2563eb"/>
+<text x="60" y="362" text-anchor="end" fill="#111827" font-size="12">set</text>
+<text x="399" y="362" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">105 ns</text>
+<line x1="16" y1="382" x2="744" y2="382" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="402" text-anchor="start" fill="#6b7280" font-size="12">containsMissDependent</text>
+<rect x="68" y="416" width="179" height="16" fill="#6b7280"/>
+<text x="60" y="428" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="253" y="428" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">57.8 ns</text>
+<rect x="68" y="438" width="207" height="16" fill="#2563eb"/>
+<text x="60" y="450" text-anchor="end" fill="#111827" font-size="12">keyset</text>
+<text x="281" y="450" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">67.0 ns</text>
+<rect x="68" y="460" width="181" height="16" fill="#2563eb"/>
+<text x="60" y="472" text-anchor="end" fill="#111827" font-size="12">set</text>
+<text x="255" y="472" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">58.5 ns</text>
+</svg>

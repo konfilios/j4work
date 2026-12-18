@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Interactive table player</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main>
+<h1>Interactive table player</h1>
+<p class="lede">Every state of a recorded scenario was read from a real <code>ObjectObjectConcurrentHashMap</code> after one
+operation. Pick a scenario and step through it, or type keys into a map the page simulates.</p>
+<div class="picker">
+<label for="scenario">Scenario</label>
+<select id="scenario"></select>
+</div>
+<section class="try" aria-labelledby="try-heading">
+<h2 id="try-heading">Try it</h2>
+<p class="hint">Type a key and press a button: the page simulates the map and draws the result.</p>
+<div class="try-row">
+<label for="key">Key</label>
+<input id="key" inputmode="numeric" autocomplete="off" spellcheck="false" size="12">
+<button type="button" id="put">Put</button>
+<button type="button" id="remove">Remove</button>
+<button type="button" id="get">Get</button>
+<button type="button" id="iterate">Iterate</button>
+</div>
+<div class="try-row">
+<span>New map</span>
+<label for="capacity">built for</label>
+<input id="capacity" inputmode="numeric" autocomplete="off" spellcheck="false" size="5" placeholder="default">
+<span>mappings</span>
+<button type="button" id="newmap">New map</button>
+</div>
+<p id="error" role="alert"></p>
+</section>
+<p id="caption" aria-live="polite"></p>
+<p id="note"></p>
+<div class="controls">
+<button type="button" id="first">First</button>
+<button type="button" id="previous">Previous</button>
+<button type="button" id="next">Next</button>
+<button type="button" id="last">Last</button>
+<input type="range" id="slider" min="0" max="0" value="0" aria-label="Step">
+</div>
+<p class="hint">Keyboard: left and right arrow keys step, Home and End jump to the first and the last step.</p>
+<div id="drawing"></div>
+<h2>Legend</h2>
+<ul class="legend" id="legend"></ul>
+<h2>What you are looking at</h2>
+<p id="description"></p>
+<p id="mapDescription"></p>
+</main>
+<script src="legend.js"></script>
+<script src="traces.js"></script>
+<script src="table.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

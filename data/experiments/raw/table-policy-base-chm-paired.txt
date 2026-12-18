@@ -1,0 +1,153 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 0.67 -> 3.81
+  round 2: load1 3.81 -> 4.05
+  round 3: load1 4.05 -> 4.43
+
+Lookups are measured in two loop shapes. The ...Dependent operations compute the next key from the previous result, so a
+row measures the latency of one lookup; the gate judges them. The plain operations (getHit, getMiss, computeIfAbsentHit, mixed90To10) use an independent
+random index with a constant bound, so the CPU overlaps their cache misses; their time depends on how many lookups fit in the out-of-order
+window, which a few extra instructions per lookup change. They are reported as MLP-sensitivity (memory-level parallelism) and are not gated.
+
+operation            threads ratio                   median     min     max  gate
+computeIfAbsentHitDependent       1 javakit/pretask          0.924   0.898   0.934  ok (<= 1.02)
+computeIfAbsentHitDependent       1 pretask/extracted        1.022   1.009   1.030  
+computeIfAbsentHitDependent       1 javakit/extracted        0.944   0.906   0.962  
+computeIfAbsentHitDependent       1 javakit/jdk              0.939   0.891   0.954  
+computeIfAbsentHitDependent       1 extracted/jdk            0.983   0.976   1.011  
+computeIfAbsentHitDependent       1 pretask/pretask          1.005   0.992   1.019  
+computeIfAbsentHitDependent       1 jdk/jdk                  0.996   0.973   1.018  
+computeIfAbsentHitDependent       4 javakit/pretask          1.020   0.996   1.024  ok (<= 1.05)
+computeIfAbsentHitDependent       4 pretask/extracted        0.977   0.953   1.021  
+computeIfAbsentHitDependent       4 javakit/extracted        1.001   0.972   1.017  
+computeIfAbsentHitDependent       4 javakit/jdk              1.033   0.988   1.046  
+computeIfAbsentHitDependent       4 extracted/jdk            1.028   1.017   1.033  
+computeIfAbsentHitDependent       4 pretask/pretask          1.002   0.983   1.010  
+computeIfAbsentHitDependent       4 jdk/jdk                  0.999   0.968   1.060  
+computeIfAbsentHit         1 javakit/pretask          0.987   0.983   1.020  MLP-sensitivity (not gated)
+computeIfAbsentHit         1 pretask/extracted        0.779   0.756   0.788  
+computeIfAbsentHit         1 javakit/extracted        0.771   0.766   0.778  
+computeIfAbsentHit         1 javakit/jdk              0.770   0.758   0.772  
+computeIfAbsentHit         1 extracted/jdk            0.992   0.990   0.998  
+computeIfAbsentHit         1 pretask/pretask          1.004   0.999   1.006  
+computeIfAbsentHit         1 jdk/jdk                  0.996   0.981   1.023  
+computeIfAbsentHit         4 javakit/pretask          1.003   0.993   1.011  MLP-sensitivity (not gated)
+computeIfAbsentHit         4 pretask/extracted        0.808   0.802   0.813  
+computeIfAbsentHit         4 javakit/extracted        0.810   0.807   0.811  
+computeIfAbsentHit         4 javakit/jdk              0.800   0.800   0.809  
+computeIfAbsentHit         4 extracted/jdk            0.991   0.988   0.998  
+computeIfAbsentHit         4 pretask/pretask          0.999   0.999   1.014  
+computeIfAbsentHit         4 jdk/jdk                  1.001   0.999   1.006  
+getHitDependent            1 javakit/pretask          0.917   0.915   0.945  ok (<= 1.02)
+getHitDependent            1 pretask/extracted        0.984   0.980   1.015  
+getHitDependent            1 javakit/extracted        0.929   0.898   0.930  
+getHitDependent            1 javakit/jdk              0.918   0.903   0.946  
+getHitDependent            1 extracted/jdk            1.017   0.972   1.022  
+getHitDependent            1 pretask/pretask          0.981   0.979   0.995  
+getHitDependent            1 jdk/jdk                  1.014   0.985   1.015  
+getHitDependent            4 javakit/pretask          1.002   0.935   1.099  ok (<= 1.05)
+getHitDependent            4 pretask/extracted        1.001   0.926   1.081  
+getHitDependent            4 javakit/extracted        1.017   0.936   1.084  
+getHitDependent            4 javakit/jdk              0.990   0.904   1.023  
+getHitDependent            4 extracted/jdk            0.966   0.913   1.006  
+getHitDependent            4 pretask/pretask          0.974   0.951   0.975  
+getHitDependent            4 jdk/jdk                  1.021   0.989   1.223  
+getHit                     1 javakit/pretask          0.992   0.977   1.007  MLP-sensitivity (not gated)
+getHit                     1 pretask/extracted        1.020   1.007   1.037  
+getHit                     1 javakit/extracted        1.014   0.999   1.027  
+getHit                     1 javakit/jdk              0.998   0.982   1.007  
+getHit                     1 extracted/jdk            0.983   0.981   0.985  
+getHit                     1 pretask/pretask          1.006   1.001   1.018  
+getHit                     1 jdk/jdk                  1.005   1.001   1.008  
+getHit                     4 javakit/pretask          1.011   0.997   1.014  MLP-sensitivity (not gated)
+getHit                     4 pretask/extracted        1.009   0.997   1.009  
+getHit                     4 javakit/extracted        1.011   1.006   1.020  
+getHit                     4 javakit/jdk              1.006   0.994   1.007  
+getHit                     4 extracted/jdk            0.989   0.986   0.996  
+getHit                     4 pretask/pretask          1.002   1.000   1.008  
+getHit                     4 jdk/jdk                  0.998   0.996   1.001  
+getMissDependent           1 javakit/pretask          0.955   0.933   0.973  ok (<= 1.02)
+getMissDependent           1 pretask/extracted        1.027   1.012   1.056  
+getMissDependent           1 javakit/extracted        0.985   0.981   0.986  
+getMissDependent           1 javakit/jdk              0.944   0.942   0.957  
+getMissDependent           1 extracted/jdk            0.959   0.956   0.976  
+getMissDependent           1 pretask/pretask          1.003   1.001   1.052  
+getMissDependent           1 jdk/jdk                  1.011   1.005   1.027  
+getMissDependent           4 javakit/pretask          0.887   0.800   0.963  ok (<= 1.05)
+getMissDependent           4 pretask/extracted        1.090   0.958   1.151  
+getMissDependent           4 javakit/extracted        0.922   0.921   0.966  
+getMissDependent           4 javakit/jdk              0.966   0.925   1.011  
+getMissDependent           4 extracted/jdk            1.046   1.005   1.048  
+getMissDependent           4 pretask/pretask          1.113   1.008   1.129  
+getMissDependent           4 jdk/jdk                  1.046   0.901   1.054  
+getMiss                    1 javakit/pretask          1.146   1.145   1.156  MLP-sensitivity (not gated)
+getMiss                    1 pretask/extracted        0.995   0.991   1.005  
+getMiss                    1 javakit/extracted        1.145   1.139   1.153  
+getMiss                    1 javakit/jdk              1.114   1.097   1.116  
+getMiss                    1 extracted/jdk            0.968   0.958   0.977  
+getMiss                    1 pretask/pretask          0.985   0.984   1.004  
+getMiss                    1 jdk/jdk                  0.996   0.982   1.025  
+getMiss                    4 javakit/pretask          1.128   1.124   1.132  MLP-sensitivity (not gated)
+getMiss                    4 pretask/extracted        1.003   1.001   1.005  
+getMiss                    4 javakit/extracted        1.132   1.131   1.133  
+getMiss                    4 javakit/jdk              1.088   1.081   1.090  
+getMiss                    4 extracted/jdk            0.961   0.957   0.961  
+getMiss                    4 pretask/pretask          0.998   0.991   1.005  
+getMiss                    4 jdk/jdk                  1.001   0.996   1.012  
+mixed90To10Dependent       1 javakit/pretask          0.921   0.885   0.925  ok (<= 1.02)
+mixed90To10Dependent       1 pretask/extracted        1.064   1.050   1.076  
+mixed90To10Dependent       1 javakit/extracted        0.980   0.929   0.996  
+mixed90To10Dependent       1 javakit/jdk              0.959   0.917   0.984  
+mixed90To10Dependent       1 extracted/jdk            0.987   0.963   1.004  
+mixed90To10Dependent       1 pretask/pretask          0.994   0.986   1.002  
+mixed90To10Dependent       1 jdk/jdk                  1.002   0.988   1.038  
+mixed90To10Dependent       4 javakit/pretask          1.059   0.946   1.094  OVER (> 1.05)
+mixed90To10Dependent       4 pretask/extracted        0.918   0.908   1.017  
+mixed90To10Dependent       4 javakit/extracted        0.973   0.962   0.993  
+mixed90To10Dependent       4 javakit/jdk              0.989   0.984   1.009  
+mixed90To10Dependent       4 extracted/jdk            1.017   0.991   1.048  
+mixed90To10Dependent       4 pretask/pretask          1.009   0.921   1.067  
+mixed90To10Dependent       4 jdk/jdk                  1.040   0.980   1.046  
+mixed90To10                1 javakit/pretask          1.037   1.024   1.041  MLP-sensitivity (not gated)
+mixed90To10                1 pretask/extracted        1.016   1.013   1.020  
+mixed90To10                1 javakit/extracted        1.058   1.038   1.058  
+mixed90To10                1 javakit/jdk              1.054   1.048   1.060  
+mixed90To10                1 extracted/jdk            1.002   0.996   1.010  
+mixed90To10                1 pretask/pretask          0.982   0.977   0.985  
+mixed90To10                1 jdk/jdk                  0.994   0.987   1.003  
+mixed90To10                4 javakit/pretask          1.021   1.017   1.024  MLP-sensitivity (not gated)
+mixed90To10                4 pretask/extracted        1.035   1.017   1.036  
+mixed90To10                4 javakit/extracted        1.054   1.041   1.057  
+mixed90To10                4 javakit/jdk              1.041   1.027   1.068  
+mixed90To10                4 extracted/jdk            1.000   0.974   1.011  
+mixed90To10                4 pretask/pretask          1.002   0.993   1.007  
+mixed90To10                4 jdk/jdk                  0.988   0.972   1.010  
+putExisting                1 javakit/pretask          0.998   0.996   1.030  ok (<= 1.02)
+putExisting                1 pretask/extracted        0.995   0.994   1.015  
+putExisting                1 javakit/extracted        1.013   0.991   1.024  
+putExisting                1 javakit/jdk              1.024   0.998   1.024  
+putExisting                1 extracted/jdk            1.000   0.985   1.034  
+putExisting                1 pretask/pretask          1.001   0.990   1.015  
+putExisting                1 jdk/jdk                  1.001   0.981   1.007  
+putExisting                4 javakit/pretask          1.020   1.019   1.023  ok (<= 1.05)
+putExisting                4 pretask/extracted        1.017   1.005   1.021  
+putExisting                4 javakit/extracted        1.037   1.028   1.041  
+putExisting                4 javakit/jdk              1.032   0.978   1.035  
+putExisting                4 extracted/jdk            0.996   0.939   1.006  
+putExisting                4 pretask/pretask          0.998   0.997   1.031  
+putExisting                4 jdk/jdk                  1.005   0.968   1.050  
+putNew                     1 javakit/pretask          1.002   0.978   1.013  ok (<= 1.02)
+putNew                     1 pretask/extracted        0.971   0.961   0.982  
+putNew                     1 javakit/extracted        0.983   0.940   0.983  
+putNew                     1 javakit/jdk              1.005   0.988   1.007  
+putNew                     1 extracted/jdk            1.024   1.022   1.052  
+putNew                     1 pretask/pretask          1.006   0.994   1.022  
+putNew                     1 jdk/jdk                  0.997   0.990   1.002  
+putNew                     4 javakit/pretask          1.005   1.004   1.007  ok (<= 1.05)
+putNew                     4 pretask/extracted        1.010   1.008   1.018  
+putNew                     4 javakit/extracted        1.015   1.012   1.026  
+putNew                     4 javakit/jdk              1.047   1.040   1.048  
+putNew                     4 extracted/jdk            1.024   1.022   1.035  
+putNew                     4 pretask/pretask          1.003   1.002   1.005  
+putNew                     4 jdk/jdk                  0.996   0.970   1.003  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-11-24
+suite: chm
+run: 20261124-open-classes-new
+rounds: 9
+threads: 1,4
+loadavg before: 1.62 2.65 2.71 1/699 3164583
+loadavg after: 3.77 3.04 2.71 4/692 3200427

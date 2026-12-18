@@ -1,0 +1,34 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.65 -> 3.27
+  round 2: load1 3.27 -> 3.61
+  round 3: load1 3.61 -> 3.59
+  round 4: load1 3.59 -> 3.47
+  round 5: load1 3.47 -> 3.62
+  round 6: load1 3.62 -> 3.61
+  round 7: load1 3.61 -> 3.36
+  round 8: load1 3.36 -> 3.45
+  round 9: load1 3.45 -> 3.43
+
+Expectation (reported, not a build gate): adapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational.
+
+operation            threads ratio                   median     min     max  gate
+addAndGet                  1 adapter/j4work           1.029   0.951   1.072  ok (<= 1.05)
+addAndGet                  1 adapter/eclipseSynchronized   2.676   2.209   2.765  
+addAndGet                  1 j4work/j4work            0.992   0.936   1.058  
+addAndGet                  4 adapter/j4work           1.015   1.005   1.050  ok (<= 1.05)
+addAndGet                  4 adapter/eclipseSynchronized   0.332   0.287   0.398  
+addAndGet                  4 j4work/j4work            0.989   0.960   1.031  
+compute                    1 adapter/j4work           1.046   0.876   1.176  ok (<= 1.05)
+compute                    1 adapter/eclipseSynchronized   2.645   2.394   2.705  
+compute                    1 j4work/j4work            0.990   0.894   1.140  
+compute                    4 adapter/j4work           1.021   0.975   1.103  ok (<= 1.05)
+compute                    4 adapter/eclipseSynchronized   0.359   0.304   0.389  
+compute                    4 j4work/j4work            0.960   0.878   1.049  
+getMiss                    1 adapter/j4work           1.074   1.054   1.079  OVER (> 1.05)
+getMiss                    1 adapter/eclipseSynchronized   0.864   0.848   0.872  
+getMiss                    1 j4work/j4work            1.006   0.993   1.021  
+getMiss                    4 adapter/j4work           1.053   1.051   1.069  OVER (> 1.05)
+getMiss                    4 adapter/eclipseSynchronized   0.115   0.093   0.120  
+getMiss                    4 j4work/j4work            0.996   0.993   1.006  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

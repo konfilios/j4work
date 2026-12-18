@@ -1,0 +1,98 @@
+package org.j4work.collections.benchmarks.footprint;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.openjdk.jol.info.ClassLayout;
+
+/**
+ * The object classes whose instance size the scorecard reports under both header models: what a container allocates.
+ * Classes are named by string because most JDK ones are package-private; JOL lays out a class without opening it.
+ */
+public final class LayoutClasses {
+
+    private static final List<String> NAMES = List.of(
+            "java.util.HashMap",
+            "java.util.HashMap$Node",
+            "java.util.HashMap$TreeNode",
+            "java.util.LinkedHashMap$Entry",
+            "java.util.HashSet",
+            "java.util.TreeMap",
+            "java.util.TreeMap$Entry",
+            "java.util.concurrent.ConcurrentSkipListMap",
+            "java.util.concurrent.ConcurrentSkipListMap$Node",
+            "java.util.concurrent.ConcurrentSkipListMap$Index",
+            "java.util.concurrent.CopyOnWriteArrayList",
+            "java.util.concurrent.CopyOnWriteArraySet",
+            "java.util.concurrent.ConcurrentHashMap",
+            "java.util.concurrent.ConcurrentHashMap$Node",
+            "java.util.concurrent.ConcurrentHashMap$TreeNode",
+            "java.util.concurrent.ConcurrentHashMap$TreeBin",
+            "java.util.concurrent.ConcurrentHashMap$ForwardingNode",
+            "java.util.concurrent.ConcurrentHashMap$ReservationNode",
+            "java.util.concurrent.ConcurrentHashMap$CounterCell",
+            "java.util.concurrent.ConcurrentHashMap$KeySetView",
+            "java.util.concurrent.ConcurrentHashMap$Traverser",
+            "org.j4work.collections.reference.chm.ConcurrentHashMap",
+            "org.j4work.collections.reference.chm.ConcurrentHashMap$Node",
+            "org.j4work.collections.reference.chm.ConcurrentHashMap$TreeNode",
+            "org.j4work.collections.reference.chm.ConcurrentHashMap$TreeBin",
+            "org.j4work.collections.chm.readable.ObjectObjectConcurrentHashMap",
+            "org.j4work.collections.chm.generic.map.ConcurrentHashMapKeySetView",
+            "org.j4work.collections.chm.generic.set.ObjectConcurrentHashSet",
+            "org.j4work.collections.chm.internal.table.ConcurrentHashTable",
+            "org.j4work.collections.chm.generic.map.MapNode",
+            "org.j4work.collections.chm.generic.map.MapTreeNode",
+            "org.j4work.collections.chm.generic.set.SetNode",
+            "org.j4work.collections.chm.generic.set.SetTreeNode",
+            "org.j4work.collections.chm.internal.bin.TreeBin",
+            "org.j4work.collections.chm.internal.bin.ForwardingNode",
+            "org.j4work.collections.chm.internal.bin.ReservationNode",
+            "org.j4work.collections.chm.internal.table.CounterCell",
+            "org.j4work.collections.chm.internal.table.Traverser");
+
+    private LayoutClasses() {
+    }
+
+    public static List<String> names() {
+        return NAMES;
+    }
+
+    /**
+     * Class name to the instance size under each model, for the run document.
+     */
+    public static Map<String, Object> instanceSizes() {
+        final Map<String, Object> result = new LinkedHashMap<>();
+        for (final String name : NAMES) {
+            final Class<?> type = load(name);
+            final Map<String, Object> sizes = new LinkedHashMap<>();
+            for (final HeaderModel model : HeaderModel.values()) {
+                sizes.put(model.name(), ClassLayout.parseClass(type, model.newLayouter()).instanceSize());
+            }
+            result.put(name, sizes);
+        }
+        return result;
+    }
+
+    /**
+     * Class name to the instance size under the layout of the running JVM, recorded under the id of the pass model.
+     */
+    public static Map<String, Object> instanceSizes(PassModel passModel) {
+        final Map<String, Object> result = new LinkedHashMap<>();
+        for (final String name : NAMES) {
+            final Map<String, Object> sizes = new LinkedHashMap<>();
+            sizes.put(passModel.name(),
+                    ClassLayout.parseClass(load(name), HeaderModel.CURRENT.newLayouter()).instanceSize());
+            result.put(name, sizes);
+        }
+        return result;
+    }
+
+    private static Class<?> load(String name) {
+        try {
+            return Class.forName(name, false, LayoutClasses.class.getClassLoader());
+        } catch (ClassNotFoundException missing) {
+            throw new IllegalStateException("layout class " + name + " is not on the class path", missing);
+        }
+    }
+}

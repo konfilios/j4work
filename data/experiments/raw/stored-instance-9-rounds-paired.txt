@@ -1,0 +1,22 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.70 -> 2.31
+  round 2: load1 2.31 -> 2.67
+  round 3: load1 2.67 -> 2.91
+  round 4: load1 2.91 -> 2.83
+  round 5: load1 2.83 -> 3.21
+  round 6: load1 3.21 -> 3.12
+  round 7: load1 3.12 -> 3.25
+  round 8: load1 3.25 -> 3.25
+  round 9: load1 3.25 -> 3.19
+
+Expectation (reported, not a build gate): stored/set at most 1.05 on every operation but findHitDependent, at one thread and at four; the other ratios are informational.
+
+operation            threads ratio                   median     min     max  gate
+removePresent              1 stored/set               1.005   0.986   1.021  ok (<= 1.05)
+removePresent              1 stored/jdk               0.990   0.980   1.006  
+removePresent              1 set/set                  1.001   0.976   1.026  
+removePresent              4 stored/set               1.056   1.045   1.064  OVER (> 1.05)
+removePresent              4 stored/jdk               1.050   1.027   1.062  
+removePresent              4 set/set                  1.002   0.992   1.020  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1808" viewBox="0 0 960 1808" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 20 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: put(key, value, onlyIfAbsent): hash = spreadHash(key.hashCode()); read table once; alloc: table null or empty? (a question); init: initTable (chapter 05), read the table again; slot: first = nodeAt(table, index); empty: first is null? (a question); cas: CAS null to a new MapNode, no lock; count0: addCount(1, EMPTY_BIN_LENGTH), return null; forwarding: first is a forwarding node? (a question); help: helpTransfer, continue with the table it returns; peek: onlyIfAbsent and the first node has the key? (a question); present: return the value, no lock; lock: synchronized (first), putInBin; same: first still the first node of the slot? (a question); dispatch: kind of first (a question); list: MapListBin.put: replace in place or append at the end; tree: MapTreeBinOps.put: putTreeVal; reject: rejectReservation throws; finish: after the lock: finishInsertion; treeify: treeifyBin if binLength is at least TREEIFY_THRESHOLD; count: addCount(sizeDelta, binLength) if sizeDelta is not 0, return the previous value. Edges: start to alloc; alloc to init (yes); init to alloc; alloc to slot (no); slot to empty; empty to cas (yes); cas to count0 (won); cas to alloc (lost); empty to forwarding (no); forwarding to help (yes); help to alloc; forwarding to peek (no); peek to present (yes); peek to lock (no); lock to same; same to alloc (no: null BinUpdate); same to dispatch (yes); dispatch to list (map node); dispatch to tree (tree bin); dispatch to reject (reservation); list to finish; tree to finish; finish to treeify; treeify to count.</desc>
+<rect width="960" height="1808" fill="#ffffff"/>
+<g><title>Edge start to alloc</title>
+<polyline points="317,103 317,142" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="317,151 313,142 321,142" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to init</title>
+<polyline points="317,231 317,268 226,268 226,296" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="226,305 222,296 230,296" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge init to alloc</title>
+<polyline points="150,333 134,333 134,191 225,191" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="234,191 225,195 225,187" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to slot</title>
+<polyline points="317,231 317,293 407,293 407,303" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="407,312 403,303 411,303" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge slot to empty</title>
+<polyline points="407,354 407,401" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="407,410 403,401 411,401" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to cas</title>
+<polyline points="407,490 407,527 266,527 266,589" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="266,598 262,589 270,589" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to count0</title>
+<polyline points="266,640 266,781" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="266,790 262,781 270,781" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to alloc</title>
+<polyline points="197,619 85,619 85,191 225,191" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="234,191 225,195 225,187" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to forwarding</title>
+<polyline points="407,490 407,552 546,552 546,555" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="546,564 542,555 550,555" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to help</title>
+<polyline points="546,674 546,736 638,736 638,781" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="638,790 634,781 642,781" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge help to alloc</title>
+<polyline points="708,818 724,818 724,191 409,191" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="400,191 409,187 409,195" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to peek</title>
+<polyline points="546,674 546,711 455,711 455,739" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="455,748 451,739 459,739" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge peek to present</title>
+<polyline points="455,888 455,925 367,925 367,953" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="367,962 363,953 371,953" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge peek to lock</title>
+<polyline points="455,888 455,950 543,950 543,953" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="543,962 539,953 547,953" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to same</title>
+<polyline points="543,1004 543,1043" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="543,1052 539,1043 547,1043" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge same to alloc</title>
+<polyline points="621,1122 874,1122 874,191 409,191" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="400,191 409,187 409,195" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge same to dispatch</title>
+<polyline points="543,1192 543,1232" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="543,1241 539,1232 547,1232" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge dispatch to list</title>
+<polyline points="543,1291 543,1328 371,1328 371,1381" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="371,1390 367,1381 375,1381" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge dispatch to tree</title>
+<polyline points="543,1291 543,1388" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="543,1397 539,1388 547,1388" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge dispatch to reject</title>
+<polyline points="543,1291 543,1378 711,1378 711,1388" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="711,1397 707,1388 715,1388" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge list to finish</title>
+<polyline points="371,1447 371,1471 458,1471 458,1486" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="458,1495 454,1486 462,1486" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge tree to finish</title>
+<polyline points="545,1439 545,1471 458,1471 458,1486" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="458,1495 454,1486 462,1486" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge finish to treeify</title>
+<polyline points="458,1537 458,1576" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="458,1585 454,1576 462,1576" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge treeify to count</title>
+<polyline points="457,1657 457,1696" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="457,1705 453,1696 461,1696" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>put(key, value, onlyIfAbsent): hash = spreadHash(key.hashCode()); read table once</title>
+<rect x="212" y="16" width="211" height="87" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="317" y="33" font-size="12" text-anchor="middle" fill="#111827">put(key, value,</text>
+<text x="317" y="48" font-size="12" text-anchor="middle" fill="#111827">onlyIfAbsent): hash</text>
+<text x="317" y="63" font-size="12" text-anchor="middle" fill="#111827">=</text>
+<text x="317" y="78" font-size="12" text-anchor="middle" fill="#111827">spreadHash(key.hashCode());</text>
+<text x="317" y="93" font-size="12" text-anchor="middle" fill="#111827">read table once</text>
+</g>
+<g><title>table null or empty?</title>
+<polygon points="317,151 400,191 317,231 234,191" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="317" y="187" font-size="12" text-anchor="middle" fill="#111827">table null or</text>
+<text x="317" y="202" font-size="12" text-anchor="middle" fill="#111827">empty?</text>
+</g>
+<g><title>initTable (chapter 05), read the table again</title>
+<rect x="150" y="305" width="153" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="226" y="322" font-size="12" text-anchor="middle" fill="#111827">initTable (chapter</text>
+<text x="226" y="337" font-size="12" text-anchor="middle" fill="#111827">05), read the table</text>
+<text x="226" y="352" font-size="12" text-anchor="middle" fill="#111827">again</text>
+</g>
+<g><title>first = nodeAt(table, index)</title>
+<rect x="327" y="312" width="160" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="407" y="329" font-size="12" text-anchor="middle" fill="#111827">first =</text>
+<text x="407" y="344" font-size="12" text-anchor="middle" fill="#111827">nodeAt(table, index)</text>
+</g>
+<g><title>first is null?</title>
+<polygon points="407,410 461,450 407,490 353,450" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="407" y="446" font-size="12" text-anchor="middle" fill="#111827">first is</text>
+<text x="407" y="461" font-size="12" text-anchor="middle" fill="#111827">null?</text>
+</g>
+<g><title>CAS null to a new MapNode, no lock</title>
+<rect x="197" y="598" width="139" height="42" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="266" y="615" font-size="12" text-anchor="middle" fill="#111827">CAS null to a new</text>
+<text x="266" y="630" font-size="12" text-anchor="middle" fill="#111827">MapNode, no lock</text>
+</g>
+<g><title>addCount(1, EMPTY_BIN_LENGTH), return null</title>
+<rect x="193" y="790" width="146" height="57" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="266" y="807" font-size="12" text-anchor="middle" fill="#111827">addCount(1,</text>
+<text x="266" y="822" font-size="12" text-anchor="middle" fill="#111827">EMPTY_BIN_LENGTH),</text>
+<text x="266" y="837" font-size="12" text-anchor="middle" fill="#111827">return null</text>
+</g>
+<g><title>first is a forwarding node?</title>
+<polygon points="546,564 615,619 546,674 478,619" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="546" y="608" font-size="12" text-anchor="middle" fill="#111827">first is a</text>
+<text x="546" y="623" font-size="12" text-anchor="middle" fill="#111827">forwarding</text>
+<text x="546" y="638" font-size="12" text-anchor="middle" fill="#111827">node?</text>
+</g>
+<g><title>helpTransfer, continue with the table it returns</title>
+<rect x="569" y="790" width="139" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="638" y="807" font-size="12" text-anchor="middle" fill="#111827">helpTransfer,</text>
+<text x="638" y="822" font-size="12" text-anchor="middle" fill="#111827">continue with the</text>
+<text x="638" y="837" font-size="12" text-anchor="middle" fill="#111827">table it returns</text>
+</g>
+<g><title>onlyIfAbsent and the first node has the key?</title>
+<polygon points="455,748 545,818 455,888 365,818" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="455" y="799" font-size="12" text-anchor="middle" fill="#111827">onlyIfAbsent</text>
+<text x="455" y="814" font-size="12" text-anchor="middle" fill="#111827">and the first</text>
+<text x="455" y="829" font-size="12" text-anchor="middle" fill="#111827">node has the</text>
+<text x="455" y="844" font-size="12" text-anchor="middle" fill="#111827">key?</text>
+</g>
+<g><title>return the value, no lock</title>
+<rect x="287" y="962" width="160" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="367" y="979" font-size="12" text-anchor="middle" fill="#111827">return the value, no</text>
+<text x="367" y="994" font-size="12" text-anchor="middle" fill="#111827">lock</text>
+</g>
+<g><title>synchronized (first), putInBin</title>
+<rect x="474" y="962" width="139" height="42" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+<text x="543" y="979" font-size="12" text-anchor="middle" fill="#111827">synchronized</text>
+<text x="543" y="994" font-size="12" text-anchor="middle" fill="#111827">(first), putInBin</text>
+</g>
+<g><title>first still the first node of the slot?</title>
+<polygon points="543,1052 621,1122 543,1192 465,1122" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="543" y="1103" font-size="12" text-anchor="middle" fill="#111827">first still</text>
+<text x="543" y="1118" font-size="12" text-anchor="middle" fill="#111827">the first</text>
+<text x="543" y="1133" font-size="12" text-anchor="middle" fill="#111827">node of the</text>
+<text x="543" y="1148" font-size="12" text-anchor="middle" fill="#111827">slot?</text>
+</g>
+<g><title>kind of first</title>
+<polygon points="543,1241 618,1266 543,1291 468,1266" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="543" y="1270" font-size="12" text-anchor="middle" fill="#111827">kind of first</text>
+</g>
+<g><title>MapListBin.put: replace in place or append at the end</title>
+<rect x="295" y="1390" width="153" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="371" y="1407" font-size="12" text-anchor="middle" fill="#111827">MapListBin.put:</text>
+<text x="371" y="1422" font-size="12" text-anchor="middle" fill="#111827">replace in place or</text>
+<text x="371" y="1437" font-size="12" text-anchor="middle" fill="#111827">append at the end</text>
+</g>
+<g><title>MapTreeBinOps.put: putTreeVal</title>
+<rect x="472" y="1397" width="146" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="545" y="1414" font-size="12" text-anchor="middle" fill="#111827">MapTreeBinOps.put:</text>
+<text x="545" y="1429" font-size="12" text-anchor="middle" fill="#111827">putTreeVal</text>
+</g>
+<g><title>rejectReservation throws</title>
+<rect x="642" y="1397" width="139" height="42" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="711" y="1414" font-size="12" text-anchor="middle" fill="#111827">rejectReservation</text>
+<text x="711" y="1429" font-size="12" text-anchor="middle" fill="#111827">throws</text>
+</g>
+<g><title>after the lock: finishInsertion</title>
+<rect x="396" y="1495" width="124" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="458" y="1512" font-size="12" text-anchor="middle" fill="#111827">after the lock:</text>
+<text x="458" y="1527" font-size="12" text-anchor="middle" fill="#111827">finishInsertion</text>
+</g>
+<g><title>treeifyBin if binLength is at least TREEIFY_THRESHOLD</title>
+<rect x="388" y="1585" width="139" height="72" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="457" y="1602" font-size="12" text-anchor="middle" fill="#111827">treeifyBin if</text>
+<text x="457" y="1617" font-size="12" text-anchor="middle" fill="#111827">binLength is at</text>
+<text x="457" y="1632" font-size="12" text-anchor="middle" fill="#111827">least</text>
+<text x="457" y="1647" font-size="12" text-anchor="middle" fill="#111827">TREEIFY_THRESHOLD</text>
+</g>
+<g><title>addCount(sizeDelta, binLength) if sizeDelta is not 0, return the previous value</title>
+<rect x="381" y="1705" width="153" height="87" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="457" y="1722" font-size="12" text-anchor="middle" fill="#111827">addCount(sizeDelta,</text>
+<text x="457" y="1737" font-size="12" text-anchor="middle" fill="#111827">binLength) if</text>
+<text x="457" y="1752" font-size="12" text-anchor="middle" fill="#111827">sizeDelta is not 0,</text>
+<text x="457" y="1767" font-size="12" text-anchor="middle" fill="#111827">return the previous</text>
+<text x="457" y="1782" font-size="12" text-anchor="middle" fill="#111827">value</text>
+</g>
+<text x="291" y="261" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="355" y="286" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="381" y="520" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="272" y="655" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">won</text>
+<text x="164" y="612" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">lost</text>
+<text x="469" y="545" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="550" y="729" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="493" y="704" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="429" y="918" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="492" y="943" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="625" y="1115" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no: null BinUpdate</text>
+<text x="549" y="1207" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="481" y="1321" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">map node</text>
+<text x="549" y="1348" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">tree bin</text>
+<text x="627" y="1371" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">reservation</text>
+</svg>

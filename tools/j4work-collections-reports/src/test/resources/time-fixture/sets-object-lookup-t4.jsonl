@@ -1,0 +1,20 @@
+{"schema":"j4work-collections-time-raw-1","segment":"sets-object-lookup-t4","tranche":"core","invented":true,"note":"INVENTED NUMBERS FOR TESTS, NOT A MEASUREMENT","host":"fixture","date":"2000-01-01","java":"21.0.0","cpus":8,"memoryBytes":7900000000,"jvmArgs":"-Xms3g -Xmx3g -XX:+UseG1GC -XX:+AlwaysPreTouch","commit":"fixture","forks":2,"warmup":"3x1s","measurement":"5x1s","unit":"ns/op","tail":"3 warm-up and 7 recorded runs per tail cell","cellCount":18,"loadBefore":0.4}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|ONE|containsHit|4","status":"ok","score":27.8928384,"error":0.278928384,"forkScores":[27.613910016,28.171766784],"iterations":10}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|TINY|containsHit|4","status":"ok","score":34.587119616,"error":0.34587119616,"forkScores":[34.241248419840005,34.93299081216],"iterations":10}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|SMALL|containsHit|4","status":"ok","score":41.281400831999996,"error":0.41281400832,"forkScores":[40.86858682368,41.694214840319994],"iterations":10}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|MEDIUM|containsHit|4","status":"ok","score":54.669963263999996,"error":0.54669963264,"forkScores":[54.12326363136,55.216662896639995],"iterations":10}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|LARGE|containsHit|4","status":"ok","score":81.447088128,"error":0.8144708812800001,"forkScores":[80.63261724672,82.26155900928],"iterations":10}
+{"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|HUGE|containsHit|4","status":"ok","score":150.62132736,"error":1.5062132736000002,"forkScores":[149.1151140864,152.1275406336],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|ONE|containsHit|4","status":"ok","score":33.710952576000004,"error":0.33710952576000003,"forkScores":[33.373843050240005,34.04806210176],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|TINY|containsHit|4","status":"ok","score":41.80158119424,"error":0.4180158119424,"forkScores":[41.3835653822976,42.219597006182404],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|SMALL|containsHit|4","status":"ok","score":49.892209812480004,"error":0.49892209812480004,"forkScores":[49.3932877143552,50.391131910604805],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|MEDIUM|containsHit|4","status":"ok","score":66.07346704896001,"error":0.6607346704896001,"forkScores":[65.41273237847041,66.73420171944962],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|LARGE|containsHit|4","status":"ok","score":98.43598152192001,"error":0.9843598152192001,"forkScores":[97.4516217067008,99.42034133713922],"iterations":10}
+{"cell":"j4work ObjectConcurrentHashSet|OBJECT|HUGE|containsHit|4","status":"ok","score":182.03914391040004,"error":1.8203914391040004,"forkScores":[180.21875247129603,183.85953534950406],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|ONE|containsHit|4","status":"ok","score":14.163631103999998,"error":0.14163631104,"forkScores":[14.021994792959998,14.30526741504],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|TINY|containsHit|4","status":"ok","score":17.56290256896,"error":0.17562902568959998,"forkScores":[17.3872735432704,17.738531594649597],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|SMALL|containsHit|4","status":"ok","score":20.96217403392,"error":0.2096217403392,"forkScores":[20.7525522935808,21.171795774259202],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|MEDIUM|containsHit|4","status":"ok","score":27.76071696384,"error":0.2776071696384,"forkScores":[27.4831097942016,28.0383241334784],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|LARGE|containsHit|4","status":"ok","score":41.35780282368,"error":0.41357802823679995,"forkScores":[40.9442247954432,41.771380851916796],"iterations":10}
+{"cell":"JCTools NonBlockingHashSet|OBJECT|HUGE|containsHit|4","status":"ok","score":76.4836079616,"error":0.764836079616,"forkScores":[75.718771881984,77.248444041216],"iterations":10}
+{"end":true,"ok":18,"failed":0,"notApplicable":0,"outOfMemory":0,"skippedSettled":0,"maxLoad1":1.2,"loadAfter":0.5,"seconds":1000}

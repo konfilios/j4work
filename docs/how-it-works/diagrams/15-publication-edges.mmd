@@ -1,0 +1,9 @@
+flowchart LR
+  build["writer: constructs the node, key, hash, value, next"] --> publish["writer: CAS or setNodeAt, a release store, into table[i]"]
+  publish -. "release, then acquire" .-> read["reader: nodeAt, an acquire read of table[i]"]
+  tablewrite["writer: volatile write of table, after the slots of the new table are filled"] --> tableread["reader: volatile read of table, once"]
+  tableread --> read
+  read --> follow["reader: next and value, volatile reads; key and hash are final"]
+  linkStyle 1 stroke:#0369a1,stroke-width:2px,stroke-dasharray:6 4
+  class build,publish,read,follow list_node
+  class tablewrite,tableread volatile_field

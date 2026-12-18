@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-concurrency-tests</artifactId>
+  <name>j4work-collections-concurrency-tests</name>
+  <description>Verification harness: Lincheck and jcstress tests, with fixtures proving the tools can fail.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-chm-reference</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.openjdk.jcstress</groupId>
+      <artifactId>jcstress-core</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The adapters over Eclipse's interfaces, whose atomic methods the Lincheck tests of the adapters race. -->
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-eclipse</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- The adapters over fastutil's interfaces, whose atomic methods the Lincheck tests of the adapters race. -->
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-fastutil</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jetbrains.lincheck</groupId>
+      <artifactId>lincheck</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- Setting annotationProcessorPaths (for Error Prone, in the parent) turns off classpath discovery,
+               so the jcstress processor that generates the test list must be named here. -->
+          <annotationProcessorPaths combine.children="append">
+            <path>
+              <groupId>org.openjdk.jcstress</groupId>
+              <artifactId>jcstress-core</artifactId>
+              <version>${jcstress.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <shadedArtifactAttached>true</shadedArtifactAttached>
+              <shadedClassifierName>jcstress</shadedClassifierName>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>org.openjdk.jcstress.Main</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

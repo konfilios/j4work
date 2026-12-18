@@ -1,0 +1,28 @@
+{
+  "reflection": [
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2DoubleConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2DoubleConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2IntConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2IntConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2LongConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2LongConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2ObjectConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilInt2ObjectConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilIntConcurrentHashSet", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilIntConcurrentHashSet$SerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2DoubleConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2DoubleConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2IntConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2IntConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2LongConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2LongConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2ObjectConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLong2ObjectConcurrentHashMapSerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLongConcurrentHashSet", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilLongConcurrentHashSet$SerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilObject2ObjectConcurrentHashMap", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilObject2ObjectConcurrentHashMap$SerialForm", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilObjectConcurrentHashSet", "serializable": true},
+    {"type": "org.j4work.collections.chm.fastutil.FastutilObjectConcurrentHashSet$SerialForm", "serializable": true}
+  ]
+}

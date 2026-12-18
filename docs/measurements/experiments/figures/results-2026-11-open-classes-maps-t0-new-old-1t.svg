@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="329" viewBox="0 0 760 329" font-family="monospace" font-size="12" role="img">
+<title>New / old by operation, 1 thread</title>
+<desc>New / old by operation, 1 thread: 10 bars, from 0.987× (mixed90To10Dependent) to 1.02× (putExisting)</desc>
+<rect width="760" height="329" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">New / old by operation, 1 thread</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="219" y1="71" x2="219" y2="295" stroke="#e5e7eb"/>
+<text x="219" y="311" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="377" y1="71" x2="377" y2="295" stroke="#e5e7eb"/>
+<text x="377" y="311" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="536" y1="71" x2="536" y2="295" stroke="#e5e7eb"/>
+<text x="536" y="311" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="295" stroke="#e5e7eb"/>
+<text x="694" y="311" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="536" y1="69" x2="536" y2="295" stroke="#111827" stroke-width="1"/>
+<text x="536" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="219" y="71" width="313" height="16" fill="#2563eb"/>
+<text x="211" y="83" text-anchor="end" fill="#111827" font-size="12">mixed90To10Dependent</text>
+<text x="538" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.987×</text>
+<rect x="219" y="93" width="313" height="16" fill="#2563eb"/>
+<text x="211" y="105" text-anchor="end" fill="#111827" font-size="12">getHitDependent</text>
+<text x="538" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.988×</text>
+<rect x="219" y="115" width="315" height="16" fill="#2563eb"/>
+<text x="211" y="127" text-anchor="end" fill="#111827" font-size="12">computeIfAbsentHit</text>
+<text x="540" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.994×</text>
+<rect x="219" y="137" width="315" height="16" fill="#2563eb"/>
+<text x="211" y="149" text-anchor="end" fill="#111827" font-size="12">getMiss</text>
+<text x="540" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.994×</text>
+<rect x="219" y="159" width="315" height="16" fill="#2563eb"/>
+<text x="211" y="171" text-anchor="end" fill="#111827" font-size="12">mixed90To10</text>
+<text x="540" y="171" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.995×</text>
+<rect x="219" y="181" width="316" height="16" fill="#2563eb"/>
+<text x="211" y="193" text-anchor="end" fill="#111827" font-size="12">getHit</text>
+<text x="541" y="193" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.998×</text>
+<rect x="219" y="203" width="318" height="16" fill="#2563eb"/>
+<text x="211" y="215" text-anchor="end" fill="#111827" font-size="12">getMissDependent</text>
+<text x="543" y="215" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="219" y="225" width="318" height="16" fill="#2563eb"/>
+<text x="211" y="237" text-anchor="end" fill="#111827" font-size="12">putNew</text>
+<text x="543" y="237" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="219" y="247" width="319" height="16" fill="#2563eb"/>
+<text x="211" y="259" text-anchor="end" fill="#111827" font-size="12">computeIfAbsentHitDependent</text>
+<text x="544" y="259" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="219" y="269" width="323" height="16" fill="#2563eb"/>
+<text x="211" y="281" text-anchor="end" fill="#111827" font-size="12">putExisting</text>
+<text x="548" y="281" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.02×</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="215" viewBox="0 0 760 215" font-family="monospace" font-size="12" role="img">
+<title>Table 4: collecting 1,000,000 keys, nine rounds, before the collectors were concurrent: median ratio by pair</title>
+<desc>Table 4: collecting 1,000,000 keys, nine rounds, before the collectors were concurrent: median ratio by pair: 4 bars, from 0.840× (objectCollector/jdkToConcurrentMap) to 2.82× (primitiveCollector/jdkToConcurrentMap)</desc>
+<rect width="760" height="215" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Table 4: collecting 1,000,000 keys, nine rounds,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">before the collectors were concurrent: median ratio by pair</text>
+<rect x="16" y="53" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="62" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="53" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="62" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="291" y1="89" x2="291" y2="181" stroke="#e5e7eb"/>
+<text x="291" y="197" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="425" y1="89" x2="425" y2="181" stroke="#e5e7eb"/>
+<text x="425" y="197" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="560" y1="89" x2="560" y2="181" stroke="#e5e7eb"/>
+<text x="560" y="197" text-anchor="middle" fill="#6b7280" font-size="11">2.00×</text>
+<line x1="694" y1="89" x2="694" y2="181" stroke="#e5e7eb"/>
+<text x="694" y="197" text-anchor="middle" fill="#6b7280" font-size="11">3.00×</text>
+<line x1="425" y1="87" x2="425" y2="181" stroke="#111827" stroke-width="1"/>
+<text x="425" y="85" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="291" y="89" width="113" height="16" fill="#2563eb"/>
+<text x="283" y="101" text-anchor="end" fill="#111827" font-size="12">objectCollector/jdkToConcurrentMap</text>
+<text x="410" y="101" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.840×</text>
+<rect x="291" y="111" width="129" height="16" fill="#2563eb"/>
+<text x="283" y="123" text-anchor="end" fill="#111827" font-size="12">putLoop/jdkToConcurrentMap</text>
+<text x="426" y="123" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.960×</text>
+<rect x="291" y="133" width="134" height="16" fill="#6b7280"/>
+<text x="283" y="145" text-anchor="end" fill="#111827" font-size="12">jdkToConcurrentMap/jdkToConcurrentMap</text>
+<text x="431" y="145" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="291" y="155" width="379" height="16" fill="#2563eb"/>
+<text x="283" y="167" text-anchor="end" fill="#111827" font-size="12">primitiveCollector/jdkToConcurrentMap</text>
+<text x="676" y="167" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.82×</text>
+</svg>

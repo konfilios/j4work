@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="644" viewBox="0 0 960 644" font-family="monospace" font-size="12" role="img">
+<title>State diagram of 7 nodes</title>
+<desc>State diagram, top to bottom. States: Claiming: Claiming, read transferIndex and CAS it down by one stride; MovingBucket: Moving bucket, empty / forwarded / split under the lock; Leaving: Leaving, sizeControl lowered by one, others still work; FinishingSweep: Finishing sweep, the last resizer walks the whole old table again; Committed: Committed, table is the next table and sizeControl is the new threshold. Transitions: the start to Claiming; Claiming to MovingBucket (a stride is held and the cursor is inside it); MovingBucket to Claiming (the bucket is done, the cursor moves down); Claiming to Leaving (transferIndex is 0 and other resizers remain); Claiming to FinishingSweep (transferIndex is 0 and this is the last resizer); FinishingSweep to Committed (the cursor passed bucket 0, commitTransfer); Leaving to the end; Committed to the end.</desc>
+<rect width="960" height="644" fill="#ffffff"/>
+<g><title>Edge [*]start to Claiming</title>
+<polyline points="565,32 565,71" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="565,80 561,71 569,71" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Claiming to MovingBucket</title>
+<polyline points="565,152 565,219 352,219 352,340" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="352,349 348,340 356,340" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge MovingBucket to Claiming</title>
+<polyline points="272,377 115,377 115,116 483,116" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="492,116 483,120 483,112" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Claiming to Leaving</title>
+<polyline points="565,152 565,274 580,274 580,340" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="580,349 576,340 584,340" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Claiming to FinishingSweep</title>
+<polyline points="565,152 565,329 764,329 764,332" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="764,341 760,332 768,332" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge FinishingSweep to Committed</title>
+<polyline points="764,413 764,480 719,480 719,483" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="719,492 715,483 723,483" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Leaving to [*]end</title>
+<polyline points="580,406 580,480 623,480 623,588 671,588 671,603" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="671,612 667,603 675,603" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Committed to [*]end</title>
+<polyline points="719,564 719,588 671,588 671,603" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="671,612 667,603 675,603" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>start or end</title>
+<ellipse cx="565" cy="24" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<g><title>Claiming, read transferIndex and CAS it down by one stride</title>
+<rect x="492" y="80" width="146" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="565" y="97" font-size="12" text-anchor="middle" fill="#111827">Claiming, read</text>
+<text x="565" y="112" font-size="12" text-anchor="middle" fill="#111827">transferIndex and</text>
+<text x="565" y="127" font-size="12" text-anchor="middle" fill="#111827">CAS it down by one</text>
+<text x="565" y="142" font-size="12" text-anchor="middle" fill="#111827">stride</text>
+</g>
+<g><title>Moving bucket, empty / forwarded / split under the lock</title>
+<rect x="272" y="349" width="160" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="352" y="366" font-size="12" text-anchor="middle" fill="#111827">Moving bucket, empty</text>
+<text x="352" y="381" font-size="12" text-anchor="middle" fill="#111827">/ forwarded / split</text>
+<text x="352" y="396" font-size="12" text-anchor="middle" fill="#111827">under the lock</text>
+</g>
+<g><title>Leaving, sizeControl lowered by one, others still work</title>
+<rect x="500" y="349" width="160" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="580" y="366" font-size="12" text-anchor="middle" fill="#111827">Leaving, sizeControl</text>
+<text x="580" y="381" font-size="12" text-anchor="middle" fill="#111827">lowered by one,</text>
+<text x="580" y="396" font-size="12" text-anchor="middle" fill="#111827">others still work</text>
+</g>
+<g><title>Finishing sweep, the last resizer walks the whole old table again</title>
+<rect x="684" y="341" width="160" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="764" y="358" font-size="12" text-anchor="middle" fill="#111827">Finishing sweep, the</text>
+<text x="764" y="373" font-size="12" text-anchor="middle" fill="#111827">last resizer walks</text>
+<text x="764" y="388" font-size="12" text-anchor="middle" fill="#111827">the whole old table</text>
+<text x="764" y="403" font-size="12" text-anchor="middle" fill="#111827">again</text>
+</g>
+<g><title>Committed, table is the next table and sizeControl is the new threshold</title>
+<rect x="643" y="492" width="153" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="719" y="509" font-size="12" text-anchor="middle" fill="#111827">Committed, table is</text>
+<text x="719" y="524" font-size="12" text-anchor="middle" fill="#111827">the next table and</text>
+<text x="719" y="539" font-size="12" text-anchor="middle" fill="#111827">sizeControl is the</text>
+<text x="719" y="554" font-size="12" text-anchor="middle" fill="#111827">new threshold</text>
+</g>
+<g><title>start or end</title>
+<ellipse cx="671" cy="620" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<text x="417" y="182" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">a stride is held and</text>
+<text x="417" y="197" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the cursor is inside</text>
+<text x="417" y="212" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">it</text>
+<text x="131" y="340" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the bucket is done,</text>
+<text x="131" y="355" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the cursor moves</text>
+<text x="131" y="370" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">down</text>
+<text x="586" y="289" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">transferIndex is 0</text>
+<text x="586" y="304" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">and other resizers</text>
+<text x="586" y="319" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">remain</text>
+<text x="415" y="291" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">transferIndex is 0</text>
+<text x="415" y="306" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">and this is the last</text>
+<text x="415" y="321" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">resizer</text>
+<text x="637" y="443" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the cursor passed</text>
+<text x="637" y="458" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">bucket 0,</text>
+<text x="637" y="473" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">commitTransfer</text>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-10-primitive-stream-cost.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: Run A, a sum over 10,000 entries, nine rounds, with the control iterator/iterator",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "stream/iterator", "forEach/iterator", "spliterator/iterator", "streamForEach/iterator", "iterator/iterator"],
+      "rows": [
+        ["jdkSetSum", "1.07 [1.06, 1.09]", "0.83 [0.82, 0.85]", "0.83 [0.82, 0.84]", "1.01 [1.00, 1.03]", "1.01 [0.99, 1.02]"],
+        ["mapValueSum", "1.39 [1.36, 1.44]", "1.03 [1.02, 1.04]", "1.18 [1.17, 1.20]", "1.18 [1.17, 1.20]", "1.01 [0.99, 1.03]"],
+        ["setSum", "1.23 [1.21, 1.25]", "1.03 [1.02, 1.04]", "1.18 [1.18, 1.21]", "1.17 [1.16, 1.20]", "1.00 [0.99, 1.01]"]
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Table 2: Run A, a sum over 1,000,000 entries, nine rounds, with the control iterator/iterator",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "stream/iterator", "forEach/iterator", "spliterator/iterator", "streamForEach/iterator", "iterator/iterator"],
+      "rows": [
+        ["jdkSetSum", "1.05 [1.04, 1.08]", "0.94 [0.91, 0.96]", "0.99 [0.97, 1.00]", "0.99 [0.97, 1.01]", "1.01 [0.97, 1.03]"],
+        ["mapValueSum", "1.35 [1.31, 1.57]", "1.20 [1.18, 1.35]", "1.31 [1.23, 1.46]", "1.27 [1.09, 1.45]", "1.00 [0.88, 1.15]"],
+        ["setSum", "1.15 [1.10, 1.39]", "1.18 [1.16, 1.40]", "1.26 [1.23, 1.48]", "1.25 [1.20, 1.46]", "1.01 [0.85, 1.18]"]
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Table 3: Run B, a sum over 10,000 entries, nine rounds, with the control iterator/iterator",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "forEach/iterator", "spliterator/iterator", "directSpliterator/iterator", "streamForEach/iterator", "iterator/iterator"],
+      "rows": [
+        ["setSum", "1.04 [1.01, 1.06]", "1.19 [1.15, 1.23]", "1.06 [1.02, 1.07]", "1.19 [1.15, 1.19]", "1.01 [0.99, 1.03]"]
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Table 4: Run B, a sum over 1,000,000 entries, nine rounds, with the control iterator/iterator",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "forEach/iterator", "spliterator/iterator", "directSpliterator/iterator", "streamForEach/iterator", "iterator/iterator"],
+      "rows": [
+        ["setSum", "1.30 [1.12, 1.32]", "1.38 [1.18, 1.48]", "1.37 [1.18, 1.40]", "1.32 [1.19, 1.44]", "0.99 [0.87, 1.16]"]
+      ]
+    }
+  ]
+}

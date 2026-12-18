@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="197" viewBox="0 0 760 197" font-family="monospace" font-size="12" role="img">
+<title>j4work / pretask by operation, 4 threads</title>
+<desc>j4work / pretask by operation, 4 threads: 4 bars, from 1.00× (computeIfAbsentHit) to 1.13× (getMiss)</desc>
+<rect width="760" height="197" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">j4work / pretask by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="154" y1="71" x2="154" y2="163" stroke="#e5e7eb"/>
+<text x="154" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="337" y1="71" x2="337" y2="163" stroke="#e5e7eb"/>
+<text x="337" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="519" y1="71" x2="519" y2="163" stroke="#e5e7eb"/>
+<text x="519" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="702" y1="71" x2="702" y2="163" stroke="#e5e7eb"/>
+<text x="702" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="519" y1="69" x2="519" y2="163" stroke="#111827" stroke-width="1"/>
+<text x="519" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="154" y="71" width="366" height="16" fill="#2563eb"/>
+<text x="146" y="83" text-anchor="end" fill="#111827" font-size="12">computeIfAbsentHit</text>
+<text x="526" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="154" y="93" width="369" height="16" fill="#2563eb"/>
+<text x="146" y="105" text-anchor="end" fill="#111827" font-size="12">getHit</text>
+<text x="529" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="154" y="115" width="373" height="16" fill="#2563eb"/>
+<text x="146" y="127" text-anchor="end" fill="#111827" font-size="12">mixed90To10</text>
+<text x="533" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.02×</text>
+<rect x="154" y="137" width="412" height="16" fill="#2563eb"/>
+<text x="146" y="149" text-anchor="end" fill="#111827" font-size="12">getMiss</text>
+<text x="572" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.13×</text>
+</svg>

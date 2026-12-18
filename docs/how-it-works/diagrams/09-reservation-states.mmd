@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Empty
+  Empty: Empty, the slot is null, readers get null
+  Reserved: Reserved, the slot holds a ReservationNode, locked by the computing thread, readers get null
+  Node: Real node, the slot holds the new MapNode, readers get the value
+  Empty --> Reserved: the thread locks a new ReservationNode and compare-and-sets it into the slot
+  Empty --> Empty: the compare-and-set lost, another thread filled the slot, the caller retries
+  Reserved --> Node: the function returned a value, finally sets the node with a release write
+  Reserved --> Empty: the function returned null or threw, finally sets null
+  Node --> [*]

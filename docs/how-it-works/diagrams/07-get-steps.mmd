@@ -1,0 +1,23 @@
+flowchart TD
+  start["get(key): hash = spreadHash(key.hashCode())"] --> read["read table once (volatile)"]
+  read --> allocated{"table null or empty?"}
+  allocated -- "yes" --> absent["return null"]
+  allocated -- "no" --> slot["first = nodeAt(table, tableIndex(hash, length)) (acquire)"]
+  slot --> empty{"first is null?"}
+  empty -- "yes" --> absent
+  empty -- "no" --> sign{"first.hash is normal (not negative)?"}
+  sign -- "yes" --> chain["valueInChain: walk next, hash then equals"]
+  sign -- "no" --> control["first.find(hash, key)"]
+  chain --> hit["return value of the match, or null at the end"]
+  control --> kind{"kind of the control head"}
+  kind -- "forwarding node" --> forward["follow nextTable, then search that bin"]
+  kind -- "tree bin" --> tree["scan the list form or search the tree, by lockState"]
+  kind -- "reservation node" --> reserved["return null"]
+  forward --> hit
+  tree --> hit
+  class absent empty_slot
+  class chain list_node
+  class tree tree_bin_head
+  class forward forwarding_node
+  class reserved reservation_node
+  class read volatile_field

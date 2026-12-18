@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 8 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: read table (volatile), then slot i (acquire); isnull: slot is null? (a question); empty: empty bin: nothing hashed here; hash: hash of the first node (a question); list: list bin: a chain linked by next; tree: tree bin: root, first, red-black tree; forwarding: forwarding node: bucket moved to the next table; reservation: reservation node: a compute is running here. Edges: start to isnull; isnull to empty (yes); isnull to hash (no); hash to list (0 or more); hash to tree (-2); hash to forwarding (-1); hash to reservation (-3).</desc>
+<rect width="960" height="492" fill="#ffffff"/>
+<g><title>Edge start to isnull</title>
+<polyline points="365,58 365,97" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="365,106 361,97 369,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge isnull to empty</title>
+<polyline points="365,156 365,193 250,193 250,240" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="250,249 246,240 254,240" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge isnull to hash</title>
+<polyline points="365,156 365,218 479,218 479,221" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="479,230 475,221 483,221" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge hash to list</title>
+<polyline points="479,310 479,347 159,347 159,425" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="159,434 155,425 163,425" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge hash to tree</title>
+<polyline points="479,310 479,372 376,372 376,425" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="376,434 372,425 380,425" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge hash to forwarding</title>
+<polyline points="479,310 479,397 579,397 579,425" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="579,434 575,425 583,425" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge hash to reservation</title>
+<polyline points="479,310 479,422 799,422 799,425" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="799,434 795,425 803,425" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>read table (volatile), then slot i (acquire)</title>
+<rect x="260" y="16" width="211" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="365" y="33" font-size="12" text-anchor="middle" fill="#111827">read table (volatile), then</text>
+<text x="365" y="48" font-size="12" text-anchor="middle" fill="#111827">slot i (acquire)</text>
+</g>
+<g><title>slot is null?</title>
+<polygon points="365,106 440,131 365,156 290,131" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="365" y="135" font-size="12" text-anchor="middle" fill="#111827">slot is null?</text>
+</g>
+<g><title>empty bin: nothing hashed here</title>
+<rect x="152" y="249" width="196" height="42" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="250" y="266" font-size="12" text-anchor="middle" fill="#111827">empty bin: nothing hashed</text>
+<text x="250" y="281" font-size="12" text-anchor="middle" fill="#111827">here</text>
+</g>
+<g><title>hash of the first node</title>
+<polygon points="479,230 585,270 479,310 373,270" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="479" y="266" font-size="12" text-anchor="middle" fill="#111827">hash of the first</text>
+<text x="479" y="281" font-size="12" text-anchor="middle" fill="#111827">node</text>
+</g>
+<g><title>list bin: a chain linked by next</title>
+<rect x="54" y="434" width="211" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="159" y="451" font-size="12" text-anchor="middle" fill="#111827">list bin: a chain linked by</text>
+<text x="159" y="466" font-size="12" text-anchor="middle" fill="#111827">next</text>
+</g>
+<g><title>tree bin: root, first, red-black tree</title>
+<rect x="289" y="434" width="175" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="376" y="451" font-size="12" text-anchor="middle" fill="#111827">tree bin: root, first,</text>
+<text x="376" y="466" font-size="12" text-anchor="middle" fill="#111827">red-black tree</text>
+</g>
+<g><title>forwarding node: bucket moved to the next table</title>
+<rect x="488" y="434" width="182" height="42" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="579" y="451" font-size="12" text-anchor="middle" fill="#111827">forwarding node: bucket</text>
+<text x="579" y="466" font-size="12" text-anchor="middle" fill="#111827">moved to the next table</text>
+</g>
+<g><title>reservation node: a compute is running here</title>
+<rect x="694" y="434" width="211" height="42" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="799" y="451" font-size="12" text-anchor="middle" fill="#111827">reservation node: a compute</text>
+<text x="799" y="466" font-size="12" text-anchor="middle" fill="#111827">is running here</text>
+</g>
+<text x="339" y="186" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="415" y="211" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="410" y="340" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">0 or more</text>
+<text x="380" y="365" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">-2</text>
+<text x="483" y="390" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">-1</text>
+<text x="632" y="415" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">-3</text>
+</svg>

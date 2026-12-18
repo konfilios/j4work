@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="657" viewBox="0 0 960 657" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 8 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: cursor: bucket under the cursor; kind: what is in the slot? (a question); cas: CAS a forwarding node into the slot; done: bucket done, cursor moves down; lock: lock the first node, check it is still first; chain: splitListBin: reuse the last run, copy the rest in reverse; tree: splitTreeBin: two halves, chain or tree each; publish: store low half at i and high half at i + oldLength, then the forwarding node at i. Edges: cursor to kind; kind to cas (null); cas to done (won); cas to cursor (lost: a writer filled it); kind to done (forwarding node); kind to lock (chain); kind to lock (tree bin); lock to cursor (changed meanwhile); lock to chain (chain); lock to tree (tree bin); chain to publish; tree to publish; publish to done.</desc>
+<rect width="960" height="657" fill="#ffffff"/>
+<g><title>Edge cursor to kind</title>
+<polyline points="528,46 528,85" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="528,94 524,85 532,85" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to cas</title>
+<polyline points="527,174 527,211 376,211 376,264" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="376,273 372,264 380,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to done</title>
+<polyline points="376,315 376,352 421,352 421,482 479,482 479,575 515,575 515,590" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="515,599 511,590 519,590" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to cursor</title>
+<polyline points="274,294 81,294 81,31 428,31" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="437,31 428,35 428,27" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to done</title>
+<polyline points="527,174 527,236 490,236 490,377 401,377 401,470 459,470 459,575 515,575 515,590" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="515,599 511,590 519,590" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to lock</title>
+<polyline points="527,174 527,261 621,261 621,264" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="621,273 617,264 625,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to lock</title>
+<polyline points="527,174 527,261 621,261 621,264" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="621,273 617,264 625,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to cursor</title>
+<polyline points="723,294 866,294 866,31 628,31" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="619,31 628,27 628,35" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to chain</title>
+<polyline points="621,315 621,352 550,352 550,380" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="550,389 546,380 554,380" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to tree</title>
+<polyline points="621,315 621,377 781,377 781,387" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="781,396 777,387 785,387" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge chain to publish</title>
+<polyline points="550,446 550,470 608,470 608,485" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="608,494 604,485 612,485" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge tree to publish</title>
+<polyline points="781,438 781,470 608,470 608,485" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="608,494 604,485 612,485" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge publish to done</title>
+<polyline points="608,551 608,575 515,575 515,590" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="515,599 511,590 519,590" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>bucket under the cursor</title>
+<rect x="437" y="16" width="182" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="528" y="35" font-size="12" text-anchor="middle" fill="#111827">bucket under the cursor</text>
+</g>
+<g><title>what is in the slot?</title>
+<polygon points="527,94 616,134 527,174 439,134" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="527" y="130" font-size="12" text-anchor="middle" fill="#111827">what is in the</text>
+<text x="527" y="145" font-size="12" text-anchor="middle" fill="#111827">slot?</text>
+</g>
+<g><title>CAS a forwarding node into the slot</title>
+<rect x="274" y="273" width="204" height="42" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="376" y="290" font-size="12" text-anchor="middle" fill="#111827">CAS a forwarding node into</text>
+<text x="376" y="305" font-size="12" text-anchor="middle" fill="#111827">the slot</text>
+</g>
+<g><title>bucket done, cursor moves down</title>
+<rect x="417" y="599" width="196" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="515" y="616" font-size="12" text-anchor="middle" fill="#111827">bucket done, cursor moves</text>
+<text x="515" y="631" font-size="12" text-anchor="middle" fill="#111827">down</text>
+</g>
+<g><title>lock the first node, check it is still first</title>
+<rect x="519" y="273" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="621" y="290" font-size="12" text-anchor="middle" fill="#111827">lock the first node, check</text>
+<text x="621" y="305" font-size="12" text-anchor="middle" fill="#111827">it is still first</text>
+</g>
+<g><title>splitListBin: reuse the last run, copy the rest in reverse</title>
+<rect x="441" y="389" width="218" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="550" y="406" font-size="12" text-anchor="middle" fill="#111827">splitListBin: reuse the last</text>
+<text x="550" y="421" font-size="12" text-anchor="middle" fill="#111827">run, copy the rest in</text>
+<text x="550" y="436" font-size="12" text-anchor="middle" fill="#111827">reverse</text>
+</g>
+<g><title>splitTreeBin: two halves, chain or tree each</title>
+<rect x="683" y="396" width="196" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="781" y="413" font-size="12" text-anchor="middle" fill="#111827">splitTreeBin: two halves,</text>
+<text x="781" y="428" font-size="12" text-anchor="middle" fill="#111827">chain or tree each</text>
+</g>
+<g><title>store low half at i and high half at i + oldLength, then the forwarding node at i</title>
+<rect x="499" y="494" width="218" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="608" y="511" font-size="12" text-anchor="middle" fill="#111827">store low half at i and high</text>
+<text x="608" y="526" font-size="12" text-anchor="middle" fill="#111827">half at i + oldLength, then</text>
+<text x="608" y="541" font-size="12" text-anchor="middle" fill="#111827">the forwarding node at i</text>
+</g>
+<text x="494" y="204" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">null</text>
+<text x="380" y="345" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">won</text>
+<text x="97" y="287" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">lost: a writer filled it</text>
+<text x="287" y="392" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">forwarding node</text>
+<text x="533" y="253" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">chain</text>
+<text x="627" y="265" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">tree bin</text>
+<text x="727" y="287" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">changed meanwhile</text>
+<text x="581" y="345" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">chain</text>
+<text x="672" y="370" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">tree bin</text>
+</svg>

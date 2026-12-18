@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-08
+suite: interface-call
+run: 20261208T133701Z
+rounds: 9
+threads: 1,4
+loadavg before: 1.04 1.87 2.60 1/686 4167256
+loadavg after: 3.36 2.72 2.58 1/682 4175683

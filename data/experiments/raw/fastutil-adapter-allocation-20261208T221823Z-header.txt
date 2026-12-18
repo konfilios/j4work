@@ -1,0 +1,7 @@
+host: quiet-host-a
+date: 2026-12-08
+suite: alloc
+run: 20261208T221823Z
+benchmarks: FastutilMapAdapterAllocationBenchmark,FastutilSetAdapterAllocationBenchmark
+loadavg before: 3.41 3.23 2.74 1/684 763776
+loadavg after: 1.31 1.46 2.01 1/704 766790

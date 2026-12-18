@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="219" viewBox="0 0 760 219" font-family="monospace" font-size="12" role="img">
+<title>set / jdk by operation, 4 threads</title>
+<desc>set / jdk by operation, 4 threads: 5 bars, from 0.647× (addExisting) to 1.03× (containsMissDependent)</desc>
+<rect width="760" height="219" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">set / jdk by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="176" y1="71" x2="176" y2="185" stroke="#e5e7eb"/>
+<text x="176" y="201" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="349" y1="71" x2="349" y2="185" stroke="#e5e7eb"/>
+<text x="349" y="201" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="521" y1="71" x2="521" y2="185" stroke="#e5e7eb"/>
+<text x="521" y="201" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="185" stroke="#e5e7eb"/>
+<text x="694" y="201" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="521" y1="69" x2="521" y2="185" stroke="#111827" stroke-width="1"/>
+<text x="521" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="176" y="71" width="223" height="16" fill="#2563eb"/>
+<text x="168" y="83" text-anchor="end" fill="#111827" font-size="12">addExisting</text>
+<text x="405" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.647×</text>
+<rect x="176" y="93" width="332" height="16" fill="#2563eb"/>
+<text x="168" y="105" text-anchor="end" fill="#111827" font-size="12">containsHitDependent</text>
+<text x="514" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.961×</text>
+<rect x="176" y="115" width="336" height="16" fill="#2563eb"/>
+<text x="168" y="127" text-anchor="end" fill="#111827" font-size="12">addNew</text>
+<text x="518" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.973×</text>
+<rect x="176" y="137" width="338" height="16" fill="#2563eb"/>
+<text x="168" y="149" text-anchor="end" fill="#111827" font-size="12">removePresent</text>
+<text x="520" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.979×</text>
+<rect x="176" y="159" width="356" height="16" fill="#2563eb"/>
+<text x="168" y="171" text-anchor="end" fill="#111827" font-size="12">containsMissDependent</text>
+<text x="538" y="171" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.03×</text>
+</svg>

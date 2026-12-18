@@ -1,0 +1,26 @@
+{"schema":"javakit-time-raw-1","segment":"maps-object-update-t1","tranche":"core","host":"quiet-host-a","date":"2026-11-19","java":"21.0.13","cpus":8,"memoryBytes":7904112640,"jvmArgs":"-Xms3g -Xmx3g -XX:+UseG1GC -XX:+AlwaysPreTouch","runId":"20261119-core","forks":2,"warmup":"3x1s","measurement":"5x1s","unit":"ns/op","tail":"3 warm-up and 7 recorded runs per tail cell","cellCount":24,"rows":["Scala TrieMap"],"loadBefore":1.85,"restrictedFrom":{"sha256":"9fff524ba1c83f012c24ce553cf46850734f0ce1a0f5216948cedf1c7717a96e","cellsOmitted":24}}
+{"cell":"Scala TrieMap|OBJECT|ONE|putNewChurn|1","status":"ok","score":106.83193248096168,"error":1.0392523704912442,"forkScores":[106.85735250055714,106.8065124613662],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|ONE|putExisting|1","status":"ok","score":55.81434762378065,"error":0.5404729110759026,"forkScores":[55.962061092226136,55.66663415533517],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|ONE|growFromEmpty|1","status":"ok","score":157.72594057700093,"error":0.9273677582687547,"forkScores":[157.18973022048954,158.26215093351234],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|ONE|mixed90To10|1","status":"ok","score":56.4113829398187,"error":0.09326223195937522,"forkScores":[56.38925380078916,56.43351207884824],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|TINY|putNewChurn|1","status":"ok","score":121.59499415452987,"error":2.020979996977466,"forkScores":[120.62627944464217,122.56370886441762],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|TINY|putExisting|1","status":"ok","score":56.61854875643756,"error":0.10534408166692945,"forkScores":[56.64769219717075,56.58940531570438],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|TINY|growFromEmpty|1","status":"ok","score":325.911288157159,"error":2.0036826031371806,"forkScores":[327.0407715346309,324.7818047796871],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|TINY|mixed90To10|1","status":"ok","score":23.529378518789038,"error":0.30523102031624555,"forkScores":[23.631946990922895,23.426810046655184],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|SMALL|putNewChurn|1","status":"ok","score":184.04937560231716,"error":1.4598834962132325,"forkScores":[184.44361862836158,183.65513257627268],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|SMALL|putExisting|1","status":"ok","score":60.34854376364548,"error":0.23893262664875853,"forkScores":[60.40547908469078,60.29160844260018],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|SMALL|growFromEmpty|1","status":"ok","score":1184.6027315054534,"error":6.497366965001577,"forkScores":[1184.2163072225524,1184.9891557883545],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|SMALL|mixed90To10|1","status":"ok","score":19.994716904888055,"error":1.3156406946935075,"forkScores":[20.816978999564974,19.172454810211136],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|MEDIUM|putNewChurn|1","status":"ok","score":187.16845229646682,"error":2.2138564987089175,"forkScores":[186.41936685222927,187.9175377407044],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|MEDIUM|putExisting|1","status":"ok","score":74.02992663155415,"error":1.3973790768552097,"forkScores":[73.75216829882466,74.30768496428364],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|MEDIUM|growFromEmpty|1","status":"ok","score":21077.093718735705,"error":673.9811858185343,"forkScores":[20666.93203191232,21487.255405559095],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|MEDIUM|mixed90To10|1","status":"ok","score":31.16802253593334,"error":1.4070906257931846,"forkScores":[30.71419855402106,31.621846517845615],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|LARGE|putNewChurn|1","status":"ok","score":497.82774368227,"error":18.99062162539068,"forkScores":[489.89217507805023,505.7633122864897],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|LARGE|putExisting|1","status":"ok","score":311.3205902808411,"error":12.84442777290382,"forkScores":[307.6699834084098,314.9711971532723],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|LARGE|growFromEmpty|1","status":"ok","score":1.2313093017170737E7,"error":554288.6203272417,"forkScores":[1.196856546190476E7,1.2657620572436709E7],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|LARGE|mixed90To10|1","status":"ok","score":213.72506200632043,"error":60.57155321225129,"forkScores":[204.19869110630697,223.25143290633386],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|HUGE|putNewChurn|1","status":"ok","score":797.4660254410218,"error":13.730429564647045,"forkScores":[790.091978752688,804.8400721293556],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|HUGE|putExisting|1","status":"ok","score":930.9978149863285,"error":18.959990204431328,"forkScores":[934.8112604854741,927.1843694871832],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|HUGE|growFromEmpty|1","status":"ok","score":3.978782427333333E8,"error":9443189.607921619,"forkScores":[3.9905665606666666E8,3.966998294E8],"iterations":10}
+{"cell":"Scala TrieMap|OBJECT|HUGE|mixed90To10|1","status":"ok","score":739.2996312154729,"error":8.940639827384716,"forkScores":[736.2307437986143,742.3685186323313],"iterations":10}
+{"end":true,"ok":24,"failed":0,"notApplicable":0,"outOfMemory":0,"skippedSettled":0,"maxLoad1":2.05,"loadAfter":1.29,"seconds":883}

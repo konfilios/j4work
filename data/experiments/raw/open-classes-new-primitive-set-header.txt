@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-11-25
+suite: primitive-set
+run: 20261124-open-classes-new
+rounds: 3
+threads: 1,4
+loadavg before: 0.45 2.36 2.63 1/682 3248843
+loadavg after: 4.16 3.30 2.82 2/692 3262413

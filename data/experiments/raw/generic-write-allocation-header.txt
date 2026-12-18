@@ -1,0 +1,7 @@
+host: quiet-host-a
+date: 2026-11-23
+suite: alloc
+run: 20261123-generic-write-allocation
+benchmarks: GenericMapAllocationBenchmark
+loadavg before: 0.82 2.17 2.56 1/697 2105114
+loadavg after: 1.36 1.58 2.10 2/699 2107865

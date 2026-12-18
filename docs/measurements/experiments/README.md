@@ -1,0 +1,34 @@
+# Experiments
+
+Up: [measurements](../README.md).
+
+The `pretask` arm that several of these reports compare against lives in the internal area of the working repository
+and is not built from this tree.
+
+These are the dated reports of the paired benchmark runs of the hash map family. A report is the dated record of one
+measurement: it keeps the numbers of its own run and is not rewritten when the code moves on or when a later run
+supersedes it. The newer report links to the older one and says what it replaces. How a run is made and judged is on
+the [method](../method.md) page, and the data of every run is in the [measurements
+directory](../../../data/README.md).
+
+| Page | Date of the run | What it answers |
+|------|-----------------|-----------------|
+| [Map results, 2026-11-06](results-2026-11-06-chm.md) | 2026-11-06 | First run: rewrite at parity with the extraction; the shared core regresses `getMiss` in the tight loop. |
+| [Set results, 2026-11-07](results-2026-11-07-set.md) | 2026-11-07 | `ObjectConcurrentHashSet` beats the JDK key set on every cell. |
+| [Map results, loop shapes, 2026-11-07](results-2026-11-07-chm-loop-shapes.md) | 2026-11-07 | Re-run with the tight and the dependent loop shapes, plus run 2 after the key-comparison fix and run 3 (nine rounds, A/A control) that settles the one four-thread cell left over. |
+| [Set results, loop shapes, 2026-11-07](results-2026-11-07-set-loop-shapes.md) | 2026-11-07 | The set re-run with both loop shapes, plus runs 2 and 3; run 3 (nine rounds, A/A control) settles the one four-thread cell left over. |
+| [Primitive maps, 2026-11](results-2026-11-primitive-maps.md) | 2026-11-10 | The primitive-valued maps against the boxed JDK maps, fastutil, Eclipse Collections and JCTools; generated from the committed raw paired data. |
+| [Primitive sets, 2026-11](results-2026-11-primitive-sets.md) | 2026-11-10 | The primitive sets against the boxed JDK key sets, fastutil, Eclipse Collections and JCTools; generated from the committed raw paired data. |
+| [Table policy results, 2026-11-11](results-2026-11-table-policy.md) | 2026-11-11 | Quiet-host gate of the policy tree against the base: the hash-spreading knob put `getMissDependent` over the gate at both thread counts and was removed; the shipped read path is bytecode-identical to the pretask. |
+| [Open classes, maps, 2026-11-25](results-2026-11-open-classes-maps.md) | 2026-11-24 and 2026-11-25 | Does it cost time that the collection classes and the protected operations are open and the bases package-private? Old build against new build, generic and primitive maps, and the compiled methods: no difference beyond the noise. |
+| [Open classes, sets, 2026-11-25](results-2026-11-open-classes-sets.md) | 2026-11-24 and 2026-11-25 | The same question for the generic and the primitive sets: no difference beyond the noise. |
+| [Generic map writes, allocation, 2026-11-23](results-2026-11-23-generic-write-allocation.md) | 2026-11-23 | Does a write of the generic map allocate? An overwriting `put` allocates 24 B per call, a `put` of a new key 37.7 B; the writes that compute or replace on a present key allocate nothing measurable. Supersedes the scalar-replacement remark of the first map results. |
+| [Stored-instance operations, 2026-12-05](results-2026-12-05-stored-instance.md) | 2026-12-05 | Do the stored-instance operations of the generic set (`findElement`, `addElementOrGet`, `removeElementAndGet`) cost more than the boolean ones? 11 of 12 compared cells are within 1.05; the removal at 4 threads is 1.056 and allocates 24 B more per operation there. |
+| [Stored-instance removal, 2026-12-06](results-2026-12-06-stored-instance-removal.md) | 2026-12-06 | Does the removal that hands back the stored instance cost and allocate what the boolean removal does, once it creates no update record? 1.008 at 1 and at 4 threads, 24 B per operation in both arms. Supersedes the removal cell at 4 threads of the results of 2026-12-05. |
+| [What a call through an interface costs, 2026-12-08](results-2026-12-08-interface-call.md) | 2026-12-08 | What does a call cost when the variable is declared as the interface instead of the class? 1.03 to 1.04 on `get` of the map and 1.07 to 1.08 on `contains` of the set, a fraction of a nanosecond; `put` is not separable from the noise at 1 thread. Reported, not gated. |
+| [What a stream costs against the iterator, 2026-12-10](results-2026-12-10-primitive-stream.md) | 2026-12-10 | What does a sum over a stream cost against the loop over the primitive iterator and against `forEach`, on the int set and the int-to-double map, at 10,000 and at 1,000,000 entries? The sequential stream takes 1.26 to 1.43 of the iterator's time, `forEach` 1.03 to 1.04 at 10,000 entries and 1.25 to 1.30 at 1,000,000, the parallel stream 0.17 to 0.27 on the cores of the host. Reported, not gated. |
+| [Where the cost of a sequential stream goes, 2026-12-10](results-2026-12-10-primitive-stream-cost.md) | 2026-12-10 | Where does the time of a sum over a sequential stream go? At 10,000 entries the set's spliterator traversed directly takes 1.06 of the iterator's time, `forEach` 1.04, and a spliterator handed out by a stream 1.19; the JDK's own set shows the same step (0.83 directly, 1.01 through a stream). Reported, not gated. |
+| [What collecting into a concurrent map costs, 2026-12-11](results-2026-12-11-primitive-collect.md) | 2026-12-11 | What does collecting into a concurrent int-to-long map cost against the JDK's `Collectors.toConcurrentMap`? 1.14 at 10,000 keys and 0.88 at 1,000,000 for the collector on an unboxed parallel stream; before the collectors were concurrent 6.26 and 2.82. Reported, not gated. |
+| [What a primitive stream costs against the JDK's boxed stream, 2026-12-11](results-2026-12-11-primitive-stream-vs-jdk.md) | 2026-12-11 | Does a sequential sum over the unboxed stream of an int set differ from the JDK's boxed stream? 1.02 at 10,000 entries and 0.99 at 1,000,000, no difference that the measurement can show. Reported, not gated. |
+| [Eclipse Collections adapters, 2026-12-05](results-2026-12-05-eclipse-adapters.md) | 2026-12-05 | Does the int-to-int adapter cost time over the map it is built on, and what does an operation of each adapter allocate? Within 1.05 on 16 of 18 cells, `getMiss` over at both thread counts through the call by Eclipse's interface type; every adapter allocates what the method of our own class beneath it does. |
+| [fastutil adapters, 2026-12-08](results-2026-12-08-fastutil-adapters.md) | 2026-12-08 | Does the int-to-int fastutil adapter cost time over the map it is built on, and what does an operation of each adapter allocate? Within 1.05 on 17 of 22 cells; `getMiss` is over through the call by fastutil's interface type, `getMissDependent` and `removeThenPut` at one thread are over for a cause the measurement does not establish; for a map used by one thread at a time fastutil's own map is faster. |

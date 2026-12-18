@@ -1,0 +1,27 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-11-23-generic-write-allocation.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: allocation per operation",
+      "kind": "allocation",
+      "arms": "",
+      "columns": ["Operation", "What it does", "Bytes per operation"],
+      "rows": [
+        ["put", "overwrites a present key", "24.001"],
+        ["putNew", "puts an absent key and removes it", "37.654"],
+        ["putIfAbsent", "on a present key, changes nothing", "1.456"],
+        ["computeIfAbsent", "on a present key", "1.457"],
+        ["compute", "on a present key", "0.001"],
+        ["computeIfPresent", "on a present key", "0.001"],
+        ["merge", "on a present key", "0.001"],
+        ["replace", "on a present key", "0.001"],
+        ["replaceIfEqual", "with the matching value", "0.001"],
+        ["replaceIfEqualMismatch", "with a different expected value", "0.001"],
+        ["removeThenPut", "removes a present key, puts it back", "34.885"],
+        ["removeIfEqualThenPut", "removes a present key with its value, puts it back", "34.887"]
+      ]
+    }
+  ]
+}

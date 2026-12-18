@@ -1,0 +1,72 @@
+250,251c250,253
+< bipush        8
+< if_icmplt     15
+---
+> aload_0
+> getfield      // Field policy:Lio/github/konfilios/javakit/chm/TablePolicy;
+> invokevirtual // Method io/github/konfilios/javakit/chm/TablePolicy.treeifyThreshold:()I
+> if_icmplt     20
+258c260
+< ifeq          35
+---
+> ifeq          40
+275,276c277,280
+< bipush        64
+< if_icmpge     17
+---
+> aload_0
+> getfield      // Field policy:Lio/github/konfilios/javakit/chm/TablePolicy;
+> invokevirtual // Method io/github/konfilios/javakit/chm/TablePolicy.minTreeifyCapacity:()I
+> if_icmpge     22
+289c293
+< ifeq          42
+---
+> ifeq          47
+293c297
+< goto          43
+---
+> goto          48
+304c308
+< ifeq          72
+---
+> ifeq          77
+312c316
+< goto          86
+---
+> goto          91
+321,322c325,326
+< 49    75    78   any
+< 78    83    78   any
+---
+> 54    80    83   any
+> 83    88    83   any
+494c498
+< private static int strideFor(int);
+---
+> private static int strideFor(int, int);
+506c510,511
+< istore_1
+---
+> istore_2
+> iload_2
+508d512
+< bipush        16
+517,518c521,525
+< bipush        6
+< if_icmpgt     17
+---
+> aload_0
+> getfield      // Field owner:Lio/github/konfilios/javakit/chm/ConcurrentHashTable;
+> getfield      // Field io/github/konfilios/javakit/chm/ConcurrentHashTable.policy:Lio/github/konfilios/javakit/chm/TablePolicy;
+> invokevirtual // Method io/github/konfilios/javakit/chm/TablePolicy.untreeifyThreshold:()I
+> if_icmpgt     25
+525c532
+< ifeq          38
+---
+> ifeq          46
+531c538
+< goto          39
+---
+> goto          47
+533a541
+> 

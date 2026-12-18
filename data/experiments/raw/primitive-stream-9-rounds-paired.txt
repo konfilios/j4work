@@ -1,0 +1,40 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.35 -> 2.80
+  round 2: load1 2.80 -> 2.60
+  round 3: load1 2.60 -> 2.59
+  round 4: load1 2.59 -> 2.02
+  round 5: load1 2.02 -> 2.24
+  round 6: load1 2.24 -> 2.57
+  round 7: load1 2.57 -> 2.94
+  round 8: load1 2.94 -> 2.13
+  round 9: load1 2.13 -> 2.78
+
+Reported, not a build gate: each ratio is the time of the arm over the time of the primitive iterator visiting the same contents on one thread, so a value below 1 is faster than the iterator. The parallel stream uses the common fork-join pool of the host.
+
+operation            threads ratio                   median     min     max  gate
+mapKeySum:size=1000000       1 stream/iterator          1.314   1.229   1.360  
+mapKeySum:size=1000000       1 forEach/iterator         1.246   1.098   1.328  
+mapKeySum:size=1000000       1 parallelStream/iterator   0.167   0.161   0.185  
+mapKeySum:size=1000000       1 iterator/iterator        0.997   0.994   1.008  
+mapKeySum:size=10000       1 stream/iterator          1.255   1.240   1.329  
+mapKeySum:size=10000       1 forEach/iterator         1.035   1.023   1.063  
+mapKeySum:size=10000       1 parallelStream/iterator   0.252   0.247   0.261  
+mapKeySum:size=10000       1 iterator/iterator        1.006   0.988   1.014  
+mapValueSum:size=1000000       1 stream/iterator          1.428   1.294   1.465  
+mapValueSum:size=1000000       1 forEach/iterator         1.251   1.228   1.268  
+mapValueSum:size=1000000       1 parallelStream/iterator   0.189   0.173   0.211  
+mapValueSum:size=1000000       1 iterator/iterator        0.991   0.978   1.026  
+mapValueSum:size=10000       1 stream/iterator          1.319   1.283   1.387  
+mapValueSum:size=10000       1 forEach/iterator         1.031   1.020   1.045  
+mapValueSum:size=10000       1 parallelStream/iterator   0.271   0.264   0.283  
+mapValueSum:size=10000       1 iterator/iterator        0.996   0.983   1.014  
+setSum:size=1000000        1 stream/iterator          1.311   1.232   1.319  
+setSum:size=1000000        1 forEach/iterator         1.295   1.147   1.303  
+setSum:size=1000000        1 parallelStream/iterator   0.183   0.167   0.196  
+setSum:size=1000000        1 iterator/iterator        1.001   0.995   1.004  
+setSum:size=10000          1 stream/iterator          1.263   1.258   1.359  
+setSum:size=10000          1 forEach/iterator         1.044   1.033   1.077  
+setSum:size=10000          1 parallelStream/iterator   0.251   0.242   0.272  
+setSum:size=10000          1 iterator/iterator        0.999   0.983   1.017  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

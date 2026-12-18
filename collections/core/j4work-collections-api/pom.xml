@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <groupId>org.j4work.collections</groupId>
+  <artifactId>j4work-collections-api</artifactId>
+  <name>j4work-collections-api</name>
+  <description>The interfaces of the primitive maps and sets: a map from int or long keys to object, int, long or double values, and a set of int or long elements, each in a base and a concurrent form.</description>
+
+  <properties>
+    <!-- The release profile builds the Javadoc jar of this module (see the profile release in the parent POM). -->
+    <j4work.javadoc.skip>false</j4work.javadoc.skip>
+    <!-- The main code and the tests of the published library compile for the lowest Java release the code needs, because
+         the tests also run on a Java 17 runtime (see the test-java-17 execution in the parent POM). -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.testRelease>17</maven.compiler.testRelease>
+    <!-- The tests of this published module also run on a Java 17 runtime (test-java-17 in the parent POM). -->
+    <j4work.java17.skip>false</j4work.java17.skip>
+    <!-- The strict compilation flags of the main sources. -->
+    <j4work.werror>-Werror</j4work.werror>
+    <j4work.maxwarns>100</j4work.maxwarns>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.function</groupId>
+      <artifactId>j4work-function</artifactId>
+    </dependency>
+    <dependency>
+      <!-- @NullMarked: the nullness contract (docs/design/nullness-contracts.md); "requires static" in
+           module-info. -->
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Strict compilation, as j4work-collections: every javac lint category and every Error Prone finding is an error. -->
+            <id>default-compile</id>
+            <configuration>
+              <compileSourceRoots>
+                <root>${project.basedir}/src/main/java</root>
+              </compileSourceRoots>
+              <compilerArgs combine.children="append">
+                <arg>-Xlint:all</arg>
+                <arg>${j4work.werror}</arg>
+                <arg>-Xmaxwarns</arg>
+                <arg>${j4work.maxwarns}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into the module. -->
+              <useModulePath>false</useModulePath>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- Fail mode on the whole package ...collections.primitive (rendered files included). -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-checks</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+              <includes>org/j4work/collections/primitive/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <useModulePath>false</useModulePath>
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

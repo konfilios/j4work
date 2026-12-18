@@ -1,0 +1,34 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.44 -> 3.56
+  round 2: load1 3.56 -> 3.64
+  round 3: load1 3.64 -> 3.66
+  round 4: load1 3.66 -> 4.02
+  round 5: load1 4.02 -> 3.91
+  round 6: load1 3.91 -> 3.47
+  round 7: load1 3.47 -> 3.68
+  round 8: load1 3.68 -> 3.46
+  round 9: load1 3.46 -> 3.37
+
+Expectation (reported, not a build gate): j4work/jdk at most 1.00 on the contains cells; the other cells are informational.
+
+operation            threads ratio                   median     min     max  gate
+addExisting                1 j4work/jdk               0.335   0.325   0.346  
+addExisting                1 j4workLong/jdkLong       0.328   0.319   0.339  
+addExisting                1 j4work/j4work            0.998   0.973   1.011  
+addExisting                4 j4work/jdk               0.568   0.363   0.583  
+addExisting                4 j4workLong/jdkLong       0.518   0.354   0.561  
+addExisting                4 j4work/j4work            1.002   0.986   1.008  
+containsHitDependent       1 j4work/jdk               0.718   0.712   0.728  ok (<= 1.0)
+containsHitDependent       1 j4workLong/jdkLong       0.703   0.232   0.718  
+containsHitDependent       1 j4work/j4work            1.004   0.974   1.014  
+containsHitDependent       4 j4work/jdk               0.585   0.535   0.650  ok (<= 1.0)
+containsHitDependent       4 j4workLong/jdkLong       0.537   0.525   0.657  
+containsHitDependent       4 j4work/j4work            1.017   0.940   1.139  
+containsMissDependent       1 j4work/jdk               0.589   0.193   0.797  ok (<= 1.0)
+containsMissDependent       1 j4workLong/jdkLong       0.539   0.510   0.571  
+containsMissDependent       1 j4work/j4work            0.996   0.892   1.203  
+containsMissDependent       4 j4work/jdk               0.398   0.371   0.432  ok (<= 1.0)
+containsMissDependent       4 j4workLong/jdkLong       0.341   0.253   0.394  
+containsMissDependent       4 j4work/j4work            1.011   0.958   1.057  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

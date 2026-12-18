@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="197" viewBox="0 0 760 197" font-family="monospace" font-size="12" role="img">
+<title>Result of run 3: median ratio by pair</title>
+<desc>Result of run 3: median ratio by pair: 4 bars, from 1.01× (j4work/pretask (real pair, gate 1.05)) to 1.04× (pretask/pretask (A/A control))</desc>
+<rect width="760" height="197" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Result of run 3: median ratio by pair</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="291" y1="71" x2="291" y2="163" stroke="#e5e7eb"/>
+<text x="291" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="428" y1="71" x2="428" y2="163" stroke="#e5e7eb"/>
+<text x="428" y="179" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="565" y1="71" x2="565" y2="163" stroke="#e5e7eb"/>
+<text x="565" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="702" y1="71" x2="702" y2="163" stroke="#e5e7eb"/>
+<text x="702" y="179" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="565" y1="69" x2="565" y2="163" stroke="#111827" stroke-width="1"/>
+<text x="565" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="291" y="71" width="276" height="16" fill="#2563eb"/>
+<text x="283" y="83" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair, gate 1.05)</text>
+<text x="573" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="291" y="93" width="277" height="16" fill="#6b7280"/>
+<text x="283" y="105" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A control)</text>
+<text x="574" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="291" y="115" width="281" height="16" fill="#2563eb"/>
+<text x="283" y="127" text-anchor="end" fill="#111827" font-size="12">j4work/jdk (reported)</text>
+<text x="578" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.03×</text>
+<rect x="291" y="137" width="285" height="16" fill="#2563eb"/>
+<text x="283" y="149" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A control)</text>
+<text x="582" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+</svg>

@@ -1,0 +1,27 @@
+flowchart TD
+  start["compute family: read table once, read the slot"] --> alloc{"table unallocated?"}
+  alloc -- "yes" --> init["initTable, read again"]
+  init --> start
+  alloc -- "no" --> empty{"slot is null?"}
+  empty -- "yes: computeIfAbsent or compute" --> reserve["reserveBinThenCompute: lock a new ReservationNode, CAS it into the slot"]
+  empty -- "yes: computeIfPresent" --> absent["return null"]
+  empty -- "yes: merge" --> cas["CAS a new node, no function, addCount(1)"]
+  reserve --> run["run the function, finally put the node or null in the slot"]
+  empty -- "no" --> forwarding{"forwarding node?"}
+  forwarding -- "yes" --> help["helpTransfer, continue"]
+  forwarding -- "no" --> peek{"computeIfAbsent and the head has the key?"}
+  peek -- "yes" --> present["return the present value, no lock"]
+  peek -- "no" --> lock["synchronized (first), first still first?"]
+  lock --> dispatch["dispatch: chain, tree bin, or reservation (throws)"]
+  dispatch --> function["MapListBin or MapTreeBinOps runs the function under the lock"]
+  function --> result{"result null?"}
+  result -- "no" --> write["value written in place or a node appended"]
+  result -- "yes, compute / computeIfPresent / merge" --> remove["the mapping is removed: unlink or removeAndUntreeifyIfSmall"]
+  run --> finish["finishInsertion (computeIfPresent: finishWithoutTreeify)"]
+  write --> finish
+  remove --> finish
+  class absent empty_slot
+  class write list_node
+  class help forwarding_node
+  class reserve reservation_node
+  class lock locked_bin

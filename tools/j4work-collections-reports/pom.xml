@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-reports</artifactId>
+  <name>j4work-collections-reports</name>
+  <description>The generators of the pages, tables and charts of the evaluation and of the benchmark results, which read the
+    recorded files of a measurement and measure nothing. They depend on j4work-collections-measurement-format and on
+    nothing else.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-measurement-format</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!--
+          The one rule of this module: it reads the recorded files and measures nothing, so it depends on the format
+          module and on nothing else (the JDK is the rest). Any other dependency of compile, runtime or provided scope,
+          direct or transitive, fails the build: no JMH, JOL, benchmark subject, collection library or the benchmarks module.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>no-dependency-but-the-format</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                  </excludes>
+                  <includes>
+                    <include>org.j4work:j4work-collections-measurement-format:*:jar:compile</include>
+                  </includes>
+                  <message>j4work-collections-reports depends on j4work-collections-measurement-format and nothing else: a
+                    class that needs another dependency measures, and belongs to the benchmarks module.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- The fixtures and the page gates: the recorded files of the complete-run fixture, its golden pages and the
+             helpers that read them, reused by the modules that add rows to the pages. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

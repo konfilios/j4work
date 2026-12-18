@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="248" viewBox="0 0 760 248" font-family="monospace" font-size="12" role="img">
+<title>Total bytes at HUGE (1,048,576 entries), object keys, default headers, measured (12 bytes; arrays 16)</title>
+<desc>Total bytes at HUGE (1,048,576 entries), object keys, default headers, measured (12 bytes; arrays 16): 5 rows, from 55.2 MB (ArrayList) to 75.5 MB (ConcurrentLinkedDeque). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="248" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Total bytes at HUGE (1,048,576 entries), object keys, default headers,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
+<rect x="706" y="53" width="10" height="10" fill="#6b7280"/>
+<text x="722" y="62" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="61" y="76" width="3" height="12" fill="#111827"/>
+<text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
+<line x1="176" y1="100" x2="176" y2="214" stroke="#e5e7eb"/>
+<text x="176" y="230" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="304" y1="100" x2="304" y2="214" stroke="#e5e7eb"/>
+<text x="304" y="230" text-anchor="middle" fill="#6b7280" font-size="11">20.0 MB</text>
+<line x1="432" y1="100" x2="432" y2="214" stroke="#e5e7eb"/>
+<text x="432" y="230" text-anchor="middle" fill="#6b7280" font-size="11">40.0 MB</text>
+<line x1="559" y1="100" x2="559" y2="214" stroke="#e5e7eb"/>
+<text x="559" y="230" text-anchor="middle" fill="#6b7280" font-size="11">60.0 MB</text>
+<line x1="687" y1="100" x2="687" y2="214" stroke="#e5e7eb"/>
+<text x="687" y="230" text-anchor="middle" fill="#6b7280" font-size="11">80.0 MB</text>
+<rect x="176" y="100" width="353" height="16" fill="#6b7280"/>
+<rect x="528" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="112" text-anchor="end" fill="#111827" font-size="12">ArrayList</text>
+<text x="535" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">55.2 MB</text>
+<rect x="176" y="122" width="355" height="16" fill="#6b7280"/>
+<rect x="530" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="134" text-anchor="end" fill="#111827" font-size="12">Vector</text>
+<text x="537" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">55.6 MB</text>
+<rect x="176" y="144" width="482" height="16" fill="#6b7280"/>
+<rect x="657" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="156" text-anchor="end" fill="#111827" font-size="12">LinkedList</text>
+<text x="664" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">75.5 MB</text>
+<rect x="176" y="166" width="482" height="16" fill="#6b7280"/>
+<rect x="604" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="178" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedQueue</text>
+<text x="664" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">75.5 MB</text>
+<rect x="176" y="188" width="482" height="16" fill="#6b7280"/>
+<rect x="657" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="200" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedDeque</text>
+<text x="664" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">75.5 MB</text>
+</svg>

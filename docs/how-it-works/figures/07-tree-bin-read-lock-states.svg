@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="553" viewBox="0 0 960 553" font-family="monospace" font-size="12" role="img">
+<title>State diagram of 5 nodes</title>
+<desc>State diagram, top to bottom. States: Free: Free, lockState is 0, a reader enters the tree; Inside: Readers inside, lockState is READER (4) per reader, another may enter; Held: Writer holds, WRITER (1) is set, a reader scans the list form; Draining: Writer waits, WAITER (2) is set, a reader scans the list form. Transitions: the start to Free; Free to Inside (a reader adds READER with a compare-and-set); Inside to Inside (a reader enters or leaves, the count changes by READER); Inside to Free (the last reader leaves with getAndAdd(-READER)); Free to Held (a writer sets WRITER); Inside to Draining (a writer sets WAITER and parks); Draining to Held (the last reader leaves and unparks the waiter, the writer sets WRITER); Held to Free (the writer stores UNLOCKED).</desc>
+<rect width="960" height="553" fill="#ffffff"/>
+<g><title>Edge [*]start to Free</title>
+<polyline points="534,32 534,71" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="534,80 530,71 538,71" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Free to Inside</title>
+<polyline points="534,122 534,174 362,174 362,202" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="362,211 358,202 366,202" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Inside to Inside</title>
+<polyline points="471,233 493,233 493,245 480,245" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="471,245 480,241 480,249" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Inside to Free</title>
+<polyline points="253,239 38,239 38,101 434,101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="443,101 434,105 434,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Free to Held</title>
+<polyline points="534,122 534,199 706,199 706,332 469,332 469,468 533,468 533,471" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="533,480 529,471 537,471" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Inside to Draining</title>
+<polyline points="362,268 362,320 598,320 598,335" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="598,344 594,335 602,335" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Draining to Held</title>
+<polyline points="598,401 598,468 533,468 533,471" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="533,480 529,471 537,471" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Held to Free</title>
+<polyline points="642,508 922,508 922,101 634,101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="625,101 634,97 634,105" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>start or end</title>
+<ellipse cx="534" cy="24" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<g><title>Free, lockState is 0, a reader enters the tree</title>
+<rect x="443" y="80" width="182" height="42" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="534" y="97" font-size="12" text-anchor="middle" fill="#111827">Free, lockState is 0, a</text>
+<text x="534" y="112" font-size="12" text-anchor="middle" fill="#111827">reader enters the tree</text>
+</g>
+<g><title>Readers inside, lockState is READER (4) per reader, another may enter</title>
+<rect x="253" y="211" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="362" y="228" font-size="12" text-anchor="middle" fill="#111827">Readers inside, lockState is</text>
+<text x="362" y="243" font-size="12" text-anchor="middle" fill="#111827">READER (4) per reader,</text>
+<text x="362" y="258" font-size="12" text-anchor="middle" fill="#111827">another may enter</text>
+</g>
+<g><title>Writer holds, WRITER (1) is set, a reader scans the list form</title>
+<rect x="424" y="480" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="533" y="497" font-size="12" text-anchor="middle" fill="#111827">Writer holds, WRITER (1) is</text>
+<text x="533" y="512" font-size="12" text-anchor="middle" fill="#111827">set, a reader scans the list</text>
+<text x="533" y="527" font-size="12" text-anchor="middle" fill="#111827">form</text>
+</g>
+<g><title>Writer waits, WAITER (2) is set, a reader scans the list form</title>
+<rect x="489" y="344" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="598" y="361" font-size="12" text-anchor="middle" fill="#111827">Writer waits, WAITER (2) is</text>
+<text x="598" y="376" font-size="12" text-anchor="middle" fill="#111827">set, a reader scans the list</text>
+<text x="598" y="391" font-size="12" text-anchor="middle" fill="#111827">form</text>
+</g>
+<text x="335" y="152" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">a reader adds READER with a</text>
+<text x="335" y="167" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">compare-and-set</text>
+<text x="499" y="243" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">a reader enters or leaves,</text>
+<text x="499" y="258" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the count changes by READER</text>
+<text x="54" y="217" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the last reader leaves with</text>
+<text x="54" y="232" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">getAndAdd(-READER)</text>
+<text x="548" y="192" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">a writer sets WRITER</text>
+<text x="366" y="298" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">a writer sets WAITER and</text>
+<text x="366" y="313" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">parks</text>
+<text x="604" y="416" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the last reader leaves and</text>
+<text x="604" y="431" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">unparks the waiter, the</text>
+<text x="604" y="446" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">writer sets WRITER</text>
+<text x="646" y="501" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the writer stores UNLOCKED</text>
+</svg>

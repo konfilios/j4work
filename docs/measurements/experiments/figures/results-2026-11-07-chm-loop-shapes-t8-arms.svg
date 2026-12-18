@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="206" viewBox="0 0 760 206" font-family="monospace" font-size="12" role="img">
+<title>Result of run 3: median ns per operation by arm</title>
+<desc>Result of run 3: median ns per operation by arm: 5 bars, from 400 ns (pretask#2) to 427 ns (j4work)</desc>
+<rect width="760" height="206" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Result of run 3: median ns per operation by arm</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="89" y1="58" x2="89" y2="172" stroke="#e5e7eb"/>
+<text x="89" y="188" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="210" y1="58" x2="210" y2="172" stroke="#e5e7eb"/>
+<text x="210" y="188" text-anchor="middle" fill="#6b7280" font-size="11">100 ns</text>
+<line x1="331" y1="58" x2="331" y2="172" stroke="#e5e7eb"/>
+<text x="331" y="188" text-anchor="middle" fill="#6b7280" font-size="11">200 ns</text>
+<line x1="452" y1="58" x2="452" y2="172" stroke="#e5e7eb"/>
+<text x="452" y="188" text-anchor="middle" fill="#6b7280" font-size="11">300 ns</text>
+<line x1="573" y1="58" x2="573" y2="172" stroke="#e5e7eb"/>
+<text x="573" y="188" text-anchor="middle" fill="#6b7280" font-size="11">400 ns</text>
+<line x1="694" y1="58" x2="694" y2="172" stroke="#e5e7eb"/>
+<text x="694" y="188" text-anchor="middle" fill="#6b7280" font-size="11">500 ns</text>
+<rect x="89" y="58" width="484" height="16" fill="#2563eb"/>
+<text x="81" y="70" text-anchor="end" fill="#111827" font-size="12">pretask#2</text>
+<text x="579" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">400 ns</text>
+<rect x="89" y="80" width="487" height="16" fill="#6b7280"/>
+<text x="81" y="92" text-anchor="end" fill="#111827" font-size="12">jdk#2</text>
+<text x="582" y="92" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">402 ns</text>
+<rect x="89" y="102" width="497" height="16" fill="#6b7280"/>
+<text x="81" y="114" text-anchor="end" fill="#111827" font-size="12">jdk</text>
+<text x="592" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">411 ns</text>
+<rect x="89" y="124" width="503" height="16" fill="#2563eb"/>
+<text x="81" y="136" text-anchor="end" fill="#111827" font-size="12">pretask</text>
+<text x="598" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">416 ns</text>
+<rect x="89" y="146" width="516" height="16" fill="#2563eb"/>
+<text x="81" y="158" text-anchor="end" fill="#111827" font-size="12">j4work</text>
+<text x="611" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">427 ns</text>
+</svg>

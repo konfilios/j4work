@@ -1,0 +1,30 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-06-stored-instance-removal.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: removePresent, nine rounds, with the control set/set",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "stored/set", "stored/jdk", "set/set", "gate on stored/set"],
+      "rows": [
+        ["removePresent", "1", "1.008 [0.986, 1.022]", "0.993 [0.974, 1.000]", "0.995 [0.976, 1.022]", "ok (<= 1.05)"],
+        ["removePresent", "4", "1.008 [0.985, 1.022]", "1.001 [0.985, 1.006]", "0.998 [0.985, 1.020]", "ok (<= 1.05)"]
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Table 2: removePresent, by thread count and arm",
+      "kind": "allocation-arms",
+      "arms": "",
+      "columns": ["operation", "threads", "arm", "bytes per operation", "collections", "collection time (ms)"],
+      "rows": [
+        ["removePresent", "1", "set", "24.003", "7", "78"],
+        ["removePresent", "1", "stored", "24.003", "7", "78"],
+        ["removePresent", "4", "set", "24.001", "7", "105"],
+        ["removePresent", "4", "stored", "24.001", "6", "93"]
+      ]
+    }
+  ]
+}

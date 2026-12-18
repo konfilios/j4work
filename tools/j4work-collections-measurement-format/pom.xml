@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-measurement-format</artifactId>
+  <name>j4work-collections-measurement-format</name>
+  <description>What a measurement and the pages made from it agree on: the row metadata, the segment plan, the schema ids
+    and the readers and writers of the raw, merged and recorded files. The measuring side writes them and the reading
+    side reads them, so this module uses nothing but the JDK.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!--
+          The one rule of this module: it uses nothing but the JDK, so that both sides of a measurement can depend on it
+          without depending on each other. Every dependency of compile, runtime or provided scope, direct or transitive,
+          fails the build; JUnit (test scope) is the only dependency there is.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>no-dependency-but-the-jdk</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                  </excludes>
+                  <message>j4work-collections-measurement-format uses nothing but the JDK: a compile, runtime or provided
+                    dependency is not allowed here, and a class that needs one belongs to the measuring or to the
+                    reading side.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- The test classes that other modules reuse: the comparisons of the row metadata with the recorded files, and the
+             rule that decides which rows are thread-safe. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

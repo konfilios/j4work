@@ -1,0 +1,59 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 1.62 -> 3.95
+  round 2: load1 3.95 -> 3.96
+  round 3: load1 3.96 -> 4.00
+  round 4: load1 4.00 -> 3.85
+  round 5: load1 3.85 -> 3.84
+  round 6: load1 3.84 -> 4.04
+  round 7: load1 4.04 -> 3.96
+  round 8: load1 3.96 -> 3.98
+  round 9: load1 3.98 -> 3.77
+
+Lookups are measured in two loop shapes. The ...Dependent operations compute the next key from the previous result, so a
+row measures the latency of one lookup; the gate judges them. The plain operations (getHit, getMiss, computeIfAbsentHit, mixed90To10) use an independent
+random index with a constant bound, so the CPU overlaps their cache misses; their time depends on how many lookups fit in the out-of-order
+window, which a few extra instructions per lookup change. They are reported as MLP-sensitivity (memory-level parallelism) and are not gated.
+
+operation            threads ratio                   median     min     max  gate
+computeIfAbsentHitDependent       1 j4work/jdk               0.902   0.891   1.017  
+computeIfAbsentHitDependent       1 jdk/jdk                  1.016   0.955   1.033  
+computeIfAbsentHitDependent       4 j4work/jdk               1.012   0.939   1.091  
+computeIfAbsentHitDependent       4 jdk/jdk                  0.984   0.923   1.004  
+computeIfAbsentHit         1 j4work/jdk               0.766   0.750   0.785  
+computeIfAbsentHit         1 jdk/jdk                  1.003   0.991   1.030  
+computeIfAbsentHit         4 j4work/jdk               0.805   0.790   0.812  
+computeIfAbsentHit         4 jdk/jdk                  1.000   0.989   1.024  
+getHitDependent            1 j4work/jdk               0.877   0.853   0.930  
+getHitDependent            1 jdk/jdk                  0.994   0.965   1.048  
+getHitDependent            4 j4work/jdk               1.042   0.934   1.119  
+getHitDependent            4 jdk/jdk                  1.006   0.888   1.053  
+getHit                     1 j4work/jdk               0.997   0.984   1.026  
+getHit                     1 jdk/jdk                  1.002   0.982   1.022  
+getHit                     4 j4work/jdk               1.000   0.984   1.012  
+getHit                     4 jdk/jdk                  1.001   0.979   1.022  
+getMissDependent           1 j4work/jdk               0.943   0.890   0.988  
+getMissDependent           1 jdk/jdk                  1.012   0.972   1.022  
+getMissDependent           4 j4work/jdk               1.002   0.926   1.032  
+getMissDependent           4 jdk/jdk                  0.997   0.857   1.147  
+getMiss                    1 j4work/jdk               1.115   1.087   1.132  
+getMiss                    1 jdk/jdk                  1.006   0.985   1.018  
+getMiss                    4 j4work/jdk               1.091   1.081   1.098  
+getMiss                    4 jdk/jdk                  1.001   0.991   1.006  
+mixed90To10Dependent       1 j4work/jdk               0.901   0.876   0.947  
+mixed90To10Dependent       1 jdk/jdk                  0.980   0.958   1.029  
+mixed90To10Dependent       4 j4work/jdk               1.007   0.908   1.128  
+mixed90To10Dependent       4 jdk/jdk                  1.037   0.936   1.082  
+mixed90To10                1 j4work/jdk               1.039   1.027   1.064  
+mixed90To10                1 jdk/jdk                  1.003   0.972   1.019  
+mixed90To10                4 j4work/jdk               1.036   1.023   1.045  
+mixed90To10                4 jdk/jdk                  1.002   0.989   1.035  
+putExisting                1 j4work/jdk               1.041   1.007   1.072  
+putExisting                1 jdk/jdk                  0.989   0.971   1.103  
+putExisting                4 j4work/jdk               1.022   0.920   1.065  
+putExisting                4 jdk/jdk                  0.981   0.899   1.026  
+putNew                     1 j4work/jdk               0.999   0.983   1.017  
+putNew                     1 jdk/jdk                  0.999   0.978   1.043  
+putNew                     4 j4work/jdk               1.048   1.031   1.070  
+putNew                     4 jdk/jdk                  0.992   0.952   1.010  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

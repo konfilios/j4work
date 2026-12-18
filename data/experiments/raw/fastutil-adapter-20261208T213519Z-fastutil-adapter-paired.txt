@@ -1,0 +1,80 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 1.44 -> 3.93
+  round 2: load1 3.93 -> 3.94
+  round 3: load1 3.94 -> 3.98
+
+Expectation (reported, not a build gate): fastutilAdapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational. The counter is mergeInt(key, 1, sum) for fastutilAdapter and fastutilSynchronized, which hold fastutil's interface type, and addTo for fastutilAdapterDirect, which holds the class.
+not run: arm fastutilAdapter on compute (its library has no such operation)
+not run: arm fastutilSynchronized on compute (its library has no such operation)
+
+operation            threads ratio                   median     min     max  gate
+addAndGet                  1 fastutilAdapter/j4work   0.986   0.927   1.002  ok (<= 1.05)
+addAndGet                  1 fastutilAdapter/fastutilSynchronized   1.339   1.271   1.355  
+addAndGet                  1 j4work/j4work            1.047   1.018   1.057  
+addAndGet                  4 fastutilAdapter/j4work   0.976   0.958   0.990  ok (<= 1.05)
+addAndGet                  4 fastutilAdapter/fastutilSynchronized   0.124   0.105   0.125  
+addAndGet                  4 j4work/j4work            1.002   0.979   1.019  
+compute                    1 j4work/j4work            1.008   1.007   1.025  
+compute                    4 j4work/j4work            1.018   0.995   1.023  
+getHitDependent            1 fastutilAdapter/j4work   1.007   0.990   1.029  ok (<= 1.05)
+getHitDependent            1 fastutilAdapter/fastutilSynchronized   1.741   1.704   1.742  
+getHitDependent            1 j4work/j4work            1.016   1.004   1.025  
+getHitDependent            4 fastutilAdapter/j4work   0.921   0.877   0.958  ok (<= 1.05)
+getHitDependent            4 fastutilAdapter/fastutilSynchronized   0.370   0.331   0.407  
+getHitDependent            4 j4work/j4work            1.046   0.986   1.092  
+getHit                     1 fastutilAdapter/j4work   1.022   0.993   1.028  ok (<= 1.05)
+getHit                     1 fastutilAdapter/fastutilSynchronized   0.996   0.978   1.008  
+getHit                     1 j4work/j4work            0.998   0.981   1.012  
+getHit                     4 fastutilAdapter/j4work   1.007   1.003   1.011  ok (<= 1.05)
+getHit                     4 fastutilAdapter/fastutilSynchronized   0.174   0.122   0.175  
+getHit                     4 j4work/j4work            1.000   0.992   1.024  
+getMissDependent           1 fastutilAdapter/j4work   1.071   1.056   1.073  OVER (> 1.05)
+getMissDependent           1 fastutilAdapter/fastutilSynchronized   0.789   0.785   0.810  
+getMissDependent           1 j4work/j4work            1.014   0.993   1.018  
+getMissDependent           4 fastutilAdapter/j4work   1.019   0.974   1.055  ok (<= 1.05)
+getMissDependent           4 fastutilAdapter/fastutilSynchronized   0.084   0.078   0.094  
+getMissDependent           4 j4work/j4work            1.024   1.015   1.080  
+getMiss                    1 fastutilAdapter/j4work   1.067   1.059   1.081  OVER (> 1.05)
+getMiss                    1 fastutilAdapter/fastutilSynchronized   0.875   0.869   0.886  
+getMiss                    1 j4work/j4work            1.002   0.998   1.003  
+getMiss                    4 fastutilAdapter/j4work   1.066   1.061   1.070  OVER (> 1.05)
+getMiss                    4 fastutilAdapter/fastutilSynchronized   0.116   0.111   0.123  
+getMiss                    4 j4work/j4work            1.003   0.996   1.004  
+merge                      1 fastutilAdapter/j4work   0.966   0.946   1.115  ok (<= 1.05)
+merge                      1 fastutilAdapter/fastutilSynchronized   1.362   1.302   1.396  
+merge                      1 j4work/j4work            0.983   0.940   1.057  
+merge                      4 fastutilAdapter/j4work   0.956   0.868   0.985  ok (<= 1.05)
+merge                      4 fastutilAdapter/fastutilSynchronized   0.115   0.113   0.131  
+merge                      4 j4work/j4work            0.994   0.948   1.147  
+putNew:rebuild=true        1 fastutilAdapter/j4work   1.027   0.697   1.119  ok (<= 1.05)
+putNew:rebuild=true        1 fastutilAdapter/fastutilSynchronized   1.969   1.766   2.423  
+putNew:rebuild=true        1 j4work/j4work            1.036   1.000   1.411  
+putNew:rebuild=true        4 fastutilAdapter/j4work   0.904   0.878   1.063  ok (<= 1.05)
+putNew:rebuild=true        4 fastutilAdapter/fastutilSynchronized   0.268   0.268   0.286  
+putNew:rebuild=true        4 j4work/j4work            1.018   0.988   1.051  
+putOverwrite               1 fastutilAdapter/j4work   1.031   0.991   1.048  ok (<= 1.05)
+putOverwrite               1 fastutilAdapter/fastutilSynchronized   2.123   2.066   2.301  
+putOverwrite               1 j4work/j4work            1.018   0.985   1.027  
+putOverwrite               4 fastutilAdapter/j4work   0.997   0.989   1.004  ok (<= 1.05)
+putOverwrite               4 fastutilAdapter/fastutilSynchronized   0.362   0.236   0.375  
+putOverwrite               4 j4work/j4work            1.005   0.998   1.009  
+removeThenPut              1 fastutilAdapter/j4work   1.070   1.064   1.250  OVER (> 1.05)
+removeThenPut              1 fastutilAdapter/fastutilSynchronized   1.635   1.600   1.893  
+removeThenPut              1 j4work/j4work            1.001   0.964   1.022  
+removeThenPut              4 fastutilAdapter/j4work   1.033   0.996   1.066  ok (<= 1.05)
+removeThenPut              4 fastutilAdapter/fastutilSynchronized   0.233   0.226   0.238  
+removeThenPut              4 j4work/j4work            0.984   0.954   1.003  
+replaceIfEqual             1 fastutilAdapter/j4work   0.875   0.839   1.002  ok (<= 1.05)
+replaceIfEqual             1 fastutilAdapter/fastutilSynchronized   2.083   1.887   2.157  
+replaceIfEqual             1 j4work/j4work            0.996   0.725   1.086  
+replaceIfEqual             4 fastutilAdapter/j4work   1.053   0.984   1.058  OVER (> 1.05)
+replaceIfEqual             4 fastutilAdapter/fastutilSynchronized   0.323   0.305   0.326  
+replaceIfEqual             4 j4work/j4work            0.994   0.933   1.057  
+replace                    1 fastutilAdapter/j4work   1.060   1.031   1.238  OVER (> 1.05)
+replace                    1 fastutilAdapter/fastutilSynchronized   2.293   2.289   2.310  
+replace                    1 j4work/j4work            1.027   0.828   1.063  
+replace                    4 fastutilAdapter/j4work   1.023   1.020   1.040  ok (<= 1.05)
+replace                    4 fastutilAdapter/fastutilSynchronized   0.365   0.365   0.368  
+replace                    4 j4work/j4work            1.029   0.997   1.054  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

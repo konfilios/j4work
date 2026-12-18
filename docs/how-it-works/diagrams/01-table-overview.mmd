@@ -1,0 +1,12 @@
+flowchart LR
+  layer["ObjectObjectConcurrentHashMap and ObjectConcurrentHashSet (layers)"] --> core["ConcurrentHashTable (core)"]
+  core --> table["table: HashNode[] (volatile field)"]
+  table --> empty["empty slot: null"]
+  table --> list["list bin: chain of nodes"]
+  table --> tree["tree bin: TreeBin"]
+  table --> control["control node: forwarding or reservation"]
+  class table volatile_field
+  class empty empty_slot
+  class list list_node
+  class tree tree_bin_head
+  class control forwarding_node

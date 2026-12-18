@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-benchmarks</artifactId>
+  <name>j4work-collections-benchmarks</name>
+  <description>JMH benchmarks and JOL footprint reports.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <!-- The row metadata, the segment plan and the file formats that this module writes and the reports read. -->
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-measurement-format</artifactId>
+    </dependency>
+    <dependency>
+      <!-- RowMetadataChecks, which the tests of the factories use to alter one fact of a row. -->
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-measurement-format</artifactId>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-chm-reference</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The plain generic map, which the rows named ObjectObjectConcurrentHashMap measure. -->
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-chm-readable</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The adapters over Eclipse's interfaces, which the Eclipse adapter comparisons measure. -->
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-eclipse</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <!-- The adapters over fastutil's interfaces, which the fastutil adapter comparisons measure. -->
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-fastutil</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.openjdk.jmh</groupId>
+      <artifactId>jmh-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.openjdk.jmh</groupId>
+      <artifactId>jmh-generator-annprocess</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openjdk.jol</groupId>
+      <artifactId>jol-core</artifactId>
+    </dependency>
+    <!-- The reference collections of the space scorecard (docs/measurements/scorecard); benchmarks module only. -->
+    <dependency>
+      <groupId>it.unimi.dsi</groupId>
+      <artifactId>fastutil</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jctools</groupId>
+      <artifactId>jctools-core</artifactId>
+    </dependency>
+    <!-- Scala's concurrent TrieMap, a reference row; the library only, used from Java, no Scala compiler. -->
+    <dependency>
+      <groupId>org.scala-lang</groupId>
+      <artifactId>scala-library</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!--
+          The measuring side does not depend on the reading side, in any scope: a test that measures and then renders is
+          split into a measuring test and a reading test. Both sides share only j4work-collections-measurement-format. A
+          dependency on j4work-collections-reports, direct or transitive, of any scope, fails the build.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>no-dependency-on-the-reports</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>org.j4work:j4work-collections-reports</exclude>
+                  </excludes>
+                  <message>j4work-collections-benchmarks measures and does not depend on j4work-collections-reports,
+                    in any scope: split a test that measures and renders into a measuring and a reading test.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!--
+          The standard JMH uber-jar, j4work-collections-benchmarks-<version>-benchmarks.jar (Main-Class org.openjdk.jmh.Main), with the classes
+          of every arm: the extracted reference and the current j4work-collections. The JDK arm is the runtime. The paired runners are plain
+          mains in the same jar: java -cp <jar> org.j4work.collections.benchmarks.ChmPairedRun.
+          The one file can be copied to a machine that has only a Java runtime or Docker.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <shadedArtifactAttached>true</shadedArtifactAttached>
+              <shadedClassifierName>benchmarks</shadedClassifierName>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                    <exclude>module-info.class</exclude>
+                    <exclude>META-INF/versions/*/module-info.class</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>org.openjdk.jmh.Main</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!--
+          Stamps the benchmarks jar with the commit it was built from: the manifest entry J4work-Commit (12-character sha,
+          suffix -dirty when the measured code differs from it). It runs after the shade step above, in the same phase and
+          in declaration order, and uses only the exec plugin that the root pom already manages. The raw files of a run
+          are labelled with this entry (bin/jar-commit.sh), never with the repository's HEAD.
+        -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>stamp-jar-commit</id>
+            <phase>package</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/stamp-jar-commit.sh</argument>
+                <argument>${project.build.directory}/${project.build.finalName}-benchmarks.jar</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- The test classes that compare the factories with the row metadata are shared with modules that extend the benchmarks. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths combine.children="append">
+            <path>
+              <groupId>org.openjdk.jmh</groupId>
+              <artifactId>jmh-generator-annprocess</artifactId>
+              <version>${jmh.version}</version>
+            </path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

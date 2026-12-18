@@ -1,0 +1,28 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.96 -> 3.16
+  round 2: load1 3.16 -> 3.33
+  round 3: load1 3.33 -> 3.00
+  round 4: load1 3.00 -> 3.39
+  round 5: load1 3.39 -> 3.34
+  round 6: load1 3.34 -> 3.37
+  round 7: load1 3.37 -> 3.34
+  round 8: load1 3.34 -> 3.47
+  round 9: load1 3.47 -> 3.36
+
+Reported, not a build gate: interface/class is the cost of calling through the interface type. Only one implementation of each interface is loaded in this run, so a call site that sees several implementations is not measured.
+
+operation            threads ratio                   median     min     max  gate
+mapGet                     1 interface/class          1.034   1.010   1.057  
+mapGet                     1 class/class              0.997   0.967   1.031  
+mapGet                     4 interface/class          1.036   1.015   1.053  
+mapGet                     4 class/class              1.009   0.976   1.055  
+mapPut                     1 interface/class          1.014   0.867   1.171  
+mapPut                     1 class/class              1.000   0.963   1.156  
+mapPut                     4 interface/class          1.030   1.000   1.076  
+mapPut                     4 class/class              0.979   0.950   1.045  
+setContains                1 interface/class          1.079   1.016   1.139  
+setContains                1 class/class              0.993   0.967   1.033  
+setContains                4 interface/class          1.074   1.001   1.104  
+setContains                4 class/class              1.005   0.957   1.029  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

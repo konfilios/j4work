@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="561" viewBox="0 0 960 561" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 7 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: compute() of a forEach task; split: canSplit(): batch above 0 and more than one bucket? (a question); pend: addToPendingCount(1); off: upperLimit = splitOff(): keep the lower half, halve batch; fork: new task(this, batch, lowerLimit(), upperLimit, currentTable()), fork(); walk: advance() over the kept range, the action on each key; done: propagateCompletion(). Edges: start to split; split to pend (yes); pend to off; off to fork; fork to split; split to walk (no); walk to done.</desc>
+<rect width="960" height="561" fill="#ffffff"/>
+<g><title>Edge start to split</title>
+<polyline points="490,46 490,85" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="490,94 486,85 494,85" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge split to pend</title>
+<polyline points="490,204 490,241 385,241 385,282" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="385,291 381,282 389,282" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge pend to off</title>
+<polyline points="385,321 385,374" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="385,383 381,374 389,374" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge off to fork</title>
+<polyline points="385,440 385,479" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="385,488 381,479 389,479" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge fork to split</title>
+<polyline points="287,516 267,516 267,149 369,149" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="378,149 369,153 369,145" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge split to walk</title>
+<polyline points="490,204 490,266 595,266 595,269" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="595,278 591,269 599,269" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge walk to done</title>
+<polyline points="595,335 595,387" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="595,396 591,387 599,387" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>compute() of a forEach task</title>
+<rect x="385" y="16" width="211" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="490" y="35" font-size="12" text-anchor="middle" fill="#111827">compute() of a forEach task</text>
+</g>
+<g><title>canSplit(): batch above 0 and more than one bucket?</title>
+<polygon points="490,94 602,149 490,204 378,149" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="490" y="138" font-size="12" text-anchor="middle" fill="#111827">canSplit(): batch</text>
+<text x="490" y="153" font-size="12" text-anchor="middle" fill="#111827">above 0 and more</text>
+<text x="490" y="168" font-size="12" text-anchor="middle" fill="#111827">than one bucket?</text>
+</g>
+<g><title>addToPendingCount(1)</title>
+<rect x="305" y="291" width="160" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="385" y="310" font-size="12" text-anchor="middle" fill="#111827">addToPendingCount(1)</text>
+</g>
+<g><title>upperLimit = splitOff(): keep the lower half, halve batch</title>
+<rect x="283" y="383" width="204" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="385" y="400" font-size="12" text-anchor="middle" fill="#111827">upperLimit = splitOff():</text>
+<text x="385" y="415" font-size="12" text-anchor="middle" fill="#111827">keep the lower half, halve</text>
+<text x="385" y="430" font-size="12" text-anchor="middle" fill="#111827">batch</text>
+</g>
+<g><title>new task(this, batch, lowerLimit(), upperLimit, currentTable()), fork()</title>
+<rect x="287" y="488" width="196" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="385" y="505" font-size="12" text-anchor="middle" fill="#111827">new task(this, batch,</text>
+<text x="385" y="520" font-size="12" text-anchor="middle" fill="#111827">lowerLimit(), upperLimit,</text>
+<text x="385" y="535" font-size="12" text-anchor="middle" fill="#111827">currentTable()), fork()</text>
+</g>
+<g><title>advance() over the kept range, the action on each key</title>
+<rect x="497" y="278" width="196" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="595" y="295" font-size="12" text-anchor="middle" fill="#111827">advance() over the kept</text>
+<text x="595" y="310" font-size="12" text-anchor="middle" fill="#111827">range, the action on each</text>
+<text x="595" y="325" font-size="12" text-anchor="middle" fill="#111827">key</text>
+</g>
+<g><title>propagateCompletion()</title>
+<rect x="511" y="396" width="168" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="595" y="415" font-size="12" text-anchor="middle" fill="#111827">propagateCompletion()</text>
+</g>
+<text x="464" y="234" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="535" y="259" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+</svg>

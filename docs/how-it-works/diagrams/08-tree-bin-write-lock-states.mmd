@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> Free
+  Free: Free, lockState is {{const TreeBinLockState.UNLOCKED}}
+  Inside: Readers inside, lockState counts READER ({{const TreeBinLockState.READER}}) for each of them
+  Waiting: Waiting, WAITER ({{const TreeBinLockState.WAITER}}) is set, this writer is registered in waiter and parked
+  Held: Held, WRITER ({{const TreeBinLockState.WRITER}}) is set, this writer rebalances
+  Free --> Held: lockRoot, compare-and-set UNLOCKED to WRITER
+  Inside --> Waiting: contendedLock sets WAITER, registers as waiter, parks
+  Waiting --> Held: the last reader out unparks the waiter, which sets WRITER
+  Held --> Free: unlockRoot stores UNLOCKED

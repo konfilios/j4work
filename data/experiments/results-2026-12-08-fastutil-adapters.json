@@ -1,0 +1,787 @@
+{
+ "schema": "javakit-results-transcription-1",
+ "page": "results-2026-12-08-fastutil-adapters.md",
+ "tables": [
+  {
+   "index": 0,
+   "title": "Table 1: fastutilAdapter/j4work, three rounds, every operation",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapter/j4work",
+    "j4work/j4work",
+    "gate on fastutilAdapter/j4work"
+   ],
+   "rows": [
+    [
+     "addAndGet",
+     "1",
+     "0.986 [0.927, 1.002]",
+     "1.047 [1.018, 1.057]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "addAndGet",
+     "4",
+     "0.976 [0.958, 0.990]",
+     "1.002 [0.979, 1.019]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getHitDependent",
+     "1",
+     "1.007 [0.990, 1.029]",
+     "1.016 [1.004, 1.025]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getHitDependent",
+     "4",
+     "0.921 [0.877, 0.958]",
+     "1.046 [0.986, 1.092]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getHit",
+     "1",
+     "1.022 [0.993, 1.028]",
+     "0.998 [0.981, 1.012]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getHit",
+     "4",
+     "1.007 [1.003, 1.011]",
+     "1.000 [0.992, 1.024]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getMissDependent",
+     "1",
+     "1.071 [1.056, 1.073]",
+     "1.014 [0.993, 1.018]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "getMissDependent",
+     "4",
+     "1.019 [0.974, 1.055]",
+     "1.024 [1.015, 1.080]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "getMiss",
+     "1",
+     "1.067 [1.059, 1.081]",
+     "1.002 [0.998, 1.003]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "getMiss",
+     "4",
+     "1.066 [1.061, 1.070]",
+     "1.003 [0.996, 1.004]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "merge",
+     "1",
+     "0.966 [0.946, 1.115]",
+     "0.983 [0.940, 1.057]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "merge",
+     "4",
+     "0.956 [0.868, 0.985]",
+     "0.994 [0.948, 1.147]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "putNew:rebuild=true",
+     "1",
+     "1.027 [0.697, 1.119]",
+     "1.036 [1.000, 1.411]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "putNew:rebuild=true",
+     "4",
+     "0.904 [0.878, 1.063]",
+     "1.018 [0.988, 1.051]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "putOverwrite",
+     "1",
+     "1.031 [0.991, 1.048]",
+     "1.018 [0.985, 1.027]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "putOverwrite",
+     "4",
+     "0.997 [0.989, 1.004]",
+     "1.005 [0.998, 1.009]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "removeThenPut",
+     "1",
+     "1.070 [1.064, 1.250]",
+     "1.001 [0.964, 1.022]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "1.033 [0.996, 1.066]",
+     "0.984 [0.954, 1.003]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replaceIfEqual",
+     "1",
+     "0.875 [0.839, 1.002]",
+     "0.996 [0.725, 1.086]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replaceIfEqual",
+     "4",
+     "1.053 [0.984, 1.058]",
+     "0.994 [0.933, 1.057]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "replace",
+     "1",
+     "1.060 [1.031, 1.238]",
+     "1.027 [0.828, 1.063]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "replace",
+     "4",
+     "1.023 [1.020, 1.040]",
+     "1.029 [0.997, 1.054]",
+     "ok (<= 1.05)"
+    ]
+   ]
+  },
+  {
+   "index": 1,
+   "title": "Table 2: fastutilAdapter/fastutilSynchronized, three rounds, for information",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapter/fastutilSynchronized"
+   ],
+   "rows": [
+    [
+     "addAndGet",
+     "1",
+     "1.339 [1.271, 1.355]"
+    ],
+    [
+     "addAndGet",
+     "4",
+     "0.124 [0.105, 0.125]"
+    ],
+    [
+     "getHitDependent",
+     "1",
+     "1.741 [1.704, 1.742]"
+    ],
+    [
+     "getHitDependent",
+     "4",
+     "0.370 [0.331, 0.407]"
+    ],
+    [
+     "getHit",
+     "1",
+     "0.996 [0.978, 1.008]"
+    ],
+    [
+     "getHit",
+     "4",
+     "0.174 [0.122, 0.175]"
+    ],
+    [
+     "getMissDependent",
+     "1",
+     "0.789 [0.785, 0.810]"
+    ],
+    [
+     "getMissDependent",
+     "4",
+     "0.084 [0.078, 0.094]"
+    ],
+    [
+     "getMiss",
+     "1",
+     "0.875 [0.869, 0.886]"
+    ],
+    [
+     "getMiss",
+     "4",
+     "0.116 [0.111, 0.123]"
+    ],
+    [
+     "merge",
+     "1",
+     "1.362 [1.302, 1.396]"
+    ],
+    [
+     "merge",
+     "4",
+     "0.115 [0.113, 0.131]"
+    ],
+    [
+     "putNew:rebuild=true",
+     "1",
+     "1.969 [1.766, 2.423]"
+    ],
+    [
+     "putNew:rebuild=true",
+     "4",
+     "0.268 [0.268, 0.286]"
+    ],
+    [
+     "putOverwrite",
+     "1",
+     "2.123 [2.066, 2.301]"
+    ],
+    [
+     "putOverwrite",
+     "4",
+     "0.362 [0.236, 0.375]"
+    ],
+    [
+     "removeThenPut",
+     "1",
+     "1.635 [1.600, 1.893]"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "0.233 [0.226, 0.238]"
+    ],
+    [
+     "replaceIfEqual",
+     "1",
+     "2.083 [1.887, 2.157]"
+    ],
+    [
+     "replaceIfEqual",
+     "4",
+     "0.323 [0.305, 0.326]"
+    ],
+    [
+     "replace",
+     "1",
+     "2.293 [2.289, 2.310]"
+    ],
+    [
+     "replace",
+     "4",
+     "0.365 [0.365, 0.368]"
+    ]
+   ]
+  },
+  {
+   "index": 2,
+   "title": "Table 3: five operations, nine rounds, with the arm fastutilAdapterDirect and the control j4work/j4work",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapter/j4work",
+    "fastutilAdapterDirect/j4work",
+    "fastutilAdapter/fastutilAdapterDirect",
+    "j4work/j4work",
+    "gate on fastutilAdapter/j4work"
+   ],
+   "rows": [
+    [
+     "getMissDependent",
+     "1",
+     "1.056 [1.043, 1.089]",
+     "1.045 [1.019, 1.069]",
+     "1.023 [1.003, 1.026]",
+     "1.004 [0.997, 1.025]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "getMissDependent",
+     "4",
+     "1.052 [1.009, 1.095]",
+     "1.050 [0.986, 1.110]",
+     "1.007 [0.950, 1.040]",
+     "0.984 [0.968, 1.033]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "getMiss",
+     "1",
+     "1.083 [1.061, 1.092]",
+     "0.997 [0.979, 1.017]",
+     "1.084 [1.071, 1.107]",
+     "1.001 [0.982, 1.018]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "getMiss",
+     "4",
+     "1.061 [1.051, 1.072]",
+     "0.995 [0.982, 0.998]",
+     "1.070 [1.064, 1.075]",
+     "1.003 [0.989, 1.008]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "removeThenPut",
+     "1",
+     "1.091 [1.062, 1.101]",
+     "1.082 [1.051, 1.180]",
+     "1.004 [0.927, 1.039]",
+     "0.998 [0.906, 1.025]",
+     "OVER (> 1.05)"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "1.026 [0.956, 1.069]",
+     "1.026 [0.946, 1.060]",
+     "1.001 [0.959, 1.047]",
+     "0.993 [0.976, 1.058]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replaceIfEqual",
+     "1",
+     "1.013 [0.854, 1.063]",
+     "1.080 [0.899, 1.212]",
+     "0.945 [0.860, 1.110]",
+     "0.974 [0.807, 1.258]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replaceIfEqual",
+     "4",
+     "1.022 [0.922, 1.187]",
+     "1.021 [0.905, 1.135]",
+     "1.015 [0.908, 1.126]",
+     "0.991 [0.890, 1.080]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replace",
+     "1",
+     "1.004 [0.962, 1.079]",
+     "1.037 [0.955, 1.089]",
+     "0.974 [0.946, 1.077]",
+     "1.014 [0.943, 1.044]",
+     "ok (<= 1.05)"
+    ],
+    [
+     "replace",
+     "4",
+     "1.030 [1.015, 1.084]",
+     "1.013 [0.998, 1.065]",
+     "1.017 [0.987, 1.045]",
+     "1.008 [0.950, 1.040]",
+     "ok (<= 1.05)"
+    ]
+   ]
+  },
+  {
+   "index": 3,
+   "title": "Table 4: fastutilAdapter/fastutilSynchronized, nine rounds, for information",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapter/fastutilSynchronized"
+   ],
+   "rows": [
+    [
+     "getMissDependent",
+     "1",
+     "0.797 [0.787, 0.808]"
+    ],
+    [
+     "getMissDependent",
+     "4",
+     "0.083 [0.075, 0.095]"
+    ],
+    [
+     "getMiss",
+     "1",
+     "0.879 [0.860, 0.891]"
+    ],
+    [
+     "getMiss",
+     "4",
+     "0.117 [0.110, 0.126]"
+    ],
+    [
+     "removeThenPut",
+     "1",
+     "1.658 [1.583, 1.697]"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "0.221 [0.200, 0.233]"
+    ],
+    [
+     "replaceIfEqual",
+     "1",
+     "2.204 [2.076, 2.511]"
+    ],
+    [
+     "replaceIfEqual",
+     "4",
+     "0.314 [0.287, 0.361]"
+    ],
+    [
+     "replace",
+     "1",
+     "2.176 [1.646, 2.301]"
+    ],
+    [
+     "replace",
+     "4",
+     "0.363 [0.259, 0.381]"
+    ]
+   ]
+  },
+  {
+   "index": 4,
+   "title": "Table 5: the experiment run, the default return value not volatile, nine rounds",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapterDirect/j4work",
+    "j4work/j4work"
+   ],
+   "rows": [
+    [
+     "getMissDependent",
+     "1",
+     "1.054 [1.022, 1.067]",
+     "1.000 [0.981, 1.021]"
+    ],
+    [
+     "getMissDependent",
+     "4",
+     "1.038 [1.018, 1.052]",
+     "0.991 [0.978, 1.035]"
+    ],
+    [
+     "removeThenPut",
+     "1",
+     "1.076 [1.052, 1.101]",
+     "0.981 [0.973, 1.030]"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "1.034 [0.995, 1.085]",
+     "0.985 [0.943, 1.029]"
+    ]
+   ]
+  },
+  {
+   "index": 5,
+   "title": "Table 6: `FastutilMapAdapterAllocationBenchmark`",
+   "kind": "allocation-arms",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "arm",
+    "bytes per operation",
+    "row in the recorded file"
+   ],
+   "rows": [
+    [
+     "intIntAddTo",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intIntAddTo"
+    ],
+    [
+     "intIntGet",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intIntGet"
+    ],
+    [
+     "intIntMergeCurrent",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intIntMergeCurrent"
+    ],
+    [
+     "intIntPutIfAbsentPresent",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intIntPutIfAbsentPresent"
+    ],
+    [
+     "intIntPutOverwrite",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intIntPutOverwrite"
+    ],
+    [
+     "intIntRemoveThenPut",
+     "1",
+     "adapter",
+     "32.001",
+     "FastutilMapAdapterAllocationBenchmark.intIntRemoveThenPut"
+    ],
+    [
+     "intObjectComputeIfPresentCurrent",
+     "1",
+     "adapter",
+     "16.000",
+     "FastutilMapAdapterAllocationBenchmark.intObjectComputeIfPresentCurrent"
+    ],
+    [
+     "intObjectGet",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intObjectGet"
+    ],
+    [
+     "intObjectPutIfAbsentPresent",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.intObjectPutIfAbsentPresent"
+    ],
+    [
+     "intObjectPutOverwrite",
+     "1",
+     "adapter",
+     "0.001",
+     "FastutilMapAdapterAllocationBenchmark.intObjectPutOverwrite"
+    ],
+    [
+     "intObjectRemoveThenPut",
+     "1",
+     "adapter",
+     "32.001",
+     "FastutilMapAdapterAllocationBenchmark.intObjectRemoveThenPut"
+    ],
+    [
+     "objectObjectComputeIfPresentCurrent",
+     "1",
+     "adapter",
+     "0.001",
+     "FastutilMapAdapterAllocationBenchmark.objectObjectComputeIfPresentCurrent"
+    ],
+    [
+     "objectObjectGet",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilMapAdapterAllocationBenchmark.objectObjectGet"
+    ],
+    [
+     "objectObjectPutIfAbsentPresent",
+     "1",
+     "adapter",
+     "1.457",
+     "FastutilMapAdapterAllocationBenchmark.objectObjectPutIfAbsentPresent"
+    ],
+    [
+     "objectObjectPutOverwrite",
+     "1",
+     "adapter",
+     "24.001",
+     "FastutilMapAdapterAllocationBenchmark.objectObjectPutOverwrite"
+    ],
+    [
+     "objectObjectRemoveThenPut",
+     "1",
+     "adapter",
+     "34.885",
+     "FastutilMapAdapterAllocationBenchmark.objectObjectRemoveThenPut"
+    ]
+   ]
+  },
+  {
+   "index": 6,
+   "title": "Table 7: `FastutilSetAdapterAllocationBenchmark`",
+   "kind": "allocation-arms",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "arm",
+    "bytes per operation",
+    "row in the recorded file"
+   ],
+   "rows": [
+    [
+     "intAddPresent",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilSetAdapterAllocationBenchmark.intAddPresent"
+    ],
+    [
+     "intContains",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilSetAdapterAllocationBenchmark.intContains"
+    ],
+    [
+     "intRemoveThenAdd",
+     "1",
+     "adapter",
+     "24.001",
+     "FastutilSetAdapterAllocationBenchmark.intRemoveThenAdd"
+    ],
+    [
+     "objectAddOrGetPresent",
+     "1",
+     "adapter",
+     "1.457",
+     "FastutilSetAdapterAllocationBenchmark.objectAddOrGetPresent"
+    ],
+    [
+     "objectAddPresent",
+     "1",
+     "adapter",
+     "1.457",
+     "FastutilSetAdapterAllocationBenchmark.objectAddPresent"
+    ],
+    [
+     "objectContains",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilSetAdapterAllocationBenchmark.objectContains"
+    ],
+    [
+     "objectGet",
+     "1",
+     "adapter",
+     "0.000",
+     "FastutilSetAdapterAllocationBenchmark.objectGet"
+    ],
+    [
+     "objectRemoveThenAdd",
+     "1",
+     "adapter",
+     "26.885",
+     "FastutilSetAdapterAllocationBenchmark.objectRemoveThenAdd"
+    ],
+    [
+     "objectRemoveThenAddOrGet",
+     "1",
+     "adapter",
+     "26.885",
+     "FastutilSetAdapterAllocationBenchmark.objectRemoveThenAddOrGet"
+    ]
+   ]
+  },
+  {
+   "index": 7,
+   "title": "Table 8: the experiment run, both arms put through the method that returns the previous value, nine rounds",
+   "kind": "ratio",
+   "arms": "",
+   "columns": [
+    "operation",
+    "threads",
+    "fastutilAdapterDirect/j4work",
+    "j4work/j4work"
+   ],
+   "rows": [
+    [
+     "removeThenPut",
+     "1",
+     "1.008 [0.968, 1.101]",
+     "0.999 [0.916, 1.195]"
+    ],
+    [
+     "removeThenPut",
+     "4",
+     "0.980 [0.931, 1.020]",
+     "0.995 [0.966, 1.042]"
+    ]
+   ]
+  },
+  {
+   "index": 8,
+   "title": "Table 9: the compiler's decisions about the measured put, by arm",
+   "kind": "text",
+   "arms": "",
+   "columns": [
+    "arm",
+    "put of the fill",
+    "put of removeThenPut",
+    "already compiled into a big method",
+    "recordAppend inline (hot)"
+   ],
+   "rows": [
+    [
+     "j4work",
+     "putOrDefault",
+     "put",
+     "0",
+     "4"
+    ],
+    [
+     "fastutilAdapterDirect",
+     "put of the adapter",
+     "put of the adapter",
+     "9",
+     "0"
+    ],
+    [
+     "fillValueMeasureValue",
+     "putOrDefault",
+     "putOrDefault",
+     "9",
+     "0"
+    ],
+    [
+     "fillVoidMeasureVoid",
+     "put",
+     "put",
+     "9",
+     "0"
+    ],
+    [
+     "fillVoidMeasureValue",
+     "put",
+     "putOrDefault",
+     "0",
+     "5"
+    ]
+   ]
+  }
+ ]
+}

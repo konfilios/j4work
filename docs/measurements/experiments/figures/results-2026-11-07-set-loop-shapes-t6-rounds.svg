@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1083" viewBox="0 0 760 1083" font-family="monospace" font-size="12" role="img">
+<title>Result of run 3: ratio per round</title>
+<desc>Result of run 3: ratio per round, 9 groups with one bar per pair, from 0.865× (set/jdk (real pair)) to 1.13× (set/set (A/A))</desc>
+<rect width="760" height="1083" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Result of run 3: ratio per round</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="161" y1="71" x2="161" y2="1049" stroke="#e5e7eb"/>
+<text x="161" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="339" y1="71" x2="339" y2="1049" stroke="#e5e7eb"/>
+<text x="339" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="516" y1="71" x2="516" y2="1049" stroke="#e5e7eb"/>
+<text x="516" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="1049" stroke="#e5e7eb"/>
+<text x="694" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="516" y1="69" x2="516" y2="1049" stroke="#111827" stroke-width="1"/>
+<text x="516" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<text x="16" y="85" text-anchor="start" fill="#6b7280" font-size="12">round 1</text>
+<rect x="161" y="99" width="310" height="16" fill="#2563eb"/>
+<text x="153" y="111" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="477" y="111" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.872×</text>
+<rect x="161" y="121" width="395" height="16" fill="#6b7280"/>
+<text x="153" y="133" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="562" y="133" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.11×</text>
+<rect x="161" y="143" width="360" height="16" fill="#2563eb"/>
+<text x="153" y="155" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="527" y="155" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<line x1="16" y1="175" x2="744" y2="175" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="195" text-anchor="start" fill="#6b7280" font-size="12">round 2</text>
+<rect x="161" y="209" width="338" height="16" fill="#2563eb"/>
+<text x="153" y="221" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="505" y="221" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.950×</text>
+<rect x="161" y="231" width="340" height="16" fill="#6b7280"/>
+<text x="153" y="243" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="507" y="243" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.957×</text>
+<rect x="161" y="253" width="347" height="16" fill="#2563eb"/>
+<text x="153" y="265" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="514" y="265" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.976×</text>
+<line x1="16" y1="285" x2="744" y2="285" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="305" text-anchor="start" fill="#6b7280" font-size="12">round 3</text>
+<rect x="161" y="319" width="373" height="16" fill="#2563eb"/>
+<text x="153" y="331" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="540" y="331" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.05×</text>
+<rect x="161" y="341" width="371" height="16" fill="#6b7280"/>
+<text x="153" y="353" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="538" y="353" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+<rect x="161" y="363" width="403" height="16" fill="#2563eb"/>
+<text x="153" y="375" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="570" y="375" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.13×</text>
+<line x1="16" y1="395" x2="744" y2="395" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="415" text-anchor="start" fill="#6b7280" font-size="12">round 4</text>
+<rect x="161" y="429" width="320" height="16" fill="#2563eb"/>
+<text x="153" y="441" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="487" y="441" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.900×</text>
+<rect x="161" y="451" width="363" height="16" fill="#6b7280"/>
+<text x="153" y="463" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="530" y="463" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.02×</text>
+<rect x="161" y="473" width="341" height="16" fill="#2563eb"/>
+<text x="153" y="485" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="508" y="485" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.961×</text>
+<line x1="16" y1="505" x2="744" y2="505" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="525" text-anchor="start" fill="#6b7280" font-size="12">round 5</text>
+<rect x="161" y="539" width="340" height="16" fill="#2563eb"/>
+<text x="153" y="551" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="507" y="551" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.957×</text>
+<rect x="161" y="561" width="347" height="16" fill="#6b7280"/>
+<text x="153" y="573" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="514" y="573" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.976×</text>
+<rect x="161" y="583" width="361" height="16" fill="#2563eb"/>
+<text x="153" y="595" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="528" y="595" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<line x1="16" y1="615" x2="744" y2="615" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="635" text-anchor="start" fill="#6b7280" font-size="12">round 6</text>
+<rect x="161" y="649" width="349" height="16" fill="#2563eb"/>
+<text x="153" y="661" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="516" y="661" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.982×</text>
+<rect x="161" y="671" width="338" height="16" fill="#6b7280"/>
+<text x="153" y="683" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="505" y="683" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.950×</text>
+<rect x="161" y="693" width="337" height="16" fill="#2563eb"/>
+<text x="153" y="705" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="504" y="705" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.947×</text>
+<line x1="16" y1="725" x2="744" y2="725" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="745" text-anchor="start" fill="#6b7280" font-size="12">round 7</text>
+<rect x="161" y="759" width="353" height="16" fill="#2563eb"/>
+<text x="153" y="771" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="520" y="771" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.993×</text>
+<rect x="161" y="781" width="327" height="16" fill="#6b7280"/>
+<text x="153" y="793" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="494" y="793" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.919×</text>
+<rect x="161" y="803" width="345" height="16" fill="#2563eb"/>
+<text x="153" y="815" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="512" y="815" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.970×</text>
+<line x1="16" y1="835" x2="744" y2="835" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="855" text-anchor="start" fill="#6b7280" font-size="12">round 8</text>
+<rect x="161" y="869" width="307" height="16" fill="#2563eb"/>
+<text x="153" y="881" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="474" y="881" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.865×</text>
+<rect x="161" y="891" width="355" height="16" fill="#6b7280"/>
+<text x="153" y="903" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="522" y="903" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="161" y="913" width="323" height="16" fill="#2563eb"/>
+<text x="153" y="925" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="490" y="925" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.909×</text>
+<line x1="16" y1="945" x2="744" y2="945" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="965" text-anchor="start" fill="#6b7280" font-size="12">round 9</text>
+<rect x="161" y="979" width="369" height="16" fill="#2563eb"/>
+<text x="153" y="991" text-anchor="end" fill="#111827" font-size="12">set/jdk (real pair)</text>
+<text x="536" y="991" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+<rect x="161" y="1001" width="327" height="16" fill="#6b7280"/>
+<text x="153" y="1013" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="494" y="1013" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.920×</text>
+<rect x="161" y="1023" width="368" height="16" fill="#2563eb"/>
+<text x="153" y="1035" text-anchor="end" fill="#111827" font-size="12">set/set (A/A)</text>
+<text x="535" y="1035" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+</svg>

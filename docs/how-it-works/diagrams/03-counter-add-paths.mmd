@@ -1,0 +1,20 @@
+flowchart TD
+  start["add delta (CounterCells.add)"] --> nocells{"counterCells is null?"}
+  nocells -- yes --> base{"CAS baseCount succeeds?"}
+  base -- yes --> done["done: the new total is known"]
+  base -- no --> contended
+  nocells -- no --> mine{"counter cell at this thread's slot exists?"}
+  mine -- yes --> cas{"CAS cell.value succeeds?"}
+  cas -- yes --> done
+  cas -- no --> contended
+  mine -- no --> contended
+  contended["ContendedAdd: slow path, loops until the delta is added"] --> have{"counter cells exist?"}
+  have -- no --> create["take counterCellsLock, create 2 counter cells, or fall back on baseCount"]
+  have -- yes --> empty{"slot empty?"}
+  empty -- yes --> fill["take the lock, put a new counter cell in the slot"]
+  empty -- no --> again{"CAS on the counter cell succeeds?"}
+  again -- yes --> done
+  again -- no --> grow["rehash the probe; on a second collision double the counter cells, unless there are as many as processors"]
+  create --> done
+  fill --> done
+  grow --> have

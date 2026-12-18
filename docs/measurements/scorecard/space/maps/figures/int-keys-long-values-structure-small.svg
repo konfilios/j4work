@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="226" viewBox="0 0 760 226" font-family="monospace" font-size="12" role="img">
+<title>Structure bytes at SMALL (16 entries), int keys, long values, default headers, measured (12 bytes; arrays 16)</title>
+<desc>Structure bytes at SMALL (16 entries), int keys, long values, default headers, measured (12 bytes; arrays 16): 4 rows, from 456 B (IntLongHashMap) to 720 B (ConcurrentHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="226" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Structure bytes at SMALL (16 entries), int keys, long values, default headers,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
+<rect x="445" y="53" width="10" height="10" fill="#6b7280"/>
+<text x="461" y="62" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="503" y="53" width="10" height="10" fill="#2563eb"/>
+<text x="519" y="62" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="583" y="53" width="10" height="10" fill="#16a34a"/>
+<text x="599" y="62" text-anchor="start" fill="#111827" font-size="12">Eclipse</text>
+<rect x="670" y="53" width="10" height="10" fill="#d97706"/>
+<text x="686" y="62" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
+<rect x="61" y="76" width="3" height="12" fill="#111827"/>
+<text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
+<line x1="204" y1="100" x2="204" y2="192" stroke="#e5e7eb"/>
+<text x="204" y="208" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="329" y1="100" x2="329" y2="192" stroke="#e5e7eb"/>
+<text x="329" y="208" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
+<line x1="453" y1="100" x2="453" y2="192" stroke="#e5e7eb"/>
+<text x="453" y="208" text-anchor="middle" fill="#6b7280" font-size="11">400 B</text>
+<line x1="578" y1="100" x2="578" y2="192" stroke="#e5e7eb"/>
+<text x="578" y="208" text-anchor="middle" fill="#6b7280" font-size="11">600 B</text>
+<line x1="702" y1="100" x2="702" y2="192" stroke="#e5e7eb"/>
+<text x="702" y="208" text-anchor="middle" fill="#6b7280" font-size="11">800 B</text>
+<rect x="204" y="100" width="284" height="16" fill="#16a34a"/>
+<rect x="482" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="112" text-anchor="end" fill="#111827" font-size="12">IntLongHashMap</text>
+<text x="494" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">456 B</text>
+<rect x="204" y="122" width="314" height="16" fill="#d97706"/>
+<rect x="507" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="134" text-anchor="end" fill="#111827" font-size="12">Int2LongOpenHashMap</text>
+<text x="524" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">504 B</text>
+<rect x="204" y="144" width="438" height="16" fill="#2563eb"/>
+<rect x="641" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="156" text-anchor="end" fill="#111827" font-size="12">IntLongConcurrentHashMap</text>
+<text x="648" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">704 B</text>
+<rect x="204" y="166" width="448" height="16" fill="#6b7280"/>
+<rect x="572" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="196" y="178" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="658" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">720 B</text>
+</svg>

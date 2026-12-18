@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" font-family="monospace" font-size="12" role="img">
+<title>Class diagram of 5 nodes</title>
+<desc>Class diagram. Classes: CountedCompleter; BulkTask (members: Traverser walker, int batch, canSplit(), splitOff(), lowerLimit(), currentTable(), advance()); ForEachKeyTask (members: action, compute()); ReduceKeysTask (members: reducer, result, forkedRights, compute()); SearchKeysTask (members: searchFunction, result, compute()). Inheritance: BulkTask extends CountedCompleter; ForEachKeyTask extends BulkTask; ReduceKeysTask extends BulkTask; SearchKeysTask extends BulkTask.</desc>
+<rect width="960" height="386" fill="#ffffff"/>
+<g><title>Edge CountedCompleter to BulkTask</title>
+<polyline points="480,91 480,55" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="480,43 486,55 474,55" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BulkTask to ForEachKeyTask</title>
+<polyline points="338,292 338,253 480,253 480,241" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="480,229 486,241 474,241" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BulkTask to ReduceKeysTask</title>
+<polyline points="480,277 480,241" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="480,229 486,241 474,241" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BulkTask to SearchKeysTask</title>
+<polyline points="620,284 620,253 480,253 480,241" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="480,229 486,241 474,241" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>CountedCompleter</title>
+<rect x="414" y="16" width="132" height="27" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="480" y="33" font-size="12" text-anchor="middle" fill="#111827">CountedCompleter</text>
+</g>
+<g><title>BulkTask</title>
+<rect x="414" y="91" width="132" height="138" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="480" y="108" font-size="12" text-anchor="middle" fill="#111827">BulkTask</text>
+<line x1="414" y1="115" x2="546" y2="115" stroke="#334155" stroke-width="1"/>
+<text x="422" y="129" font-size="12" text-anchor="start" fill="#111827">Traverser walker</text>
+<text x="422" y="144" font-size="12" text-anchor="start" fill="#111827">int batch</text>
+<text x="422" y="159" font-size="12" text-anchor="start" fill="#111827">canSplit()</text>
+<text x="422" y="174" font-size="12" text-anchor="start" fill="#111827">splitOff()</text>
+<text x="422" y="189" font-size="12" text-anchor="start" fill="#111827">lowerLimit()</text>
+<text x="422" y="204" font-size="12" text-anchor="start" fill="#111827">currentTable()</text>
+<text x="422" y="219" font-size="12" text-anchor="start" fill="#111827">advance()</text>
+</g>
+<g><title>ForEachKeyTask</title>
+<rect x="280" y="292" width="117" height="63" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="338" y="309" font-size="12" text-anchor="middle" fill="#111827">ForEachKeyTask</text>
+<line x1="280" y1="316" x2="397" y2="316" stroke="#334155" stroke-width="1"/>
+<text x="288" y="330" font-size="12" text-anchor="start" fill="#111827">action</text>
+<text x="288" y="345" font-size="12" text-anchor="start" fill="#111827">compute()</text>
+</g>
+<g><title>ReduceKeysTask</title>
+<rect x="421" y="277" width="117" height="93" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="479" y="294" font-size="12" text-anchor="middle" fill="#111827">ReduceKeysTask</text>
+<line x1="421" y1="301" x2="538" y2="301" stroke="#334155" stroke-width="1"/>
+<text x="429" y="315" font-size="12" text-anchor="start" fill="#111827">reducer</text>
+<text x="429" y="330" font-size="12" text-anchor="start" fill="#111827">result</text>
+<text x="429" y="345" font-size="12" text-anchor="start" fill="#111827">forkedRights</text>
+<text x="429" y="360" font-size="12" text-anchor="start" fill="#111827">compute()</text>
+</g>
+<g><title>SearchKeysTask</title>
+<rect x="562" y="284" width="117" height="78" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="620" y="301" font-size="12" text-anchor="middle" fill="#111827">SearchKeysTask</text>
+<line x1="562" y1="308" x2="679" y2="308" stroke="#334155" stroke-width="1"/>
+<text x="570" y="322" font-size="12" text-anchor="start" fill="#111827">searchFunction</text>
+<text x="570" y="337" font-size="12" text-anchor="start" fill="#111827">result</text>
+<text x="570" y="352" font-size="12" text-anchor="start" fill="#111827">compute()</text>
+</g>
+</svg>

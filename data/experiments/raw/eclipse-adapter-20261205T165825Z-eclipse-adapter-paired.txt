@@ -1,0 +1,52 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 0.71 -> 4.04
+  round 2: load1 4.04 -> 4.25
+  round 3: load1 4.25 -> 3.85
+
+Expectation (reported, not a build gate): adapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational.
+not run: arm adapter on replace (its library has no such operation)
+not run: arm eclipseSynchronized on replace (its library has no such operation)
+not run: arm adapter on replaceIfEqual (its library has no such operation)
+not run: arm eclipseSynchronized on replaceIfEqual (its library has no such operation)
+not run: arm adapter on merge (its library has no such operation)
+not run: arm eclipseSynchronized on merge (its library has no such operation)
+
+operation            threads ratio                   median     min     max  gate
+addAndGet                  1 adapter/j4work           1.060   0.987   1.070  OVER (> 1.05)
+addAndGet                  1 adapter/eclipseSynchronized   2.704   2.683   2.753  
+addAndGet                  4 adapter/j4work           0.999   0.978   1.013  ok (<= 1.05)
+addAndGet                  4 adapter/eclipseSynchronized   0.327   0.316   0.348  
+compute                    1 adapter/j4work           1.128   1.038   1.138  OVER (> 1.05)
+compute                    1 adapter/eclipseSynchronized   2.630   2.323   2.664  
+compute                    4 adapter/j4work           0.962   0.953   1.017  ok (<= 1.05)
+compute                    4 adapter/eclipseSynchronized   0.335   0.301   0.371  
+getHitDependent            1 adapter/j4work           1.043   1.013   1.044  ok (<= 1.05)
+getHitDependent            1 adapter/eclipseSynchronized   1.951   1.928   1.967  
+getHitDependent            4 adapter/j4work           0.994   0.909   1.022  ok (<= 1.05)
+getHitDependent            4 adapter/eclipseSynchronized   0.424   0.423   0.444  
+getHit                     1 adapter/j4work           1.027   1.022   1.037  ok (<= 1.05)
+getHit                     1 adapter/eclipseSynchronized   1.203   1.193   1.224  
+getHit                     4 adapter/j4work           1.006   0.998   1.017  ok (<= 1.05)
+getHit                     4 adapter/eclipseSynchronized   0.138   0.124   0.141  
+getMissDependent           1 adapter/j4work           1.025   1.019   1.038  ok (<= 1.05)
+getMissDependent           1 adapter/eclipseSynchronized   0.728   0.719   0.735  
+getMissDependent           4 adapter/j4work           1.039   1.023   1.078  ok (<= 1.05)
+getMissDependent           4 adapter/eclipseSynchronized   0.083   0.069   0.093  
+getMiss                    1 adapter/j4work           1.077   1.052   1.094  OVER (> 1.05)
+getMiss                    1 adapter/eclipseSynchronized   0.873   0.864   0.879  
+getMiss                    4 adapter/j4work           1.056   1.043   1.068  OVER (> 1.05)
+getMiss                    4 adapter/eclipseSynchronized   0.099   0.086   0.120  
+putNew:rebuild=true        1 adapter/j4work           1.012   0.815   1.063  ok (<= 1.05)
+putNew:rebuild=true        1 adapter/eclipseSynchronized   3.034   2.724   3.259  
+putNew:rebuild=true        4 adapter/j4work           1.036   0.996   1.166  ok (<= 1.05)
+putNew:rebuild=true        4 adapter/eclipseSynchronized   0.285   0.255   0.320  
+putOverwrite               1 adapter/j4work           0.994   0.971   1.030  ok (<= 1.05)
+putOverwrite               1 adapter/eclipseSynchronized   2.783   2.727   2.825  
+putOverwrite               4 adapter/j4work           1.012   1.002   1.017  ok (<= 1.05)
+putOverwrite               4 adapter/eclipseSynchronized   0.392   0.326   0.396  
+removeThenPut              1 adapter/j4work           0.993   0.991   1.007  ok (<= 1.05)
+removeThenPut              1 adapter/eclipseSynchronized   1.741   1.708   1.755  
+removeThenPut              4 adapter/j4work           0.996   0.975   1.139  ok (<= 1.05)
+removeThenPut              4 adapter/eclipseSynchronized   0.246   0.213   0.273  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

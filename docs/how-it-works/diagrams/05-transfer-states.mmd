@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> Claiming
+  Claiming: Claiming, read transferIndex and CAS it down by one stride
+  MovingBucket: Moving bucket, empty / forwarded / split under the lock
+  Leaving: Leaving, sizeControl lowered by one, others still work
+  FinishingSweep: Finishing sweep, the last resizer walks the whole old table again
+  Committed: Committed, table is the next table and sizeControl is the new threshold
+  Claiming --> MovingBucket: a stride is held and the cursor is inside it
+  MovingBucket --> Claiming: the bucket is done, the cursor moves down
+  Claiming --> Leaving: transferIndex is 0 and other resizers remain
+  Claiming --> FinishingSweep: transferIndex is 0 and this is the last resizer
+  FinishingSweep --> Committed: the cursor passed bucket 0, commitTransfer
+  Leaving --> [*]
+  Committed --> [*]

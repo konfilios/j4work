@@ -1,0 +1,8 @@
+flowchart TD
+  half["one half of a split tree bin"] --> small{"length at most UNTREEIFY_THRESHOLD?"}
+  small -- "yes" --> chain["a plain chain: ListBin.untreeify of the half (an empty half is a null slot)"]
+  small -- "no" --> other{"is the other half empty?"}
+  other -- "yes" --> reuse["the old TreeBin is reused as it is"]
+  other -- "no" --> newtree["a new TreeBin built from the half"]
+  class chain list_node
+  class reuse,newtree tree_bin_head

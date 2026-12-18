@@ -1,0 +1,82 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 3.49 -> 3.73
+  round 2: load1 3.73 -> 3.91
+  round 3: load1 3.91 -> 3.97
+
+Expectation (reported, not a build gate): j4work/jdk and j4workLong/jdkLong at most 1.00 on every lookup cell and on addAndGet; the other cells are informational.
+
+operation            threads ratio                   median     min     max  gate
+addAndGet                  1 j4work/jdk               0.688   0.684   0.689  ok (<= 1.0)
+addAndGet                  1 j4workLong/jdkLong       0.705   0.704   0.728  ok (<= 1.0)
+addAndGet                  1 j4work/j4work            0.982   0.968   1.005  
+addAndGet                  4 j4work/jdk               0.690   0.676   0.691  ok (<= 1.0)
+addAndGet                  4 j4workLong/jdkLong       0.672   0.668   0.683  ok (<= 1.0)
+addAndGet                  4 j4work/j4work            0.990   0.988   1.028  
+compute                    1 j4work/jdk               0.682   0.617   0.709  
+compute                    1 j4workLong/jdkLong       0.711   0.656   0.720  
+compute                    1 j4work/j4work            1.048   0.844   1.088  
+compute                    4 j4work/jdk               0.663   0.653   0.674  
+compute                    4 j4workLong/jdkLong       0.663   0.502   0.679  
+compute                    4 j4work/j4work            1.016   0.964   1.024  
+getHitDependent            1 j4work/jdk               0.904   0.894   0.908  ok (<= 1.0)
+getHitDependent            1 j4workLong/jdkLong       0.903   0.865   0.906  ok (<= 1.0)
+getHitDependent            1 j4work/j4work            0.996   0.989   1.008  
+getHitDependent            4 j4work/jdk               0.860   0.812   0.888  ok (<= 1.0)
+getHitDependent            4 j4workLong/jdkLong       0.894   0.820   0.956  ok (<= 1.0)
+getHitDependent            4 j4work/j4work            0.979   0.926   0.996  
+getHit                     1 j4work/jdk               0.679   0.673   0.691  ok (<= 1.0)
+getHit                     1 j4workLong/jdkLong       0.693   0.682   0.693  ok (<= 1.0)
+getHit                     1 j4work/j4work            0.986   0.981   0.994  
+getHit                     4 j4work/jdk               0.706   0.704   0.706  ok (<= 1.0)
+getHit                     4 j4workLong/jdkLong       0.685   0.680   0.685  ok (<= 1.0)
+getHit                     4 j4work/j4work            1.001   0.994   1.004  
+getMissDependent           1 j4work/jdk               0.805   0.798   0.808  ok (<= 1.0)
+getMissDependent           1 j4workLong/jdkLong       0.798   0.790   0.800  ok (<= 1.0)
+getMissDependent           1 j4work/j4work            1.005   0.979   1.012  
+getMissDependent           4 j4work/jdk               0.781   0.780   0.808  ok (<= 1.0)
+getMissDependent           4 j4workLong/jdkLong       0.747   0.733   0.779  ok (<= 1.0)
+getMissDependent           4 j4work/j4work            1.014   0.968   1.016  
+getMiss                    1 j4work/jdk               0.721   0.719   0.725  ok (<= 1.0)
+getMiss                    1 j4workLong/jdkLong       0.728   0.712   0.728  ok (<= 1.0)
+getMiss                    1 j4work/j4work            0.988   0.972   0.999  
+getMiss                    4 j4work/jdk               0.730   0.723   0.733  ok (<= 1.0)
+getMiss                    4 j4workLong/jdkLong       0.721   0.717   0.726  ok (<= 1.0)
+getMiss                    4 j4work/j4work            1.009   1.002   1.011  
+merge                      1 j4work/jdk               0.686   0.635   0.745  
+merge                      1 j4workLong/jdkLong       0.712   0.707   0.714  
+merge                      1 j4work/j4work            1.040   0.907   1.093  
+merge                      4 j4work/jdk               0.671   0.668   0.692  
+merge                      4 j4workLong/jdkLong       0.677   0.676   0.681  
+merge                      4 j4work/j4work            0.950   0.943   1.008  
+putNew:rebuild=true        1 j4work/jdk               0.776   0.660   0.794  
+putNew:rebuild=true        1 j4workLong/jdkLong       0.629   0.547   0.743  
+putNew:rebuild=true        1 j4work/j4work            0.990   0.756   1.353  
+putNew:rebuild=true        4 j4work/jdk               0.595   0.592   0.598  
+putNew:rebuild=true        4 j4workLong/jdkLong       0.571   0.488   0.589  
+putNew:rebuild=true        4 j4work/j4work            0.995   0.938   1.178  
+putOverwrite               1 j4work/jdk               0.713   0.696   0.714  
+putOverwrite               1 j4workLong/jdkLong       0.733   0.723   0.750  
+putOverwrite               1 j4work/j4work            0.982   0.966   1.006  
+putOverwrite               4 j4work/jdk               0.690   0.686   0.694  
+putOverwrite               4 j4workLong/jdkLong       0.669   0.668   0.677  
+putOverwrite               4 j4work/j4work            0.992   0.963   1.005  
+removeThenPut              1 j4work/jdk               0.848   0.847   0.866  
+removeThenPut              1 j4workLong/jdkLong       0.793   0.774   0.834  
+removeThenPut              1 j4work/j4work            1.001   0.983   1.015  
+removeThenPut              4 j4work/jdk               0.750   0.728   0.764  
+removeThenPut              4 j4workLong/jdkLong       0.670   0.660   0.673  
+removeThenPut              4 j4work/j4work            0.988   0.949   1.017  
+replaceIfEqual             1 j4work/jdk               0.652   0.634   0.666  
+replaceIfEqual             1 j4workLong/jdkLong       0.822   0.800   0.835  
+replaceIfEqual             1 j4work/j4work            0.877   0.844   1.010  
+replaceIfEqual             4 j4work/jdk               0.630   0.627   0.647  
+replaceIfEqual             4 j4workLong/jdkLong       0.690   0.666   0.710  
+replaceIfEqual             4 j4work/j4work            0.999   0.988   1.016  
+replace                    1 j4work/jdk               0.661   0.646   0.716  
+replace                    1 j4workLong/jdkLong       0.718   0.713   0.729  
+replace                    1 j4work/j4work            1.032   0.895   1.050  
+replace                    4 j4work/jdk               0.653   0.647   0.664  
+replace                    4 j4workLong/jdkLong       0.664   0.663   0.667  
+replace                    4 j4work/j4work            0.978   0.966   0.993  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

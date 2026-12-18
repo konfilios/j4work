@@ -1,0 +1,18 @@
+flowchart TD
+  start["advance(): node = nextNode.next, the rest of the bin"] --> have{"node is null?"}
+  have -- "no" --> done["nextNode = node, return it"]
+  have -- "yes" --> exhausted{"isExhausted: baseIndex at baseLimit, or index outside the table?"}
+  exhausted -- "yes" --> finish["nextNode = null, return null"]
+  exhausted -- "no" --> head["head = nodeAt(table, index)"]
+  head --> forwarding{"head is a forwarding node?"}
+  forwarding -- "yes" --> push["table = nextTable, pushState, read the same index"]
+  push --> exhausted
+  forwarding -- "no" --> first["node = firstNodeOfBin(head): chain head, TreeBin.first, or null"]
+  first --> saved{"a state is saved?"}
+  saved -- "yes" --> recover["recoverState: index += state.length, pop while outside"]
+  saved -- "no" --> move["moveToNextBin: index += baseSize, baseIndex++ when it leaves the table"]
+  recover --> have
+  move --> have
+  class finish empty_slot
+  class first list_node
+  class push forwarding_node

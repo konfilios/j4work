@@ -1,0 +1,10 @@
+flowchart TD
+  add["an add walked the bin"] --> len{"nodes walked at least TREEIFY_THRESHOLD?"}
+  len -- "no" --> keep["the bin stays a chain"]
+  len -- "yes" --> cap{"table shorter than MIN_TREEIFY_CAPACITY?"}
+  cap -- "yes" --> grow["tryPresize(2 x length): resize until the threshold reaches the target"]
+  cap -- "no" --> lock["lock the first node, check it is still first"]
+  lock --> tree["slot becomes TreeBin.treeifying(first)"]
+  class keep list_node
+  class tree tree_bin_head
+  class grow forwarding_node

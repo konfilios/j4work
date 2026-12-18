@@ -1,0 +1,68 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-05-stored-instance.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: gated cells, three rounds",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "stored/set", "stored/jdk", "gate on stored/set"],
+      "rows": [
+        ["addNew", "1", "0.999 [0.987, 1.027]", "0.990 [0.988, 1.003]", "ok (<= 1.05)"],
+        ["addNew", "4", "1.015 [1.008, 1.017]", "0.979 [0.976, 0.988]", "ok (<= 1.05)"],
+        ["addPresent", "1", "0.994 [0.977, 1.008]", "0.712 [0.711, 0.723]", "ok (<= 1.05)"],
+        ["addPresent", "4", "0.997 [0.995, 0.999]", "0.735 [0.734, 0.746]", "ok (<= 1.05)"],
+        ["findHit", "1", "1.007 [0.998, 1.010]", "0.988 [0.980, 0.991]", "ok (<= 1.05)"],
+        ["findHit", "4", "1.001 [1.000, 1.006]", "0.992 [0.983, 0.996]", "ok (<= 1.05)"],
+        ["findMissDependent", "1", "0.991 [0.964, 1.037]", "0.988 [0.951, 1.003]", "ok (<= 1.05)"],
+        ["findMissDependent", "4", "0.971 [0.915, 1.037]", "1.056 [1.003, 1.146]", "ok (<= 1.05)"],
+        ["findMiss", "1", "0.998 [0.980, 1.019]", "0.911 [0.904, 0.922]", "ok (<= 1.05)"],
+        ["findMiss", "4", "1.006 [0.997, 1.012]", "0.928 [0.923, 0.929]", "ok (<= 1.05)"],
+        ["removePresent", "1", "1.010 [1.007, 1.024]", "0.987 [0.979, 0.989]", "ok (<= 1.05)"],
+        ["removePresent", "4", "1.054 [1.049, 1.068]", "1.041 [1.034, 1.043]", "OVER (> 1.05)"]
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Table 2: findHitDependent, three rounds (MLP-sensitivity, not gated)",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "stored/set", "stored/jdk", "gate on stored/set"],
+      "rows": [
+        ["findHitDependent", "1", "1.800 [1.791, 1.846]", "0.892 [0.866, 0.892]", "MLP-sensitivity (not gated)"],
+        ["findHitDependent", "4", "1.833 [1.792, 1.931]", "1.056 [1.039, 1.131]", "MLP-sensitivity (not gated)"]
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Table 3: removePresent, nine rounds, with the control set/set",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "stored/set", "stored/jdk", "set/set", "gate on stored/set"],
+      "rows": [
+        ["removePresent", "1", "1.005 [0.986, 1.021]", "0.990 [0.980, 1.006]", "1.001 [0.976, 1.026]", "ok (<= 1.05)"],
+        ["removePresent", "4", "1.056 [1.045, 1.064]", "1.050 [1.027, 1.062]", "1.002 [0.992, 1.020]", "OVER (> 1.05)"]
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Table 4: bytes per operation and collections of the profiler runs",
+      "kind": "text",
+      "arms": "",
+      "columns": ["operation", "threads", "arm", "bytes per operation", "collections", "collection time (ms)"],
+      "rows": [
+        ["removePresent", "4", "set", "24.001", "7", "106"],
+        ["removePresent", "4", "stored", "47.970", "12", "204"],
+        ["removePresent", "1", "set", "24.003", "7", "79"],
+        ["removePresent", "1", "stored", "24.003", "7", "79"],
+        ["addNew", "1", "set", "24.002", "5", "7"],
+        ["addNew", "1", "stored", "24.002", "5", "7"],
+        ["addNew", "4", "set", "24.001", "19", "19"],
+        ["addNew", "4", "stored", "24.001", "19", "18"],
+        ["addPresent", "4", "set", "≈ 10⁻³", "≈ 0", "-"],
+        ["addPresent", "4", "stored", "≈ 10⁻³", "≈ 0", "-"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project child.project.url.inherit.append.path="false"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.j4work</groupId>
+  <artifactId>j4work-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>j4work-parent</name>
+  <description>The parent of the j4work libraries for Java.</description>
+  <url>https://github.com/konfilios/j4work</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Kostas Filios</name>
+      <url>https://github.com/konfilios</url>
+    </developer>
+  </developers>
+
+  <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false"
+       child.scm.url.inherit.append.path="false">
+    <connection>scm:git:https://github.com/konfilios/j4work.git</connection>
+    <developerConnection>scm:git:https://github.com/konfilios/j4work.git</developerConnection>
+    <url>https://github.com/konfilios/j4work</url>
+  </scm>
+
+  <modules>
+    <module>bom/j4work-bom</module>
+    <module>function/j4work-function</module>
+    <module>collections/core/j4work-collections-api</module>
+    <module>collections/reference/j4work-collections-chm-reference</module>
+    <module>collections/core/j4work-collections</module>
+    <module>collections/reference/j4work-collections-chm-readable</module>
+    <module>collections/adapters/j4work-collections-eclipse</module>
+    <module>collections/adapters/j4work-collections-fastutil</module>
+    <module>collections/serialization/j4work-collections-jackson3</module>
+    <module>collections/serialization/j4work-collections-eclipse-jackson3</module>
+    <module>collections/serialization/j4work-collections-jackson2</module>
+    <module>collections/serialization/j4work-collections-eclipse-jackson2</module>
+    <module>collections/verification/j4work-collections-concurrency-tests</module>
+    <module>collections/verification/j4work-collections-chm-eclipse-tests</module>
+    <module>collections/verification/j4work-collections-chm-fastutil-tests</module>
+    <module>collections/verification/j4work-collections-native-tests</module>
+    <module>tools/j4work-collections-measurement-format</module>
+    <module>tools/j4work-collections-reports</module>
+    <module>collections/verification/j4work-collections-benchmarks</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Set to true by the modules that are not published. -->
+    <j4work.central.skipPublishing>false</j4work.central.skipPublishing>
+    <!-- A fixed instant makes the jars reproducible; it is moved at a release. -->
+    <project.build.outputTimestamp>2026-12-08T00:00:00Z</project.build.outputTimestamp>
+    <!-- Extra Error Prone options (for example -Xep:Check:OFF), set per module; each one needs a rationale there. -->
+    <errorprone.extraArgs></errorprone.extraArgs>
+    <!-- Checkstyle suppressions (see checkstyle): none by default. -->
+    <j4work.checkstyle.suppressions>${maven.multiModuleProjectDirectory}/checkstyle/suppressions-none.xml</j4work.checkstyle.suppressions>
+    <maven.compiler.release>21</maven.compiler.release>
+    <!-- Whether the test-java-17 execution of the surefire plugin is skipped; the modules that have tests (function, primitive, chm) set it to false. -->
+    <j4work.java17.skip>true</j4work.java17.skip>
+
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
+    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+    <!-- Latest release on Maven Central (maven-metadata.xml, read 2026-12-04). -->
+    <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+    <maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
+    <!-- Plugins of the profile release. Latest stable releases on Maven Central (maven-metadata.xml, read 2026-12-08); the
+         metadata release of maven-source-plugin is 4.0.0-beta-1, a beta, so its latest stable 3.4.0 is used. -->
+    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+    <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+    <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+    <!-- Latest release (maven-metadata.xml and https://central.sonatype.org/publish/publish-portal-maven/, read 2026-12-08). -->
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+    <!-- Javadoc is built in the profile release only, and only by the modules that set this to false. -->
+    <j4work.javadoc.skip>true</j4work.javadoc.skip>
+    <exec-maven-plugin.version>3.6.4</exec-maven-plugin.version>
+    <!-- Latest stable on Maven Central (maven-metadata.xml, checked 2026-11-06). -->
+    <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+    <checkstyle.version>14.4.0</checkstyle.version>
+
+    <junit.version>5.14.4</junit.version>
+    <junit4.version>4.13.2</junit4.version>
+    <!-- The version that the Eclipse Collections test suite of the verification modules is written against. -->
+    <hamcrest.version>1.3</hamcrest.version>
+    <error-prone.version>2.52.0</error-prone.version>
+    <!-- Latest on Maven Central (maven-metadata.xml, checked 2026-11-07). -->
+    <jspecify.version>1.0.1</jspecify.version>
+    <nullaway.version>0.14.3</nullaway.version>
+    <lincheck.version>3.7</lincheck.version>
+    <jcstress.version>0.16</jcstress.version>
+    <jmh.version>1.37</jmh.version>
+    <jol.version>0.17</jol.version>
+    <!-- Reference collections of the evaluation scorecard (benchmarks scope only); releases verified on Maven Central 2026-11-07. -->
+    <fastutil.version>8.5.19</fastutil.version>
+    <eclipse-collections.version>13.0.0</eclipse-collections.version>
+    <jctools.version>4.0.7</jctools.version>
+    <scala-library.version>2.13.18</scala-library.version>
+    <!-- The Jackson 3 databind that j4work-collections-jackson3 compiles against; release verified on Maven Central (maven-metadata.xml, read 2026-12-11). -->
+    <jackson-databind.version>3.3.0</jackson-databind.version>
+    <!-- Jackson's own datatype modules for Eclipse Collections and fastutil, test scope only: the tests of the Eclipse and fastutil Jackson artifacts run beside them; release verified on Maven Central (maven-metadata.xml, read 2026-12-12). -->
+    <jackson-datatypes-collections.version>3.3.0</jackson-datatypes-collections.version>
+    <!-- The Jackson 2 databind that j4work-collections-jackson2 compiles against: 2.21 is the Long-Term Support line that stays open longest (Jackson Releases page and Maven Central, read 2026-12-13). -->
+    <jackson2-databind.version>2.21.9</jackson2-databind.version>
+    <!-- The newest Jackson 2 line (2.23.0, Maven Central, read 2026-12-13), against which the verification modules run the Jackson 2 round trips. -->
+    <jackson2-newest.version>2.23.0</jackson2-newest.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>${junit4.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.hamcrest</groupId>
+        <artifactId>hamcrest-library</artifactId>
+        <version>${hamcrest.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jetbrains.lincheck</groupId>
+        <artifactId>lincheck</artifactId>
+        <version>${lincheck.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.openjdk.jcstress</groupId>
+        <artifactId>jcstress-core</artifactId>
+        <version>${jcstress.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.openjdk.jmh</groupId>
+        <artifactId>jmh-core</artifactId>
+        <version>${jmh.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.openjdk.jmh</groupId>
+        <artifactId>jmh-generator-annprocess</artifactId>
+        <version>${jmh.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.openjdk.jol</groupId>
+        <artifactId>jol-core</artifactId>
+        <version>${jol.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>it.unimi.dsi</groupId>
+        <artifactId>fastutil</artifactId>
+        <version>${fastutil.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>it.unimi.dsi</groupId>
+        <artifactId>fastutil-core</artifactId>
+        <version>${fastutil.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>tools.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson-databind.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>tools.jackson.datatype</groupId>
+        <artifactId>jackson-datatype-eclipse-collections</artifactId>
+        <version>${jackson-datatypes-collections.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>tools.jackson.datatype</groupId>
+        <artifactId>jackson-datatype-fastutil</artifactId>
+        <version>${jackson-datatypes-collections.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson2-databind.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson.datatype</groupId>
+        <artifactId>jackson-datatype-eclipse-collections</artifactId>
+        <version>${jackson2-databind.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.collections</groupId>
+        <artifactId>eclipse-collections</artifactId>
+        <version>${eclipse-collections.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.collections</groupId>
+        <artifactId>eclipse-collections-api</artifactId>
+        <version>${eclipse-collections.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.collections</groupId>
+        <artifactId>eclipse-collections-testutils</artifactId>
+        <version>${eclipse-collections.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jctools</groupId>
+        <artifactId>jctools-core</artifactId>
+        <version>${jctools.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.scala-lang</groupId>
+        <artifactId>scala-library</artifactId>
+        <version>${scala-library.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.errorprone</groupId>
+        <artifactId>error_prone_annotations</artifactId>
+        <version>${error-prone.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jspecify</groupId>
+        <artifactId>jspecify</artifactId>
+        <version>${jspecify.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.function</groupId>
+        <artifactId>j4work-function</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-chm-reference</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-chm-readable</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-concurrency-tests</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-measurement-format</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-measurement-format</artifactId>
+        <version>${project.version}</version>
+        <type>test-jar</type>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-reports</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work</groupId>
+        <artifactId>j4work-collections-reports</artifactId>
+        <version>${project.version}</version>
+        <type>test-jar</type>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>${maven-compiler-plugin.version}</version>
+          <configuration>
+            <!--
+              Error Prone (https://errorprone.info/docs/installation), default checks only, on all modules for both
+              compile and testCompile. It runs as a
+              javac plugin, so JDK 21 needs the add-exports/add-opens flags in .mvn/jvm.config.
+            -->
+            <encoding>UTF-8</encoding>
+            <compilerArgs>
+              <arg>-XDcompilePolicy=simple</arg>
+              <arg>--should-stop=ifError=FLOW</arg>
+              <!--
+                -XepExcludedPaths: vendored or generated code is not ours to lint (the generated TCK arms and annotation-processor output,
+                the pristine upstream copy, and the classes rendered from upstream's templates, generated/eclipse); our own code, including the local modifications of j4work-collections,
+                is checked. Plugin options go inside the one -Xplugin argument.
+              -->
+              <!--
+                Nullness policy (docs/design/nullness-contracts.md): NullAway is an error, runs in JSpecify
+                mode and checks only code that is @NullMarked (OnlyNullMarked), so the un-annotated
+                j4work-collections-chm-reference, tests and generated sources are not touched. CustomContractAnnotations makes NullAway read the library's own @Contract (chm.internal.table.Contract) instead of the JetBrains one. Any other NullAway option needs a rationale here.
+              -->
+              <arg>-Xplugin:ErrorProne -XepExcludedPaths:.*/(tck|upstream|generated/eclipse|generated-sources/annotations)/.* -Xep:NullAway:ERROR -XepOpt:NullAway:OnlyNullMarked=true -XepOpt:NullAway:JSpecifyMode=true -XepOpt:NullAway:CustomContractAnnotations=org.j4work.collections.chm.internal.table.Contract ${errorprone.extraArgs}</arg>
+              <!-- necessary only if building with JDK21: https://github.com/google/error-prone/issues/5426 -->
+              <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
+            </compilerArgs>
+            <annotationProcessorPaths>
+              <path>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_core</artifactId>
+                <version>${error-prone.version}</version>
+              </path>
+              <path>
+                <groupId>com.uber.nullaway</groupId>
+                <artifactId>nullaway</artifactId>
+                <version>${nullaway.version}</version>
+              </path>
+            </annotationProcessorPaths>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>${maven-resources-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>${maven-dependency-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin.version}</version>
+          <configuration>
+            <systemPropertyVariables>
+              <!--
+                The repository root, whichever reactor runs (the public one, the full one, or the public export): the
+                directory with .mvn. A test that reads a repository file resolves it below this property, so it does
+                not depend on the depth of its module directory.
+              -->
+              <j4work.repo.root>${maven.multiModuleProjectDirectory}</j4work.repo.root>
+            </systemPropertyVariables>
+          </configuration>
+          <executions>
+            <execution>
+              <!-- The default run: the Java feature release it runs on, which RuntimeVersionTest checks. -->
+              <id>default-test</id>
+              <configuration>
+                <systemPropertyVariables>
+                  <j4work.test.java.feature>21</j4work.test.java.feature>
+                </systemPropertyVariables>
+              </configuration>
+            </execution>
+            <execution>
+              <!--
+                The same tests again on a Java 17 runtime, the oldest the published modules support: the build and
+                Maven run on JDK 21, the tests fork on JAVA17_HOME. Skipped unless a module sets j4work.java17.skip to
+                false. A missing JAVA17_HOME makes the fork fail; it never turns into a skipped run.
+              -->
+              <id>test-java-17</id>
+              <phase>test</phase>
+              <goals>
+                <goal>test</goal>
+              </goals>
+              <configuration>
+                <jvm>${env.JAVA17_HOME}/bin/java</jvm>
+                <skip>${j4work.java17.skip}</skip>
+                <reportNameSuffix>java17</reportNameSuffix>
+                <systemPropertyVariables>
+                  <j4work.test.java.feature>17</j4work.test.java.feature>
+                </systemPropertyVariables>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>${maven-enforcer-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>${maven-shade-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>${exec-maven-plugin.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <version>${maven-checkstyle-plugin.version}</version>
+          <dependencies>
+            <dependency>
+              <groupId>com.puppycrawl.tools</groupId>
+              <artifactId>checkstyle</artifactId>
+              <version>${checkstyle.version}</version>
+            </dependency>
+          </dependencies>
+          <configuration>
+            <configLocation>${maven.multiModuleProjectDirectory}/checkstyle/j4work-collections-checks.xml</configLocation>
+            <includeTestSourceDirectory>false</includeTestSourceDirectory>
+            <encoding>UTF-8</encoding>
+            <propertyExpansion>j4work.checkstyle.suppressions=${j4work.checkstyle.suppressions}</propertyExpansion>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <!--
+          Line length (120, code and comments) on main AND test sources of every module; j4work-collections-chm-reference
+          switches it off with checkstyle.skip, because it is the verbatim JDK copy. The readability rules are a
+          separate execution in the modules that own production code they apply to.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-line-length</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <configLocation>${maven.multiModuleProjectDirectory}/checkstyle/j4work-collections-line-length.xml</configLocation>
+              <includeTestSourceDirectory>true</includeTestSourceDirectory>
+              <!-- explicit roots: generated code (jcstress, annotation processors) is not ours to wrap -->
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+              <testSourceDirectories>
+                <testSourceDirectory>${project.basedir}/src/test/java</testSourceDirectory>
+              </testSourceDirectories>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+            </configuration>
+          </execution>
+          <execution>
+            <!-- A Javadoc comment is never on one line: same scope as the line-length execution above. -->
+            <id>j4work-collections-javadoc-form</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <configLocation>${maven.multiModuleProjectDirectory}/checkstyle/j4work-collections-javadoc-form.xml</configLocation>
+              <includeTestSourceDirectory>true</includeTestSourceDirectory>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+              <testSourceDirectories>
+                <testSourceDirectory>${project.basedir}/src/test/java</testSourceDirectory>
+              </testSourceDirectories>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-java-21</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[21,)</version>
+                  <message>j4work-collections requires Java 21 or newer to build.</message>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- Documentation gates, run once in the root module only (not inherited): relative links and scrub, and
+             the 120-column rule for Markdown prose. A violation fails the build and names file:line. -->
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <inherited>false</inherited>
+        <executions>
+          <execution>
+            <id>check-docs-links</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-docs-links.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-docs-lines</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-docs-lines.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-docs-forms</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-docs-forms.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-docs-reachable</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-docs-reachable.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-scripts-documented</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-scripts-documented.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-supersede</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-supersede.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-upstream-notice</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-upstream-notice.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>${maven-source-plugin.version}</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>${maven-javadoc-plugin.version}</version>
+            <configuration>
+              <!-- Every doclint group but "missing": a @param or @return line that only repeats the parameter name
+                   is a comment that restates the code, which the readability rules reject. -->
+              <doclint>all,-missing</doclint>
+              <skip>${j4work.javadoc.skip}</skip>
+              <failOnError>true</failOnError>
+              <failOnWarnings>true</failOnWarnings>
+            </configuration>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <!-- The key id and the passphrase come from the environment of whoever runs the release, never from this file. -->
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>${maven-gpg-plugin.version}</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>${central-publishing-maven-plugin.version}</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+              <!-- This build never uploads: the bundle is uploaded by a separate step. -->
+              <skipUpload>true</skipUpload>
+              <skipPublishing>${j4work.central.skipPublishing}</skipPublishing>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

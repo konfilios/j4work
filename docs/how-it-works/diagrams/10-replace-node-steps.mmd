@@ -1,0 +1,24 @@
+flowchart TD
+  start["replaceNode(key, value, expected): read table once"] --> alloc{"table unallocated?"}
+  alloc -- "yes" --> none["return null, nothing allocated"]
+  alloc -- "no" --> slot["first = nodeAt(table, index)"]
+  slot --> empty{"first is null?"}
+  empty -- "yes" --> none
+  empty -- "no" --> forwarding{"first is a forwarding node?"}
+  forwarding -- "yes" --> help["helpTransfer, continue with the table it returns"]
+  help --> alloc
+  forwarding -- "no" --> lock["synchronized (first), replaceInBin"]
+  lock --> same{"first still the first node of the slot?"}
+  same -- "no: null BinUpdate" --> alloc
+  same -- "yes" --> found{"a node has the key and valueMatches(expected, value)?"}
+  found -- "no" --> unchanged["BinUpdate.unchanged, sizeDelta 0"]
+  found -- "yes" --> kind{"new value null?"}
+  kind -- "no" --> replace["write value in place, sizeDelta 0"]
+  kind -- "yes" --> unlink["unlink the node (list) or removeAndUntreeifyIfSmall (tree), sizeDelta -1"]
+  unchanged --> done["return the result"]
+  replace --> done
+  unlink --> count["after the lock: addCount(-1, NO_RESIZE_CHECK), return the removed value"]
+  class none empty_slot
+  class replace list_node
+  class help forwarding_node
+  class lock locked_bin

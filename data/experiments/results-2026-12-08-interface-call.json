@@ -1,0 +1,21 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-08-interface-call.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: the call through the interface, nine rounds, with the control class/class",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "interface/class", "class/class"],
+      "rows": [
+        ["mapGet", "1", "1.03 [1.01, 1.06]", "1.00 [0.97, 1.03]"],
+        ["mapPut", "1", "1.01 [0.87, 1.17]", "1.00 [0.96, 1.16]"],
+        ["setContains", "1", "1.08 [1.02, 1.14]", "0.99 [0.97, 1.03]"],
+        ["mapGet", "4", "1.04 [1.01, 1.05]", "1.01 [0.98, 1.06]"],
+        ["mapPut", "4", "1.03 [1.00, 1.08]", "0.98 [0.95, 1.04]"],
+        ["setContains", "4", "1.07 [1.00, 1.10]", "1.01 [0.96, 1.03]"]
+      ]
+    }
+  ]
+}

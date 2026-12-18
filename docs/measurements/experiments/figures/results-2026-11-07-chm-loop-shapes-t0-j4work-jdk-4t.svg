@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="241" viewBox="0 0 760 241" font-family="monospace" font-size="12" role="img">
+<title>j4work / jdk by operation, 4 threads</title>
+<desc>j4work / jdk by operation, 4 threads: 6 bars, from 0.970× (getMissDependent) to 1.07× (computeIfAbsentHitDependent)</desc>
+<rect width="760" height="241" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">j4work / jdk by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="219" y1="71" x2="219" y2="207" stroke="#e5e7eb"/>
+<text x="219" y="223" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="377" y1="71" x2="377" y2="207" stroke="#e5e7eb"/>
+<text x="377" y="223" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="536" y1="71" x2="536" y2="207" stroke="#e5e7eb"/>
+<text x="536" y="223" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="207" stroke="#e5e7eb"/>
+<text x="694" y="223" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="536" y1="69" x2="536" y2="207" stroke="#111827" stroke-width="1"/>
+<text x="536" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="219" y="71" width="307" height="16" fill="#2563eb"/>
+<text x="211" y="83" text-anchor="end" fill="#111827" font-size="12">getMissDependent</text>
+<text x="532" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.970×</text>
+<rect x="219" y="93" width="317" height="16" fill="#2563eb"/>
+<text x="211" y="105" text-anchor="end" fill="#111827" font-size="12">getHitDependent</text>
+<text x="542" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="219" y="115" width="327" height="16" fill="#2563eb"/>
+<text x="211" y="127" text-anchor="end" fill="#111827" font-size="12">putExisting</text>
+<text x="552" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.03×</text>
+<rect x="219" y="137" width="330" height="16" fill="#2563eb"/>
+<text x="211" y="149" text-anchor="end" fill="#111827" font-size="12">putNew</text>
+<text x="555" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+<rect x="219" y="159" width="330" height="16" fill="#2563eb"/>
+<text x="211" y="171" text-anchor="end" fill="#111827" font-size="12">mixed90To10</text>
+<text x="555" y="171" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+<rect x="219" y="181" width="340" height="16" fill="#2563eb"/>
+<text x="211" y="193" text-anchor="end" fill="#111827" font-size="12">computeIfAbsentHitDependent</text>
+<text x="565" y="193" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.07×</text>
+</svg>

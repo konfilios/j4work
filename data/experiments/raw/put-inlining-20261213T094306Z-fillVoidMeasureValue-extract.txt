@@ -1,0 +1,32 @@
+3505: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline
+3507: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   callee is too large
+3510: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline
+3511: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   callee is too large
+3587: @ 212   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   callee uses too much stack
+3713: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline (hot)
+3714: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   inline (hot)
+3850: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline (hot)
+3851: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   inline (hot)
+3954: @ 212   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   low call site frequency
+3957: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline (hot)
+3958: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   inline (hot)
+4010: @ 212   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   low call site frequency
+4012: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline (hot)
+4013: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   already compiled into a big method
+4052: @ 5   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::put (9 bytes)   inline (hot)
+4053: @ 4   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntry (218 bytes)   inline (hot)
+4329: @ 15   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::putOrDefault (9 bytes)   callee uses too much stack
+4405: @ 5   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntryValue (230 bytes)   callee is too large
+4485: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   callee uses too much stack
+4637: @ 15   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::putOrDefault (9 bytes)   inline (hot)
+4638: @ 5   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntryValue (230 bytes)   inline (hot)
+4689: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   inline (hot)
+4765: @ 15   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::putOrDefault (9 bytes)   inline (hot)
+4766: @ 5   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntryValue (230 bytes)   inline (hot)
+4817: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   inline (hot)
+4901: @ 15   org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap::putOrDefault (9 bytes)   inline (hot)
+4902: @ 5   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntryValue (230 bytes)   inline (hot)
+4953: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   inline (hot)
+5208: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   inline (hot)
+5223: @ 5   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::putEntryValue (230 bytes)   inline (hot)
+5274: @ 224   org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap::recordAppend (22 bytes)   inline (hot)

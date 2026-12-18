@@ -1,0 +1,83 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 1.45 -> 4.37
+  round 2: load1 4.37 -> 4.16
+  round 3: load1 4.16 -> 3.88
+
+Lookups are measured in two loop shapes. The ...Dependent operations compute the next element from the previous answer, so a
+row measures the latency of one lookup; the gate judges them. containsHit and containsMiss use an independent random index with a constant bound,
+so the CPU overlaps their cache misses; their time depends on how many lookups fit in the out-of-order window. They are reported as
+MLP-sensitivity (memory-level parallelism) and are not gated.
+
+operation            threads ratio                   median     min     max  gate
+addExisting                1 set/jdk                  0.769   0.745   0.776  ok (<= 1.05)
+addExisting                1 set/keyset               0.978   0.974   0.988  
+addExisting                1 keyset/jdk               0.785   0.762   0.790  
+addExisting                1 jdk/jdk                  0.997   0.974   1.005  
+addExisting                1 set/set                  1.005   0.979   1.036  
+addExisting                4 set/jdk                  1.299   0.832   1.307  OVER (> 1.05)
+addExisting                4 set/keyset               0.981   0.969   0.982  
+addExisting                4 keyset/jdk               1.324   0.859   1.332  
+addExisting                4 jdk/jdk                  0.646   0.640   1.558  
+addExisting                4 set/set                  1.002   1.001   1.008  
+addNew                     1 set/jdk                  3.150   3.116   3.227  OVER (> 1.05)
+addNew                     1 set/keyset               0.979   0.970   0.993  
+addNew                     1 keyset/jdk               3.246   3.182   3.250  
+addNew                     1 jdk/jdk                  0.990   0.960   1.014  
+addNew                     1 set/set                  0.998   0.991   1.008  
+addNew                     4 set/jdk                  2.920   2.818   2.940  OVER (> 1.05)
+addNew                     4 set/keyset               0.950   0.944   0.952  
+addNew                     4 keyset/jdk               3.074   2.960   3.115  
+addNew                     4 jdk/jdk                  1.002   0.986   1.025  
+addNew                     4 set/set                  0.999   0.998   1.005  
+containsHitDependent       1 set/jdk                  1.409   1.375   1.413  OVER (> 1.0)
+containsHitDependent       1 set/keyset               0.926   0.918   0.934  
+containsHitDependent       1 keyset/jdk               1.508   1.498   1.526  
+containsHitDependent       1 jdk/jdk                  1.008   0.998   1.025  
+containsHitDependent       1 set/set                  0.981   0.971   0.999  
+containsHitDependent       4 set/jdk                  1.558   1.364   1.682  OVER (> 1.0)
+containsHitDependent       4 set/keyset               0.921   0.858   0.949  
+containsHitDependent       4 keyset/jdk               1.692   1.589   1.773  
+containsHitDependent       4 jdk/jdk                  0.897   0.839   1.012  
+containsHitDependent       4 set/set                  0.982   0.925   1.021  
+containsHit                1 set/jdk                  1.440   1.427   1.478  MLP-sensitivity (not gated)
+containsHit                1 set/keyset               0.968   0.948   0.992  
+containsHit                1 keyset/jdk               1.490   1.489   1.506  
+containsHit                1 jdk/jdk                  0.997   0.992   1.015  
+containsHit                1 set/set                  1.002   0.989   1.027  
+containsHit                4 set/jdk                  1.454   1.444   1.458  MLP-sensitivity (not gated)
+containsHit                4 set/keyset               0.961   0.960   0.963  
+containsHit                4 keyset/jdk               1.510   1.505   1.517  
+containsHit                4 jdk/jdk                  1.000   0.974   1.004  
+containsHit                4 set/set                  0.999   0.991   1.004  
+containsMissDependent       1 set/jdk                  4.640   4.216   4.877  OVER (> 1.0)
+containsMissDependent       1 set/keyset               0.814   0.813   0.852  
+containsMissDependent       1 keyset/jdk               5.708   5.181   5.721  
+containsMissDependent       1 jdk/jdk                  0.988   0.940   0.989  
+containsMissDependent       1 set/set                  0.972   0.968   0.994  
+containsMissDependent       4 set/jdk                  3.323   3.159   3.374  OVER (> 1.0)
+containsMissDependent       4 set/keyset               0.774   0.725   0.940  
+containsMissDependent       4 keyset/jdk               4.360   3.534   4.360  
+containsMissDependent       4 jdk/jdk                  1.011   0.817   1.085  
+containsMissDependent       4 set/set                  0.976   0.957   1.134  
+containsMiss               1 set/jdk                  4.508   4.343   4.544  MLP-sensitivity (not gated)
+containsMiss               1 set/keyset               0.855   0.852   0.893  
+containsMiss               1 keyset/jdk               5.088   5.078   5.293  
+containsMiss               1 jdk/jdk                  0.982   0.960   1.034  
+containsMiss               1 set/set                  0.994   0.984   1.002  
+containsMiss               4 set/jdk                  3.952   3.792   3.953  MLP-sensitivity (not gated)
+containsMiss               4 set/keyset               0.888   0.884   0.894  
+containsMiss               4 keyset/jdk               4.422   4.288   4.453  
+containsMiss               4 jdk/jdk                  1.021   1.018   1.036  
+containsMiss               4 set/set                  0.997   0.976   1.000  
+removePresent              1 set/jdk                  1.810   1.789   1.821  OVER (> 1.05)
+removePresent              1 set/keyset               0.999   0.992   1.011  
+removePresent              1 keyset/jdk               1.792   1.790   1.835  
+removePresent              1 jdk/jdk                  0.989   0.988   1.009  
+removePresent              1 set/set                  0.997   0.989   1.007  
+removePresent              4 set/jdk                  1.625   1.611   1.626  OVER (> 1.05)
+removePresent              4 set/keyset               0.920   0.917   0.927  
+removePresent              4 keyset/jdk               1.755   1.751   1.771  
+removePresent              4 jdk/jdk                  0.991   0.982   0.999  
+removePresent              4 set/set                  1.002   0.989   1.003  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

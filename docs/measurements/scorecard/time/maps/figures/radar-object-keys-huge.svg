@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="794" viewBox="0 0 760 794" font-family="monospace" font-size="12" role="img">
+<title>Radar, hash maps with object keys at HUGE (1.05M entries), log radius, best on the outer edge</title>
+<desc>Radar chart of hash maps with object keys at HUGE over seven dimensions; the radius is logarithmic and the best structure on each axis is on the outer edge.</desc>
+<rect width="760" height="794" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Radar, hash maps with object keys at HUGE (1.05M entries), log radius,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">best on the outer edge</text>
+<polygon fill="none" stroke="#e5e7eb" points="380,92 552,175 594,361 475,510 285,510 166,361 208,175"/>
+<text x="384" y="90" text-anchor="start" fill="#6b7280" font-size="10">best</text>
+<polygon fill="none" stroke="#e5e7eb" points="380,125 526,195 562,354 461,480 299,480 198,354 234,195"/>
+<text x="384" y="123" text-anchor="start" fill="#6b7280" font-size="10">2x</text>
+<polygon fill="none" stroke="#e5e7eb" points="380,169 492,223 520,344 442,441 318,441 240,344 268,223"/>
+<text x="384" y="167" text-anchor="start" fill="#6b7280" font-size="10">5x</text>
+<polygon fill="none" stroke="#e5e7eb" points="380,202 466,243 487,336 428,411 332,411 273,336 294,243"/>
+<text x="384" y="200" text-anchor="start" fill="#6b7280" font-size="10">10x</text>
+<polygon fill="none" stroke="#e5e7eb" points="380,312 380,312 380,312 380,312 380,312 380,312 380,312"/>
+<text x="384" y="310" text-anchor="start" fill="#6b7280" font-size="10">100x</text>
+<line x1="380" y1="312" x2="380" y2="92" stroke="#e5e7eb"/>
+<text x="380" y="82" text-anchor="middle" fill="#111827" font-size="12">lookup speed</text>
+<line x1="380" y1="312" x2="552" y2="175" stroke="#e5e7eb"/>
+<text x="563" y="170" text-anchor="start" fill="#111827" font-size="12">update speed</text>
+<line x1="380" y1="312" x2="594" y2="361" stroke="#e5e7eb"/>
+<text x="608" y="368" text-anchor="start" fill="#111827" font-size="12">bytes per entry</text>
+<line x1="380" y1="312" x2="475" y2="510" stroke="#e5e7eb"/>
+<text x="481" y="527" text-anchor="start" fill="#111827" font-size="12">memory given back after removal</text>
+<line x1="380" y1="312" x2="285" y2="510" stroke="#e5e7eb"/>
+<text x="279" y="527" text-anchor="end" fill="#111827" font-size="12">scaling 1 to 4 threads</text>
+<line x1="380" y1="312" x2="166" y2="361" stroke="#e5e7eb"/>
+<text x="152" y="368" text-anchor="end" fill="#111827" font-size="12">iteration consistency</text>
+<line x1="380" y1="312" x2="208" y2="175" stroke="#e5e7eb"/>
+<text x="197" y="170" text-anchor="end" fill="#111827" font-size="12">tail latency</text>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" points="309,328 333,275 380,107 549,177 552,351 380,312"/>
+<circle cx="380" cy="107" r="4" fill="#6b7280"/>
+<circle cx="549" cy="177" r="4" fill="#6b7280"/>
+<circle cx="552" cy="351" r="4" fill="#6b7280"/>
+<circle cx="380" cy="312" r="4" fill="#6b7280"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#6b7280"/>
+<circle cx="309" cy="328" r="4" fill="#6b7280"/>
+<circle cx="333" cy="275" r="4" fill="#6b7280"/>
+<polygon fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4" points="380,107 544,181 552,351 380,312 285,510 237,345 355,292"/>
+<rect x="376" y="103" width="8" height="8" fill="#6b7280"/>
+<rect x="540" y="177" width="8" height="8" fill="#6b7280"/>
+<rect x="548" y="347" width="8" height="8" fill="#6b7280"/>
+<rect x="376" y="308" width="8" height="8" fill="#6b7280"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#6b7280"/>
+<rect x="281" y="506" width="8" height="8" fill="#6b7280"/>
+<rect x="233" y="341" width="8" height="8" fill="#6b7280"/>
+<rect x="351" y="288" width="8" height="8" fill="#6b7280"/>
+<polygon fill="none" stroke="#2563eb" stroke-width="2" points="380,107 545,180 552,351 380,312 286,508 237,345 358,294"/>
+<circle cx="380" cy="107" r="4" fill="#2563eb"/>
+<circle cx="545" cy="180" r="4" fill="#2563eb"/>
+<circle cx="552" cy="351" r="4" fill="#2563eb"/>
+<circle cx="380" cy="312" r="4" fill="#2563eb"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#2563eb"/>
+<circle cx="286" cy="508" r="4" fill="#2563eb"/>
+<circle cx="237" cy="345" r="4" fill="#2563eb"/>
+<circle cx="358" cy="294" r="4" fill="#2563eb"/>
+<polygon fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4" points="380,106 544,181 552,351 380,312 285,509 237,345 359,295"/>
+<rect x="376" y="102" width="8" height="8" fill="#2563eb"/>
+<rect x="540" y="177" width="8" height="8" fill="#2563eb"/>
+<rect x="548" y="347" width="8" height="8" fill="#2563eb"/>
+<rect x="376" y="308" width="8" height="8" fill="#2563eb"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#2563eb"/>
+<rect x="281" y="505" width="8" height="8" fill="#2563eb"/>
+<rect x="233" y="341" width="8" height="8" fill="#2563eb"/>
+<rect x="355" y="291" width="8" height="8" fill="#2563eb"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="348,286 380,93 537,187 594,361 380,312"/>
+<circle cx="380" cy="93" r="4" fill="#d97706"/>
+<circle cx="537" cy="187" r="4" fill="#d97706"/>
+<circle cx="594" cy="361" r="4" fill="#d97706"/>
+<circle cx="380" cy="312" r="4" fill="#d97706"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#d97706"/>
+<circle cx="348" cy="286" r="4" fill="#d97706"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="368,303 380,99 552,175 579,358 380,312"/>
+<circle cx="380" cy="99" r="4" fill="#16a34a"/>
+<circle cx="552" cy="175" r="4" fill="#16a34a"/>
+<circle cx="579" cy="358" r="4" fill="#16a34a"/>
+<circle cx="380" cy="312" r="4" fill="#16a34a"/>
+<circle cx="380" cy="312" r="8" fill="none" stroke="#16a34a"/>
+<circle cx="368" cy="303" r="4" fill="#16a34a"/>
+<polygon fill="none" stroke="#7c3aed" stroke-width="2" points="380,92 541,184 576,357 475,510 287,505 237,345 208,175"/>
+<circle cx="380" cy="92" r="4" fill="#7c3aed"/>
+<circle cx="541" cy="184" r="4" fill="#7c3aed"/>
+<circle cx="576" cy="357" r="4" fill="#7c3aed"/>
+<circle cx="475" cy="510" r="4" fill="#7c3aed"/>
+<circle cx="287" cy="505" r="4" fill="#7c3aed"/>
+<circle cx="237" cy="345" r="4" fill="#7c3aed"/>
+<circle cx="208" cy="175" r="4" fill="#7c3aed"/>
+<polygon fill="none" stroke="#dc2626" stroke-width="2" points="380,119 512,207 538,348 475,510 287,505 166,361 321,265"/>
+<circle cx="380" cy="119" r="4" fill="#dc2626"/>
+<circle cx="512" cy="207" r="4" fill="#dc2626"/>
+<circle cx="538" cy="348" r="4" fill="#dc2626"/>
+<circle cx="475" cy="510" r="4" fill="#dc2626"/>
+<circle cx="287" cy="505" r="4" fill="#dc2626"/>
+<circle cx="166" cy="361" r="4" fill="#dc2626"/>
+<circle cx="321" cy="265" r="4" fill="#dc2626"/>
+<text x="54" y="580" text-anchor="start" fill="#6b7280" font-size="11">structure</text>
+<text x="384" y="580" text-anchor="start" fill="#6b7280" font-size="11">sorted</text>
+<text x="462" y="580" text-anchor="start" fill="#6b7280" font-size="11">axes without a point</text>
+<line x1="16" y1="594" x2="44" y2="594" stroke="#6b7280" stroke-width="2"/>
+<circle cx="30" cy="594" r="4" fill="#6b7280"/>
+<text x="54" y="598" text-anchor="start" fill="#111827" font-size="12">JDK HashMap</text>
+<text x="384" y="598" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="598" text-anchor="start" fill="#111827" font-size="12">scaling 1 to 4 threads (not thread-safe)</text>
+<line x1="16" y1="612" x2="44" y2="612" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="608" width="8" height="8" fill="#6b7280"/>
+<text x="54" y="616" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="384" y="616" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="616" text-anchor="start" fill="#111827" font-size="12">-</text>
+<line x1="16" y1="630" x2="44" y2="630" stroke="#2563eb" stroke-width="2"/>
+<circle cx="30" cy="630" r="4" fill="#2563eb"/>
+<text x="54" y="634" text-anchor="start" fill="#111827" font-size="12">j4work ObjectObjectConcurrentHashMap</text>
+<text x="384" y="634" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="634" text-anchor="start" fill="#111827" font-size="12">-</text>
+<line x1="16" y1="648" x2="44" y2="648" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="644" width="8" height="8" fill="#2563eb"/>
+<text x="54" y="652" text-anchor="start" fill="#111827" font-size="12">j4work ObjectObjectConcurrentHashMap(SMALL)</text>
+<text x="384" y="652" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="652" text-anchor="start" fill="#111827" font-size="12">-</text>
+<line x1="16" y1="666" x2="44" y2="666" stroke="#d97706" stroke-width="2"/>
+<circle cx="30" cy="666" r="4" fill="#d97706"/>
+<text x="54" y="670" text-anchor="start" fill="#111827" font-size="12">fastutil Object2ObjectOpenHashMap</text>
+<text x="384" y="670" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="670" text-anchor="start" fill="#111827" font-size="12">scaling 1 to 4 threads (not thread-safe); iteration consistency (no documented iteration fact)</text>
+<line x1="16" y1="684" x2="44" y2="684" stroke="#16a34a" stroke-width="2"/>
+<circle cx="30" cy="684" r="4" fill="#16a34a"/>
+<text x="54" y="688" text-anchor="start" fill="#111827" font-size="12">Eclipse UnifiedMap</text>
+<text x="384" y="688" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="688" text-anchor="start" fill="#111827" font-size="12">scaling 1 to 4 threads (not thread-safe); iteration consistency (no documented iteration fact)</text>
+<line x1="16" y1="702" x2="44" y2="702" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="30" cy="702" r="4" fill="#7c3aed"/>
+<text x="54" y="706" text-anchor="start" fill="#111827" font-size="12">JCTools NonBlockingHashMap</text>
+<text x="384" y="706" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="706" text-anchor="start" fill="#111827" font-size="12">-</text>
+<line x1="16" y1="720" x2="44" y2="720" stroke="#dc2626" stroke-width="2"/>
+<circle cx="30" cy="720" r="4" fill="#dc2626"/>
+<text x="54" y="724" text-anchor="start" fill="#111827" font-size="12">Scala TrieMap</text>
+<text x="384" y="724" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<text x="462" y="724" text-anchor="start" fill="#111827" font-size="12">-</text>
+<text x="16" y="742" text-anchor="start" fill="#6b7280" font-size="11">rings: the best, 2x, 5x, 10x and 100x worse (log scale, the same on every axis)</text>
+<text x="16" y="757" text-anchor="start" fill="#6b7280" font-size="11">iteration consistency: outer ring snapshot, middle weakly consistent, inner fail-fast</text>
+</svg>

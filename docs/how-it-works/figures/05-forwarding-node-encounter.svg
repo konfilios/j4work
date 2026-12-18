@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="727" viewBox="0 0 960 727" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 9 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: meet: a thread reads a forwarding node in slot i of the old table; role: reader or writer? (a question); follow: ForwardingNode.find: read the same hash in nextTable; again: that slot is a forwarding node too? (a question); search: search the bin there, no lock, no join; help: helpTransfer; join: resize running, not full, transferIndex above 0? (a question); run: CAS sizeControl up by one and move strides; retry: retry the operation on the table helpTransfer returned. Edges: meet to role; role to follow (reader (get, contains, a traversal)); follow to again; again to follow (yes: a later resize moved it); again to search (no); role to help (writer (put, remove, compute, clear)); help to join; join to run (yes); join to retry (no); run to retry.</desc>
+<rect width="960" height="727" fill="#ffffff"/>
+<g><title>Edge meet to role</title>
+<polyline points="563,73 563,112" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="563,121 559,112 567,112" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge role to follow</title>
+<polyline points="563,171 563,223 391,223 391,266" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="391,275 387,266 395,266" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge follow to again</title>
+<polyline points="391,317 391,371" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="391,380 387,371 395,371" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge again to follow</title>
+<polyline points="292,435 67,435 67,296 280,296" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="289,296 280,300 280,292" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge again to search</title>
+<polyline points="391,490 391,570" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="391,579 387,570 395,570" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge role to help</title>
+<polyline points="563,171 563,263 735,263 735,272" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="735,281 731,272 739,272" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge help to join</title>
+<polyline points="735,311 735,356" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="735,365 731,356 739,356" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge join to run</title>
+<polyline points="735,505 735,567 794,567 794,570" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="794,579 790,570 798,570" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge join to retry</title>
+<polyline points="735,505 735,542 676,542 676,645 734,645 734,660" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="734,669 730,660 738,660" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge run to retry</title>
+<polyline points="794,621 794,645 734,645 734,660" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="734,669 730,660 738,660" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>a thread reads a forwarding node in slot i of the old table</title>
+<rect x="458" y="16" width="211" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="563" y="33" font-size="12" text-anchor="middle" fill="#111827">a thread reads a forwarding</text>
+<text x="563" y="48" font-size="12" text-anchor="middle" fill="#111827">node in slot i of the old</text>
+<text x="563" y="63" font-size="12" text-anchor="middle" fill="#111827">table</text>
+</g>
+<g><title>reader or writer?</title>
+<polygon points="563,121 659,146 563,171 468,146" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="563" y="150" font-size="12" text-anchor="middle" fill="#111827">reader or writer?</text>
+</g>
+<g><title>ForwardingNode.find: read the same hash in nextTable</title>
+<rect x="289" y="275" width="204" height="42" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="391" y="292" font-size="12" text-anchor="middle" fill="#111827">ForwardingNode.find: read</text>
+<text x="391" y="307" font-size="12" text-anchor="middle" fill="#111827">the same hash in nextTable</text>
+</g>
+<g><title>that slot is a forwarding node too?</title>
+<polygon points="391,380 490,435 391,490 292,435" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="391" y="424" font-size="12" text-anchor="middle" fill="#111827">that slot is a</text>
+<text x="391" y="439" font-size="12" text-anchor="middle" fill="#111827">forwarding node</text>
+<text x="391" y="454" font-size="12" text-anchor="middle" fill="#111827">too?</text>
+</g>
+<g><title>search the bin there, no lock, no join</title>
+<rect x="296" y="579" width="189" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="390" y="596" font-size="12" text-anchor="middle" fill="#111827">search the bin there, no</text>
+<text x="390" y="611" font-size="12" text-anchor="middle" fill="#111827">lock, no join</text>
+</g>
+<g><title>helpTransfer</title>
+<rect x="684" y="281" width="103" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="735" y="300" font-size="12" text-anchor="middle" fill="#111827">helpTransfer</text>
+</g>
+<g><title>resize running, not full, transferIndex above 0?</title>
+<polygon points="735,365 838,435 735,505 633,435" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="735" y="416" font-size="12" text-anchor="middle" fill="#111827">resize running,</text>
+<text x="735" y="431" font-size="12" text-anchor="middle" fill="#111827">not full,</text>
+<text x="735" y="446" font-size="12" text-anchor="middle" fill="#111827">transferIndex</text>
+<text x="735" y="461" font-size="12" text-anchor="middle" fill="#111827">above 0?</text>
+</g>
+<g><title>CAS sizeControl up by one and move strides</title>
+<rect x="696" y="579" width="196" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="794" y="596" font-size="12" text-anchor="middle" fill="#111827">CAS sizeControl up by one</text>
+<text x="794" y="611" font-size="12" text-anchor="middle" fill="#111827">and move strides</text>
+</g>
+<g><title>retry the operation on the table helpTransfer returned</title>
+<rect x="629" y="669" width="211" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="734" y="686" font-size="12" text-anchor="middle" fill="#111827">retry the operation on the</text>
+<text x="734" y="701" font-size="12" text-anchor="middle" fill="#111827">table helpTransfer returned</text>
+</g>
+<text x="386" y="201" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">reader (get, contains, a</text>
+<text x="386" y="216" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">traversal)</text>
+<text x="86" y="428" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes: a later resize moved it</text>
+<text x="397" y="505" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="577" y="241" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">writer (put, remove,</text>
+<text x="577" y="256" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">compute, clear)</text>
+<text x="739" y="560" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="699" y="535" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+</svg>

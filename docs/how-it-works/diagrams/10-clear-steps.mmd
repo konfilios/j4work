@@ -1,0 +1,15 @@
+flowchart TD
+  cursor["slot under the cursor, delta so far"] --> kind{"what is in the slot?"}
+  kind -- "null" --> next["cursor moves to the next index"]
+  kind -- "forwarding node" --> help["helpTransfer, take the table it returns, cursor back to index 0"]
+  kind -- "anything else" --> lock["clearBin: synchronized (first), first still first?"]
+  lock -- "no: BIN_CHANGED" --> cursor
+  lock -- "yes" --> count["count the mappings (firstMapping), set the slot to null"]
+  count --> next
+  help --> cursor
+  next --> end{"cursor past the last slot?"}
+  end -- "no" --> cursor
+  end -- "yes" --> total["one addCount(delta, NO_RESIZE_CHECK) if delta is not 0"]
+  class next empty_slot
+  class help forwarding_node
+  class lock locked_bin

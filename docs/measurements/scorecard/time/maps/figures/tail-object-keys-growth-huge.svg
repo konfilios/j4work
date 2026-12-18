@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" font-family="monospace" font-size="12" role="img">
+<title>Slowest put while growing to HUGE (1.05M entries), object keys, ns</title>
+<desc>Bar chart of the slowest put while a map grows from empty to HUGE: the median over the recorded runs of each run's maximum.</desc>
+<rect width="760" height="316" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Slowest put while growing to HUGE (1.05M entries), object keys, ns</text>
+<rect x="286" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="302" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="344" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="360" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="424" y="35" width="10" height="10" fill="#16a34a"/>
+<text x="440" y="44" text-anchor="start" fill="#111827" font-size="12">Eclipse</text>
+<rect x="511" y="35" width="10" height="10" fill="#d97706"/>
+<text x="527" y="44" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
+<rect x="605" y="35" width="10" height="10" fill="#7c3aed"/>
+<text x="621" y="44" text-anchor="start" fill="#111827" font-size="12">JCTools</text>
+<rect x="692" y="35" width="10" height="10" fill="#dc2626"/>
+<text x="708" y="44" text-anchor="start" fill="#111827" font-size="12">Scala</text>
+<line x1="284" y1="58" x2="284" y2="282" stroke="#e5e7eb"/>
+<text x="284" y="298" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="421" y1="58" x2="421" y2="282" stroke="#e5e7eb"/>
+<text x="421" y="298" text-anchor="middle" fill="#6b7280" font-size="11">50 ms</text>
+<line x1="557" y1="58" x2="557" y2="282" stroke="#e5e7eb"/>
+<text x="557" y="298" text-anchor="middle" fill="#6b7280" font-size="11">100 ms</text>
+<line x1="694" y1="58" x2="694" y2="282" stroke="#e5e7eb"/>
+<text x="694" y="298" text-anchor="middle" fill="#6b7280" font-size="11">150 ms</text>
+<rect x="284" y="58" width="1" height="16" fill="#6b7280"/>
+<text x="276" y="70" text-anchor="end" fill="#111827" font-size="12">TreeMap</text>
+<text x="291" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">89 µs</text>
+<rect x="284" y="80" width="1" height="16" fill="#6b7280"/>
+<text x="276" y="92" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap</text>
+<text x="291" y="92" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">90 µs</text>
+<rect x="284" y="102" width="4" height="16" fill="#7c3aed"/>
+<text x="276" y="114" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashMap</text>
+<text x="294" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.6 ms</text>
+<rect x="284" y="124" width="89" height="16" fill="#dc2626"/>
+<text x="276" y="136" text-anchor="end" fill="#111827" font-size="12">TrieMap</text>
+<text x="379" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">33 ms</text>
+<rect x="284" y="146" width="123" height="16" fill="#6b7280"/>
+<text x="276" y="158" text-anchor="end" fill="#111827" font-size="12">HashMap</text>
+<text x="413" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">45 ms</text>
+<rect x="284" y="168" width="183" height="16" fill="#d97706"/>
+<text x="276" y="180" text-anchor="end" fill="#111827" font-size="12">Object2ObjectOpenHashMap</text>
+<text x="473" y="180" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">67 ms</text>
+<rect x="284" y="190" width="224" height="16" fill="#6b7280"/>
+<text x="276" y="202" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap</text>
+<text x="514" y="202" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">82 ms</text>
+<rect x="284" y="212" width="237" height="16" fill="#2563eb"/>
+<text x="276" y="224" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap</text>
+<text x="527" y="224" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">87 ms</text>
+<rect x="284" y="234" width="245" height="16" fill="#2563eb"/>
+<text x="276" y="246" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL)</text>
+<text x="535" y="246" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">90 ms</text>
+<rect x="284" y="256" width="314" height="16" fill="#16a34a"/>
+<text x="276" y="268" text-anchor="end" fill="#111827" font-size="12">UnifiedMap</text>
+<text x="604" y="268" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">110 ms</text>
+</svg>

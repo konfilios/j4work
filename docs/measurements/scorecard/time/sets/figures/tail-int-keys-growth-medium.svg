@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" font-family="monospace" font-size="12" role="img">
+<title>Slowest put while growing to MEDIUM (256 entries), int keys, ns</title>
+<desc>Bar chart of the slowest put while a set grows from empty to MEDIUM: the median over the recorded runs of each run's maximum.</desc>
+<rect width="760" height="316" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Slowest put while growing to MEDIUM (256 entries), int keys, ns</text>
+<rect x="358" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="374" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="416" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="432" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="496" y="35" width="10" height="10" fill="#16a34a"/>
+<text x="512" y="44" text-anchor="start" fill="#111827" font-size="12">Eclipse</text>
+<rect x="583" y="35" width="10" height="10" fill="#d97706"/>
+<text x="599" y="44" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
+<rect x="677" y="35" width="10" height="10" fill="#7c3aed"/>
+<text x="693" y="44" text-anchor="start" fill="#111827" font-size="12">JCTools</text>
+<line x1="233" y1="58" x2="233" y2="282" stroke="#e5e7eb"/>
+<text x="233" y="298" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="325" y1="58" x2="325" y2="282" stroke="#e5e7eb"/>
+<text x="325" y="298" text-anchor="middle" fill="#6b7280" font-size="11">50 µs</text>
+<line x1="417" y1="58" x2="417" y2="282" stroke="#e5e7eb"/>
+<text x="417" y="298" text-anchor="middle" fill="#6b7280" font-size="11">100 µs</text>
+<line x1="510" y1="58" x2="510" y2="282" stroke="#e5e7eb"/>
+<text x="510" y="298" text-anchor="middle" fill="#6b7280" font-size="11">150 µs</text>
+<line x1="602" y1="58" x2="602" y2="282" stroke="#e5e7eb"/>
+<text x="602" y="298" text-anchor="middle" fill="#6b7280" font-size="11">200 µs</text>
+<line x1="694" y1="58" x2="694" y2="282" stroke="#e5e7eb"/>
+<text x="694" y="298" text-anchor="middle" fill="#6b7280" font-size="11">250 µs</text>
+<rect x="233" y="58" width="15" height="16" fill="#6b7280"/>
+<text x="225" y="70" text-anchor="end" fill="#111827" font-size="12">TreeSet</text>
+<text x="254" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">8.1 µs</text>
+<rect x="233" y="80" width="20" height="16" fill="#6b7280"/>
+<text x="225" y="92" text-anchor="end" fill="#111827" font-size="12">HashSet</text>
+<text x="259" y="92" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">11 µs</text>
+<rect x="233" y="102" width="28" height="16" fill="#d97706"/>
+<text x="225" y="114" text-anchor="end" fill="#111827" font-size="12">IntOpenHashSet</text>
+<text x="267" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">15 µs</text>
+<rect x="233" y="124" width="35" height="16" fill="#d97706"/>
+<text x="225" y="136" text-anchor="end" fill="#111827" font-size="12">ObjectOpenHashSet</text>
+<text x="274" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">19 µs</text>
+<rect x="233" y="146" width="35" height="16" fill="#16a34a"/>
+<text x="225" y="158" text-anchor="end" fill="#111827" font-size="12">UnifiedSet</text>
+<text x="274" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">19 µs</text>
+<rect x="233" y="168" width="52" height="16" fill="#16a34a"/>
+<text x="225" y="180" text-anchor="end" fill="#111827" font-size="12">IntHashSet</text>
+<text x="291" y="180" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">28 µs</text>
+<rect x="233" y="190" width="66" height="16" fill="#7c3aed"/>
+<text x="225" y="202" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashSet</text>
+<text x="305" y="202" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">36 µs</text>
+<rect x="233" y="212" width="138" height="16" fill="#6b7280"/>
+<text x="225" y="224" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap.newKeySet()</text>
+<text x="377" y="224" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">75 µs</text>
+<rect x="233" y="234" width="211" height="16" fill="#2563eb"/>
+<text x="225" y="246" text-anchor="end" fill="#111827" font-size="12">IntConcurrentHashSet</text>
+<text x="450" y="246" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">110 µs</text>
+<rect x="233" y="256" width="419" height="16" fill="#2563eb"/>
+<text x="225" y="268" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet</text>
+<text x="658" y="268" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">230 µs</text>
+</svg>

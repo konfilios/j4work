@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-chm-fastutil-tests</artifactId>
+  <name>j4work-collections-chm-fastutil-tests</name>
+  <description>The parameterised map tests that fastutil wrote for its own int-keyed maps, copied unmodified and run
+    against the int-to-int and int-to-object adapters of j4work-collections-fastutil.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into a module. -->
+              <useModulePath>false</useModulePath>
+              <!-- upstream/java holds the unmodified copies of fastutil's test classes, compiled with our own binders. -->
+              <compileSourceRoots>
+                <root>${project.basedir}/src/test/java</root>
+                <root>${project.basedir}/upstream/java</root>
+              </compileSourceRoots>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The tests run on the class path: fastutil's tests are JUnit 4, run by the vintage engine. -->
+          <useModulePath>false</useModulePath>
+          <!-- Test discovery by name: every binder of src/test/java runs. The abstract bases of upstream/java end in
+               Test as well and are ignored by upstream's own annotation, so the pattern names the binders. -->
+          <includes>
+            <include>**/*UpstreamTest.java</include>
+            <!-- Our own tests of the adapters with Jackson (the package jacksontests). -->
+            <include>**/jacksontests/*JsonTest.java</include>
+            <include>**/jackson2tests/*JsonTest.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!--
+    No Checkstyle and no -Werror on the copies: upstream/java is fastutil's code, kept byte for byte. The line-length
+    and Javadoc-form checks of the parent read only src/main/java and src/test/java, so they apply to our binders
+    alone, and the parent's Error Prone run excludes every path with an upstream directory (-XepExcludedPaths).
+  -->
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <!-- Jackson 2 runs here against the newest line while the library modules keep the long-term-support line of
+             the parent. The parent manages the databind itself at that older line and an import cannot override an
+             entry of the parent, so the databind is named here; the bom brings the core and the annotations of the
+             same line. jackson-annotations is shared with Jackson 3 (tools.jackson), which declares an older one, and
+             one version of it is resolved for both. -->
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson2-newest.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson2-newest.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-fastutil</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>it.unimi.dsi</groupId>
+      <artifactId>fastutil-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- The Jackson tests: plain Jackson reads and writes the adapters, with or without its fastutil module. -->
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-fastutil</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- The Jackson 2 tests (the package jackson2tests): plain Jackson 2 reads and writes the adapters. -->
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

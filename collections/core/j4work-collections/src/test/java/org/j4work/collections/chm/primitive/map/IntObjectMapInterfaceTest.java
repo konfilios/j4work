@@ -1,0 +1,758 @@
+// Generated; do not edit by hand.
+
+package org.j4work.collections.chm.primitive.map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import org.j4work.function.IntObjectToObjectFunction;
+import org.j4work.collections.primitive.map.IntObjectMap;
+import org.j4work.collections.primitive.map.ConcurrentIntObjectMap;
+import org.j4work.collections.primitive.stream.EnhancedIntStream;
+import org.junit.jupiter.api.Test;
+
+/**
+ * The contract of {@code IntObjectMap} and {@code ConcurrentIntObjectMap} that the class
+ * {@code IntObjectConcurrentHashMap} keeps, tried against a second implementation of the interface that shares no
+ * code with it: {@code equals} and {@code hashCode} hold between two implementations in both directions and never
+ * between a map and an object of another kind, {@code putAll} and the copy constructor take any implementation, and
+ * the class can be used through the concurrent interface alone.
+ */
+class IntObjectMapInterfaceTest {
+
+    private static final int[] NO_KEYS = {};
+    private static final int[] PRESENT = {1, 2, 3};
+    private static final int[] UNCHANGED = {1, 2};
+    private static final int MANY = 1_000;
+    private static final int[] STREAM_SIZES = {0, 1, 5, MANY};
+    private static final int[] NULL_KEYS = null;
+    private static final IntObjectToObjectFunction<String, String> NULL_MAPPER = null;
+
+    private static final String[] NULL_VALUES = null;
+    private static final Map<Integer, String> NULL_SOURCE = null;
+
+    private static String[] valuesWithVariants(int[] keys, int... variants) {
+        final String[] values = new String[keys.length];
+        for (int index = 0; index < keys.length; index++) {
+            values[index] = value(keys[index], variants[index]);
+        }
+        return values;
+    }
+
+    private static Map<Integer, String> sourceOf(int... keys) {
+        final Map<Integer, String> source = new LinkedHashMap<>();
+        for (final int key : keys) {
+            source.put(Integer.valueOf(key), value(key, 0));
+        }
+        return source;
+    }
+
+    private static Map<Integer, String> sourceWithNullKey() {
+        final Map<Integer, String> source = sourceOf(1);
+        source.put(null, value(2, 0));
+        return source;
+    }
+
+    private static Map<Integer, String> sourceWithNullValue() {
+        final Map<Integer, String> source = sourceOf(1);
+        source.put(Integer.valueOf(7), null);
+        return source;
+    }
+
+    private static IntObjectConcurrentHashMap<String> fromArrays(int[] keys, String[] values) {
+        return new IntObjectConcurrentHashMap<>(keys, values);
+    }
+
+    private static IntObjectConcurrentHashMap<String> fromMap(Map<Integer, String> source) {
+        return new IntObjectConcurrentHashMap<>(source);
+    }
+
+    private static String[] valuesOf(IntObjectMap<String> map) {
+        return map.valuesToArray(new String[0]);
+    }
+
+    private static List<IntObjectMap<String>> implementations() {
+        final List<IntObjectMap<String>> maps = new ArrayList<>();
+        maps.add(new IntObjectConcurrentHashMap<>());
+        maps.add(new BoxedIntObjectMap<>());
+        return maps;
+    }
+
+    private static String value(int key, int variant) {
+        return "value " + key + "/" + variant;
+    }
+
+    private static ConcurrentIntObjectMap<String> ours(int... keys) {
+        final IntObjectConcurrentHashMap<String> map = new IntObjectConcurrentHashMap<>();
+        for (final int key : keys) {
+            map.put(key, value(key, 0));
+        }
+        return map;
+    }
+
+    private static ConcurrentIntObjectMap<String> copyOfBoxed(int... keys) {
+        return new IntObjectConcurrentHashMap<>(boxed(keys));
+    }
+
+    private static ConcurrentIntObjectMap<String> oursAfterPutAllOfOtherValues(int[] present, int... added) {
+        final ConcurrentIntObjectMap<String> map = ours(present);
+        map.putAll(boxedWithValues(1, added));
+        return map;
+    }
+
+    private static BoxedIntObjectMap<String> boxedWithValues(int variant, int... keys) {
+        final BoxedIntObjectMap<String> map = new BoxedIntObjectMap<>();
+        for (final int key : keys) {
+            map.put(key, value(key, variant));
+        }
+        return map;
+    }
+
+    private static Object boxedOfTheOtherKeyType(int... keys) {
+        final BoxedLongObjectMap<String> map = new BoxedLongObjectMap<>();
+        for (final int key : keys) {
+            map.put(key, value(key, 0));
+        }
+        return map;
+    }
+    private static BoxedIntObjectMap<String> boxed(int... keys) {
+        return boxedWithValues(0, keys);
+    }
+
+    private static BoxedIntObjectMap<String> boxedMixed(int[] normalKeys, int... otherKeys) {
+        final BoxedIntObjectMap<String> map = boxed(normalKeys);
+        for (final int key : otherKeys) {
+            map.put(key, value(key, 1));
+        }
+        return map;
+    }
+
+
+    private static int[] keyArray(int... keys) {
+        final int[] result = new int[keys.length];
+        for (int index = 0; index < keys.length; index++) {
+            result[index] = keys[index];
+        }
+        return result;
+    }
+
+    private static int[] sorted(int[] keys) {
+        final int[] copy = keys.clone();
+        Arrays.sort(copy);
+        return copy;
+    }
+
+    private static int[] ints(int[] keys) {
+        final int[] result = new int[keys.length];
+        for (int index = 0; index < keys.length; index++) {
+            result[index] = (int) keys[index];
+        }
+        return result;
+    }
+
+    private static int[] noVariants(int count) {
+        return new int[count];
+    }
+
+    private static Object javaUtilMapWithTheSameContent(int... keys) {
+        final Map<Object, Object> map = new HashMap<>();
+        for (final int key : keys) {
+            map.put(key, value(key, 0));
+        }
+        return map;
+    }
+
+    private static Object anotherObject() {
+        return "not a map";
+    }
+
+    @Test
+    void equalContentIsEqualInBothDirectionsWithTheSameHashCode() {
+        assertTrue(ours(1, 2, 3).equals(boxed(1, 2, 3)));
+        assertTrue(boxed(1, 2, 3).equals(ours(1, 2, 3)));
+        assertEquals(boxed(1, 2, 3).hashCode(), ours(1, 2, 3).hashCode());
+        assertTrue(ours(NO_KEYS).equals(boxed(NO_KEYS)));
+        assertTrue(boxed(NO_KEYS).equals(ours(NO_KEYS)));
+        assertEquals(boxed(NO_KEYS).hashCode(), ours(NO_KEYS).hashCode());
+    }
+
+    @Test
+    void sameKeysMappedToOtherValuesAreNotEqualInEitherDirection() {
+        assertFalse(ours(1, 2, 3).equals(boxedWithValues(1, 1, 2, 3)));
+        assertFalse(boxedWithValues(1, 1, 2, 3).equals(ours(1, 2, 3)));
+    }
+
+    @Test
+    void otherKeysAreNotEqualInEitherDirection() {
+        assertFalse(ours(1, 2, 3).equals(boxed(1, 2, 4)));
+        assertFalse(boxed(1, 2, 4).equals(ours(1, 2, 3)));
+    }
+
+    @Test
+    void aLargerOrSmallerMapIsNotEqualInEitherDirection() {
+        assertFalse(ours(1, 2, 3).equals(boxed(1, 2)));
+        assertFalse(boxed(1, 2).equals(ours(1, 2, 3)));
+        assertFalse(ours(1, 2).equals(boxed(1, 2, 3)));
+        assertFalse(boxed(1, 2, 3).equals(ours(1, 2)));
+    }
+
+    @Test
+    void aMapOfAnotherKindOrAnObjectThatIsNoPrimitiveMapIsNotEqual() {
+        assertFalse(ours(1, 2).equals(boxedOfTheOtherKeyType(1, 2)));
+        assertFalse(boxedOfTheOtherKeyType(1, 2).equals(ours(1, 2)));
+        assertFalse(ours(1, 2).equals(javaUtilMapWithTheSameContent(1, 2)));
+        assertFalse(ours(1, 2).equals(anotherObject()));
+        assertFalse(boxed(1, 2).equals(anotherObject()));
+    }
+
+    @Test
+    void putAllFromAnotherImplementationPutsEveryMappingAndLeavesTheOthers() {
+        assertEquals(4, oursAfterPutAllOfOtherValues(PRESENT, 3, 4).size());
+        assertTrue(oursAfterPutAllOfOtherValues(PRESENT, 3, 4).equals(boxedMixed(UNCHANGED, 3, 4)));
+        assertTrue(boxedMixed(UNCHANGED, 3, 4).equals(oursAfterPutAllOfOtherValues(PRESENT, 3, 4)));
+    }
+
+    @Test
+    void putAllOfAnEmptyMapChangesNothing() {
+        assertTrue(oursAfterPutAllOfOtherValues(UNCHANGED).equals(boxed(1, 2)));
+    }
+
+    @Test
+    void theCopyConstructorTakesAnotherImplementationAndCopiesItsContent() {
+        assertTrue(copyOfBoxed(1, 2, 3).equals(boxed(1, 2, 3)));
+        assertTrue(boxed(1, 2, 3).equals(copyOfBoxed(1, 2, 3)));
+        assertEquals(3, copyOfBoxed(1, 2, 3).size());
+        assertEquals(boxed(1, 2, 3).hashCode(), copyOfBoxed(1, 2, 3).hashCode());
+        assertEquals(0, copyOfBoxed(NO_KEYS).size());
+    }
+
+    @Test
+    void theCopyConstructorCopiesAMapMuchLargerThanTheDefaultTable() {
+        final int[] keys = new int[MANY];
+        for (int index = 0; index < MANY; index++) {
+            keys[index] = index * 3;
+        }
+        assertEquals(MANY, copyOfBoxed(keys).size());
+        assertTrue(copyOfBoxed(keys).equals(boxed(keys)));
+    }
+
+    @Test
+    void theClassCanBeUsedThroughTheConcurrentInterfaceAlone() {
+        assertTrue(ours(7).containsKey(7));
+        assertFalse(ours(7).containsKey(8));
+        assertEquals(2, ours(7, 8).size());
+        assertFalse(ours(7).isEmpty());
+        assertTrue(ours(NO_KEYS).isEmpty());
+    }
+
+    @Test
+    void putAllOfArraysPutsEveryMappingAndLeavesTheOthers() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 1));
+            map.putAll(keyArray(2, 3), valuesWithVariants(new int[] {2, 3}, 0, 0));
+            assertTrue(map.equals(boxedMixed(new int[] {2, 3}, 1)));
+        });
+    }
+
+    @Test
+    void putAllOfArraysWithADuplicateKeyEndsWithTheLaterValue() {
+        implementations().forEach(map -> {
+            map.putAll(keyArray(1, 2, 1), valuesWithVariants(new int[] {1, 2, 1}, 0, 0, 1));
+            assertEquals(2, map.size());
+            assertTrue(map.equals(boxedMixed(new int[] {2}, 1)));
+        });
+    }
+
+    @Test
+    void putAllOfEmptyArraysChangesNothing() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 0));
+            map.putAll(keyArray(NO_KEYS), valuesWithVariants(NO_KEYS));
+            assertTrue(map.equals(boxed(1)));
+        });
+    }
+
+    @Test
+    void putAllOfArraysRefusesWhatItCannotUseAndNamesIt() {
+        implementations().forEach(map -> {
+            assertEquals("keys", assertThrows(NullPointerException.class,
+                    () -> map.putAll(NULL_KEYS, valuesWithVariants(PRESENT, 0, 0, 0))).getMessage());
+            assertEquals("values", assertThrows(NullPointerException.class,
+                    () -> map.putAll(keyArray(PRESENT), NULL_VALUES)).getMessage());
+            assertEquals("keys and values differ in length: keys has 3, values has 2",
+                    assertThrows(IllegalArgumentException.class,
+                            () -> map.putAll(keyArray(PRESENT), valuesWithVariants(UNCHANGED, 0, 0))).getMessage());
+            assertTrue(map.isEmpty());
+        });
+    }
+
+    @Test
+    void putAllOfAMapPutsEveryMappingUnboxedAndLeavesTheOthers() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 1));
+            map.putAll(sourceOf(2, 3));
+            assertTrue(map.equals(boxedMixed(new int[] {2, 3}, 1)));
+        });
+    }
+
+    @Test
+    void putAllOfAnEmptyMapSourceChangesNothing() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 0));
+            map.putAll(sourceOf(NO_KEYS));
+            assertTrue(map.equals(boxed(1)));
+        });
+    }
+
+    @Test
+    void putAllOfAMapRefusesWhatItCannotUseNamesItAndKeepsTheEarlierEntries() {
+        implementations().forEach(map -> {
+            assertEquals("source", assertThrows(NullPointerException.class, () -> map.putAll(NULL_SOURCE))
+                    .getMessage());
+            assertEquals("source holds a null key",
+                    assertThrows(NullPointerException.class, () -> map.putAll(sourceWithNullKey())).getMessage());
+            assertTrue(map.equals(boxed(1)));
+            assertEquals("source maps key 7 to null",
+                    assertThrows(NullPointerException.class, () -> map.putAll(sourceWithNullValue())).getMessage());
+            assertTrue(map.equals(boxed(1)));
+        });
+    }
+
+    @Test
+    void theConstructorOfArraysEqualsAMapFilledByPut() {
+        assertTrue(fromArrays(keyArray(PRESENT), valuesWithVariants(PRESENT, 0, 0, 0))
+                .equals(ours(PRESENT)));
+        assertTrue(fromArrays(keyArray(PRESENT), valuesWithVariants(PRESENT, 0, 0, 0))
+                .equals(boxed(PRESENT)));
+        assertTrue(fromArrays(keyArray(1, 2, 1), valuesWithVariants(new int[] {1, 2, 1}, 0, 0, 1))
+                .equals(boxedMixed(new int[] {2}, 1)));
+        assertTrue(fromArrays(keyArray(NO_KEYS), valuesWithVariants(NO_KEYS)).isEmpty());
+    }
+
+    @Test
+    void theConstructorOfAMapEqualsAMapFilledByPut() {
+        assertTrue(fromMap(sourceOf(PRESENT)).equals(ours(PRESENT)));
+        assertTrue(fromMap(sourceOf(PRESENT)).equals(boxed(PRESENT)));
+        assertTrue(fromMap(sourceOf(NO_KEYS)).isEmpty());
+    }
+
+    @Test
+    void theConstructorsRefuseWhatTheyCannotUseAndNameIt() {
+        assertEquals("keys", assertThrows(NullPointerException.class,
+                () -> fromArrays(NULL_KEYS, valuesWithVariants(PRESENT, 0, 0, 0))).getMessage());
+        assertEquals("values", assertThrows(NullPointerException.class,
+                () -> fromArrays(keyArray(PRESENT), NULL_VALUES)).getMessage());
+        assertEquals("keys and values differ in length: keys has 3, values has 2",
+                assertThrows(IllegalArgumentException.class,
+                        () -> fromArrays(keyArray(PRESENT), valuesWithVariants(UNCHANGED, 0, 0)))
+                        .getMessage());
+        assertEquals("source", assertThrows(NullPointerException.class,
+                () -> fromMap(NULL_SOURCE)).getMessage());
+        assertEquals("source holds a null key", assertThrows(NullPointerException.class,
+                () -> fromMap(sourceWithNullKey())).getMessage());
+        assertEquals("source maps key 7 to null", assertThrows(NullPointerException.class,
+                () -> fromMap(sourceWithNullValue())).getMessage());
+    }
+
+    @Test
+    void keysToArrayHoldsExactlyTheKeysAndMatchesForEach() {
+        implementations().forEach(map -> {
+            assertEquals(0, map.keysToArray().length);
+            map.putAll(keyArray(3, 1, 2), valuesWithVariants(new int[] {3, 1, 2}, 0, 0, 0));
+            assertArrayEquals(keyArray(1, 2, 3), sorted(map.keysToArray()));
+            final List<Integer> visited = new ArrayList<>();
+            map.forEach((key, value) -> visited.add(key));
+            Collections.sort(visited);
+            final List<Integer> exported = new ArrayList<>();
+            for (final int key : map.keysToArray()) {
+                exported.add(key);
+            }
+            Collections.sort(exported);
+            assertEquals(visited, exported);
+        });
+    }
+
+    @Test
+    void keysToArrayOfAMapMuchLargerThanItsFirstEstimateIsExact() {
+        implementations().forEach(map -> {
+            final int[] keys = new int[MANY];
+            for (int index = 0; index < MANY; index++) {
+                keys[index] = index * 3;
+            }
+            map.putAll(keyArray(keys), valuesWithVariants(keys, noVariants(MANY)));
+            assertEquals(MANY, map.keysToArray().length);
+            assertArrayEquals(keyArray(keys), sorted(map.keysToArray()));
+        });
+    }
+
+    @Test
+    void theArraysAreIndexAlignedWhenTheMapIsNotModified() {
+        implementations().forEach(map -> {
+            map.putAll(keyArray(3, 1, 2), valuesWithVariants(new int[] {3, 1, 2}, 0, 0, 0));
+            final int[] keys = ints(map.keysToArray());
+            assertArrayEquals(valuesWithVariants(keys, noVariants(keys.length)), valuesOf(map));
+        });
+    }
+
+    @Test
+    void valuesToArrayFillsAnArrayThatFitsAndMarksTheEndWhenItIsLonger() {
+        implementations().forEach(map -> {
+            map.putAll(keyArray(PRESENT), valuesWithVariants(PRESENT, 0, 0, 0));
+            final String[] exact = new String[3];
+            assertSame(exact, map.valuesToArray(exact));
+            Arrays.sort(exact);
+            assertArrayEquals(new String[] {value(1, 0), value(2, 0), value(3, 0)}, exact);
+            final String[] longer = {"x", "x", "x", "x", "x"};
+            assertSame(longer, map.valuesToArray(longer));
+            assertNull(longer[3]);
+            assertEquals("x", longer[4]);
+        });
+    }
+
+    @Test
+    void valuesToArrayOfAnArrayThatIsTooShortReturnsANewArrayOfExactlyTheValuesMet() {
+        implementations().forEach(map -> {
+            map.putAll(keyArray(PRESENT), valuesWithVariants(PRESENT, 0, 0, 0));
+            final String[] tooShort = new String[1];
+            final String[] result = map.valuesToArray(tooShort);
+            assertEquals(3, result.length);
+            assertEquals(1, tooShort.length);
+            assertNull(tooShort[0]);
+        });
+    }
+
+    @Test
+    void aNullValueInTheArrayIsRefusedWithItsIndexAndKeyAndTheEarlierEntriesStay() {
+        implementations().forEach(map -> {
+            final String[] values = {value(1, 0), null, value(3, 0)};
+            assertEquals("values[1] is null, the value of key 2", assertThrows(NullPointerException.class,
+                    () -> map.putAll(keyArray(PRESENT), values)).getMessage());
+            assertTrue(map.equals(boxed(1)));
+        });
+        assertEquals("values[1] is null, the value of key 2", assertThrows(NullPointerException.class,
+                () -> fromArrays(keyArray(PRESENT),
+                        new String[] {value(1, 0), null, value(3, 0)})).getMessage());
+    }
+
+    @Test
+    void valuesToArrayRefusesANullArray() {
+        implementations().forEach(map -> {
+            final String[] none = null;
+            assertThrows(NullPointerException.class, () -> map.valuesToArray(none));
+        });
+    }
+
+    private static List<Object> sortedByText(List<Object> elements) {
+        elements.sort(Comparator.comparing(Object::toString));
+        return elements;
+    }
+
+    private static List<Object> keysOf(EnhancedIntStream stream) {
+        return new ArrayList<>(stream.boxed().collect(Collectors.toList()));
+    }
+
+    private static List<Object> valuesOf(Stream<String> stream) {
+        return new ArrayList<>(stream.collect(Collectors.toList()));
+    }
+
+    @Test
+    void theKeyStreamAndTheValueStreamHoldWhatForEachGivesSequentialAndParallel() {
+        for (final int count : STREAM_SIZES) {
+            implementations().forEach(map -> {
+                for (int key = 0; key < count; key++) {
+                    map.put(key * 3, value(key, 0));
+                }
+                final List<Object> expectedKeys = new ArrayList<>();
+                final List<Object> expectedValues = new ArrayList<>();
+                map.forEach((key, value) -> {
+                    expectedKeys.add(key);
+                    expectedValues.add(value);
+                });
+                assertEquals(count, expectedKeys.size());
+                sortedByText(expectedKeys);
+                sortedByText(expectedValues);
+                assertEquals(expectedKeys, sortedByText(keysOf(map.keyStream())));
+                assertEquals(expectedKeys, sortedByText(keysOf(map.keyStream().parallel())));
+                assertEquals(expectedValues, sortedByText(valuesOf(map.valueStream())));
+                assertEquals(expectedValues, sortedByText(valuesOf(map.valueStream().parallel())));
+            });
+        }
+    }
+
+    @Test
+    void anIntermediateOperationOnTheKeyStreamStillGivesTheEnhancedType() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 0));
+            final EnhancedIntStream filtered = map.keyStream().filter(key -> true);
+            assertInstanceOf(EnhancedIntStream.class, filtered);
+            assertEquals(1, filtered.count());
+        });
+    }
+
+    @Test
+    void theSumOfTheKeyStreamIsTheSumOfTheKeysSequentialAndParallel() {
+        implementations().forEach(map -> {
+            for (int key = 1; key <= PRESENT.length; key++) {
+                map.put(key, value(key, 0));
+            }
+            assertEquals(6, map.keyStream().sum());
+            assertEquals(6, map.keyStream().parallel().sum());
+        });
+    }
+
+    @Test
+    void aStreamObtainedBeforeALaterPutDoesNotThrowAndHoldsTheEntriesPresentThroughout() {
+        implementations().forEach(map -> {
+            for (final int key : PRESENT) {
+                map.put(key, value(key, 0));
+            }
+            final EnhancedIntStream keys = map.keyStream();
+            map.put(100, value(100, 0));
+            final long visitedKeys = keys.count();
+            assertTrue(visitedKeys >= PRESENT.length && visitedKeys <= PRESENT.length + 1, "visited " + visitedKeys);
+        });
+    }
+
+    private static List<Object> describedBy(Stream<String> stream) {
+        return new ArrayList<>(stream.collect(Collectors.toList()));
+    }
+
+    private static void fill(IntObjectMap<String> map, int count) {
+        for (int key = 0; key < count; key++) {
+            map.put(key * 3, value(key, 0));
+        }
+    }
+
+    private static void assertTheMappedStreamHoldsWhatForEachGivesThroughTheSameFunction(boolean parallel) {
+        for (final int count : STREAM_SIZES) {
+            implementations().forEach(map -> {
+                fill(map, count);
+                final List<Object> expected = new ArrayList<>();
+                map.forEach((key, value) -> expected.add(key + "=" + value));
+                assertEquals(count, expected.size());
+                final Stream<String> mapped = map.stream((key, value) -> key + "=" + value);
+                assertEquals(sortedByText(expected), sortedByText(describedBy(parallel ? mapped.parallel() : mapped)));
+            });
+        }
+    }
+
+    @Test
+    void theMappedStreamHoldsWhatForEachGivesThroughTheSameFunctionSequential() {
+        assertTheMappedStreamHoldsWhatForEachGivesThroughTheSameFunction(false);
+    }
+
+    @Test
+    void theMappedStreamHoldsWhatForEachGivesThroughTheSameFunctionParallel() {
+        assertTheMappedStreamHoldsWhatForEachGivesThroughTheSameFunction(true);
+    }
+
+    @Test
+    void aNullResultOfTheMapperIsAnElementOfTheMappedStream() {
+        implementations().forEach(map -> {
+            fill(map, PRESENT.length);
+            final List<Object> elements = describedBy(map.stream((key, value) -> null));
+            assertEquals(PRESENT.length, elements.size());
+            assertEquals(PRESENT.length, elements.stream().filter(element -> element == null).count());
+        });
+    }
+
+    @Test
+    void aNullMapperIsRefusedByStreamItselfAndNamed() {
+        implementations().forEach(map -> {
+            final NullPointerException refused = assertThrows(NullPointerException.class,
+                    () -> map.stream(NULL_MAPPER));
+            assertTrue(String.valueOf(refused.getMessage()).contains("mapper"), "message: " + refused.getMessage());
+        });
+    }
+
+    @Test
+    void theMapperIsNotCalledBeforeTheTerminalOperation() {
+        implementations().forEach(map -> {
+            fill(map, PRESENT.length);
+            final AtomicInteger calls = new AtomicInteger();
+            final Stream<String> mapped = map.stream((key, value) -> {
+                calls.incrementAndGet();
+                return key + "=" + value;
+            });
+            assertEquals(0, calls.get());
+            assertEquals(PRESENT.length, describedBy(mapped).size());
+            assertEquals(PRESENT.length, calls.get());
+        });
+    }
+
+    private static void fillWith(IntObjectMap<String> map, int... keys) {
+        for (final int key : keys) {
+            map.put(key, value(key, 0));
+        }
+    }
+
+    private static void assertSizeAndEmptiness(IntObjectMap<String> map, int expectedSize) {
+        assertEquals(expectedSize, map.size());
+        assertEquals(expectedSize == 0, map.isEmpty());
+    }
+
+    @Test
+    void theSizeFallsByOneForEachPresentKeyRemovedAndStaysForAnAbsentKey() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2, 3, 4);
+            assertSizeAndEmptiness(map, 4);
+            assertEquals(value(1, 0), map.remove(1));
+            assertNull(map.remove(1));
+            assertNull(map.remove(99));
+            assertSizeAndEmptiness(map, 3);
+            map.remove(2);
+            assertSizeAndEmptiness(map, 2);
+            map.remove(3);
+            map.remove(4);
+            assertSizeAndEmptiness(map, 0);
+            map.remove(4);
+            assertSizeAndEmptiness(map, 0);
+        });
+    }
+
+    @Test
+    void theSizeAfterTheConditionalRemoveFallsOnlyWhenTheKeyHeldTheValue() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2, 3);
+            assertFalse(map.remove(1, value(1, 1)));
+            assertFalse(map.remove(98, value(98, 0)));
+            assertSizeAndEmptiness(map, 3);
+            assertTrue(map.remove(1, value(1, 0)));
+            assertSizeAndEmptiness(map, 2);
+            assertFalse(map.remove(1, value(1, 0)));
+            assertSizeAndEmptiness(map, 2);
+            assertTrue(map.remove(2, value(2, 0)));
+            assertTrue(map.remove(3, value(3, 0)));
+            assertSizeAndEmptiness(map, 0);
+        });
+    }
+
+    @Test
+    void theSizeAfterRemoveIfIsTheNumberOfMappingsTheFilterRejected() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2, 3, 4, 5);
+            assertTrue(map.removeIf((mapKey, current) -> mapKey > 3));
+            assertSizeAndEmptiness(map, 3);
+            assertFalse(map.removeIf((mapKey, current) -> mapKey > 3));
+            assertSizeAndEmptiness(map, 3);
+            assertTrue(map.removeIf((mapKey, current) -> true));
+            assertSizeAndEmptiness(map, 0);
+            assertFalse(map.removeIf((mapKey, current) -> true));
+            assertSizeAndEmptiness(map, 0);
+        });
+    }
+
+    @Test
+    void theSizeAfterARemovalThroughTheComputeFamilyFallsByOneAndAbsentKeysStayAbsent() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2, 3, 4);
+            map.compute(1, (mapKey, current) -> null);
+            assertSizeAndEmptiness(map, 3);
+            map.computeIfPresent(2, (mapKey, current) -> null);
+            assertSizeAndEmptiness(map, 2);
+            map.merge(3, value(3, 1), (current, added) -> null);
+            assertSizeAndEmptiness(map, 1);
+            map.compute(97, (mapKey, current) -> null);
+            map.computeIfPresent(98, (mapKey, current) -> null);
+            assertSizeAndEmptiness(map, 1);
+            map.remove(4);
+            assertSizeAndEmptiness(map, 0);
+        });
+    }
+
+    @Test
+    void clearLeavesNoMappingAndTheMapCountsCorrectlyWhenFilledAgain() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2, 3, 4);
+            assertSizeAndEmptiness(map, 4);
+            map.clear();
+            assertSizeAndEmptiness(map, 0);
+            assertFalse(map.containsKey(1));
+            map.clear();
+            assertSizeAndEmptiness(map, 0);
+            fillWith(map, 1, 2, 2);
+            assertSizeAndEmptiness(map, 2);
+            map.remove(1);
+            assertSizeAndEmptiness(map, 1);
+        });
+    }
+
+    @Test
+    void theSizeAfterPutAndPutIfAbsentGrowsOnlyForAnAbsentKey() {
+        implementations().forEach(map -> {
+            map.put(1, value(1, 0));
+            assertSizeAndEmptiness(map, 1);
+            map.put(1, value(1, 1));
+            assertSizeAndEmptiness(map, 1);
+            map.putIfAbsent(1, value(1, 2));
+            assertSizeAndEmptiness(map, 1);
+            map.putIfAbsent(2, value(2, 0));
+            assertSizeAndEmptiness(map, 2);
+        });
+    }
+
+    @Test
+    void theSizeAfterEveryPutAllFormGrowsByTheNumberOfAbsentKeysOnly() {
+        implementations().forEach(map -> {
+            map.putAll(keyArray(1, 2, 3), valuesWithVariants(new int[] {1, 2, 3}, 0, 0, 0));
+            assertSizeAndEmptiness(map, 3);
+            map.putAll(keyArray(2, 3, 4), valuesWithVariants(new int[] {2, 3, 4}, 1, 1, 1));
+            assertSizeAndEmptiness(map, 4);
+            map.putAll(sourceOf(4, 5));
+            assertSizeAndEmptiness(map, 5);
+            map.putAll(sourceOf(NO_KEYS));
+            assertSizeAndEmptiness(map, 5);
+            map.putAll(boxedWithValues(1, 5, 6, 7));
+            assertSizeAndEmptiness(map, 7);
+            map.putAll(boxedWithValues(1, 5, 6, 7));
+            assertSizeAndEmptiness(map, 7);
+        });
+    }
+
+    @Test
+    void theSizeAfterComputeIfAbsentAndMergeGrowsOnlyForAnAbsentKey() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2);
+            map.computeIfAbsent(1, ignored -> value(1, 1));
+            assertSizeAndEmptiness(map, 2);
+            map.computeIfAbsent(3, ignored -> value(3, 0));
+            assertSizeAndEmptiness(map, 3);
+            map.merge(1, value(1, 2), (current, added) -> added);
+            assertSizeAndEmptiness(map, 3);
+            map.merge(4, value(4, 0), (current, added) -> added);
+            assertSizeAndEmptiness(map, 4);
+        });
+    }
+
+    @Test
+    void theSizeAfterComputeAndComputeIfPresentGrowsOnlyForAnAbsentKeyOfCompute() {
+        implementations().forEach(map -> {
+            fillWith(map, 1, 2);
+            map.compute(1, (mapKey, current) -> value(1, 1));
+            assertSizeAndEmptiness(map, 2);
+            map.compute(3, (mapKey, current) -> value(3, 0));
+            assertSizeAndEmptiness(map, 3);
+            map.computeIfPresent(1, (mapKey, current) -> value(1, 2));
+            assertSizeAndEmptiness(map, 3);
+            map.computeIfPresent(98, (mapKey, current) -> value(98, 0));
+            assertSizeAndEmptiness(map, 3);
+        });
+    }
+}

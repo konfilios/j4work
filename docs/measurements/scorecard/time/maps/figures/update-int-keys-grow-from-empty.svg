@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="680" viewBox="0 0 760 680" font-family="monospace" font-size="12" role="img">
+<title>growFromEmpty time against size, maps with int keys, ns per entry, log-log axes</title>
+<desc>Scaling chart of growFromEmpty: time in nanoseconds against the number of entries on logarithmic axes, one line per map structure, int keys.</desc>
+<rect width="760" height="680" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">growFromEmpty time against size, maps with int keys, ns per entry, log-log axes</text>
+<line x1="80" y1="338" x2="740" y2="338" stroke="#f3f4f6"/>
+<line x1="80" y1="306" x2="740" y2="306" stroke="#f3f4f6"/>
+<line x1="80" y1="362" x2="740" y2="362" stroke="#e5e7eb"/>
+<text x="74" y="366" text-anchor="end" fill="#6b7280" font-size="11">1.0 ns</text>
+<line x1="80" y1="258" x2="740" y2="258" stroke="#f3f4f6"/>
+<line x1="80" y1="226" x2="740" y2="226" stroke="#f3f4f6"/>
+<line x1="80" y1="282" x2="740" y2="282" stroke="#e5e7eb"/>
+<text x="74" y="286" text-anchor="end" fill="#6b7280" font-size="11">10 ns</text>
+<line x1="80" y1="178" x2="740" y2="178" stroke="#f3f4f6"/>
+<line x1="80" y1="146" x2="740" y2="146" stroke="#f3f4f6"/>
+<line x1="80" y1="202" x2="740" y2="202" stroke="#e5e7eb"/>
+<text x="74" y="206" text-anchor="end" fill="#6b7280" font-size="11">100 ns</text>
+<line x1="80" y1="98" x2="740" y2="98" stroke="#f3f4f6"/>
+<line x1="80" y1="66" x2="740" y2="66" stroke="#f3f4f6"/>
+<line x1="80" y1="122" x2="740" y2="122" stroke="#e5e7eb"/>
+<text x="74" y="126" text-anchor="end" fill="#6b7280" font-size="11">1.0 µs</text>
+<line x1="80" y1="42" x2="740" y2="42" stroke="#e5e7eb"/>
+<text x="74" y="46" text-anchor="end" fill="#6b7280" font-size="11">10 µs</text>
+<line x1="80" y1="42" x2="80" y2="362" stroke="#e5e7eb"/>
+<text x="80" y="376" text-anchor="middle" fill="#111827" font-size="11">ONE</text>
+<text x="80" y="390" text-anchor="middle" fill="#6b7280" font-size="11">1</text>
+<line x1="146" y1="42" x2="146" y2="362" stroke="#e5e7eb"/>
+<text x="146" y="376" text-anchor="middle" fill="#111827" font-size="11">TINY</text>
+<text x="146" y="390" text-anchor="middle" fill="#6b7280" font-size="11">4</text>
+<line x1="212" y1="42" x2="212" y2="362" stroke="#e5e7eb"/>
+<text x="212" y="376" text-anchor="middle" fill="#111827" font-size="11">SMALL</text>
+<text x="212" y="390" text-anchor="middle" fill="#6b7280" font-size="11">16</text>
+<line x1="344" y1="42" x2="344" y2="362" stroke="#e5e7eb"/>
+<text x="344" y="376" text-anchor="middle" fill="#111827" font-size="11">MEDIUM</text>
+<text x="344" y="390" text-anchor="middle" fill="#6b7280" font-size="11">256</text>
+<line x1="608" y1="42" x2="608" y2="362" stroke="#e5e7eb"/>
+<text x="608" y="376" text-anchor="middle" fill="#111827" font-size="11">LARGE</text>
+<text x="608" y="390" text-anchor="middle" fill="#6b7280" font-size="11">65.5K</text>
+<line x1="740" y1="42" x2="740" y2="362" stroke="#e5e7eb"/>
+<text x="740" y="376" text-anchor="middle" fill="#111827" font-size="11">HUGE</text>
+<text x="740" y="390" text-anchor="middle" fill="#6b7280" font-size="11">1.05M</text>
+<polyline fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3" points="80,317 146,317 212,317 344,317 608,252 740,190"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" points="80,247 146,265 212,261 344,255 608,230 740,191"/>
+<circle cx="80" cy="247" r="4" fill="#6b7280"/>
+<circle cx="146" cy="265" r="4" fill="#6b7280"/>
+<circle cx="212" cy="261" r="4" fill="#6b7280"/>
+<circle cx="344" cy="255" r="4" fill="#6b7280"/>
+<circle cx="608" cy="230" r="4" fill="#6b7280"/>
+<circle cx="740" cy="191" r="4" fill="#6b7280"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4" points="80,280 146,280 212,253 344,243 608,167 740,126"/>
+<rect x="76" y="276" width="8" height="8" fill="#6b7280"/>
+<rect x="142" y="276" width="8" height="8" fill="#6b7280"/>
+<rect x="208" y="249" width="8" height="8" fill="#6b7280"/>
+<rect x="340" y="239" width="8" height="8" fill="#6b7280"/>
+<rect x="604" y="163" width="8" height="8" fill="#6b7280"/>
+<rect x="736" y="122" width="8" height="8" fill="#6b7280"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="2 4" points="80,226 146,247 212,226 344,213 608,198 740,175"/>
+<polygon points="80,221 85,230 75,230" fill="#6b7280"/>
+<polygon points="146,242 151,251 141,251" fill="#6b7280"/>
+<polygon points="212,221 217,230 207,230" fill="#6b7280"/>
+<polygon points="344,208 349,217 339,217" fill="#6b7280"/>
+<polygon points="608,193 613,202 603,202" fill="#6b7280"/>
+<polygon points="740,170 745,179 735,179" fill="#6b7280"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4 2 4" points="80,229 146,242 212,238 344,220 608,145 740,102"/>
+<polygon points="80,224 85,229 80,234 75,229" fill="#6b7280"/>
+<polygon points="146,237 151,242 146,247 141,242" fill="#6b7280"/>
+<polygon points="212,233 217,238 212,243 207,238" fill="#6b7280"/>
+<polygon points="344,215 349,220 344,225 339,220" fill="#6b7280"/>
+<polygon points="608,140 613,145 608,150 603,145" fill="#6b7280"/>
+<polygon points="740,97 745,102 740,107 735,102" fill="#6b7280"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="80,222 146,241 212,224 344,211 608,195 740,176"/>
+<circle cx="80" cy="222" r="4" fill="#2563eb"/>
+<circle cx="146" cy="241" r="4" fill="#2563eb"/>
+<circle cx="212" cy="224" r="4" fill="#2563eb"/>
+<circle cx="344" cy="211" r="4" fill="#2563eb"/>
+<circle cx="608" cy="195" r="4" fill="#2563eb"/>
+<circle cx="740" cy="176" r="4" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4" points="80,223 146,202 212,204 344,211 608,195 740,177"/>
+<rect x="76" y="219" width="8" height="8" fill="#2563eb"/>
+<rect x="142" y="198" width="8" height="8" fill="#2563eb"/>
+<rect x="208" y="200" width="8" height="8" fill="#2563eb"/>
+<rect x="340" y="207" width="8" height="8" fill="#2563eb"/>
+<rect x="604" y="191" width="8" height="8" fill="#2563eb"/>
+<rect x="736" y="173" width="8" height="8" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="2 4" points="80,219 146,233 212,220 344,208 608,195 740,178"/>
+<polygon points="80,214 85,223 75,223" fill="#2563eb"/>
+<polygon points="146,228 151,237 141,237" fill="#2563eb"/>
+<polygon points="212,215 217,224 207,224" fill="#2563eb"/>
+<polygon points="344,203 349,212 339,212" fill="#2563eb"/>
+<polygon points="608,190 613,199 603,199" fill="#2563eb"/>
+<polygon points="740,173 745,182 735,182" fill="#2563eb"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" points="80,235 146,263 212,270 344,243 608,212 740,166"/>
+<circle cx="80" cy="235" r="4" fill="#d97706"/>
+<circle cx="146" cy="263" r="4" fill="#d97706"/>
+<circle cx="212" cy="270" r="4" fill="#d97706"/>
+<circle cx="344" cy="243" r="4" fill="#d97706"/>
+<circle cx="608" cy="212" r="4" fill="#d97706"/>
+<circle cx="740" cy="166" r="4" fill="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4" points="80,237 146,272 212,279 344,252 608,225 740,208"/>
+<rect x="76" y="233" width="8" height="8" fill="#d97706"/>
+<rect x="142" y="268" width="8" height="8" fill="#d97706"/>
+<rect x="208" y="275" width="8" height="8" fill="#d97706"/>
+<rect x="340" y="248" width="8" height="8" fill="#d97706"/>
+<rect x="604" y="221" width="8" height="8" fill="#d97706"/>
+<rect x="736" y="204" width="8" height="8" fill="#d97706"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="80,255 146,276 212,262 344,244 608,210 740,180"/>
+<circle cx="80" cy="255" r="4" fill="#16a34a"/>
+<circle cx="146" cy="276" r="4" fill="#16a34a"/>
+<circle cx="212" cy="262" r="4" fill="#16a34a"/>
+<circle cx="344" cy="244" r="4" fill="#16a34a"/>
+<circle cx="608" cy="210" r="4" fill="#16a34a"/>
+<circle cx="740" cy="180" r="4" fill="#16a34a"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="7 4" points="80,255 146,280 212,273 344,263 608,243 740,225"/>
+<rect x="76" y="251" width="8" height="8" fill="#16a34a"/>
+<rect x="142" y="276" width="8" height="8" fill="#16a34a"/>
+<rect x="208" y="269" width="8" height="8" fill="#16a34a"/>
+<rect x="340" y="259" width="8" height="8" fill="#16a34a"/>
+<rect x="604" y="239" width="8" height="8" fill="#16a34a"/>
+<rect x="736" y="221" width="8" height="8" fill="#16a34a"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2" points="80,185 146,216 212,229 344,213 608,196 740,169"/>
+<circle cx="80" cy="185" r="4" fill="#7c3aed"/>
+<circle cx="146" cy="216" r="4" fill="#7c3aed"/>
+<circle cx="212" cy="229" r="4" fill="#7c3aed"/>
+<circle cx="344" cy="213" r="4" fill="#7c3aed"/>
+<circle cx="608" cy="196" r="4" fill="#7c3aed"/>
+<circle cx="740" cy="169" r="4" fill="#7c3aed"/>
+<text x="54" y="412" text-anchor="start" fill="#6b7280" font-size="11">structure</text>
+<text x="384" y="412" text-anchor="start" fill="#6b7280" font-size="11">sorted</text>
+<line x1="16" y1="426" x2="44" y2="426" stroke="#6b7280" stroke-width="2"/>
+<circle cx="30" cy="426" r="4" fill="#6b7280"/>
+<text x="54" y="430" text-anchor="start" fill="#111827" font-size="12">JDK HashMap</text>
+<text x="384" y="430" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="444" x2="44" y2="444" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="440" width="8" height="8" fill="#6b7280"/>
+<text x="54" y="448" text-anchor="start" fill="#111827" font-size="12">JDK TreeMap</text>
+<text x="384" y="448" text-anchor="start" fill="#111827" font-size="12">sorted</text>
+<line x1="16" y1="462" x2="44" y2="462" stroke="#6b7280" stroke-width="2" stroke-dasharray="2 4"/>
+<polygon points="30,457 35,466 25,466" fill="#6b7280"/>
+<text x="54" y="466" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="384" y="466" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="480" x2="44" y2="480" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4 2 4"/>
+<polygon points="30,475 35,480 30,485 25,480" fill="#6b7280"/>
+<text x="54" y="484" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentSkipListMap</text>
+<text x="384" y="484" text-anchor="start" fill="#111827" font-size="12">sorted</text>
+<line x1="16" y1="498" x2="44" y2="498" stroke="#2563eb" stroke-width="2"/>
+<circle cx="30" cy="498" r="4" fill="#2563eb"/>
+<text x="54" y="502" text-anchor="start" fill="#111827" font-size="12">j4work ObjectObjectConcurrentHashMap</text>
+<text x="384" y="502" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="516" x2="44" y2="516" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="512" width="8" height="8" fill="#2563eb"/>
+<text x="54" y="520" text-anchor="start" fill="#111827" font-size="12">j4work ObjectObjectConcurrentHashMap(SMALL)</text>
+<text x="384" y="520" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="534" x2="44" y2="534" stroke="#2563eb" stroke-width="2" stroke-dasharray="2 4"/>
+<polygon points="30,529 35,538 25,538" fill="#2563eb"/>
+<text x="54" y="538" text-anchor="start" fill="#111827" font-size="12">j4work IntObjectConcurrentHashMap</text>
+<text x="384" y="538" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="552" x2="44" y2="552" stroke="#d97706" stroke-width="2"/>
+<circle cx="30" cy="552" r="4" fill="#d97706"/>
+<text x="54" y="556" text-anchor="start" fill="#111827" font-size="12">fastutil Object2ObjectOpenHashMap</text>
+<text x="384" y="556" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="570" x2="44" y2="570" stroke="#d97706" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="566" width="8" height="8" fill="#d97706"/>
+<text x="54" y="574" text-anchor="start" fill="#111827" font-size="12">fastutil Int2ObjectOpenHashMap</text>
+<text x="384" y="574" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="588" x2="44" y2="588" stroke="#16a34a" stroke-width="2"/>
+<circle cx="30" cy="588" r="4" fill="#16a34a"/>
+<text x="54" y="592" text-anchor="start" fill="#111827" font-size="12">Eclipse UnifiedMap</text>
+<text x="384" y="592" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="606" x2="44" y2="606" stroke="#16a34a" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="602" width="8" height="8" fill="#16a34a"/>
+<text x="54" y="610" text-anchor="start" fill="#111827" font-size="12">Eclipse IntObjectHashMap</text>
+<text x="384" y="610" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="624" x2="44" y2="624" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="30" cy="624" r="4" fill="#7c3aed"/>
+<text x="54" y="628" text-anchor="start" fill="#111827" font-size="12">JCTools NonBlockingHashMap</text>
+<text x="384" y="628" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="642" x2="44" y2="642" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3"/>
+<text x="54" y="646" text-anchor="start" fill="#6b7280" font-size="12">harness floor (the loop with no container call)</text>
+</svg>

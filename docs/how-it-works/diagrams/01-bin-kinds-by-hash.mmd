@@ -1,0 +1,13 @@
+flowchart TD
+  start["read table (volatile), then slot i (acquire)"] --> isnull{"slot is null?"}
+  isnull -- yes --> empty["empty bin: nothing hashed here"]
+  isnull -- no --> hash{"hash of the first node"}
+  hash -- "0 or more" --> list["list bin: a chain linked by next"]
+  hash -- "-2" --> tree["tree bin: root, first, red-black tree"]
+  hash -- "-1" --> forwarding["forwarding node: bucket moved to the next table"]
+  hash -- "-3" --> reservation["reservation node: a compute is running here"]
+  class empty empty_slot
+  class list list_node
+  class tree tree_bin_head
+  class forwarding forwarding_node
+  class reservation reservation_node

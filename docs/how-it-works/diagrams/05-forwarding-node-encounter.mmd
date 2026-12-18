@@ -1,0 +1,13 @@
+flowchart TD
+  meet["a thread reads a forwarding node in slot i of the old table"] --> role{"reader or writer?"}
+  role -- "reader (get, contains, a traversal)" --> follow["ForwardingNode.find: read the same hash in nextTable"]
+  follow --> again{"that slot is a forwarding node too?"}
+  again -- "yes: a later resize moved it" --> follow
+  again -- "no" --> search["search the bin there, no lock, no join"]
+  role -- "writer (put, remove, compute, clear)" --> help["helpTransfer"]
+  help --> join{"resize running, not full, transferIndex above 0?"}
+  join -- "yes" --> run["CAS sizeControl up by one and move strides"]
+  join -- "no" --> retry
+  run --> retry["retry the operation on the table helpTransfer returned"]
+  class meet,follow forwarding_node
+  class search list_node

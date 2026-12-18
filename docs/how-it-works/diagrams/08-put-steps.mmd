@@ -1,0 +1,31 @@
+flowchart TD
+  start["put(key, value, onlyIfAbsent): hash = spreadHash(key.hashCode()); read table once"] --> alloc{"table null or empty?"}
+  alloc -- "yes" --> init["initTable (chapter 05), read the table again"]
+  init --> alloc
+  alloc -- "no" --> slot["first = nodeAt(table, index)"]
+  slot --> empty{"first is null?"}
+  empty -- "yes" --> cas["CAS null to a new MapNode, no lock"]
+  cas -- "won" --> count0["addCount(1, EMPTY_BIN_LENGTH), return null"]
+  cas -- "lost" --> alloc
+  empty -- "no" --> forwarding{"first is a forwarding node?"}
+  forwarding -- "yes" --> help["helpTransfer, continue with the table it returns"]
+  help --> alloc
+  forwarding -- "no" --> peek{"onlyIfAbsent and the first node has the key?"}
+  peek -- "yes" --> present["return the value, no lock"]
+  peek -- "no" --> lock["synchronized (first), putInBin"]
+  lock --> same{"first still the first node of the slot?"}
+  same -- "no: null BinUpdate" --> alloc
+  same -- "yes" --> dispatch{"kind of first"}
+  dispatch -- "map node" --> list["MapListBin.put: replace in place or append at the end"]
+  dispatch -- "tree bin" --> tree["MapTreeBinOps.put: putTreeVal"]
+  dispatch -- "reservation" --> reject["rejectReservation throws"]
+  list --> finish["after the lock: finishInsertion"]
+  tree --> finish
+  finish --> treeify["treeifyBin if binLength is at least TREEIFY_THRESHOLD"]
+  treeify --> count["addCount(sizeDelta, binLength) if sizeDelta is not 0, return the previous value"]
+  class cas,count0 empty_slot
+  class list list_node
+  class tree tree_bin_head
+  class help forwarding_node
+  class reject reservation_node
+  class lock locked_bin

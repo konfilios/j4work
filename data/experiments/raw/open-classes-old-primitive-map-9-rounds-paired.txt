@@ -1,0 +1,46 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.59 -> 3.95
+  round 2: load1 3.95 -> 3.86
+  round 3: load1 3.86 -> 3.79
+  round 4: load1 3.79 -> 3.94
+  round 5: load1 3.94 -> 4.05
+  round 6: load1 4.05 -> 3.87
+  round 7: load1 3.87 -> 3.96
+  round 8: load1 3.96 -> 3.79
+  round 9: load1 3.79 -> 4.19
+
+Expectation (reported, not a build gate): j4work/jdk and j4workLong/jdkLong at most 1.00 on every lookup cell and on addAndGet; the other cells are informational.
+
+operation            threads ratio                   median     min     max  gate
+addAndGet                  1 j4work/jdk               0.680   0.663   0.711  ok (<= 1.0)
+addAndGet                  1 j4workLong/jdkLong       0.710   0.701   0.736  ok (<= 1.0)
+addAndGet                  1 j4work/j4work            1.000   0.899   1.051  
+addAndGet                  4 j4work/jdk               0.685   0.673   0.700  ok (<= 1.0)
+addAndGet                  4 j4workLong/jdkLong       0.672   0.664   0.683  ok (<= 1.0)
+addAndGet                  4 j4work/j4work            1.005   0.966   1.035  
+compute                    1 j4work/jdk               0.618   0.608   0.721  
+compute                    1 j4workLong/jdkLong       0.717   0.666   0.734  
+compute                    1 j4work/j4work            0.959   0.829   1.160  
+compute                    4 j4work/jdk               0.670   0.609   0.693  
+compute                    4 j4workLong/jdkLong       0.662   0.624   0.667  
+compute                    4 j4work/j4work            0.975   0.944   1.045  
+merge                      1 j4work/jdk               0.670   0.638   0.731  
+merge                      1 j4workLong/jdkLong       0.707   0.647   0.724  
+merge                      1 j4work/j4work            0.997   0.929   1.131  
+merge                      4 j4work/jdk               0.683   0.666   0.705  
+merge                      4 j4workLong/jdkLong       0.672   0.658   0.680  
+merge                      4 j4work/j4work            0.986   0.967   1.006  
+putNew                     1 j4work/jdk               0.598   0.573   0.631  
+putNew                     1 j4workLong/jdkLong       0.585   0.554   0.609  
+putNew                     1 j4work/j4work            0.991   0.929   1.076  
+putNew                     4 j4work/jdk               0.652   0.555   0.753  
+putNew                     4 j4workLong/jdkLong       0.632   0.552   0.792  
+putNew                     4 j4work/j4work            1.022   0.869   1.149  
+putOverwrite               1 j4work/jdk               0.717   0.680   0.727  
+putOverwrite               1 j4workLong/jdkLong       0.720   0.706   0.730  
+putOverwrite               1 j4work/j4work            0.998   0.942   1.029  
+putOverwrite               4 j4work/jdk               0.688   0.572   0.690  
+putOverwrite               4 j4workLong/jdkLong       0.671   0.667   0.675  
+putOverwrite               4 j4work/j4work            1.004   0.994   1.014  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

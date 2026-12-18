@@ -1,0 +1,30 @@
+classDiagram
+  class CountedCompleter
+  class BulkTask {
+    Traverser walker
+    int batch
+    canSplit()
+    splitOff()
+    lowerLimit()
+    currentTable()
+    advance()
+  }
+  class ForEachKeyTask {
+    action
+    compute()
+  }
+  class ReduceKeysTask {
+    reducer
+    result
+    forkedRights
+    compute()
+  }
+  class SearchKeysTask {
+    searchFunction
+    result
+    compute()
+  }
+  CountedCompleter <|-- BulkTask
+  BulkTask <|-- ForEachKeyTask
+  BulkTask <|-- ReduceKeysTask
+  BulkTask <|-- SearchKeysTask

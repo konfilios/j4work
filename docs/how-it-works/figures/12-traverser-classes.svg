@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="326" viewBox="0 0 960 326" font-family="monospace" font-size="12" role="img">
+<title>Class diagram of 8 nodes</title>
+<desc>Class diagram. Classes: Traverser (members: +advance(), +rangeStart(), +rangeEnd(), +canSplitRange(), +splitRange()); BaseIterator (members: +map, +remove()); KeyIterator; ValueIterator; EntryIterator; KeySpliterator (members: -estimate); ValueSpliterator (members: -estimate); EntrySpliterator (members: -estimate). Inheritance: BaseIterator extends Traverser; KeyIterator extends BaseIterator; ValueIterator extends BaseIterator; EntryIterator extends BaseIterator; KeySpliterator extends Traverser; ValueSpliterator extends Traverser; EntrySpliterator extends Traverser.</desc>
+<rect width="960" height="326" fill="#ffffff"/>
+<g><title>Edge Traverser to BaseIterator</title>
+<polyline points="316,172 316,148 530,148 530,136" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="530,124 536,136 524,136" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BaseIterator to KeyIterator</title>
+<polyline points="187,283 187,259 316,259 316,247" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="316,235 322,247 310,247" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BaseIterator to ValueIterator</title>
+<polyline points="316,283 316,247" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="316,235 322,247 310,247" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge BaseIterator to EntryIterator</title>
+<polyline points="448,283 448,259 316,259 316,247" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="316,235 322,247 310,247" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge Traverser to KeySpliterator</title>
+<polyline points="450,179 450,148 530,148 530,136" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="530,124 536,136 524,136" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge Traverser to ValueSpliterator</title>
+<polyline points="599,179 599,148 530,148 530,136" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="530,124 536,136 524,136" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge Traverser to EntrySpliterator</title>
+<polyline points="755,179 755,148 530,148 530,136" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="530,124 536,136 524,136" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Traverser</title>
+<rect x="464" y="16" width="132" height="108" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="530" y="33" font-size="12" text-anchor="middle" fill="#111827">Traverser</text>
+<line x1="464" y1="40" x2="596" y2="40" stroke="#334155" stroke-width="1"/>
+<text x="472" y="54" font-size="12" text-anchor="start" fill="#111827">+advance()</text>
+<text x="472" y="69" font-size="12" text-anchor="start" fill="#111827">+rangeStart()</text>
+<text x="472" y="84" font-size="12" text-anchor="start" fill="#111827">+rangeEnd()</text>
+<text x="472" y="99" font-size="12" text-anchor="start" fill="#111827">+canSplitRange()</text>
+<text x="472" y="114" font-size="12" text-anchor="start" fill="#111827">+splitRange()</text>
+</g>
+<g><title>BaseIterator</title>
+<rect x="265" y="172" width="103" height="63" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="316" y="189" font-size="12" text-anchor="middle" fill="#111827">BaseIterator</text>
+<line x1="265" y1="196" x2="368" y2="196" stroke="#334155" stroke-width="1"/>
+<text x="273" y="210" font-size="12" text-anchor="start" fill="#111827">+map</text>
+<text x="273" y="225" font-size="12" text-anchor="start" fill="#111827">+remove()</text>
+</g>
+<g><title>KeyIterator</title>
+<rect x="139" y="283" width="96" height="27" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="187" y="300" font-size="12" text-anchor="middle" fill="#111827">KeyIterator</text>
+</g>
+<g><title>ValueIterator</title>
+<rect x="259" y="283" width="110" height="27" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="314" y="300" font-size="12" text-anchor="middle" fill="#111827">ValueIterator</text>
+</g>
+<g><title>EntryIterator</title>
+<rect x="393" y="283" width="110" height="27" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="448" y="300" font-size="12" text-anchor="middle" fill="#111827">EntryIterator</text>
+</g>
+<g><title>KeySpliterator</title>
+<rect x="392" y="179" width="117" height="48" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="450" y="196" font-size="12" text-anchor="middle" fill="#111827">KeySpliterator</text>
+<line x1="392" y1="203" x2="509" y2="203" stroke="#334155" stroke-width="1"/>
+<text x="400" y="217" font-size="12" text-anchor="start" fill="#111827">-estimate</text>
+</g>
+<g><title>ValueSpliterator</title>
+<rect x="533" y="179" width="132" height="48" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="599" y="196" font-size="12" text-anchor="middle" fill="#111827">ValueSpliterator</text>
+<line x1="533" y1="203" x2="665" y2="203" stroke="#334155" stroke-width="1"/>
+<text x="541" y="217" font-size="12" text-anchor="start" fill="#111827">-estimate</text>
+</g>
+<g><title>EntrySpliterator</title>
+<rect x="689" y="179" width="132" height="48" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="755" y="196" font-size="12" text-anchor="middle" fill="#111827">EntrySpliterator</text>
+<line x1="689" y1="203" x2="821" y2="203" stroke="#334155" stroke-width="1"/>
+<text x="697" y="217" font-size="12" text-anchor="start" fill="#111827">-estimate</text>
+</g>
+</svg>

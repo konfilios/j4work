@@ -1,0 +1,10 @@
+[
+  {"operation": "getHit", "threads": 1, "arm": "j4work", "round": 1, "score": 8.000000},
+  {"operation": "getHit", "threads": 1, "arm": "j4work", "round": 2, "score": 12.000000},
+  {"operation": "getHit", "threads": 1, "arm": "jdk", "round": 1, "score": 10.000000},
+  {"operation": "getHit", "threads": 1, "arm": "jdk", "round": 2, "score": 20.000000},
+  {"operation": "putNew:rebuild=true", "threads": 1, "arm": "j4work", "round": 1, "score": 110.000000},
+  {"operation": "putNew:rebuild=true", "threads": 1, "arm": "j4work", "round": 2, "score": 40.000000},
+  {"operation": "putNew:rebuild=true", "threads": 1, "arm": "jdk", "round": 1, "score": 100.000000},
+  {"operation": "putNew:rebuild=true", "threads": 1, "arm": "jdk", "round": 2, "score": 50.000000}
+]

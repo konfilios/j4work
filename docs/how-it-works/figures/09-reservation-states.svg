@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" font-family="monospace" font-size="12" role="img">
+<title>State diagram of 5 nodes</title>
+<desc>State diagram, top to bottom. States: Empty: Empty, the slot is null, readers get null; Reserved: Reserved, the slot holds a ReservationNode, locked by the computing thread, readers get null; Node: Real node, the slot holds the new MapNode, readers get the value. Transitions: the start to Empty; Empty to Reserved (the thread locks a new ReservationNode and compare-and-sets it into the slot); Empty to Empty (the compare-and-set lost, another thread filled the slot, the caller retries); Reserved to Node (the function returned a value, finally sets the node with a release write); Reserved to Empty (the function returned null or threw, finally sets null); Node to the end.</desc>
+<rect width="960" height="504" fill="#ffffff"/>
+<g><title>Edge [*]start to Empty</title>
+<polyline points="488,32 488,71" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="488,80 484,71 492,71" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Empty to Reserved</title>
+<polyline points="487,122 487,207" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="487,216 483,207 491,207" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Empty to Empty</title>
+<polyline points="582,95 604,95 604,107 591,107" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="582,107 591,103 591,111" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Reserved to Node</title>
+<polyline points="487,288 487,358" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="487,367 483,358 491,358" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Reserved to Empty</title>
+<polyline points="385,252 170,252 170,101 384,101" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="393,101 384,105 384,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Node to [*]end</title>
+<polyline points="487,424 487,463" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="487,472 483,463 491,463" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>start or end</title>
+<ellipse cx="488" cy="24" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<g><title>Empty, the slot is null, readers get null</title>
+<rect x="393" y="80" width="189" height="42" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="487" y="97" font-size="12" text-anchor="middle" fill="#111827">Empty, the slot is null,</text>
+<text x="487" y="112" font-size="12" text-anchor="middle" fill="#111827">readers get null</text>
+</g>
+<g><title>Reserved, the slot holds a ReservationNode, locked by the computing thread, readers get null</title>
+<rect x="385" y="216" width="204" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="487" y="233" font-size="12" text-anchor="middle" fill="#111827">Reserved, the slot holds a</text>
+<text x="487" y="248" font-size="12" text-anchor="middle" fill="#111827">ReservationNode, locked by</text>
+<text x="487" y="263" font-size="12" text-anchor="middle" fill="#111827">the computing thread,</text>
+<text x="487" y="278" font-size="12" text-anchor="middle" fill="#111827">readers get null</text>
+</g>
+<g><title>Real node, the slot holds the new MapNode, readers get the value</title>
+<rect x="378" y="367" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="487" y="384" font-size="12" text-anchor="middle" fill="#111827">Real node, the slot holds</text>
+<text x="487" y="399" font-size="12" text-anchor="middle" fill="#111827">the new MapNode, readers get</text>
+<text x="487" y="414" font-size="12" text-anchor="middle" fill="#111827">the value</text>
+</g>
+<g><title>start or end</title>
+<ellipse cx="487" cy="480" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<text x="493" y="163" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the thread locks a new</text>
+<text x="493" y="178" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">ReservationNode and</text>
+<text x="493" y="193" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">compare-and-sets it into the</text>
+<text x="493" y="208" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">slot</text>
+<text x="610" y="105" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the compare-and-set lost,</text>
+<text x="610" y="120" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">another thread filled the</text>
+<text x="610" y="135" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">slot, the caller retries</text>
+<text x="493" y="303" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the function returned a</text>
+<text x="493" y="318" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">value, finally sets the node</text>
+<text x="493" y="333" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">with a release write</text>
+<text x="186" y="230" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the function returned null</text>
+<text x="186" y="245" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">or threw, finally sets null</text>
+</svg>

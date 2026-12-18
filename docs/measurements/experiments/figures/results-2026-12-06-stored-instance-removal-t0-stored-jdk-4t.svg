@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="131" viewBox="0 0 760 131" font-family="monospace" font-size="12" role="img">
+<title>stored / jdk by operation, 4 threads</title>
+<desc>stored / jdk by operation, 4 threads: 1 bars, from 1.00× (removePresent) to 1.00× (removePresent)</desc>
+<rect width="760" height="131" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">stored / jdk by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="118" y1="71" x2="118" y2="97" stroke="#e5e7eb"/>
+<text x="118" y="113" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="313" y1="71" x2="313" y2="97" stroke="#e5e7eb"/>
+<text x="313" y="113" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="507" y1="71" x2="507" y2="97" stroke="#e5e7eb"/>
+<text x="507" y="113" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="702" y1="71" x2="702" y2="97" stroke="#e5e7eb"/>
+<text x="702" y="113" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="507" y1="69" x2="507" y2="97" stroke="#111827" stroke-width="1"/>
+<text x="507" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="118" y="71" width="390" height="16" fill="#2563eb"/>
+<text x="110" y="83" text-anchor="end" fill="#111827" font-size="12">removePresent</text>
+<text x="514" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+</svg>

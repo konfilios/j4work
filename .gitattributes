@@ -1,0 +1,9 @@
+# Generated files (the sources, and the test arms of the ported JDK tests): diff viewers collapse them.
+collections/core/j4work-collections/src/main/java/org/j4work/collections/chm/primitive/map/*.java linguist-generated=true
+collections/core/j4work-collections/src/main/java/org/j4work/collections/chm/primitive/set/*.java linguist-generated=true
+collections/core/j4work-collections/src/main/java/org/j4work/collections/chm/internal/primitive/*.java linguist-generated=true
+function/j4work-function/src/main/java/org/j4work/function/*.java linguist-generated=true
+collections/core/j4work-collections-api/src/main/java/org/j4work/collections/primitive/**/*.java linguist-generated=true
+collections/core/j4work-collections/src/test/generated/tck/** linguist-generated=true
+# The Maven wrapper plugin's output: keeps its CRLF line ends byte for byte (no normalisation on commit).
+mvnw.cmd -text

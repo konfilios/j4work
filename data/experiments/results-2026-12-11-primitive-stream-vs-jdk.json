@@ -1,0 +1,58 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-11-primitive-stream-vs-jdk.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: a sequential sum over 10,000 entries, nine rounds",
+      "kind": "summary",
+      "arms": "",
+      "columns": [
+        "ratio",
+        "median",
+        "min",
+        "max"
+      ],
+      "rows": [
+        [
+          "primitive/jdkBoxed",
+          "1.02",
+          "0.99",
+          "1.10"
+        ],
+        [
+          "jdkBoxed/jdkBoxed",
+          "0.99",
+          "0.97",
+          "1.02"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Table 2: a sequential sum over 1,000,000 entries, nine rounds",
+      "kind": "summary",
+      "arms": "",
+      "columns": [
+        "ratio",
+        "median",
+        "min",
+        "max"
+      ],
+      "rows": [
+        [
+          "primitive/jdkBoxed",
+          "0.99",
+          "0.98",
+          "1.19"
+        ],
+        [
+          "jdkBoxed/jdkBoxed",
+          "1.00",
+          "0.98",
+          "1.02"
+        ]
+      ]
+    }
+  ]
+}

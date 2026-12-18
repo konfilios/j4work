@@ -1,0 +1,7 @@
+host: quiet-host-a
+date: 2026-12-05
+suite: alloc
+run: 20261205T174507Z
+benchmarks: GenericMapAllocationBenchmark,BindingAllocationBenchmark,GenericSetAllocationBenchmark,IntObjectMapAllocationBenchmark,EclipseMapAdapterAllocationBenchmark,EclipseSetAdapterAllocationBenchmark
+loadavg before: 0.82 2.17 2.35 1/678 994484
+loadavg after: 1.21 1.13 1.24 4/694 1011627

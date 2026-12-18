@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="454" viewBox="0 0 960 454" font-family="monospace" font-size="12" role="img">
+<title>State diagram of 5 nodes</title>
+<desc>State diagram, top to bottom. States: Start: Start table, savedStates is null, the walk is plain ascending slot order; One: One level, savedStates holds the table left through one forwarding node; Two: Two levels, the same bucket of the next table was a forwarding node too. Transitions: the start to Start; Start to One (the head of a bucket is a forwarding node, pushState); One to One (index + length is still inside the table, the upper half of the split bin is read); One to Two (the bucket of the next table is a forwarding node too, pushState); Two to One (index + length ran past the table, the top state is popped); One to Start (index + length ran past the table and no state is left, moveToNextBin); Start to the end (isExhausted).</desc>
+<rect width="960" height="454" fill="#ffffff"/>
+<g><title>Edge [*]start to Start</title>
+<polyline points="746,32 746,71" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="746,80 742,71 750,71" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Start to One</title>
+<polyline points="745,137 745,189 563,189 563,217" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="563,226 559,217 567,217" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge One to One</title>
+<polyline points="672,248 694,248 694,260 681,260" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="672,260 681,256 681,264" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge One to Two</title>
+<polyline points="563,283 563,353" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="563,362 559,353 567,353" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Two to One</title>
+<polyline points="457,390 239,390 239,254 445,254" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="454,254 445,258 445,250" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge One to Start</title>
+<polyline points="454,254 24,254 24,108 631,108" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="640,108 631,112 631,104" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge Start to [*]end</title>
+<polyline points="745,137 745,214 927,214 927,237" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="927,246 923,237 931,237" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>start or end</title>
+<ellipse cx="746" cy="24" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<g><title>Start table, savedStates is null, the walk is plain ascending slot order</title>
+<rect x="640" y="80" width="211" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="745" y="97" font-size="12" text-anchor="middle" fill="#111827">Start table, savedStates is</text>
+<text x="745" y="112" font-size="12" text-anchor="middle" fill="#111827">null, the walk is plain</text>
+<text x="745" y="127" font-size="12" text-anchor="middle" fill="#111827">ascending slot order</text>
+</g>
+<g><title>One level, savedStates holds the table left through one forwarding node</title>
+<rect x="454" y="226" width="218" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="563" y="243" font-size="12" text-anchor="middle" fill="#111827">One level, savedStates holds</text>
+<text x="563" y="258" font-size="12" text-anchor="middle" fill="#111827">the table left through one</text>
+<text x="563" y="273" font-size="12" text-anchor="middle" fill="#111827">forwarding node</text>
+</g>
+<g><title>Two levels, the same bucket of the next table was a forwarding node too</title>
+<rect x="457" y="362" width="211" height="57" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="562" y="379" font-size="12" text-anchor="middle" fill="#111827">Two levels, the same bucket</text>
+<text x="562" y="394" font-size="12" text-anchor="middle" fill="#111827">of the next table was a</text>
+<text x="562" y="409" font-size="12" text-anchor="middle" fill="#111827">forwarding node too</text>
+</g>
+<g><title>start or end</title>
+<ellipse cx="927" cy="254" rx="8" ry="8" fill="#334155" stroke="#334155" stroke-width="1"/>
+</g>
+<text x="553" y="167" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the head of a bucket is a</text>
+<text x="553" y="182" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">forwarding node, pushState</text>
+<text x="700" y="258" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">index + length is still</text>
+<text x="700" y="273" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">inside the table, the upper</text>
+<text x="700" y="288" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">half of the split bin is</text>
+<text x="700" y="303" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">read</text>
+<text x="355" y="298" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">the bucket of the next table</text>
+<text x="355" y="313" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">is a forwarding node too,</text>
+<text x="355" y="328" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">pushState</text>
+<text x="258" y="404" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">index + length ran past the</text>
+<text x="258" y="419" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">table, the top state is</text>
+<text x="258" y="434" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">popped</text>
+<text x="28" y="217" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">index + length ran past the</text>
+<text x="28" y="232" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">table and no state is left,</text>
+<text x="28" y="247" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">moveToNextBin</text>
+<text x="796" y="207" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">isExhausted</text>
+</svg>

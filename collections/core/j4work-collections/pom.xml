@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <groupId>org.j4work.collections</groupId>
+  <artifactId>j4work-collections</artifactId>
+  <name>j4work-collections</name>
+  <description>Concurrent hash maps and sets for Java: a readable rewrite of the JDK's ConcurrentHashMap, a sibling without cached views for very many small maps, a concurrent hash set that is its own table, and maps and sets with int and long keys that do not box.</description>
+
+  <licenses>
+    <license>
+      <name>GNU General Public License, version 2, with the Classpath Exception</name>
+      <url>https://openjdk.org/legal/gplv2+ce.html</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <!-- The release profile builds the Javadoc jar of this module (see the profile release in the parent POM). -->
+    <j4work.javadoc.skip>false</j4work.javadoc.skip>
+    <!-- The main code and the tests of the published library compile for the lowest Java release the code needs, because
+         the tests also run on a Java 17 runtime (see the test-java-17 execution in the parent POM). -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.testRelease>17</maven.compiler.testRelease>
+    <!-- The tests of this published module also run on a Java 17 runtime (test-java-17 in the parent POM). -->
+    <j4work.java17.skip>false</j4work.java17.skip>
+    <!--
+      Lint policy of j4work-collections. Every main source is compiled with -Xlint:all -Werror and Error Prone's default
+      checks as errors; the following are the ONLY checks turned off, because they flag semantics the algorithm
+      is built on (the fix for a false positive is to disable that check here, never to change the algorithm and
+      never to suppress one site):
+      - ThreadPriorityCheck: table initialization spins with Thread.yield(), exactly as the JDK does, so that the
+        thread that won the race gets the CPU; the check dislikes any reliance on the scheduler.
+      - this-escape (javac lint): the copy constructor calls putAll like the JDK's, and a resize started from there
+        hands the map to ResizeTransfer; that is the upstream design, and the classes are open to subclassing, so
+        the constructor cannot avoid an overridable call by the class being final.
+      - JdkObsolete: keys() and elements() return Enumerations, which the public API requires, and the key and value
+        iterators implement Enumeration as the JDK's do.
+      - ReferenceEquality: a concurrent hash table is built on node and table identity (a locked bucket is valid only while
+        its first node is the very object that was locked; keys are tested for identity before equals); Node.equals is the
+        Map.Entry contract, orthogonal to identity.
+      - TypeParameterUnusedInFormals: MapNodes.valueOf(node) reads the value of a node whose value type the node's
+        static type does not carry; the one unchecked cast lives in that named method
+        so that no call site needs an explicit type witness or a cast. The check objects to exactly that shape.
+      Checkstyle (checkstyle/j4work-collections-checks.xml) additionally forbids shift operators in code: bit operations
+      that ARE the data structure live only in NodeHash, SizeControl, CounterProbe and TreeBinLockState, the four
+      files exempted from that one rule by a SuppressionSingleFilter at the top of that file.
+      Nothing else is disabled, and the only @SuppressWarnings in the module are statement-scoped "unchecked" casts.
+    -->
+    <errorprone.extraArgs>-Xep:ThreadPriorityCheck:OFF -Xep:JdkObsolete:OFF -Xep:ReferenceEquality:OFF -Xep:TypeParameterUnusedInFormals:OFF</errorprone.extraArgs>
+    <!-- The strict compilation flags of the main sources; the lint-report profile relaxes them. -->
+    <j4work.werror>-Werror</j4work.werror>
+    <j4work.maxwarns>100</j4work.maxwarns>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <!-- @NullMarked / @Nullable: the nullness contract (docs/design/nullness-contracts.md). -->
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The callbacks of chm.primitive.map (IntObjectConsumer, IntObjectToObjectFunction): shared with the other containers. -->
+      <groupId>org.j4work.function</groupId>
+      <artifactId>j4work-function</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The interfaces the primitive maps and sets implement (IntObjectMap, ConcurrentIntSet, ...). -->
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-api</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The verbatim extraction: the "extracted" TCK arm runs against it. -->
+      <groupId>org.j4work</groupId>
+      <artifactId>j4work-collections-chm-reference</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openjdk.jol</groupId>
+      <artifactId>jol-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <!--
+        Lists every javac lint category and Error Prone finding as a warning instead of failing on the first one:
+        the whole list in one pass (mvn -P lint-report clean compile), for finding what to fix.
+      -->
+      <id>lint-report</id>
+      <properties>
+        <j4work.werror>-Xlint:all,-this-escape</j4work.werror>
+        <j4work.maxwarns>100000</j4work.maxwarns>
+      </properties>
+    </profile>
+    <profile>
+      <!--
+        Negative control: compiles and runs the `control` arm, the TCK port pointed at a deliberately wrong map; the
+        build MUST fail. The arm is checked in beside the others (src/test/generated/tck/control); only this
+        profile compiles it.
+      -->
+      <id>tck-negative-control</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>default-testCompile</id>
+                <configuration>
+                  <useModulePath>false</useModulePath>
+                  <compileSourceRoots combine.self="override">
+                    <root>${project.basedir}/src/test/java</root>
+                    <root>${project.basedir}/src/test/generated/tck/jdk</root>
+                    <root>${project.basedir}/src/test/generated/tck/extracted</root>
+                    <root>${project.basedir}/src/test/generated/tck/set</root>
+                <root>${project.basedir}/src/test/generated/tck/viewless</root>
+                    <root>${project.basedir}/src/test/generated/tck/control</root>
+                  </compileSourceRoots>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <!--
+              Strict compilation of the main sources: every javac lint category and every Error Prone finding is an
+              error (Error Prone reports through javac, so -Werror covers it). Test and generated TCK sources are
+              not held to it.
+            -->
+            <id>default-compile</id>
+            <configuration>
+              <!-- The checked-in generated primitive layer is in src/main/java, so it is held to these flags too. -->
+              <compileSourceRoots>
+                <root>${project.basedir}/src/main/java</root>
+              </compileSourceRoots>
+              <compilerArgs combine.children="append">
+                <arg>-Xlint:all,-this-escape</arg>
+                <arg>${j4work.werror}</arg>
+                <arg>-Xmaxwarns</arg>
+                <arg>${j4work.maxwarns}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into the module. -->
+              <useModulePath>false</useModulePath>
+              <compileSourceRoots>
+                <root>${project.basedir}/src/test/java</root>
+                <root>${project.basedir}/src/test/generated/tck/jdk</root>
+                <root>${project.basedir}/src/test/generated/tck/extracted</root>
+                <root>${project.basedir}/src/test/generated/tck/set</root>
+                <root>${project.basedir}/src/test/generated/tck/viewless</root>
+              </compileSourceRoots>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!--
+          Fail mode on the whole package ...collections.chm, with no suppression: no class is exempt. The
+          j4work-collections-checks-report execution (run by bin/checkstyle.sh, bound to no phase) checks the same
+          sources with the same rules, but does not fail the build and does not log to the console; it only writes
+          the XML report from which the script prints the per-file x per-rule table.
+        -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-checks</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+              <includes>org/j4work/collections/chm/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+          <execution>
+            <id>j4work-collections-checks-report</id>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>false</failOnViolation>
+              <logViolationsToConsole>false</logViolationsToConsole>
+              <includes>org/j4work/collections/chm/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The tests (and the JSR166 TCK port) run on the class path, like most consumers of the jar. -->
+          <useModulePath>false</useModulePath>
+          <!--
+            Test discovery: every hand-written *Test.java under src/test/java runs by this pattern, so a new test
+            class needs no edit here. The JSR166 TCK port is generated per arm into the packages
+            org.j4work.collections.chm.tck.{jdk,extracted,set,viewless,control}; only its four entry classes run, and
+            its base classes are excluded by name. See docs/contributing/gates.md, "Test discovery".
+          -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+          <excludes>
+            <exclude>**/tck/**/MapTest.java</exclude>
+            <exclude>**/tck/**/CollectionTest.java</exclude>
+            <exclude>**/tck/**/Collection8Test.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

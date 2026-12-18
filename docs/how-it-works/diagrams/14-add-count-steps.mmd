@@ -1,0 +1,19 @@
+flowchart TD
+  start["addCount(delta, binLength): wantsTotal = binLength above 1"] --> cellsnull{"counterCells is null?"}
+  cellsnull -- yes --> base{"CAS on baseCount succeeds?"}
+  base -- yes --> known["the total is known: the new baseCount"]
+  base -- no --> mine
+  cellsnull -- no --> mine{"this thread's counter cell exists and its CAS succeeds?"}
+  mine -- yes --> want{"wantsTotal?"}
+  want -- yes --> sum["total = the sum of the base and every counter cell"]
+  want -- no --> unknown["TOTAL_UNKNOWN"]
+  mine -- no --> contended["ContendedAdd.run adds the delta, then TOTAL_UNKNOWN"]
+  known --> hint{"binLength is 0 or more?"}
+  sum --> hint
+  hint -- yes --> resize["resizeIfNeeded(total)"]
+  hint -- no --> skip["count only, the table is not looked at"]
+  unknown --> skip
+  contended --> skip
+  class skip empty_slot
+  class known list_node
+  class resize forwarding_node

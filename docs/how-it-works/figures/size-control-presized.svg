@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="298" viewBox="0 0 960 298" font-family="monospace" font-size="12" role="img">
+<title>sizeControl, table length and count of a presized map</title>
+<desc>At new map(100): table.length is null, sizeControl is 256, baseCount is 0. At after put 1: table.length is 256, sizeControl is 192, baseCount is 1.</desc>
+<rect width="960" height="298" fill="#ffffff"/>
+<text x="392" y="22" font-size="12" text-anchor="middle" fill="#111827">new map(100)</text>
+<text x="757" y="22" font-size="12" text-anchor="middle" fill="#111827">after put 1</text>
+<g><title>table.length at each moment</title>
+<rect x="20" y="79" width="14" height="14" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="44" y="90" font-size="12" text-anchor="start" fill="#111827">table.length</text>
+<line x1="220" y1="116" x2="564" y2="116" stroke="#a21caf" stroke-width="2"/>
+<text x="392" y="104" font-size="12" text-anchor="middle" fill="#111827">null</text>
+<line x1="585" y1="116" x2="585" y2="86" stroke="#a21caf" stroke-width="2"/>
+<line x1="585" y1="86" x2="929" y2="86" stroke="#a21caf" stroke-width="2"/>
+<rect x="741" y="61" width="33" height="18" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="757" y="74" font-size="12" text-anchor="middle" fill="#111827">256</text>
+</g>
+<g><title>sizeControl at each moment</title>
+<rect x="20" y="153" width="14" height="14" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="44" y="164" font-size="12" text-anchor="start" fill="#111827">sizeControl</text>
+<line x1="220" y1="160" x2="564" y2="160" stroke="#a21caf" stroke-width="2"/>
+<text x="392" y="148" font-size="12" text-anchor="middle" fill="#111827">256</text>
+<line x1="585" y1="160" x2="585" y2="190" stroke="#a21caf" stroke-width="2"/>
+<line x1="585" y1="190" x2="929" y2="190" stroke="#a21caf" stroke-width="2"/>
+<rect x="741" y="165" width="33" height="18" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="757" y="178" font-size="12" text-anchor="middle" fill="#111827">192</text>
+</g>
+<g><title>baseCount at each moment</title>
+<rect x="20" y="227" width="14" height="14" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="44" y="238" font-size="12" text-anchor="start" fill="#111827">baseCount</text>
+<line x1="220" y1="264" x2="564" y2="264" stroke="#a21caf" stroke-width="2"/>
+<text x="392" y="252" font-size="12" text-anchor="middle" fill="#111827">0</text>
+<line x1="585" y1="264" x2="585" y2="234" stroke="#a21caf" stroke-width="2"/>
+<line x1="585" y1="234" x2="929" y2="234" stroke="#a21caf" stroke-width="2"/>
+<rect x="748" y="209" width="19" height="18" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="757" y="222" font-size="12" text-anchor="middle" fill="#111827">1</text>
+</g>
+</svg>

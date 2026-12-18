@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="307" viewBox="0 0 760 307" font-family="monospace" font-size="12" role="img">
+<title>adapter / eclipseSynchronized by operation, 4 threads</title>
+<desc>adapter / eclipseSynchronized by operation, 4 threads: 9 bars, from 0.0830× (getMissDependent) to 0.424× (getHitDependent)</desc>
+<rect width="760" height="307" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">adapter / eclipseSynchronized by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="161" y1="71" x2="161" y2="273" stroke="#e5e7eb"/>
+<text x="161" y="289" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="266" y1="71" x2="266" y2="273" stroke="#e5e7eb"/>
+<text x="266" y="289" text-anchor="middle" fill="#6b7280" font-size="11">0.200×</text>
+<line x1="371" y1="71" x2="371" y2="273" stroke="#e5e7eb"/>
+<text x="371" y="289" text-anchor="middle" fill="#6b7280" font-size="11">0.400×</text>
+<line x1="477" y1="71" x2="477" y2="273" stroke="#e5e7eb"/>
+<text x="477" y="289" text-anchor="middle" fill="#6b7280" font-size="11">0.600×</text>
+<line x1="582" y1="71" x2="582" y2="273" stroke="#e5e7eb"/>
+<text x="582" y="289" text-anchor="middle" fill="#6b7280" font-size="11">0.800×</text>
+<line x1="687" y1="71" x2="687" y2="273" stroke="#e5e7eb"/>
+<text x="687" y="289" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="687" y1="69" x2="687" y2="273" stroke="#111827" stroke-width="1"/>
+<text x="687" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="161" y="71" width="44" height="16" fill="#2563eb"/>
+<text x="153" y="83" text-anchor="end" fill="#111827" font-size="12">getMissDependent</text>
+<text x="211" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.0830×</text>
+<rect x="161" y="93" width="52" height="16" fill="#2563eb"/>
+<text x="153" y="105" text-anchor="end" fill="#111827" font-size="12">getMiss</text>
+<text x="219" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.0990×</text>
+<rect x="161" y="115" width="73" height="16" fill="#2563eb"/>
+<text x="153" y="127" text-anchor="end" fill="#111827" font-size="12">getHit</text>
+<text x="240" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.138×</text>
+<rect x="161" y="137" width="129" height="16" fill="#2563eb"/>
+<text x="153" y="149" text-anchor="end" fill="#111827" font-size="12">removeThenPut</text>
+<text x="296" y="149" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.246×</text>
+<rect x="161" y="159" width="150" height="16" fill="#2563eb"/>
+<text x="153" y="171" text-anchor="end" fill="#111827" font-size="12">putNew:rebuild=true</text>
+<text x="317" y="171" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.285×</text>
+<rect x="161" y="181" width="172" height="16" fill="#2563eb"/>
+<text x="153" y="193" text-anchor="end" fill="#111827" font-size="12">addAndGet</text>
+<text x="339" y="193" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.327×</text>
+<rect x="161" y="203" width="176" height="16" fill="#2563eb"/>
+<text x="153" y="215" text-anchor="end" fill="#111827" font-size="12">compute</text>
+<text x="343" y="215" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.335×</text>
+<rect x="161" y="225" width="206" height="16" fill="#2563eb"/>
+<text x="153" y="237" text-anchor="end" fill="#111827" font-size="12">putOverwrite</text>
+<text x="373" y="237" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.392×</text>
+<rect x="161" y="247" width="223" height="16" fill="#2563eb"/>
+<text x="153" y="259" text-anchor="end" fill="#111827" font-size="12">getHitDependent</text>
+<text x="390" y="259" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.424×</text>
+</svg>

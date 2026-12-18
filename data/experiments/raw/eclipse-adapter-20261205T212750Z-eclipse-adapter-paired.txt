@@ -1,0 +1,24 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.79 -> 2.10
+  round 2: load1 2.10 -> 2.81
+  round 3: load1 2.81 -> 3.04
+  round 4: load1 3.04 -> 2.94
+  round 5: load1 2.94 -> 2.98
+  round 6: load1 2.98 -> 3.02
+  round 7: load1 3.02 -> 3.02
+  round 8: load1 3.02 -> 2.96
+  round 9: load1 2.96 -> 3.11
+
+Expectation (reported, not a build gate): adapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational.
+
+operation            threads ratio                   median     min     max  gate
+getMiss                    1 adapter/j4work           1.075   1.049   1.095  OVER (> 1.05)
+getMiss                    1 adapterDirect/j4work     1.008   0.981   1.024  
+getMiss                    1 adapter/adapterDirect    1.067   1.045   1.081  
+getMiss                    1 j4work/j4work            0.989   0.969   1.028  
+getMiss                    4 adapter/j4work           1.056   1.049   1.067  OVER (> 1.05)
+getMiss                    4 adapterDirect/j4work     1.001   0.995   1.020  
+getMiss                    4 adapter/adapterDirect    1.054   1.043   1.057  
+getMiss                    4 j4work/j4work            0.996   0.985   1.010  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

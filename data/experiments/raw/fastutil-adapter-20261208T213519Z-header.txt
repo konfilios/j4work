@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-08
+suite: fastutil-adapter
+run: 20261208T213519Z
+rounds: 3
+threads: 1,4
+loadavg before: 1.44 1.92 2.03 1/685 742994
+loadavg after: 3.98 3.32 2.76 1/686 763732

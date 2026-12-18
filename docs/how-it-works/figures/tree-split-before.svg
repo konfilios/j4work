@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="757" viewBox="0 0 960 757" font-family="monospace" font-size="12" role="img">
+<title>A 64-slot map one put below its threshold: a tree bin of nine in slot 0</title>
+<desc>A table of 64 slots holding 47 mappings. Slot 0 holds a tree-bin head whose root is the node with key 192. The tree, node by node: key 0 is black, left child none, right child none; key 64 is red, left child 0, right child 128; key 128 is black, left child none, right child none; key 192 is black, left child 64, right child 320; key 256 is black, left child none, right child none; key 320 is red, left child 256, right child 448; key 384 is red, left child none, right child none; key 448 is black, left child 384, right child 512; key 512 is red, left child none, right child none. The nodes are also linked through next, starting at the head's first, in the order of keys 0, 64, 128, 192, 256, 320, 384, 448, 512. Slot 1 holds a chain of 7 nodes in next order: key 1 (hash 1, value v1), then key 65 (hash 65, value v65), then key 129 (hash 129, value v129), then key 193 (hash 193, value v193), then key 257 (hash 257, value v257), then key 321 (hash 321, value v321), then key 385 (hash 385, value v385). Slot 2 holds a chain of 7 nodes in next order: key 2 (hash 2, value v2), then key 66 (hash 66, value v66), then key 130 (hash 130, value v130), then key 194 (hash 194, value v194), then key 258 (hash 258, value v258), then key 322 (hash 322, value v322), then key 386 (hash 386, value v386). Slot 3 holds a chain of 7 nodes in next order: key 3 (hash 3, value v3), then key 67 (hash 67, value v67), then key 131 (hash 131, value v131), then key 195 (hash 195, value v195), then key 259 (hash 259, value v259), then key 323 (hash 323, value v323), then key 387 (hash 387, value v387). Slot 4 holds a chain of 7 nodes in next order: key 4 (hash 4, value v4), then key 68 (hash 68, value v68), then key 132 (hash 132, value v132), then key 196 (hash 196, value v196), then key 260 (hash 260, value v260), then key 324 (hash 324, value v324), then key 388 (hash 388, value v388). Slot 5 holds a chain of 7 nodes in next order: key 5 (hash 5, value v5), then key 69 (hash 69, value v69), then key 133 (hash 133, value v133), then key 197 (hash 197, value v197), then key 261 (hash 261, value v261), then key 325 (hash 325, value v325), then key 389 (hash 389, value v389). Slot 6 holds a chain of 3 nodes in next order: key 6 (hash 6, value v6), then key 70 (hash 70, value v70), then key 134 (hash 134, value v134). Empty slots: 7 to 63.</desc>
+<rect width="960" height="757" fill="#ffffff"/>
+<text x="20" y="24" font-size="12" text-anchor="start" fill="#111827">table of 64 slots, 47 mappings</text>
+<g><title>slot 0 holds a tree-bin head</title>
+<rect x="20" y="40" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="59" font-size="12" text-anchor="middle" fill="#111827">0</text>
+<line x1="84" y1="55" x2="111" y2="55" stroke="#111827" stroke-width="2"/>
+<polygon points="120,55 111,59 111,51" fill="#111827"/>
+<polygon points="135,40 225,40 240,55 225,70 135,70 120,55" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="180" y="59" font-size="12" text-anchor="middle" fill="#111827">TreeBin</text>
+</g>
+<g><title>the red-black tree, drawn by in-order position and depth</title>
+<line x1="372" y1="190" x2="297" y2="216" stroke="#6b7280" stroke-width="1"/>
+<line x1="372" y1="190" x2="447" y2="216" stroke="#6b7280" stroke-width="1"/>
+<line x1="522" y1="134" x2="372" y2="160" stroke="#6b7280" stroke-width="1"/>
+<line x1="522" y1="134" x2="672" y2="160" stroke="#6b7280" stroke-width="1"/>
+<line x1="672" y1="190" x2="597" y2="216" stroke="#6b7280" stroke-width="1"/>
+<line x1="672" y1="190" x2="822" y2="216" stroke="#6b7280" stroke-width="1"/>
+<line x1="822" y1="246" x2="747" y2="272" stroke="#6b7280" stroke-width="1"/>
+<line x1="822" y1="246" x2="897" y2="272" stroke="#6b7280" stroke-width="1"/>
+<g><title>tree node key 0, tree node (black)</title>
+<ellipse cx="297" cy="231" rx="32" ry="15" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="297" y="235" font-size="12" text-anchor="middle" fill="#ffffff">0</text>
+</g>
+<g><title>tree node key 64, tree node (red)</title>
+<ellipse cx="372" cy="175" rx="32" ry="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="372" y="179" font-size="12" text-anchor="middle" fill="#ffffff">64</text>
+</g>
+<g><title>tree node key 128, tree node (black)</title>
+<ellipse cx="447" cy="231" rx="32" ry="15" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="447" y="235" font-size="12" text-anchor="middle" fill="#ffffff">128</text>
+</g>
+<g><title>tree node key 192, tree node (black)</title>
+<ellipse cx="522" cy="119" rx="32" ry="15" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="522" y="123" font-size="12" text-anchor="middle" fill="#ffffff">192</text>
+</g>
+<g><title>tree node key 256, tree node (black)</title>
+<ellipse cx="597" cy="231" rx="32" ry="15" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="597" y="235" font-size="12" text-anchor="middle" fill="#ffffff">256</text>
+</g>
+<g><title>tree node key 320, tree node (red)</title>
+<ellipse cx="672" cy="175" rx="32" ry="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="672" y="179" font-size="12" text-anchor="middle" fill="#ffffff">320</text>
+</g>
+<g><title>tree node key 384, tree node (red)</title>
+<ellipse cx="747" cy="287" rx="32" ry="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="747" y="291" font-size="12" text-anchor="middle" fill="#ffffff">384</text>
+</g>
+<g><title>tree node key 448, tree node (black)</title>
+<ellipse cx="822" cy="231" rx="32" ry="15" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="822" y="235" font-size="12" text-anchor="middle" fill="#ffffff">448</text>
+</g>
+<g><title>tree node key 512, tree node (red)</title>
+<ellipse cx="897" cy="287" rx="32" ry="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="897" y="291" font-size="12" text-anchor="middle" fill="#ffffff">512</text>
+</g>
+<line x1="240" y1="55" x2="513" y2="102" stroke="#111827" stroke-width="2"/>
+<polygon points="522,104 512,106 514,98" fill="#111827"/>
+<text x="260" y="45" font-size="10" text-anchor="start" fill="#111827">root</text>
+</g>
+<line x1="155" y1="70" x2="155" y2="343" stroke="#111827" stroke-width="2"/>
+<polygon points="155,352 151,343 159,343" fill="#111827"/>
+<text x="161" y="344" font-size="10" text-anchor="start" fill="#111827">first</text>
+<g><title>the list form of the tree bin, linked by next</title>
+<ellipse cx="155" cy="372" rx="35" ry="20" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="155" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 0</text>
+<text x="155" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 0</text>
+<line x1="190" y1="372" x2="195" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="204,372 195,376 195,368" fill="#111827"/>
+<ellipse cx="239" cy="372" rx="35" ry="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="239" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 64</text>
+<text x="239" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 64</text>
+<line x1="274" y1="372" x2="279" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="288,372 279,376 279,368" fill="#111827"/>
+<ellipse cx="323" cy="372" rx="35" ry="20" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="323" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 128</text>
+<text x="323" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 128</text>
+<line x1="358" y1="372" x2="363" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="372,372 363,376 363,368" fill="#111827"/>
+<ellipse cx="407" cy="372" rx="35" ry="20" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="407" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 192</text>
+<text x="407" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 192</text>
+<line x1="442" y1="372" x2="447" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="456,372 447,376 447,368" fill="#111827"/>
+<ellipse cx="491" cy="372" rx="35" ry="20" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="491" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 256</text>
+<text x="491" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 256</text>
+<line x1="526" y1="372" x2="531" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="540,372 531,376 531,368" fill="#111827"/>
+<ellipse cx="575" cy="372" rx="35" ry="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="575" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 320</text>
+<text x="575" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 320</text>
+<line x1="610" y1="372" x2="615" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="624,372 615,376 615,368" fill="#111827"/>
+<ellipse cx="659" cy="372" rx="35" ry="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="659" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 384</text>
+<text x="659" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 384</text>
+<line x1="694" y1="372" x2="699" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="708,372 699,376 699,368" fill="#111827"/>
+<ellipse cx="743" cy="372" rx="35" ry="20" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="743" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 448</text>
+<text x="743" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 448</text>
+<line x1="778" y1="372" x2="783" y2="372" stroke="#111827" stroke-width="2"/>
+<polygon points="792,372 783,376 783,368" fill="#111827"/>
+<ellipse cx="827" cy="372" rx="35" ry="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="827" y="371" font-size="10" text-anchor="middle" fill="#ffffff">key 512</text>
+<text x="827" y="386" font-size="10" text-anchor="middle" fill="#ffffff">hash 512</text>
+</g>
+<g><title>slot 1</title>
+<rect x="20" y="415" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="434" font-size="12" text-anchor="middle" fill="#111827">1</text>
+</g>
+<line x1="84" y1="430" x2="111" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="120,430 111,434 111,426" fill="#111827"/>
+<g><title>node hash 1, key 1, value v1</title>
+<rect x="120" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="429" font-size="10" text-anchor="middle" fill="#111827">key 1</text>
+<text x="155" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 1</text>
+</g>
+<line x1="190" y1="430" x2="195" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="204,430 195,434 195,426" fill="#111827"/>
+<g><title>node hash 65, key 65, value v65</title>
+<rect x="204" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="429" font-size="10" text-anchor="middle" fill="#111827">key 65</text>
+<text x="239" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 65</text>
+</g>
+<line x1="274" y1="430" x2="279" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="288,430 279,434 279,426" fill="#111827"/>
+<g><title>node hash 129, key 129, value v129</title>
+<rect x="288" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="429" font-size="10" text-anchor="middle" fill="#111827">key 129</text>
+<text x="323" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 129</text>
+</g>
+<line x1="358" y1="430" x2="363" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="372,430 363,434 363,426" fill="#111827"/>
+<g><title>node hash 193, key 193, value v193</title>
+<rect x="372" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="407" y="429" font-size="10" text-anchor="middle" fill="#111827">key 193</text>
+<text x="407" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 193</text>
+</g>
+<line x1="442" y1="430" x2="447" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="456,430 447,434 447,426" fill="#111827"/>
+<g><title>node hash 257, key 257, value v257</title>
+<rect x="456" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="491" y="429" font-size="10" text-anchor="middle" fill="#111827">key 257</text>
+<text x="491" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 257</text>
+</g>
+<line x1="526" y1="430" x2="531" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="540,430 531,434 531,426" fill="#111827"/>
+<g><title>node hash 321, key 321, value v321</title>
+<rect x="540" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="575" y="429" font-size="10" text-anchor="middle" fill="#111827">key 321</text>
+<text x="575" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 321</text>
+</g>
+<line x1="610" y1="430" x2="615" y2="430" stroke="#111827" stroke-width="2"/>
+<polygon points="624,430 615,434 615,426" fill="#111827"/>
+<g><title>node hash 385, key 385, value v385</title>
+<rect x="624" y="410" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="659" y="429" font-size="10" text-anchor="middle" fill="#111827">key 385</text>
+<text x="659" y="444" font-size="10" text-anchor="middle" fill="#111827">hash 385</text>
+</g>
+<g><title>slot 2</title>
+<rect x="20" y="461" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="480" font-size="12" text-anchor="middle" fill="#111827">2</text>
+</g>
+<line x1="84" y1="476" x2="111" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="120,476 111,480 111,472" fill="#111827"/>
+<g><title>node hash 2, key 2, value v2</title>
+<rect x="120" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="475" font-size="10" text-anchor="middle" fill="#111827">key 2</text>
+<text x="155" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 2</text>
+</g>
+<line x1="190" y1="476" x2="195" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="204,476 195,480 195,472" fill="#111827"/>
+<g><title>node hash 66, key 66, value v66</title>
+<rect x="204" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="475" font-size="10" text-anchor="middle" fill="#111827">key 66</text>
+<text x="239" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 66</text>
+</g>
+<line x1="274" y1="476" x2="279" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="288,476 279,480 279,472" fill="#111827"/>
+<g><title>node hash 130, key 130, value v130</title>
+<rect x="288" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="475" font-size="10" text-anchor="middle" fill="#111827">key 130</text>
+<text x="323" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 130</text>
+</g>
+<line x1="358" y1="476" x2="363" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="372,476 363,480 363,472" fill="#111827"/>
+<g><title>node hash 194, key 194, value v194</title>
+<rect x="372" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="407" y="475" font-size="10" text-anchor="middle" fill="#111827">key 194</text>
+<text x="407" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 194</text>
+</g>
+<line x1="442" y1="476" x2="447" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="456,476 447,480 447,472" fill="#111827"/>
+<g><title>node hash 258, key 258, value v258</title>
+<rect x="456" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="491" y="475" font-size="10" text-anchor="middle" fill="#111827">key 258</text>
+<text x="491" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 258</text>
+</g>
+<line x1="526" y1="476" x2="531" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="540,476 531,480 531,472" fill="#111827"/>
+<g><title>node hash 322, key 322, value v322</title>
+<rect x="540" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="575" y="475" font-size="10" text-anchor="middle" fill="#111827">key 322</text>
+<text x="575" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 322</text>
+</g>
+<line x1="610" y1="476" x2="615" y2="476" stroke="#111827" stroke-width="2"/>
+<polygon points="624,476 615,480 615,472" fill="#111827"/>
+<g><title>node hash 386, key 386, value v386</title>
+<rect x="624" y="456" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="659" y="475" font-size="10" text-anchor="middle" fill="#111827">key 386</text>
+<text x="659" y="490" font-size="10" text-anchor="middle" fill="#111827">hash 386</text>
+</g>
+<g><title>slot 3</title>
+<rect x="20" y="507" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="526" font-size="12" text-anchor="middle" fill="#111827">3</text>
+</g>
+<line x1="84" y1="522" x2="111" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="120,522 111,526 111,518" fill="#111827"/>
+<g><title>node hash 3, key 3, value v3</title>
+<rect x="120" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="521" font-size="10" text-anchor="middle" fill="#111827">key 3</text>
+<text x="155" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 3</text>
+</g>
+<line x1="190" y1="522" x2="195" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="204,522 195,526 195,518" fill="#111827"/>
+<g><title>node hash 67, key 67, value v67</title>
+<rect x="204" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="521" font-size="10" text-anchor="middle" fill="#111827">key 67</text>
+<text x="239" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 67</text>
+</g>
+<line x1="274" y1="522" x2="279" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="288,522 279,526 279,518" fill="#111827"/>
+<g><title>node hash 131, key 131, value v131</title>
+<rect x="288" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="521" font-size="10" text-anchor="middle" fill="#111827">key 131</text>
+<text x="323" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 131</text>
+</g>
+<line x1="358" y1="522" x2="363" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="372,522 363,526 363,518" fill="#111827"/>
+<g><title>node hash 195, key 195, value v195</title>
+<rect x="372" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="407" y="521" font-size="10" text-anchor="middle" fill="#111827">key 195</text>
+<text x="407" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 195</text>
+</g>
+<line x1="442" y1="522" x2="447" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="456,522 447,526 447,518" fill="#111827"/>
+<g><title>node hash 259, key 259, value v259</title>
+<rect x="456" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="491" y="521" font-size="10" text-anchor="middle" fill="#111827">key 259</text>
+<text x="491" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 259</text>
+</g>
+<line x1="526" y1="522" x2="531" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="540,522 531,526 531,518" fill="#111827"/>
+<g><title>node hash 323, key 323, value v323</title>
+<rect x="540" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="575" y="521" font-size="10" text-anchor="middle" fill="#111827">key 323</text>
+<text x="575" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 323</text>
+</g>
+<line x1="610" y1="522" x2="615" y2="522" stroke="#111827" stroke-width="2"/>
+<polygon points="624,522 615,526 615,518" fill="#111827"/>
+<g><title>node hash 387, key 387, value v387</title>
+<rect x="624" y="502" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="659" y="521" font-size="10" text-anchor="middle" fill="#111827">key 387</text>
+<text x="659" y="536" font-size="10" text-anchor="middle" fill="#111827">hash 387</text>
+</g>
+<g><title>slot 4</title>
+<rect x="20" y="553" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="572" font-size="12" text-anchor="middle" fill="#111827">4</text>
+</g>
+<line x1="84" y1="568" x2="111" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="120,568 111,572 111,564" fill="#111827"/>
+<g><title>node hash 4, key 4, value v4</title>
+<rect x="120" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="567" font-size="10" text-anchor="middle" fill="#111827">key 4</text>
+<text x="155" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 4</text>
+</g>
+<line x1="190" y1="568" x2="195" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="204,568 195,572 195,564" fill="#111827"/>
+<g><title>node hash 68, key 68, value v68</title>
+<rect x="204" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="567" font-size="10" text-anchor="middle" fill="#111827">key 68</text>
+<text x="239" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 68</text>
+</g>
+<line x1="274" y1="568" x2="279" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="288,568 279,572 279,564" fill="#111827"/>
+<g><title>node hash 132, key 132, value v132</title>
+<rect x="288" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="567" font-size="10" text-anchor="middle" fill="#111827">key 132</text>
+<text x="323" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 132</text>
+</g>
+<line x1="358" y1="568" x2="363" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="372,568 363,572 363,564" fill="#111827"/>
+<g><title>node hash 196, key 196, value v196</title>
+<rect x="372" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="407" y="567" font-size="10" text-anchor="middle" fill="#111827">key 196</text>
+<text x="407" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 196</text>
+</g>
+<line x1="442" y1="568" x2="447" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="456,568 447,572 447,564" fill="#111827"/>
+<g><title>node hash 260, key 260, value v260</title>
+<rect x="456" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="491" y="567" font-size="10" text-anchor="middle" fill="#111827">key 260</text>
+<text x="491" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 260</text>
+</g>
+<line x1="526" y1="568" x2="531" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="540,568 531,572 531,564" fill="#111827"/>
+<g><title>node hash 324, key 324, value v324</title>
+<rect x="540" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="575" y="567" font-size="10" text-anchor="middle" fill="#111827">key 324</text>
+<text x="575" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 324</text>
+</g>
+<line x1="610" y1="568" x2="615" y2="568" stroke="#111827" stroke-width="2"/>
+<polygon points="624,568 615,572 615,564" fill="#111827"/>
+<g><title>node hash 388, key 388, value v388</title>
+<rect x="624" y="548" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="659" y="567" font-size="10" text-anchor="middle" fill="#111827">key 388</text>
+<text x="659" y="582" font-size="10" text-anchor="middle" fill="#111827">hash 388</text>
+</g>
+<g><title>slot 5</title>
+<rect x="20" y="599" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="618" font-size="12" text-anchor="middle" fill="#111827">5</text>
+</g>
+<line x1="84" y1="614" x2="111" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="120,614 111,618 111,610" fill="#111827"/>
+<g><title>node hash 5, key 5, value v5</title>
+<rect x="120" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="613" font-size="10" text-anchor="middle" fill="#111827">key 5</text>
+<text x="155" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 5</text>
+</g>
+<line x1="190" y1="614" x2="195" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="204,614 195,618 195,610" fill="#111827"/>
+<g><title>node hash 69, key 69, value v69</title>
+<rect x="204" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="613" font-size="10" text-anchor="middle" fill="#111827">key 69</text>
+<text x="239" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 69</text>
+</g>
+<line x1="274" y1="614" x2="279" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="288,614 279,618 279,610" fill="#111827"/>
+<g><title>node hash 133, key 133, value v133</title>
+<rect x="288" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="613" font-size="10" text-anchor="middle" fill="#111827">key 133</text>
+<text x="323" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 133</text>
+</g>
+<line x1="358" y1="614" x2="363" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="372,614 363,618 363,610" fill="#111827"/>
+<g><title>node hash 197, key 197, value v197</title>
+<rect x="372" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="407" y="613" font-size="10" text-anchor="middle" fill="#111827">key 197</text>
+<text x="407" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 197</text>
+</g>
+<line x1="442" y1="614" x2="447" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="456,614 447,618 447,610" fill="#111827"/>
+<g><title>node hash 261, key 261, value v261</title>
+<rect x="456" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="491" y="613" font-size="10" text-anchor="middle" fill="#111827">key 261</text>
+<text x="491" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 261</text>
+</g>
+<line x1="526" y1="614" x2="531" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="540,614 531,618 531,610" fill="#111827"/>
+<g><title>node hash 325, key 325, value v325</title>
+<rect x="540" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="575" y="613" font-size="10" text-anchor="middle" fill="#111827">key 325</text>
+<text x="575" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 325</text>
+</g>
+<line x1="610" y1="614" x2="615" y2="614" stroke="#111827" stroke-width="2"/>
+<polygon points="624,614 615,618 615,610" fill="#111827"/>
+<g><title>node hash 389, key 389, value v389</title>
+<rect x="624" y="594" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="659" y="613" font-size="10" text-anchor="middle" fill="#111827">key 389</text>
+<text x="659" y="628" font-size="10" text-anchor="middle" fill="#111827">hash 389</text>
+</g>
+<g><title>slot 6</title>
+<rect x="20" y="645" width="64" height="30" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="52" y="664" font-size="12" text-anchor="middle" fill="#111827">6</text>
+</g>
+<line x1="84" y1="660" x2="111" y2="660" stroke="#111827" stroke-width="2"/>
+<polygon points="120,660 111,664 111,656" fill="#111827"/>
+<g><title>node hash 6, key 6, value v6</title>
+<rect x="120" y="640" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="155" y="659" font-size="10" text-anchor="middle" fill="#111827">key 6</text>
+<text x="155" y="674" font-size="10" text-anchor="middle" fill="#111827">hash 6</text>
+</g>
+<line x1="190" y1="660" x2="195" y2="660" stroke="#111827" stroke-width="2"/>
+<polygon points="204,660 195,664 195,656" fill="#111827"/>
+<g><title>node hash 70, key 70, value v70</title>
+<rect x="204" y="640" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="239" y="659" font-size="10" text-anchor="middle" fill="#111827">key 70</text>
+<text x="239" y="674" font-size="10" text-anchor="middle" fill="#111827">hash 70</text>
+</g>
+<line x1="274" y1="660" x2="279" y2="660" stroke="#111827" stroke-width="2"/>
+<polygon points="288,660 279,664 279,656" fill="#111827"/>
+<g><title>node hash 134, key 134, value v134</title>
+<rect x="288" y="640" width="70" height="40" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="323" y="659" font-size="10" text-anchor="middle" fill="#111827">key 134</text>
+<text x="323" y="674" font-size="10" text-anchor="middle" fill="#111827">hash 134</text>
+</g>
+<g><title>slots 7 to 63 are empty</title>
+<rect x="20" y="691" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="710" font-size="10" text-anchor="middle" fill="#111827">7..63</text>
+<text x="99" y="710" font-size="12" text-anchor="start" fill="#111827">57 empty slots</text>
+</g>
+</svg>

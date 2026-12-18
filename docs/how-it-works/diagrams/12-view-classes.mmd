@@ -1,0 +1,21 @@
+classDiagram
+  CollectionView <|-- ConcurrentHashMapKeySetView
+  CollectionView <|-- ValuesView
+  CollectionView <|-- EntrySetView
+  class CollectionView {
+    +map
+    +size()
+    +isEmpty()
+    +clear()
+  }
+  class ConcurrentHashMapKeySetView {
+    -value
+    +getMappedValue()
+    +add(key)
+  }
+  class ValuesView {
+    +add(value) throws
+  }
+  class EntrySetView {
+    +add(entry)
+  }

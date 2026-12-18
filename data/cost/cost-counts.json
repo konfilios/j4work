@@ -1,0 +1,19 @@
+{
+  "schema": "j4work-collections-cost-counts-1",
+  "scopes": [
+    {"id": "bin", "classes": 11, "methods": 77, "public": 29, "protected": 0, "packagePrivate": 10, "private": 38, "constructors": 11, "codeLines": 978},
+    {"id": "chm-module", "classes": 184, "methods": 2020, "public": 915, "protected": 387, "packagePrivate": 258, "private": 460, "constructors": 326, "codeLines": 21250},
+    {"id": "eclipse-module", "classes": 99, "methods": 2159, "public": 1868, "protected": 0, "packagePrivate": 112, "private": 179, "constructors": 162, "codeLines": 13199},
+    {"id": "fastutil-module", "classes": 109, "methods": 1342, "public": 905, "protected": 0, "packagePrivate": 125, "private": 312, "constructors": 280, "codeLines": 9966},
+    {"id": "function-module", "classes": 30, "methods": 30, "public": 30, "protected": 0, "packagePrivate": 0, "private": 0, "constructors": 0, "codeLines": 166},
+    {"id": "generic-map", "classes": 54, "methods": 348, "public": 227, "protected": 30, "packagePrivate": 17, "private": 74, "constructors": 79, "codeLines": 4405},
+    {"id": "generic-set", "classes": 10, "methods": 75, "public": 36, "protected": 18, "packagePrivate": 3, "private": 18, "constructors": 27, "codeLines": 877},
+    {"id": "jdk", "classes": 55, "methods": 242, "public": 195, "protected": 0, "packagePrivate": 31, "private": 16, "constructors": 60, "codeLines": 4291},
+    {"id": "primitive-map", "classes": 65, "methods": 1120, "public": 440, "protected": 290, "packagePrivate": 182, "private": 208, "constructors": 140, "codeLines": 11317},
+    {"id": "primitive-module", "classes": 32, "methods": 595, "public": 595, "protected": 0, "packagePrivate": 0, "private": 0, "constructors": 6, "codeLines": 1486},
+    {"id": "primitive-set", "classes": 11, "methods": 134, "public": 58, "protected": 32, "packagePrivate": 14, "private": 30, "constructors": 32, "codeLines": 1263},
+    {"id": "primitive-shared", "classes": 7, "methods": 78, "public": 50, "protected": 0, "packagePrivate": 0, "private": 28, "constructors": 7, "codeLines": 616},
+    {"id": "shared", "classes": 5, "methods": 48, "public": 30, "protected": 0, "packagePrivate": 5, "private": 13, "constructors": 6, "codeLines": 429},
+    {"id": "table", "classes": 21, "methods": 140, "public": 45, "protected": 17, "packagePrivate": 27, "private": 51, "constructors": 24, "codeLines": 1365}
+  ]
+}

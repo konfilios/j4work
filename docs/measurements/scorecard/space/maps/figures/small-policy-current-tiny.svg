@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="monospace" font-size="12" role="img">
+<title>Structure bytes at TINY (4 entries), object keys, default headers, measured (12 bytes; arrays 16)</title>
+<desc>Structure bytes at TINY (4 entries), object keys, default headers, measured (12 bytes; arrays 16): 6 rows, from 52 B (COW floor: map, holder reference (computed)) to 272 B (ObjectObjectConcurrentHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="270" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Structure bytes at TINY (4 entries), object keys, default headers,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
+<rect x="612" y="53" width="10" height="10" fill="#2563eb"/>
+<text x="628" y="62" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="692" y="53" width="10" height="10" fill="#111827"/>
+<text x="708" y="62" text-anchor="start" fill="#111827" font-size="12">floor</text>
+<rect x="61" y="76" width="3" height="12" fill="#111827"/>
+<text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
+<line x1="334" y1="100" x2="334" y2="236" stroke="#e5e7eb"/>
+<text x="334" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="457" y1="100" x2="457" y2="236" stroke="#e5e7eb"/>
+<text x="457" y="252" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
+<line x1="579" y1="100" x2="579" y2="236" stroke="#e5e7eb"/>
+<text x="579" y="252" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
+<line x1="702" y1="100" x2="702" y2="236" stroke="#e5e7eb"/>
+<text x="702" y="252" text-anchor="middle" fill="#6b7280" font-size="11">300 B</text>
+<rect x="334" y="100" width="64" height="16" fill="#111827"/>
+<rect x="397" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="112" text-anchor="end" fill="#111827" font-size="12">COW floor: map, holder reference (computed)</text>
+<text x="404" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">52 B</text>
+<rect x="334" y="122" width="79" height="16" fill="#111827"/>
+<rect x="412" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="134" text-anchor="end" fill="#111827" font-size="12">COW floor: map, holder object (computed)</text>
+<text x="419" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="334" y="144" width="275" height="16" fill="#2563eb"/>
+<rect x="569" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="156" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(SMALL)</text>
+<text x="615" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">224 B</text>
+<rect x="334" y="166" width="294" height="16" fill="#2563eb"/>
+<rect x="578" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="178" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL)</text>
+<text x="634" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">240 B</text>
+<rect x="334" y="188" width="314" height="16" fill="#2563eb"/>
+<rect x="608" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="200" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap</text>
+<text x="654" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">256 B</text>
+<rect x="334" y="210" width="334" height="16" fill="#2563eb"/>
+<rect x="618" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="326" y="222" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap</text>
+<text x="674" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">272 B</text>
+</svg>

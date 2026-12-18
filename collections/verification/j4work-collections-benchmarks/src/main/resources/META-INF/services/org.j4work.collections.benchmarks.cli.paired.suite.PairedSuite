@@ -1,0 +1,15 @@
+org.j4work.collections.benchmarks.cli.paired.suite.BulkPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.ChmPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.ChmParitySuite
+org.j4work.collections.benchmarks.cli.paired.suite.EclipseAdapterPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.IntMapPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.IntMapParitySuite
+org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveMapPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveSetPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.SetPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.StoredInstancePairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.InterfaceCallPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.FastutilAdapterPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveStreamPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveCollectPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveStreamVsJdkPairedRun

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="251" viewBox="0 0 960 251" font-family="monospace" font-size="12" role="img">
+<title>Class diagram of 4 nodes</title>
+<desc>Class diagram. Classes: CollectionView (members: +map, +size(), +isEmpty(), +clear()); ConcurrentHashMapKeySetView (members: -value, +getMappedValue(), +add(key)); ValuesView (members: +add(value) throws); EntrySetView (members: +add(entry)). Inheritance: ConcurrentHashMapKeySetView extends CollectionView; ValuesView extends CollectionView; EntrySetView extends CollectionView.</desc>
+<rect width="960" height="251" fill="#ffffff"/>
+<g><title>Edge CollectionView to ConcurrentHashMapKeySetView</title>
+<polyline points="331,157 331,133 516,133 516,121" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="516,109 522,121 510,121" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge CollectionView to ValuesView</title>
+<polyline points="534,172 534,133 516,133 516,121" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="516,109 522,121 510,121" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge CollectionView to EntrySetView</title>
+<polyline points="682,172 682,133 516,133 516,121" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="516,109 522,121 510,121" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>CollectionView</title>
+<rect x="458" y="16" width="117" height="93" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="516" y="33" font-size="12" text-anchor="middle" fill="#111827">CollectionView</text>
+<line x1="458" y1="40" x2="575" y2="40" stroke="#334155" stroke-width="1"/>
+<text x="466" y="54" font-size="12" text-anchor="start" fill="#111827">+map</text>
+<text x="466" y="69" font-size="12" text-anchor="start" fill="#111827">+size()</text>
+<text x="466" y="84" font-size="12" text-anchor="start" fill="#111827">+isEmpty()</text>
+<text x="466" y="99" font-size="12" text-anchor="start" fill="#111827">+clear()</text>
+</g>
+<g><title>ConcurrentHashMapKeySetView</title>
+<rect x="226" y="157" width="211" height="78" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="331" y="174" font-size="12" text-anchor="middle" fill="#111827">ConcurrentHashMapKeySetView</text>
+<line x1="226" y1="181" x2="437" y2="181" stroke="#334155" stroke-width="1"/>
+<text x="234" y="195" font-size="12" text-anchor="start" fill="#111827">-value</text>
+<text x="234" y="210" font-size="12" text-anchor="start" fill="#111827">+getMappedValue()</text>
+<text x="234" y="225" font-size="12" text-anchor="start" fill="#111827">+add(key)</text>
+</g>
+<g><title>ValuesView</title>
+<rect x="461" y="172" width="146" height="48" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="534" y="189" font-size="12" text-anchor="middle" fill="#111827">ValuesView</text>
+<line x1="461" y1="196" x2="607" y2="196" stroke="#334155" stroke-width="1"/>
+<text x="469" y="210" font-size="12" text-anchor="start" fill="#111827">+add(value) throws</text>
+</g>
+<g><title>EntrySetView</title>
+<rect x="631" y="172" width="103" height="48" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="682" y="189" font-size="12" text-anchor="middle" fill="#111827">EntrySetView</text>
+<line x1="631" y1="196" x2="734" y2="196" stroke="#334155" stroke-width="1"/>
+<text x="639" y="210" font-size="12" text-anchor="start" fill="#111827">+add(entry)</text>
+</g>
+</svg>

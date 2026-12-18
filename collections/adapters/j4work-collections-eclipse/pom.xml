@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <groupId>org.j4work.collections</groupId>
+  <artifactId>j4work-collections-eclipse</artifactId>
+  <name>j4work-collections-eclipse</name>
+  <description>The concurrent hash maps and sets of j4work-collections as the mutable map and set interfaces of Eclipse Collections, generic and primitive.</description>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <!-- The release profile builds the Javadoc jar of this module (see the profile release in the parent POM). -->
+    <j4work.javadoc.skip>false</j4work.javadoc.skip>
+    <!-- The main code and the tests of the published library compile for the lowest Java release the code needs, because
+         the tests also run on a Java 17 runtime (see the test-java-17 execution in the parent POM). -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.testRelease>17</maven.compiler.testRelease>
+    <!-- The tests of this published module also run on a Java 17 runtime (test-java-17 in the parent POM). -->
+    <j4work.java17.skip>false</j4work.java17.skip>
+    <!--
+      Lint policy of j4work-collections-eclipse. Every main source is compiled with -Xlint:all -Werror and Error
+      Prone's default checks as errors (Error Prone reports through javac, so -Werror covers it); the only javac
+      categories turned off are this-escape, as in j4work-collections, whose classes the adapters extend or wrap,
+      overloads, because the overloads of injectInto are dictated by RichIterable, and classfile, because the Eclipse
+      implementation jar carries bnd annotations whose classes it does not ship. The one Error Prone check turned
+      off is TypeParameterUnusedInFormals: StoredNull.value(stored) returns the caller's V from a table that holds
+      Object, the one unchecked cast of the module lives in that named method so that no call site needs a type
+      witness or a cast, and the check objects to exactly that shape. Tests are not held to it. The lint-report
+      profile lists every finding as a warning (mvn -P lint-report clean compile).
+    -->
+    <errorprone.extraArgs>-Xep:TypeParameterUnusedInFormals:OFF</errorprone.extraArgs>
+    <j4work.werror>-Werror</j4work.werror>
+    <j4work.maxwarns>100</j4work.maxwarns>
+  </properties>
+
+  <profiles>
+    <profile>
+      <!-- Lists every javac lint category and Error Prone finding as a warning instead of failing on the first one. -->
+      <id>lint-report</id>
+      <properties>
+        <j4work.werror>-Xlint:all,-this-escape,-overloads,-classfile</j4work.werror>
+        <j4work.maxwarns>100000</j4work.maxwarns>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- Strict compilation of the main sources: every javac lint category and Error Prone finding is an error. -->
+            <id>default-compile</id>
+            <configuration>
+              <compilerArgs combine.children="append">
+                <arg>-Xlint:all,-this-escape,-overloads,-classfile</arg>
+                <arg>${j4work.werror}</arg>
+                <arg>-Xmaxwarns</arg>
+                <arg>${j4work.maxwarns}</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- The readability rules (docs/contributing/readability-rules.md) in fail mode on the whole package, with the default suppressions of the parent. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>j4work-collections-checks</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <failOnViolation>true</failOnViolation>
+              <consoleOutput>true</consoleOutput>
+              <includes>org/j4work/collections/chm/eclipse/**/*.java</includes>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections-api</artifactId>
+    </dependency>
+    <dependency>
+      <!-- The adapters compile against the implementation: its wrappers, lazy adapters and tuples are used, and no implementation type appears in a public or protected signature. -->
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections</artifactId>
+      <version>${eclipse-collections.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

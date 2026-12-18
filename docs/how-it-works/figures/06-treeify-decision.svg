@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="595" viewBox="0 0 960 595" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 7 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: add: an add walked the bin; len: nodes walked at least TREEIFY_THRESHOLD? (a question); keep: the bin stays a chain; cap: table shorter than MIN_TREEIFY_CAPACITY? (a question); grow: tryPresize(2 x length): resize until the threshold reaches the target; lock: lock the first node, check it is still first; tree: slot becomes TreeBin.treeifying(first). Edges: add to len; len to keep (no); len to cap (yes); cap to grow (yes); cap to lock (no); lock to tree.</desc>
+<rect width="960" height="595" fill="#ffffff"/>
+<g><title>Edge add to len</title>
+<polyline points="414,46 414,85" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="414,94 410,85 418,85" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge len to keep</title>
+<polyline points="414,204 414,241 295,241 295,294" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="295,303 291,294 299,294" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge len to cap</title>
+<polyline points="414,204 414,266 533,266 533,269" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="533,278 529,269 537,269" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cap to grow</title>
+<polyline points="533,358 533,395 419,395 419,423" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="419,432 415,423 423,423" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cap to lock</title>
+<polyline points="533,358 533,420 647,420 647,430" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="647,439 643,430 651,430" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to tree</title>
+<polyline points="647,481 647,528" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="647,537 643,528 651,528" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>an add walked the bin</title>
+<rect x="330" y="16" width="168" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="414" y="35" font-size="12" text-anchor="middle" fill="#111827">an add walked the bin</text>
+</g>
+<g><title>nodes walked at least TREEIFY_THRESHOLD?</title>
+<polygon points="414,94 532,149 414,204 296,149" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="414" y="138" font-size="12" text-anchor="middle" fill="#111827">nodes walked at</text>
+<text x="414" y="153" font-size="12" text-anchor="middle" fill="#111827">least</text>
+<text x="414" y="168" font-size="12" text-anchor="middle" fill="#111827">TREEIFY_THRESHOLD?</text>
+</g>
+<g><title>the bin stays a chain</title>
+<rect x="211" y="303" width="168" height="30" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="295" y="322" font-size="12" text-anchor="middle" fill="#111827">the bin stays a chain</text>
+</g>
+<g><title>table shorter than MIN_TREEIFY_CAPACITY?</title>
+<polygon points="533,278 663,318 533,358 404,318" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="533" y="314" font-size="12" text-anchor="middle" fill="#111827">table shorter than</text>
+<text x="533" y="329" font-size="12" text-anchor="middle" fill="#111827">MIN_TREEIFY_CAPACITY?</text>
+</g>
+<g><title>tryPresize(2 x length): resize until the threshold reaches the target</title>
+<rect x="317" y="432" width="204" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="419" y="449" font-size="12" text-anchor="middle" fill="#111827">tryPresize(2 x length):</text>
+<text x="419" y="464" font-size="12" text-anchor="middle" fill="#111827">resize until the threshold</text>
+<text x="419" y="479" font-size="12" text-anchor="middle" fill="#111827">reaches the target</text>
+</g>
+<g><title>lock the first node, check it is still first</title>
+<rect x="545" y="439" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="647" y="456" font-size="12" text-anchor="middle" fill="#111827">lock the first node, check</text>
+<text x="647" y="471" font-size="12" text-anchor="middle" fill="#111827">it is still first</text>
+</g>
+<g><title>slot becomes TreeBin.treeifying(first)</title>
+<rect x="549" y="537" width="196" height="42" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="647" y="554" font-size="12" text-anchor="middle" fill="#111827">slot becomes</text>
+<text x="647" y="569" font-size="12" text-anchor="middle" fill="#111827">TreeBin.treeifying(first)</text>
+</g>
+<text x="395" y="234" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="462" y="259" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="507" y="388" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="583" y="413" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+</svg>

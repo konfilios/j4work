@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="359" viewBox="0 0 960 359" font-family="monospace" font-size="12" role="img">
+<title>Class diagram of 13 nodes</title>
+<desc>Class diagram. Classes: HashNode; ElementNode; ForwardingNode; ReservationNode; TreeBin; KeyedNode; IntKeyedNode; MapNode; SetNode; TreeNode; MapTreeNode; SetTreeNode; IntObjectNode. Inheritance: ElementNode extends HashNode; ForwardingNode extends HashNode; ReservationNode extends HashNode; TreeBin extends HashNode; KeyedNode extends ElementNode; IntKeyedNode extends ElementNode; MapNode extends KeyedNode; SetNode extends KeyedNode; TreeNode extends KeyedNode; MapTreeNode extends TreeNode; SetTreeNode extends TreeNode; IntObjectNode extends IntKeyedNode.</desc>
+<rect width="960" height="359" fill="#ffffff"/>
+<g><title>Edge HashNode to ElementNode</title>
+<polyline points="387,91 387,67 589,67 589,55" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="589,43 595,55 583,55" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge HashNode to ForwardingNode</title>
+<polyline points="517,91 517,67 589,67 589,55" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="589,43 595,55 583,55" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge HashNode to ReservationNode</title>
+<polyline points="662,91 662,67 589,67 589,55" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="589,43 595,55 583,55" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge HashNode to TreeBin</title>
+<polyline points="788,91 788,67 589,67 589,55" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="589,43 595,55 583,55" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge ElementNode to KeyedNode</title>
+<polyline points="275,166 275,142 387,142 387,130" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="387,118 393,130 381,130" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge ElementNode to IntKeyedNode</title>
+<polyline points="498,166 498,142 387,142 387,130" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="387,118 393,130 381,130" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge KeyedNode to MapNode</title>
+<polyline points="171,241 171,217 275,217 275,205" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="275,193 281,205 269,205" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge KeyedNode to SetNode</title>
+<polyline points="379,241 379,217 275,217 275,205" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="275,193 281,205 269,205" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge KeyedNode to TreeNode</title>
+<polyline points="275,241 275,205" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="275,193 281,205 269,205" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge TreeNode to MapTreeNode</title>
+<polyline points="215,316 215,292 275,292 275,280" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="275,268 281,280 269,280" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge TreeNode to SetTreeNode</title>
+<polyline points="335,316 335,292 275,292 275,280" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="275,268 281,280 269,280" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>Edge IntKeyedNode to IntObjectNode</title>
+<polyline points="498,241 498,205" fill="none" stroke="#6b7280" stroke-width="1"/>
+<polygon points="498,193 504,205 492,205" fill="#ffffff" stroke="#6b7280"/>
+</g>
+<g><title>HashNode</title>
+<rect x="549" y="16" width="80" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="589" y="33" font-size="12" text-anchor="middle" fill="#111827">HashNode</text>
+</g>
+<g><title>ElementNode</title>
+<rect x="339" y="91" width="96" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="387" y="108" font-size="12" text-anchor="middle" fill="#111827">ElementNode</text>
+</g>
+<g><title>ForwardingNode</title>
+<rect x="459" y="91" width="117" height="27" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="517" y="108" font-size="12" text-anchor="middle" fill="#111827">ForwardingNode</text>
+</g>
+<g><title>ReservationNode</title>
+<rect x="600" y="91" width="124" height="27" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="662" y="108" font-size="12" text-anchor="middle" fill="#111827">ReservationNode</text>
+</g>
+<g><title>TreeBin</title>
+<rect x="748" y="91" width="80" height="27" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="788" y="108" font-size="12" text-anchor="middle" fill="#111827">TreeBin</text>
+</g>
+<g><title>KeyedNode</title>
+<rect x="235" y="166" width="81" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="275" y="183" font-size="12" text-anchor="middle" fill="#111827">KeyedNode</text>
+</g>
+<g><title>IntKeyedNode</title>
+<rect x="447" y="166" width="103" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="498" y="183" font-size="12" text-anchor="middle" fill="#111827">IntKeyedNode</text>
+</g>
+<g><title>MapNode</title>
+<rect x="131" y="241" width="80" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="171" y="258" font-size="12" text-anchor="middle" fill="#111827">MapNode</text>
+</g>
+<g><title>SetNode</title>
+<rect x="339" y="241" width="80" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="379" y="258" font-size="12" text-anchor="middle" fill="#111827">SetNode</text>
+</g>
+<g><title>TreeNode</title>
+<rect x="235" y="241" width="80" height="27" fill="#fca5a5" stroke="#991b1b" stroke-width="1"/>
+<text x="275" y="258" font-size="12" text-anchor="middle" fill="#111827">TreeNode</text>
+</g>
+<g><title>MapTreeNode</title>
+<rect x="167" y="316" width="96" height="27" fill="#fca5a5" stroke="#991b1b" stroke-width="1"/>
+<text x="215" y="333" font-size="12" text-anchor="middle" fill="#111827">MapTreeNode</text>
+</g>
+<g><title>SetTreeNode</title>
+<rect x="287" y="316" width="96" height="27" fill="#fca5a5" stroke="#991b1b" stroke-width="1"/>
+<text x="335" y="333" font-size="12" text-anchor="middle" fill="#111827">SetTreeNode</text>
+</g>
+<g><title>IntObjectNode</title>
+<rect x="443" y="241" width="110" height="27" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="498" y="258" font-size="12" text-anchor="middle" fill="#111827">IntObjectNode</text>
+</g>
+</svg>

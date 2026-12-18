@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="144" viewBox="0 0 760 144" font-family="monospace" font-size="12" role="img">
+<title>stored / set by operation, 4 threads</title>
+<desc>stored / set by operation, 4 threads: 1 bars, from 1.01× (removePresent) to 1.01× (removePresent)</desc>
+<rect width="760" height="144" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">stored / set by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="118" y1="84" x2="118" y2="110" stroke="#e5e7eb"/>
+<text x="118" y="126" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="313" y1="84" x2="313" y2="110" stroke="#e5e7eb"/>
+<text x="313" y="126" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="507" y1="84" x2="507" y2="110" stroke="#e5e7eb"/>
+<text x="507" y="126" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="702" y1="84" x2="702" y2="110" stroke="#e5e7eb"/>
+<text x="702" y="126" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="507" y1="82" x2="507" y2="110" stroke="#111827" stroke-width="1"/>
+<text x="507" y="80" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<line x1="527" y1="82" x2="527" y2="110" stroke="#111827" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="527" y="67" text-anchor="middle" fill="#111827" font-size="11">gate 1.05</text>
+<rect x="118" y="84" width="392" height="16" fill="#2563eb"/>
+<text x="110" y="96" text-anchor="end" fill="#111827" font-size="12">removePresent</text>
+<text x="516" y="96" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+</svg>

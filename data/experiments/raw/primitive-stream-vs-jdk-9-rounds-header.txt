@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-11
+suite: primitive-stream-vs-jdk
+run: 20261211T053823Z
+rounds: 9
+threads: 1
+loadavg before: 0.42 1.27 2.68 1/677 3683915
+loadavg after: 3.02 1.55 2.18 3/701 3687192

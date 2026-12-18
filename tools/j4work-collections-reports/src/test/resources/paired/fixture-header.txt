@@ -1,0 +1,7 @@
+host: fixturehost
+date: 2026-01-02
+suite: fixture
+rounds: 2
+threads: 1
+loadavg before: 0.25 0.20 0.10 1/100 5
+loadavg after: 0.30 0.21 0.10 1/100 6

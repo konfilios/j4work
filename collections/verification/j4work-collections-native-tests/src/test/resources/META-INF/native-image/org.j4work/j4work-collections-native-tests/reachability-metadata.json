@@ -1,0 +1,15 @@
+{
+  "reflection": [
+    {"type": "java.lang.Boolean", "serializable": true},
+    {"type": "java.lang.Double", "serializable": true},
+    {"type": "java.lang.Integer", "serializable": true},
+    {"type": "java.lang.Long", "serializable": true},
+    {"type": "java.lang.Number", "serializable": true},
+    {"type": "java.lang.String", "serializable": true},
+    {"type": "org.j4work.collections.nativetests.JacksonValue", "allDeclaredConstructors": true,
+     "allDeclaredMethods": true, "allDeclaredFields": true}
+  ],
+  "resources": [
+    {"glob": "serial-streams/1.0/*.hex"}
+  ]
+}

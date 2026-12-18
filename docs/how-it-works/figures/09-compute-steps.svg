@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1336" viewBox="0 0 960 1336" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 19 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: compute family: read table once, read the slot; alloc: table unallocated? (a question); init: initTable, read again; empty: slot is null? (a question); reserve: reserveBinThenCompute: lock a new ReservationNode, CAS it into the slot; absent: return null; cas: CAS a new node, no function, addCount(1); run: run the function, finally put the node or null in the slot; forwarding: forwarding node? (a question); help: helpTransfer, continue; peek: computeIfAbsent and the head has the key? (a question); present: return the present value, no lock; lock: synchronized (first), first still first?; dispatch: dispatch: chain, tree bin, or reservation (throws); function: MapListBin or MapTreeBinOps runs the function under the lock; result: result null? (a question); write: value written in place or a node appended; remove: the mapping is removed: unlink or removeAndUntreeifyIfSmall; finish: finishInsertion (computeIfPresent: finishWithoutTreeify). Edges: start to alloc; alloc to init (yes); init to start; alloc to empty (no); empty to reserve (yes: computeIfAbsent or compute); empty to absent (yes: computeIfPresent); empty to cas (yes: merge); reserve to run; empty to forwarding (no); forwarding to help (yes); forwarding to peek (no); peek to present (yes); peek to lock (no); lock to dispatch; dispatch to function; function to result; result to write (no); result to remove (yes, compute / computeIfPresent / merge); run to finish; write to finish; remove to finish.</desc>
+<rect width="960" height="1336" fill="#ffffff"/>
+<g><title>Edge start to alloc</title>
+<polyline points="334,58 334,97" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="334,106 330,97 338,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to init</title>
+<polyline points="333,156 333,193 212,193 212,231" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="212,240 208,231 216,231" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge init to start</title>
+<polyline points="128,255 112,255 112,37 223,37" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="232,37 223,41 223,33" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to empty</title>
+<polyline points="333,156 333,218 455,218 455,221" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="455,230 451,221 459,221" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to reserve</title>
+<polyline points="455,280 455,332 184,332 184,410" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="184,419 180,410 188,410" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to absent</title>
+<polyline points="455,280 455,357 362,357 362,423" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="362,432 358,423 366,423" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to cas</title>
+<polyline points="455,280 455,407 748,407 748,417" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="748,426 744,417 752,417" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge reserve to run</title>
+<polyline points="184,476 184,513 191,513 191,568" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="191,577 187,568 195,568" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to forwarding</title>
+<polyline points="455,280 455,382 524,382 524,413" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="524,422 520,413 528,413" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to help</title>
+<polyline points="524,472 524,513 408,513 408,581" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="408,590 404,581 412,581" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to peek</title>
+<polyline points="524,472 524,538 626,538 626,541" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="626,550 622,541 630,541" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge peek to present</title>
+<polyline points="626,660 626,697 441,697 441,725" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="441,734 437,725 445,725" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge peek to lock</title>
+<polyline points="626,660 626,722 679,722 679,725" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="679,734 675,725 683,725" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to dispatch</title>
+<polyline points="679,776 679,800 588,800 588,815" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="588,824 584,815 592,815" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge dispatch to function</title>
+<polyline points="588,866 588,905" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="588,914 584,905 592,905" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge function to result</title>
+<polyline points="587,971 587,1010" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="587,1019 583,1010 591,1010" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge result to write</title>
+<polyline points="587,1069 587,1106 473,1106 473,1156" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="473,1165 469,1156 477,1156" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge result to remove</title>
+<polyline points="587,1069 587,1146 701,1146 701,1149" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="701,1158 697,1149 705,1149" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge run to finish</title>
+<polyline points="191,634 191,697 257,697 257,800 348,800 348,1239 507,1239 507,1254" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="507,1263 503,1254 511,1254" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge write to finish</title>
+<polyline points="473,1207 473,1239 507,1239 507,1254" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="507,1263 503,1254 511,1254" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge remove to finish</title>
+<polyline points="701,1215 701,1239 507,1239 507,1254" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="507,1263 503,1254 511,1254" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>compute family: read table once, read the slot</title>
+<rect x="232" y="16" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="334" y="33" font-size="12" text-anchor="middle" fill="#111827">compute family: read table</text>
+<text x="334" y="48" font-size="12" text-anchor="middle" fill="#111827">once, read the slot</text>
+</g>
+<g><title>table unallocated?</title>
+<polygon points="333,106 434,131 333,156 233,131" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="333" y="135" font-size="12" text-anchor="middle" fill="#111827">table unallocated?</text>
+</g>
+<g><title>initTable, read again</title>
+<rect x="128" y="240" width="168" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="212" y="259" font-size="12" text-anchor="middle" fill="#111827">initTable, read again</text>
+</g>
+<g><title>slot is null?</title>
+<polygon points="455,230 530,255 455,280 380,255" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="455" y="259" font-size="12" text-anchor="middle" fill="#111827">slot is null?</text>
+</g>
+<g><title>reserveBinThenCompute: lock a new ReservationNode, CAS it into the slot</title>
+<rect x="79" y="419" width="211" height="57" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="184" y="436" font-size="12" text-anchor="middle" fill="#111827">reserveBinThenCompute: lock</text>
+<text x="184" y="451" font-size="12" text-anchor="middle" fill="#111827">a new ReservationNode, CAS</text>
+<text x="184" y="466" font-size="12" text-anchor="middle" fill="#111827">it into the slot</text>
+</g>
+<g><title>return null</title>
+<rect x="314" y="432" width="96" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="362" y="451" font-size="12" text-anchor="middle" fill="#111827">return null</text>
+</g>
+<g><title>CAS a new node, no function, addCount(1)</title>
+<rect x="639" y="426" width="218" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="748" y="443" font-size="12" text-anchor="middle" fill="#111827">CAS a new node, no function,</text>
+<text x="748" y="458" font-size="12" text-anchor="middle" fill="#111827">addCount(1)</text>
+</g>
+<g><title>run the function, finally put the node or null in the slot</title>
+<rect x="86" y="577" width="211" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="191" y="594" font-size="12" text-anchor="middle" fill="#111827">run the function, finally</text>
+<text x="191" y="609" font-size="12" text-anchor="middle" fill="#111827">put the node or null in the</text>
+<text x="191" y="624" font-size="12" text-anchor="middle" fill="#111827">slot</text>
+</g>
+<g><title>forwarding node?</title>
+<polygon points="524,422 615,447 524,472 434,447" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="524" y="451" font-size="12" text-anchor="middle" fill="#111827">forwarding node?</text>
+</g>
+<g><title>helpTransfer, continue</title>
+<rect x="321" y="590" width="175" height="30" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="408" y="609" font-size="12" text-anchor="middle" fill="#111827">helpTransfer, continue</text>
+</g>
+<g><title>computeIfAbsent and the head has the key?</title>
+<polygon points="626,550 732,605 626,660 520,605" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="626" y="594" font-size="12" text-anchor="middle" fill="#111827">computeIfAbsent</text>
+<text x="626" y="609" font-size="12" text-anchor="middle" fill="#111827">and the head has</text>
+<text x="626" y="624" font-size="12" text-anchor="middle" fill="#111827">the key?</text>
+</g>
+<g><title>return the present value, no lock</title>
+<rect x="332" y="734" width="218" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="441" y="751" font-size="12" text-anchor="middle" fill="#111827">return the present value, no</text>
+<text x="441" y="766" font-size="12" text-anchor="middle" fill="#111827">lock</text>
+</g>
+<g><title>synchronized (first), first still first?</title>
+<rect x="574" y="734" width="211" height="42" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+<text x="679" y="751" font-size="12" text-anchor="middle" fill="#111827">synchronized (first), first</text>
+<text x="679" y="766" font-size="12" text-anchor="middle" fill="#111827">still first?</text>
+</g>
+<g><title>dispatch: chain, tree bin, or reservation (throws)</title>
+<rect x="486" y="824" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="588" y="841" font-size="12" text-anchor="middle" fill="#111827">dispatch: chain, tree bin,</text>
+<text x="588" y="856" font-size="12" text-anchor="middle" fill="#111827">or reservation (throws)</text>
+</g>
+<g><title>MapListBin or MapTreeBinOps runs the function under the lock</title>
+<rect x="482" y="914" width="211" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="587" y="931" font-size="12" text-anchor="middle" fill="#111827">MapListBin or MapTreeBinOps</text>
+<text x="587" y="946" font-size="12" text-anchor="middle" fill="#111827">runs the function under the</text>
+<text x="587" y="961" font-size="12" text-anchor="middle" fill="#111827">lock</text>
+</g>
+<g><title>result null?</title>
+<polygon points="587,1019 657,1044 587,1069 517,1044" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="587" y="1048" font-size="12" text-anchor="middle" fill="#111827">result null?</text>
+</g>
+<g><title>value written in place or a node appended</title>
+<rect x="368" y="1165" width="211" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="473" y="1182" font-size="12" text-anchor="middle" fill="#111827">value written in place or a</text>
+<text x="473" y="1197" font-size="12" text-anchor="middle" fill="#111827">node appended</text>
+</g>
+<g><title>the mapping is removed: unlink or removeAndUntreeifyIfSmall</title>
+<rect x="603" y="1158" width="196" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="701" y="1175" font-size="12" text-anchor="middle" fill="#111827">the mapping is removed:</text>
+<text x="701" y="1190" font-size="12" text-anchor="middle" fill="#111827">unlink or</text>
+<text x="701" y="1205" font-size="12" text-anchor="middle" fill="#111827">removeAndUntreeifyIfSmall</text>
+</g>
+<g><title>finishInsertion (computeIfPresent: finishWithoutTreeify)</title>
+<rect x="423" y="1263" width="168" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="507" y="1280" font-size="12" text-anchor="middle" fill="#111827">finishInsertion</text>
+<text x="507" y="1295" font-size="12" text-anchor="middle" fill="#111827">(computeIfPresent:</text>
+<text x="507" y="1310" font-size="12" text-anchor="middle" fill="#111827">finishWithoutTreeify)</text>
+</g>
+<text x="307" y="186" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="387" y="211" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="285" y="310" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes: computeIfAbsent or</text>
+<text x="285" y="325" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">compute</text>
+<text x="204" y="372" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes: computeIfPresent</text>
+<text x="565" y="400" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes: merge</text>
+<text x="459" y="375" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="498" y="506" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="568" y="531" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="600" y="690" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="645" y="715" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="568" y="1099" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="707" y="1135" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes, compute /</text>
+<text x="707" y="1150" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">computeIfPresent / merge</text>
+</svg>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1242" viewBox="0 0 960 1242" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 13 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: add delta (CounterCells.add); nocells: counterCells is null? (a question); base: CAS baseCount succeeds? (a question); done: done: the new total is known; contended: ContendedAdd: slow path, loops until the delta is added; mine: counter cell at this thread's slot exists? (a question); cas: CAS cell.value succeeds? (a question); have: counter cells exist? (a question); create: take counterCellsLock, create 2 counter cells, or fall back on baseCount; empty: slot empty? (a question); fill: take the lock, put a new counter cell in the slot; again: CAS on the counter cell succeeds? (a question); grow: rehash the probe; on a second collision double the counter cells, unless there are as many as processors. Edges: start to nocells; nocells to base (yes); base to done (yes); base to contended (no); nocells to mine (no); mine to cas (yes); cas to done (yes); cas to contended (no); mine to contended (no); contended to have; have to create (no); have to empty (yes); empty to fill (yes); empty to again (no); again to done (yes); again to grow (no); create to done; fill to done; grow to have.</desc>
+<rect width="960" height="1242" fill="#ffffff"/>
+<g><title>Edge start to nocells</title>
+<polyline points="469,46 469,85" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="469,94 465,85 473,85" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge nocells to base</title>
+<polyline points="469,174 469,211 308,211 308,254" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="308,263 304,254 312,254" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge base to done</title>
+<polyline points="308,343 308,395 61,395 61,549 85,549 85,667 155,667 155,808 247,808 247,951 324,951 324,1117 444,1117 444,1166" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="444,1175 440,1166 448,1166" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge base to contended</title>
+<polyline points="308,343 308,420 555,420 555,549 578,549 578,577" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="578,586 574,577 582,577" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge nocells to mine</title>
+<polyline points="469,174 469,236 629,236 629,239" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="629,248 625,239 633,239" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge mine to cas</title>
+<polyline points="629,358 629,420 683,420 683,423" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="683,432 679,423 687,423" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to done</title>
+<polyline points="683,512 683,667 545,667 545,820 637,820 637,988 565,988 565,1117 444,1117 444,1166" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="444,1175 440,1166 448,1166" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge cas to contended</title>
+<polyline points="683,512 683,549 578,549 578,577" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="578,586 574,577 582,577" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge mine to contended</title>
+<polyline points="629,358 629,395 575,395 575,549 578,549 578,577" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="578,586 574,577 582,577" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge contended to have</title>
+<polyline points="578,643 578,679 648,679 648,682" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="648,691 644,682 652,682" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge have to create</title>
+<polyline points="648,771 648,808 369,808 369,848" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="369,857 365,848 373,848" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge have to empty</title>
+<polyline points="648,771 648,845 560,845 560,851" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="560,860 556,851 564,851" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to fill</title>
+<polyline points="560,910 560,951 458,951 458,1010" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="458,1019 454,1010 462,1010" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to again</title>
+<polyline points="560,910 560,976 697,976 697,991" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="697,1000 693,991 701,991" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge again to done</title>
+<polyline points="697,1080 697,1117 444,1117 444,1166" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="444,1175 440,1166 448,1166" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge again to grow</title>
+<polyline points="697,1080 697,1142 777,1142 777,1145" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="777,1154 773,1145 781,1145" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge create to done</title>
+<polyline points="369,914 369,951 344,951 344,1117 444,1117 444,1166" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="444,1175 440,1166 448,1166" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge fill to done</title>
+<polyline points="458,1061 458,1117 444,1117 444,1166" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="444,1175 440,1166 448,1166" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge grow to have</title>
+<polyline points="883,1190 899,1190 899,731 740,731" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="731,731 740,727 740,735" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>add delta (CounterCells.add)</title>
+<rect x="360" y="16" width="218" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="469" y="35" font-size="12" text-anchor="middle" fill="#111827">add delta (CounterCells.add)</text>
+</g>
+<g><title>counterCells is null?</title>
+<polygon points="469,94 563,134 469,174 375,134" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="469" y="130" font-size="12" text-anchor="middle" fill="#111827">counterCells is</text>
+<text x="469" y="145" font-size="12" text-anchor="middle" fill="#111827">null?</text>
+</g>
+<g><title>CAS baseCount succeeds?</title>
+<polygon points="308,263 391,303 308,343 225,303" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="308" y="299" font-size="12" text-anchor="middle" fill="#111827">CAS baseCount</text>
+<text x="308" y="314" font-size="12" text-anchor="middle" fill="#111827">succeeds?</text>
+</g>
+<g><title>done: the new total is known</title>
+<rect x="335" y="1175" width="218" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="444" y="1194" font-size="12" text-anchor="middle" fill="#111827">done: the new total is known</text>
+</g>
+<g><title>ContendedAdd: slow path, loops until the delta is added</title>
+<rect x="484" y="586" width="189" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="578" y="603" font-size="12" text-anchor="middle" fill="#111827">ContendedAdd: slow path,</text>
+<text x="578" y="618" font-size="12" text-anchor="middle" fill="#111827">loops until the delta is</text>
+<text x="578" y="633" font-size="12" text-anchor="middle" fill="#111827">added</text>
+</g>
+<g><title>counter cell at this thread's slot exists?</title>
+<polygon points="629,248 747,303 629,358 511,303" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="629" y="292" font-size="12" text-anchor="middle" fill="#111827">counter cell at</text>
+<text x="629" y="307" font-size="12" text-anchor="middle" fill="#111827">this thread's slot</text>
+<text x="629" y="322" font-size="12" text-anchor="middle" fill="#111827">exists?</text>
+</g>
+<g><title>CAS cell.value succeeds?</title>
+<polygon points="683,432 772,472 683,512 595,472" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="683" y="468" font-size="12" text-anchor="middle" fill="#111827">CAS cell.value</text>
+<text x="683" y="483" font-size="12" text-anchor="middle" fill="#111827">succeeds?</text>
+</g>
+<g><title>counter cells exist?</title>
+<polygon points="648,691 731,731 648,771 565,731" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="648" y="727" font-size="12" text-anchor="middle" fill="#111827">counter cells</text>
+<text x="648" y="742" font-size="12" text-anchor="middle" fill="#111827">exist?</text>
+</g>
+<g><title>take counterCellsLock, create 2 counter cells, or fall back on baseCount</title>
+<rect x="267" y="857" width="204" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="369" y="874" font-size="12" text-anchor="middle" fill="#111827">take counterCellsLock,</text>
+<text x="369" y="889" font-size="12" text-anchor="middle" fill="#111827">create 2 counter cells, or</text>
+<text x="369" y="904" font-size="12" text-anchor="middle" fill="#111827">fall back on baseCount</text>
+</g>
+<g><title>slot empty?</title>
+<polygon points="560,860 625,885 560,910 495,885" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="560" y="889" font-size="12" text-anchor="middle" fill="#111827">slot empty?</text>
+</g>
+<g><title>take the lock, put a new counter cell in the slot</title>
+<rect x="364" y="1019" width="189" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="458" y="1036" font-size="12" text-anchor="middle" fill="#111827">take the lock, put a new</text>
+<text x="458" y="1051" font-size="12" text-anchor="middle" fill="#111827">counter cell in the slot</text>
+</g>
+<g><title>CAS on the counter cell succeeds?</title>
+<polygon points="697,1000 809,1040 697,1080 585,1040" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="697" y="1036" font-size="12" text-anchor="middle" fill="#111827">CAS on the counter</text>
+<text x="697" y="1051" font-size="12" text-anchor="middle" fill="#111827">cell succeeds?</text>
+</g>
+<g><title>rehash the probe; on a second collision double the counter cells, unless there are as many as processors</title>
+<rect x="672" y="1154" width="211" height="72" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="777" y="1171" font-size="12" text-anchor="middle" fill="#111827">rehash the probe; on a</text>
+<text x="777" y="1186" font-size="12" text-anchor="middle" fill="#111827">second collision double the</text>
+<text x="777" y="1201" font-size="12" text-anchor="middle" fill="#111827">counter cells, unless there</text>
+<text x="777" y="1216" font-size="12" text-anchor="middle" fill="#111827">are as many as processors</text>
+</g>
+<text x="443" y="204" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="282" y="388" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="424" y="413" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="542" y="229" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="633" y="413" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="657" y="660" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="664" y="542" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="595" y="388" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="629" y="801" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="593" y="838" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="534" y="944" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="678" y="969" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="671" y="1110" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="730" y="1135" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+</svg>

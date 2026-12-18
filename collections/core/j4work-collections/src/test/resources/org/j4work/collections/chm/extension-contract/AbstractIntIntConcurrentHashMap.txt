@@ -1,0 +1,43 @@
+protected <T> java.util.Spliterator<T> org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.newMappedSpliterator(org.j4work.function.IntIntToObjectFunction<? extends T>) | returns java.util.Spliterator<T> | params org.j4work.function.IntIntToObjectFunction<? extends T>
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.containsEntry(int) | returns boolean | params int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.containsEntryValue(int) | returns boolean | params int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.forEachEntryWhile(org.j4work.function.IntIntPredicate) | returns boolean | params org.j4work.function.IntIntPredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.hasNoEntries() | returns boolean | params -
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.hasSameEntriesAs(org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap) | returns boolean | params org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.putEntry(int,int,boolean) | returns boolean | params int, int, boolean
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.removeEntriesIf(org.j4work.function.IntIntPredicate) | returns boolean | params org.j4work.function.IntIntPredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.removeEntry(int) | returns boolean | params int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.removeEntry(int,int) | returns boolean | params int, int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.replaceEntry(int,int) | returns boolean | params int, int
+protected boolean org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.replaceEntry(int,int,int) | returns boolean | params int, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.addToEntry(int,int) | returns int | params int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.computeEntryIfAbsent(int,java.util.function.IntUnaryOperator) | returns int | params int, java.util.function.IntUnaryOperator
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.computeEntryIfPresentValue(int,int,org.j4work.function.IntIntToIntFunction) | returns int | params int, int, org.j4work.function.IntIntToIntFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.computeEntryValue(int,int,org.j4work.function.IntIntToIntFunction) | returns int | params int, int, org.j4work.function.IntIntToIntFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.entriesHashCode() | returns int | params -
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.entryCount() | returns int | params -
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.findEntryValue(int,int) | returns int | params int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.getAndAddToEntry(int,int,int) | returns int | params int, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.mergeEntry(int,int,java.util.function.IntBinaryOperator) | returns int | params int, int, java.util.function.IntBinaryOperator
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.putEntryValue(int,int,boolean,int) | returns int | params int, int, boolean, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.removeEntryValue(int,int) | returns int | params int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.replaceEntryValue(int,int,int) | returns int | params int, int, int
+protected int org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.updateEntry(int,int,org.j4work.function.IntIntToIntFunction) | returns int | params int, int, org.j4work.function.IntIntToIntFunction
+protected java.lang.String org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.entriesToString() | returns java.lang.String | params -
+protected java.util.OptionalInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.computeEntryOptional(int,org.j4work.function.IntObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>) | returns java.util.OptionalInt | params int, org.j4work.function.IntObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>
+protected java.util.OptionalInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.findEntryOptional(int) | returns java.util.OptionalInt | params int
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.newKeyIterator() | returns java.util.PrimitiveIterator$OfInt | params -
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.newValueIterator() | returns java.util.PrimitiveIterator$OfInt | params -
+protected java.util.Spliterator$OfInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.newKeySpliterator() | returns java.util.Spliterator$OfInt | params -
+protected java.util.Spliterator$OfInt org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.newValueSpliterator() | returns java.util.Spliterator$OfInt | params -
+protected long org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.longEntryCount() | returns long | params -
+protected org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap() | params -
+protected org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap(int) | params int
+protected org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap(int,org.j4work.collections.chm.TablePolicy) | params int, org.j4work.collections.chm.TablePolicy
+protected org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap(org.j4work.collections.chm.TablePolicy) | params org.j4work.collections.chm.TablePolicy
+protected void org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.clearEntries() | returns void | params -
+protected void org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.forEachEntry(org.j4work.function.IntIntConsumer) | returns void | params org.j4work.function.IntIntConsumer
+protected void org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.readEntries(java.io.ObjectInputStream) throws java.io.IOException | returns void | params java.io.ObjectInputStream
+protected void org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.replaceAllEntries(org.j4work.function.IntIntToIntFunction) | returns void | params org.j4work.function.IntIntToIntFunction
+protected void org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.writeEntries(java.io.ObjectOutputStream) throws java.io.IOException | returns void | params java.io.ObjectOutputStream
+public org.j4work.collections.chm.TablePolicy org.j4work.collections.chm.primitive.map.AbstractIntIntConcurrentHashMap.policy() | returns org.j4work.collections.chm.TablePolicy | params -

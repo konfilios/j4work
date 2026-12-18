@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- No parent, on purpose: a bill of materials that inherited j4work-parent would hand the parent's dependency management
+     of other people's libraries to everyone who imports it. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.j4work</groupId>
+  <artifactId>j4work-bom</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>j4work-bom</name>
+  <description>The versions of the published j4work jars, to import into dependencyManagement. Each artifact states its own licence in its own pom.</description>
+  <url>https://github.com/konfilios/j4work</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Kostas Filios</name>
+      <url>https://github.com/konfilios</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/konfilios/j4work.git</connection>
+    <developerConnection>scm:git:https://github.com/konfilios/j4work.git</developerConnection>
+    <url>https://github.com/konfilios/j4work</url>
+  </scm>
+
+  <properties>
+    <!-- The same names and values as in the root pom; a check of the build compares them. -->
+    <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+    <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.j4work.function</groupId>
+        <artifactId>j4work-function</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-eclipse</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-fastutil</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-jackson2</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-jackson3</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-eclipse-jackson2</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.j4work.collections</groupId>
+        <artifactId>j4work-collections-eclipse-jackson3</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <profile>
+      <!-- The part of the profile release of the root pom that signs and bundles a pom; the bill of materials does not
+           inherit that profile. Sources and javadoc are for jars. -->
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>${maven-gpg-plugin.version}</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>${central-publishing-maven-plugin.version}</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+              <skipUpload>true</skipUpload>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

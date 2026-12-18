@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1083" viewBox="0 0 760 1083" font-family="monospace" font-size="12" role="img">
+<title>Result of run 3: ratio per round</title>
+<desc>Result of run 3: ratio per round, 9 groups with one bar per pair, from 0.846× (jdk/jdk (A/A)) to 1.17× (j4work/pretask (real pair))</desc>
+<rect width="760" height="1083" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Result of run 3: ratio per round</text>
+<rect x="16" y="35" width="10" height="10" fill="#6b7280"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="74" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="90" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="212" y1="71" x2="212" y2="1049" stroke="#e5e7eb"/>
+<text x="212" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="373" y1="71" x2="373" y2="1049" stroke="#e5e7eb"/>
+<text x="373" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="533" y1="71" x2="533" y2="1049" stroke="#e5e7eb"/>
+<text x="533" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="694" y1="71" x2="694" y2="1049" stroke="#e5e7eb"/>
+<text x="694" y="1065" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="533" y1="69" x2="533" y2="1049" stroke="#111827" stroke-width="1"/>
+<text x="533" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<text x="16" y="85" text-anchor="start" fill="#6b7280" font-size="12">round 1</text>
+<rect x="212" y="99" width="345" height="16" fill="#2563eb"/>
+<text x="204" y="111" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="563" y="111" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.07×</text>
+<rect x="212" y="121" width="342" height="16" fill="#2563eb"/>
+<text x="204" y="133" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="560" y="133" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.06×</text>
+<rect x="212" y="143" width="300" height="16" fill="#6b7280"/>
+<text x="204" y="155" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="518" y="155" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.935×</text>
+<line x1="16" y1="175" x2="744" y2="175" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="195" text-anchor="start" fill="#6b7280" font-size="12">round 2</text>
+<rect x="212" y="209" width="322" height="16" fill="#2563eb"/>
+<text x="204" y="221" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="540" y="221" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="212" y="231" width="358" height="16" fill="#2563eb"/>
+<text x="204" y="243" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="576" y="243" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.11×</text>
+<rect x="212" y="253" width="319" height="16" fill="#6b7280"/>
+<text x="204" y="265" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="537" y="265" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.992×</text>
+<line x1="16" y1="285" x2="744" y2="285" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="305" text-anchor="start" fill="#6b7280" font-size="12">round 3</text>
+<rect x="212" y="319" width="336" height="16" fill="#2563eb"/>
+<text x="204" y="331" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="554" y="331" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.05×</text>
+<rect x="212" y="341" width="323" height="16" fill="#2563eb"/>
+<text x="204" y="353" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="541" y="353" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="212" y="363" width="316" height="16" fill="#6b7280"/>
+<text x="204" y="375" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="534" y="375" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.982×</text>
+<line x1="16" y1="395" x2="744" y2="395" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="415" text-anchor="start" fill="#6b7280" font-size="12">round 4</text>
+<rect x="212" y="429" width="317" height="16" fill="#2563eb"/>
+<text x="204" y="441" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="535" y="441" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.985×</text>
+<rect x="212" y="451" width="334" height="16" fill="#2563eb"/>
+<text x="204" y="463" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="552" y="463" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.04×</text>
+<rect x="212" y="473" width="371" height="16" fill="#6b7280"/>
+<text x="204" y="485" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="589" y="485" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.16×</text>
+<line x1="16" y1="505" x2="744" y2="505" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="525" text-anchor="start" fill="#6b7280" font-size="12">round 5</text>
+<rect x="212" y="539" width="375" height="16" fill="#2563eb"/>
+<text x="204" y="551" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="593" y="551" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.17×</text>
+<rect x="212" y="561" width="307" height="16" fill="#2563eb"/>
+<text x="204" y="573" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="525" y="573" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.956×</text>
+<rect x="212" y="583" width="272" height="16" fill="#6b7280"/>
+<text x="204" y="595" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="490" y="595" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.846×</text>
+<line x1="16" y1="615" x2="744" y2="615" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="635" text-anchor="start" fill="#6b7280" font-size="12">round 6</text>
+<rect x="212" y="649" width="293" height="16" fill="#2563eb"/>
+<text x="204" y="661" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="511" y="661" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.911×</text>
+<rect x="212" y="671" width="364" height="16" fill="#2563eb"/>
+<text x="204" y="683" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="582" y="683" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.13×</text>
+<rect x="212" y="693" width="336" height="16" fill="#6b7280"/>
+<text x="204" y="705" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="554" y="705" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.05×</text>
+<line x1="16" y1="725" x2="744" y2="725" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="745" text-anchor="start" fill="#6b7280" font-size="12">round 7</text>
+<rect x="212" y="759" width="311" height="16" fill="#2563eb"/>
+<text x="204" y="771" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="529" y="771" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.969×</text>
+<rect x="212" y="781" width="345" height="16" fill="#2563eb"/>
+<text x="204" y="793" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="563" y="793" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.07×</text>
+<rect x="212" y="803" width="325" height="16" fill="#6b7280"/>
+<text x="204" y="815" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="543" y="815" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<line x1="16" y1="835" x2="744" y2="835" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="855" text-anchor="start" fill="#6b7280" font-size="12">round 8</text>
+<rect x="212" y="869" width="348" height="16" fill="#2563eb"/>
+<text x="204" y="881" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="566" y="881" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.08×</text>
+<rect x="212" y="891" width="311" height="16" fill="#2563eb"/>
+<text x="204" y="903" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="529" y="903" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.968×</text>
+<rect x="212" y="913" width="327" height="16" fill="#6b7280"/>
+<text x="204" y="925" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="545" y="925" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.02×</text>
+<line x1="16" y1="945" x2="744" y2="945" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="965" text-anchor="start" fill="#6b7280" font-size="12">round 9</text>
+<rect x="212" y="979" width="324" height="16" fill="#2563eb"/>
+<text x="204" y="991" text-anchor="end" fill="#111827" font-size="12">j4work/pretask (real pair)</text>
+<text x="542" y="991" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="212" y="1001" width="327" height="16" fill="#2563eb"/>
+<text x="204" y="1013" text-anchor="end" fill="#111827" font-size="12">pretask/pretask (A/A)</text>
+<text x="545" y="1013" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.02×</text>
+<rect x="212" y="1023" width="338" height="16" fill="#6b7280"/>
+<text x="204" y="1035" text-anchor="end" fill="#111827" font-size="12">jdk/jdk (A/A)</text>
+<text x="556" y="1035" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.05×</text>
+</svg>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="796" viewBox="0 0 960 796" font-family="monospace" font-size="12" role="img">
+<title>After clear every slot is empty and the table still has 16 slots</title>
+<desc>A table of 16 slots holding 0 mappings. Empty slots: 0 to 15.</desc>
+<rect width="960" height="796" fill="#ffffff"/>
+<text x="20" y="24" font-size="12" text-anchor="start" fill="#111827">table of 16 slots, 0 mappings</text>
+<g><title>slot 0</title>
+<rect x="20" y="40" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="59" font-size="12" text-anchor="middle" fill="#111827">0</text>
+</g>
+<g><title>slot 1</title>
+<rect x="20" y="86" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="105" font-size="12" text-anchor="middle" fill="#111827">1</text>
+</g>
+<g><title>slot 2</title>
+<rect x="20" y="132" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="151" font-size="12" text-anchor="middle" fill="#111827">2</text>
+</g>
+<g><title>slot 3</title>
+<rect x="20" y="178" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="197" font-size="12" text-anchor="middle" fill="#111827">3</text>
+</g>
+<g><title>slot 4</title>
+<rect x="20" y="224" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="243" font-size="12" text-anchor="middle" fill="#111827">4</text>
+</g>
+<g><title>slot 5</title>
+<rect x="20" y="270" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="289" font-size="12" text-anchor="middle" fill="#111827">5</text>
+</g>
+<g><title>slot 6</title>
+<rect x="20" y="316" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="335" font-size="12" text-anchor="middle" fill="#111827">6</text>
+</g>
+<g><title>slot 7</title>
+<rect x="20" y="362" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="381" font-size="12" text-anchor="middle" fill="#111827">7</text>
+</g>
+<g><title>slot 8</title>
+<rect x="20" y="408" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="427" font-size="12" text-anchor="middle" fill="#111827">8</text>
+</g>
+<g><title>slot 9</title>
+<rect x="20" y="454" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="473" font-size="12" text-anchor="middle" fill="#111827">9</text>
+</g>
+<g><title>slot 10</title>
+<rect x="20" y="500" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="519" font-size="12" text-anchor="middle" fill="#111827">10</text>
+</g>
+<g><title>slot 11</title>
+<rect x="20" y="546" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="565" font-size="12" text-anchor="middle" fill="#111827">11</text>
+</g>
+<g><title>slot 12</title>
+<rect x="20" y="592" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="611" font-size="12" text-anchor="middle" fill="#111827">12</text>
+</g>
+<g><title>slot 13</title>
+<rect x="20" y="638" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="657" font-size="12" text-anchor="middle" fill="#111827">13</text>
+</g>
+<g><title>slot 14</title>
+<rect x="20" y="684" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="703" font-size="12" text-anchor="middle" fill="#111827">14</text>
+</g>
+<g><title>slot 15</title>
+<rect x="20" y="730" width="64" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="52" y="749" font-size="12" text-anchor="middle" fill="#111827">15</text>
+</g>
+</svg>

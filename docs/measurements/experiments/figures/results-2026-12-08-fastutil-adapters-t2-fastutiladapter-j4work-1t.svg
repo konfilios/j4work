@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="232" viewBox="0 0 760 232" font-family="monospace" font-size="12" role="img">
+<title>fastutilAdapter / j4work by operation, 1 thread</title>
+<desc>fastutilAdapter / j4work by operation, 1 thread: 5 bars, from 1.00× (replace) to 1.09× (removeThenPut)</desc>
+<rect width="760" height="232" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">fastutilAdapter / j4work by operation, 1 thread</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="140" y1="84" x2="140" y2="198" stroke="#e5e7eb"/>
+<text x="140" y="214" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="327" y1="84" x2="327" y2="198" stroke="#e5e7eb"/>
+<text x="327" y="214" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<line x1="515" y1="84" x2="515" y2="198" stroke="#e5e7eb"/>
+<text x="515" y="214" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="702" y1="84" x2="702" y2="198" stroke="#e5e7eb"/>
+<text x="702" y="214" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="515" y1="82" x2="515" y2="198" stroke="#111827" stroke-width="1"/>
+<text x="515" y="80" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<line x1="533" y1="82" x2="533" y2="198" stroke="#111827" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="533" y="67" text-anchor="middle" fill="#111827" font-size="11">gate 1.05</text>
+<rect x="140" y="84" width="376" height="16" fill="#2563eb"/>
+<text x="132" y="96" text-anchor="end" fill="#111827" font-size="12">replace</text>
+<text x="522" y="96" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="140" y="106" width="380" height="16" fill="#2563eb"/>
+<text x="132" y="118" text-anchor="end" fill="#111827" font-size="12">replaceIfEqual</text>
+<text x="526" y="118" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="140" y="128" width="396" height="16" fill="#2563eb"/>
+<text x="132" y="140" text-anchor="end" fill="#111827" font-size="12">getMissDependent</text>
+<text x="542" y="140" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.06×</text>
+<rect x="140" y="150" width="406" height="16" fill="#2563eb"/>
+<text x="132" y="162" text-anchor="end" fill="#111827" font-size="12">getMiss</text>
+<text x="552" y="162" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.08×</text>
+<rect x="140" y="172" width="409" height="16" fill="#2563eb"/>
+<text x="132" y="184" text-anchor="end" fill="#111827" font-size="12">removeThenPut</text>
+<text x="555" y="184" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.09×</text>
+</svg>

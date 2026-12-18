@@ -1,0 +1,53 @@
+{
+  "runId": "footprint-16feaa090798",
+  "schema": "javakit-footprint-2",
+  "java": "21.0.13.0.3",
+  "jol": "0.17",
+  "entries": [
+    0,
+    1,
+    4,
+    16,
+    1000,
+    65536,
+    1048576
+  ],
+  "groups": [
+    {
+      "id": "maps",
+      "family": "maps",
+      "unit": "entries",
+      "rows": [{"implementation":"JDK","name":"HashMap","bytes":[48,192,384,1216,72256,4718656,75497536]},{"implementation":"JDK","name":"ConcurrentHashMap","bytes":[64,208,400,1232,72272,4718672,75497552]},{"implementation":"extracted","name":"ConcurrentHashMap","bytes":[64,208,400,1232,72272,4718672,75497552]},{"implementation":"javakit","name":"ConcurrentHashMap","bytes":[64,208,400,1232,72272,4718672,75497552]},{"implementation":"javakit","name":"ViewlessConcurrentHashMap","bytes":[48,192,384,1216,72256,4718656,75497536]}]
+    },
+    {
+      "id": "sets",
+      "family": "sets",
+      "unit": "elements",
+      "rows": [{"implementation":"JDK","name":"ConcurrentHashMap.newKeySet()","bytes":[104,232,376,1016,56312,3670136,58720376]},{"implementation":"javakit","name":"ConcurrentHashMap.newKeySet()","bytes":[104,232,376,1016,56312,3670136,58720376]},{"implementation":"javakit","name":"ConcurrentHashSet","bytes":[48,168,288,832,48256,3145792,50331712]}]
+    },
+    {
+      "id": "int-maps",
+      "family": "maps",
+      "unit": "entries",
+      "rows": [{"implementation":"JDK","name":"ConcurrentHashMap<Integer,Integer>","bytes":[64,208,400,1232,72272,4718672,75497552]},{"implementation":"JDK","name":"ConcurrentHashMap<Integer,Long>","bytes":[64,216,432,1360,80272,5242960,83886160]},{"implementation":"JDK","name":"ConcurrentHashMap<Integer,Double>","bytes":[64,216,432,1360,80272,5242960,83886160]},{"implementation":"JDK","name":"ConcurrentHashMap<Integer,Object>","bytes":[64,192,336,976,56272,3670096,58720336]},{"implementation":"javakit","name":"IntIntConcurrentHashMap","bytes":[48,160,256,704,40256,2621504,41943104]},{"implementation":"javakit","name":"IntLongConcurrentHashMap","bytes":[48,160,256,704,40256,2621504,41943104]},{"implementation":"javakit","name":"IntDoubleConcurrentHashMap","bytes":[48,160,256,704,40256,2621504,41943104]},{"implementation":"javakit","name":"IntObjectConcurrentHashMap<Integer>","bytes":[48,176,320,960,56256,3670080,58720320]},{"implementation":"fastutil","name":"Int2IntOpenHashMap","bytes":[368,368,368,368,16496,1048688,16777328]},{"implementation":"fastutil","name":"Int2LongOpenHashMap","bytes":[504,504,504,504,24696,1572984,25165944]},{"implementation":"fastutil","name":"Int2DoubleOpenHashMap","bytes":[504,504,504,504,24696,1572984,25165944]},{"implementation":"fastutil","name":"Int2ObjectOpenHashMap<Integer>","bytes":[368,384,432,624,32496,2097264,33554544]},{"implementation":"Eclipse","name":"IntIntHashMap","bytes":[176,176,176,304,16432,1048624,16777264]},{"implementation":"Eclipse","name":"IntLongHashMap","bytes":[264,264,264,456,24648,1572936,25165896]},{"implementation":"Eclipse","name":"IntDoubleHashMap","bytes":[264,264,264,456,24648,1572936,25165896]},{"implementation":"Eclipse","name":"IntObjectHashMap<Integer>","bytes":[200,216,264,584,32456,2097224,33554504]}]
+    },
+    {
+      "id": "long-maps",
+      "family": "maps",
+      "unit": "entries",
+      "rows": [{"implementation":"JDK","name":"ConcurrentHashMap<Long,Integer>","bytes":[64,216,432,1360,80272,5242960,83886160]},{"implementation":"JDK","name":"ConcurrentHashMap<Long,Long>","bytes":[64,224,464,1488,88272,5767248,92274768]},{"implementation":"JDK","name":"ConcurrentHashMap<Long,Double>","bytes":[64,224,464,1488,88272,5767248,92274768]},{"implementation":"JDK","name":"ConcurrentHashMap<Long,Object>","bytes":[64,200,368,1104,64272,4194384,67108944]},{"implementation":"javakit","name":"LongIntConcurrentHashMap","bytes":[48,160,256,704,40256,2621504,41943104]},{"implementation":"javakit","name":"LongLongConcurrentHashMap","bytes":[48,168,288,832,48256,3145792,50331712]},{"implementation":"javakit","name":"LongDoubleConcurrentHashMap","bytes":[48,168,288,832,48256,3145792,50331712]},{"implementation":"javakit","name":"LongObjectConcurrentHashMap<Long>","bytes":[48,184,352,1088,64256,4194368,67108928]},{"implementation":"fastutil","name":"Long2IntOpenHashMap","bytes":[496,496,496,496,24688,1572976,25165936]},{"implementation":"fastutil","name":"Long2LongOpenHashMap","bytes":[632,632,632,632,32888,2097272,33554552]},{"implementation":"fastutil","name":"Long2DoubleOpenHashMap","bytes":[632,632,632,632,32888,2097272,33554552]},{"implementation":"fastutil","name":"Long2ObjectOpenHashMap<Long>","bytes":[496,520,592,880,48688,3145840,50331760]},{"implementation":"Eclipse","name":"LongIntHashMap","bytes":[264,264,264,456,24648,1572936,25165896]},{"implementation":"Eclipse","name":"LongLongHashMap","bytes":[304,304,304,560,32816,2097200,33554480]},{"implementation":"Eclipse","name":"LongDoubleHashMap","bytes":[328,328,328,584,32840,2097224,33554504]},{"implementation":"Eclipse","name":"LongObjectHashMap<Long>","bytes":[264,288,360,840,48648,3145800,50331720]},{"implementation":"JCTools","name":"NonBlockingHashMapLong<Long>","bytes":[952,976,1048,1336,49336,3146488,50332408]}]
+    },
+    {
+      "id": "int-sets",
+      "family": "sets",
+      "unit": "elements",
+      "rows": [{"implementation":"JDK","name":"ConcurrentHashMap.newKeySet()<Integer>","bytes":[104,232,376,1016,56312,3670136,58720376]},{"implementation":"JDK","name":"HashSet<Integer>","bytes":[64,208,352,992,56288,3670112,58720352]},{"implementation":"javakit","name":"IntConcurrentHashSet","bytes":[48,152,224,576,32256,2097216,33554496]},{"implementation":"fastutil","name":"IntOpenHashSet","bytes":[200,200,200,200,8264,524360,8388680]},{"implementation":"Eclipse","name":"IntHashSet","bytes":[120,120,120,184,8248,524344,8388664]},{"implementation":"JCTools","name":"NonBlockingSetInt (dense bit set)","bytes":[392,392,392,392,512,8768,133664]}]
+    },
+    {
+      "id": "long-sets",
+      "family": "sets",
+      "unit": "elements",
+      "rows": [{"implementation":"JDK","name":"ConcurrentHashMap.newKeySet()<Long>","bytes":[104,240,408,1144,64312,4194424,67108984]},{"implementation":"javakit","name":"LongConcurrentHashSet","bytes":[48,160,256,704,40256,2621504,41943104]},{"implementation":"fastutil","name":"LongOpenHashSet","bytes":[328,328,328,328,16456,1048648,16777288]},{"implementation":"Eclipse","name":"LongHashSet","bytes":[184,184,184,312,16440,1048632,16777272]}]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+classDiagram
+  Traverser <|-- BaseIterator
+  BaseIterator <|-- KeyIterator
+  BaseIterator <|-- ValueIterator
+  BaseIterator <|-- EntryIterator
+  Traverser <|-- KeySpliterator
+  Traverser <|-- ValueSpliterator
+  Traverser <|-- EntrySpliterator
+  class Traverser {
+    +advance()
+    +rangeStart()
+    +rangeEnd()
+    +canSplitRange()
+    +splitRange()
+  }
+  class BaseIterator {
+    +map
+    +remove()
+  }
+  class KeySpliterator {
+    -estimate
+  }
+  class ValueSpliterator {
+    -estimate
+  }
+  class EntrySpliterator {
+    -estimate
+  }

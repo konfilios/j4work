@@ -1,0 +1,98 @@
+Comparison of the compiled methods of the module j4work-collections-chm, from the commit of the paired benchmarks to the current tip of the branch.
+Old: build 20261124-open-classes-new (150 class files). New: build 20261124-open-classes-measured (150 class files).
+Each side is the output of javap -c -p of every class of the module, compiled in the build container.
+Dumps: old.txt (20261124-open-classes-new, built with mvn), new.txt (20261124-open-classes-measured, built with ./mvnw), both compiled with openjdk 21.0.12.1 (2026-08-18 LTS), Apache Maven 3.9.16, image maven:3.9-eclipse-temurin-21. Each dump has 150 "Compiled from" lines, the class count printed by its build, and an empty javap error file.
+Date: 2026-11-26.
+Control: javap-compare.py old.txt old.txt reports 0 differing, 0 only in old, 0 only in new (2603 on both sides).
+Without any --rename: only in old 22, only in new 30, differing bodies 1, identical 2580.
+Command: javap-compare.py old.txt new.txt --rename 'IntConcurrentHashSet#long mappingCount()=IntConcurrentHashSet#long elementCount()' --rename 'IntDoubleConcurrentHashMap#java.util.OptionalDouble compute(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>)=IntDoubleConcurrentHashMap#java.util.OptionalDouble computeOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>)' --rename 'IntIntConcurrentHashMap#java.util.OptionalInt compute(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>)=IntIntConcurrentHashMap#java.util.OptionalInt computeOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>)' --rename 'IntLongConcurrentHashMap#java.util.OptionalLong compute(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>)=IntLongConcurrentHashMap#java.util.OptionalLong computeOptional(int, org.j4work.collections.function.IntObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>)' --rename 'LongConcurrentHashSet#long mappingCount()=LongConcurrentHashSet#long elementCount()' --rename 'LongDoubleConcurrentHashMap#java.util.OptionalDouble compute(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>)=LongDoubleConcurrentHashMap#java.util.OptionalDouble computeOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>)' --rename 'LongIntConcurrentHashMap#java.util.OptionalInt compute(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>)=LongIntConcurrentHashMap#java.util.OptionalInt computeOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>)' --rename 'LongLongConcurrentHashMap#java.util.OptionalLong compute(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>)=LongLongConcurrentHashMap#java.util.OptionalLong computeOptional(long, org.j4work.collections.function.LongObjectToObjectFunction<java.util.OptionalLong, java.util.OptionalLong>)' --rename 'AbstractIntObjectConcurrentHashMap#V computeEntry(int, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=AbstractIntObjectConcurrentHashMap#V computeEntry(int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'AbstractIntObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=AbstractIntObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'AbstractIntObjectConcurrentHashMap#void replaceByFunction(int, V, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=AbstractIntObjectConcurrentHashMap#void replaceByFunction(int, V, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'AbstractLongObjectConcurrentHashMap#V computeEntry(long, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=AbstractLongObjectConcurrentHashMap#V computeEntry(long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'AbstractLongObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=AbstractLongObjectConcurrentHashMap#void replaceAllEntries(org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'AbstractLongObjectConcurrentHashMap#void replaceByFunction(long, V, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=AbstractLongObjectConcurrentHashMap#void replaceByFunction(long, V, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'IntObjectConcurrentHashMap#V compute(int, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=IntObjectConcurrentHashMap#V compute(int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'IntObjectConcurrentHashMap#void replaceAll(org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=IntObjectConcurrentHashMap#void replaceAll(org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'IntObjectListBin#<V> V installRemapped(HashNode[], int, int, int, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=IntObjectListBin#<V> V installRemapped(HashNode[], int, int, int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'IntObjectListBin#<V> V remapAbsent(IntObjectNode<V>, int, int, org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V>)=IntObjectListBin#<V> V remapAbsent(IntObjectNode<V>, int, int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)' --rename 'LongObjectConcurrentHashMap#V compute(long, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=LongObjectConcurrentHashMap#V compute(long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'LongObjectConcurrentHashMap#void replaceAll(org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=LongObjectConcurrentHashMap#void replaceAll(org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'LongObjectListBin#<V> V installRemapped(HashNode[], int, int, long, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=LongObjectListBin#<V> V installRemapped(HashNode[], int, int, long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)' --rename 'LongObjectListBin#<V> V remapAbsent(LongObjectNode<V>, int, long, org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V>)=LongObjectListBin#<V> V remapAbsent(LongObjectNode<V>, int, long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)'
+Renames, 22 pairs, each the same member under a changed name or a changed parameter type:
+  - 2 pairs: mappingCount() of IntConcurrentHashSet and LongConcurrentHashSet became elementCount().
+  - 6 pairs: the Optional-valued compute of the six primitive maps with an Optional value type (Int and Long keys, Int, Long and Double values) became computeOptional.
+  - 14 pairs: the same method name with the parameter type IntObjectToObjectFunction<V, ? extends V> (or the Long form) written as <? super V, ? extends V>: computeEntry, replaceAllEntries and replaceByFunction of the two ObjectMap bases, compute and replaceAll of the two ObjectMaps, installRemapped and remapAbsent of the two ObjectListBins.
+Without the 14 parameter-type pairs: only in old 14, only in new 22, differing bodies 1, identical 2588.
+Members only in new that are no rename of an old member: the five constructors taking (int, TablePolicy) of AbstractConcurrentHashSet, AbstractJavaUtilConcurrentHashMap, ConcurrentHashMap, ConcurrentHashSet and ViewlessConcurrentHashMap are new; ConcurrentHashSet.elementCount() is new (the old class declares no mappingCount); acceptingAbsentValue exists in IntObjectListBin and LongObjectListBin only in the new dump.
+
+(a) counts (members include one <class> entry per class)
+classes: old 150, new 150
+members: old 2453, new 2461 (without the <class> entries)
+only in old: 0, only in new: 8
+on both sides: 2603, identical bodies: 2598, differing bodies: 5
+modifier set changed: 0
+
+(b) only in old
+  (none)
+
+only in new
+  AbstractConcurrentHashSet#AbstractConcurrentHashSet(int, TablePolicy)
+  AbstractJavaUtilConcurrentHashMap#AbstractJavaUtilConcurrentHashMap(int, TablePolicy)
+  ConcurrentHashMap#ConcurrentHashMap(int, TablePolicy)
+  ConcurrentHashSet#ConcurrentHashSet(int, TablePolicy)
+  ConcurrentHashSet#long elementCount()
+  IntObjectListBin#<V> org.j4work.collections.function.IntObjectToObjectFunction<V, ? extends V> acceptingAbsentValue(org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)
+  LongObjectListBin#<V> org.j4work.collections.function.LongObjectToObjectFunction<V, ? extends V> acceptingAbsentValue(org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)
+  ViewlessConcurrentHashMap#ViewlessConcurrentHashMap(int, TablePolicy)
+
+(c) modifier changes
+
+(d) differing members
+
+=== AbstractConcurrentHashMap#AbstractConcurrentHashMap(int, TablePolicy)
+--- old
++++ new
+@@ -2,6 +2,9 @@
+ aload_0
+ iload_1
+ aload_2
++ldc // String policy
++invokestatic // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++checkcast // class TablePolicy
+ invokevirtual // Method TablePolicy.growthLoadFactor:()F
+ iconst_1
+ aload_2
+
+=== IntObjectListBin#<V> V installRemapped(HashNode[], int, int, int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)
+--- old
++++ new
+@@ -3,6 +3,7 @@
+ astore 5
+ L0:
+ aload 4
++invokestatic // Method acceptingAbsentValue:(Lorg/j4work/collections/function/IntObjectToObjectFunction;)Lorg/j4work/collections/function/IntObjectToObjectFunction;
+ iload_3
+ aconst_null
+ invokeinterface // InterfaceMethod org/j4work/collections/function/IntObjectToObjectFunction.apply:(ILjava/lang/Object;)Ljava/lang/Object;
+
+=== IntObjectListBin#<V> V remapAbsent(IntObjectNode<V>, int, int, org.j4work.collections.function.IntObjectToObjectFunction<? super V, ? extends V>)
+--- old
++++ new
+@@ -1,5 +1,6 @@
+ Code:
+ aload_3
++invokestatic // Method acceptingAbsentValue:(Lorg/j4work/collections/function/IntObjectToObjectFunction;)Lorg/j4work/collections/function/IntObjectToObjectFunction;
+ iload_2
+ aconst_null
+ invokeinterface // InterfaceMethod org/j4work/collections/function/IntObjectToObjectFunction.apply:(ILjava/lang/Object;)Ljava/lang/Object;
+
+=== LongObjectListBin#<V> V installRemapped(HashNode[], int, int, long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)
+--- old
++++ new
+@@ -3,6 +3,7 @@
+ astore 6
+ L0:
+ aload 5
++invokestatic // Method acceptingAbsentValue:(Lorg/j4work/collections/function/LongObjectToObjectFunction;)Lorg/j4work/collections/function/LongObjectToObjectFunction;
+ lload_3
+ aconst_null
+ invokeinterface // InterfaceMethod org/j4work/collections/function/LongObjectToObjectFunction.apply:(JLjava/lang/Object;)Ljava/lang/Object;
+
+=== LongObjectListBin#<V> V remapAbsent(LongObjectNode<V>, int, long, org.j4work.collections.function.LongObjectToObjectFunction<? super V, ? extends V>)
+--- old
++++ new
+@@ -1,5 +1,6 @@
+ Code:
+ aload 4
++invokestatic // Method acceptingAbsentValue:(Lorg/j4work/collections/function/LongObjectToObjectFunction;)Lorg/j4work/collections/function/LongObjectToObjectFunction;
+ lload_2
+ aconst_null
+ invokeinterface // InterfaceMethod org/j4work/collections/function/LongObjectToObjectFunction.apply:(JLjava/lang/Object;)Ljava/lang/Object;

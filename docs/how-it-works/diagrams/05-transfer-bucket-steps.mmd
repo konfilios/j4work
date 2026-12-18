@@ -1,0 +1,17 @@
+flowchart TD
+  cursor["bucket under the cursor"] --> kind{"what is in the slot?"}
+  kind -- "null" --> cas["CAS a forwarding node into the slot"]
+  cas -- "won" --> done["bucket done, cursor moves down"]
+  cas -- "lost: a writer filled it" --> cursor
+  kind -- "forwarding node" --> done
+  kind -- "chain" --> lock["lock the first node, check it is still first"]
+  kind -- "tree bin" --> lock
+  lock -- "changed meanwhile" --> cursor
+  lock -- "chain" --> chain["splitListBin: reuse the last run, copy the rest in reverse"]
+  lock -- "tree bin" --> tree["splitTreeBin: two halves, chain or tree each"]
+  chain --> publish["store low half at i and high half at i + oldLength, then the forwarding node at i"]
+  tree --> publish
+  publish --> done
+  class cas,publish forwarding_node
+  class chain list_node
+  class tree tree_bin_head

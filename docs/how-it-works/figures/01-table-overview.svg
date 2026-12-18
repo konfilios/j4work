@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="263" viewBox="0 0 960 263" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 7 nodes</title>
+<desc>Flowchart, left to right. Nodes: layer: ObjectObjectConcurrentHashMap and ObjectConcurrentHashSet (layers); core: ConcurrentHashTable (core); table: table: HashNode[] (volatile field); empty: empty slot: null; list: list bin: chain of nodes; tree: tree bin: TreeBin; control: control node: forwarding or reservation. Edges: layer to core; core to table; table to empty; table to list; table to tree; table to control.</desc>
+<rect width="960" height="263" fill="#ffffff"/>
+<g><title>Edge layer to core</title>
+<polyline points="289,123 328,123" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="337,123 328,127 328,119" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge core to table</title>
+<polyline points="490,123 529,123" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="538,123 529,127 529,119" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge table to empty</title>
+<polyline points="677,123 701,123 701,31 747,31" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="756,31 747,35 747,27" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge table to list</title>
+<polyline points="677,123 713,123 713,91 740,91" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="749,91 740,95 740,87" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge table to tree</title>
+<polyline points="677,123 725,123 725,151 744,151" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="753,151 744,155 744,147" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge table to control</title>
+<polyline points="677,123 737,123 737,218 758,218" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="767,218 758,222 758,214" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>ObjectObjectConcurrentHashMap and ObjectConcurrentHashSet (layers)</title>
+<rect x="64" y="87" width="225" height="72" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="176" y="104" font-size="12" text-anchor="middle" fill="#111827">ObjectObjectConcurrentHashMap</text>
+<text x="176" y="119" font-size="12" text-anchor="middle" fill="#111827">and</text>
+<text x="176" y="134" font-size="12" text-anchor="middle" fill="#111827">ObjectConcurrentHashSet</text>
+<text x="176" y="149" font-size="12" text-anchor="middle" fill="#111827">(layers)</text>
+</g>
+<g><title>ConcurrentHashTable (core)</title>
+<rect x="337" y="102" width="153" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="413" y="119" font-size="12" text-anchor="middle" fill="#111827">ConcurrentHashTable</text>
+<text x="413" y="134" font-size="12" text-anchor="middle" fill="#111827">(core)</text>
+</g>
+<g><title>table: HashNode[] (volatile field)</title>
+<rect x="538" y="102" width="139" height="42" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="607" y="119" font-size="12" text-anchor="middle" fill="#111827">table: HashNode[]</text>
+<text x="607" y="134" font-size="12" text-anchor="middle" fill="#111827">(volatile field)</text>
+</g>
+<g><title>empty slot: null</title>
+<rect x="756" y="16" width="132" height="30" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="822" y="35" font-size="12" text-anchor="middle" fill="#111827">empty slot: null</text>
+</g>
+<g><title>list bin: chain of nodes</title>
+<rect x="749" y="70" width="146" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="822" y="87" font-size="12" text-anchor="middle" fill="#111827">list bin: chain of</text>
+<text x="822" y="102" font-size="12" text-anchor="middle" fill="#111827">nodes</text>
+</g>
+<g><title>tree bin: TreeBin</title>
+<rect x="753" y="136" width="139" height="30" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="822" y="155" font-size="12" text-anchor="middle" fill="#111827">tree bin: TreeBin</text>
+</g>
+<g><title>control node: forwarding or reservation</title>
+<rect x="767" y="190" width="110" height="57" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="822" y="207" font-size="12" text-anchor="middle" fill="#111827">control node:</text>
+<text x="822" y="222" font-size="12" text-anchor="middle" fill="#111827">forwarding or</text>
+<text x="822" y="237" font-size="12" text-anchor="middle" fill="#111827">reservation</text>
+</g>
+</svg>

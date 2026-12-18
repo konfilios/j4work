@@ -1,0 +1,38 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 0.75 -> 3.80
+  round 2: load1 3.80 -> 3.81
+  round 3: load1 3.81 -> 3.85
+
+Expectation (reported, not a build gate): stored/set at most 1.05 on every operation but findHitDependent, at one thread and at four; the other ratios are informational.
+
+operation            threads ratio                   median     min     max  gate
+addNew                     1 stored/set               0.999   0.987   1.027  ok (<= 1.05)
+addNew                     1 stored/jdk               0.990   0.988   1.003  
+addNew                     4 stored/set               1.015   1.008   1.017  ok (<= 1.05)
+addNew                     4 stored/jdk               0.979   0.976   0.988  
+addPresent                 1 stored/set               0.994   0.977   1.008  ok (<= 1.05)
+addPresent                 1 stored/jdk               0.712   0.711   0.723  
+addPresent                 4 stored/set               0.997   0.995   0.999  ok (<= 1.05)
+addPresent                 4 stored/jdk               0.735   0.734   0.746  
+findHitDependent           1 stored/set               1.800   1.791   1.846  MLP-sensitivity (not gated)
+findHitDependent           1 stored/jdk               0.892   0.866   0.892  
+findHitDependent           4 stored/set               1.833   1.792   1.931  MLP-sensitivity (not gated)
+findHitDependent           4 stored/jdk               1.056   1.039   1.131  
+findHit                    1 stored/set               1.007   0.998   1.010  ok (<= 1.05)
+findHit                    1 stored/jdk               0.988   0.980   0.991  
+findHit                    4 stored/set               1.001   1.000   1.006  ok (<= 1.05)
+findHit                    4 stored/jdk               0.992   0.983   0.996  
+findMissDependent          1 stored/set               0.991   0.964   1.037  ok (<= 1.05)
+findMissDependent          1 stored/jdk               0.988   0.951   1.003  
+findMissDependent          4 stored/set               0.971   0.915   1.037  ok (<= 1.05)
+findMissDependent          4 stored/jdk               1.056   1.003   1.146  
+findMiss                   1 stored/set               0.998   0.980   1.019  ok (<= 1.05)
+findMiss                   1 stored/jdk               0.911   0.904   0.922  
+findMiss                   4 stored/set               1.006   0.997   1.012  ok (<= 1.05)
+findMiss                   4 stored/jdk               0.928   0.923   0.929  
+removePresent              1 stored/set               1.010   1.007   1.024  ok (<= 1.05)
+removePresent              1 stored/jdk               0.987   0.979   0.989  
+removePresent              4 stored/set               1.054   1.049   1.068  OVER (> 1.05)
+removePresent              4 stored/jdk               1.041   1.034   1.043  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

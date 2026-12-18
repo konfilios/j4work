@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="774" viewBox="0 0 760 774" font-family="monospace" font-size="12" role="img">
+<title>Table 6: EclipseMapAdapterAllocationBenchmark: bytes allocated per operation by arm, 1 thread</title>
+<desc>Table 6: EclipseMapAdapterAllocationBenchmark: bytes allocated per operation by arm, 1 thread: 30 bars, from 0 B (intIntAddToValue, adapter) to 34.9 B (objectObjectRemoveThenPut, adapter)</desc>
+<rect width="760" height="774" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Table 6: EclipseMapAdapterAllocationBenchmark: bytes allocated per operation by arm,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">1 thread</text>
+<rect x="16" y="53" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="62" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="327" y1="76" x2="327" y2="740" stroke="#e5e7eb"/>
+<text x="327" y="756" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="415" y1="76" x2="415" y2="740" stroke="#e5e7eb"/>
+<text x="415" y="756" text-anchor="middle" fill="#6b7280" font-size="11">10.0 B</text>
+<line x1="504" y1="76" x2="504" y2="740" stroke="#e5e7eb"/>
+<text x="504" y="756" text-anchor="middle" fill="#6b7280" font-size="11">20.0 B</text>
+<line x1="592" y1="76" x2="592" y2="740" stroke="#e5e7eb"/>
+<text x="592" y="756" text-anchor="middle" fill="#6b7280" font-size="11">30.0 B</text>
+<line x1="680" y1="76" x2="680" y2="740" stroke="#e5e7eb"/>
+<text x="680" y="756" text-anchor="middle" fill="#6b7280" font-size="11">40.0 B</text>
+<rect x="327" y="76" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="88" text-anchor="end" fill="#111827" font-size="12">intIntAddToValue, adapter</text>
+<text x="333" y="88" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="98" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="110" text-anchor="end" fill="#111827" font-size="12">intIntGet, adapter</text>
+<text x="333" y="110" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="120" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="132" text-anchor="end" fill="#111827" font-size="12">intIntGetIfAbsentPutPresent, adapter</text>
+<text x="333" y="132" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="142" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="154" text-anchor="end" fill="#111827" font-size="12">intIntGetIfAbsentPutPresent, base</text>
+<text x="333" y="154" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="164" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="176" text-anchor="end" fill="#111827" font-size="12">intIntPutOverwrite, adapter</text>
+<text x="333" y="176" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="186" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="198" text-anchor="end" fill="#111827" font-size="12">intIntUpdateValue, adapter</text>
+<text x="333" y="198" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="208" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="220" text-anchor="end" fill="#111827" font-size="12">intIntUpdateValue, base</text>
+<text x="333" y="220" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="230" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="242" text-anchor="end" fill="#111827" font-size="12">intObjectGet, adapter</text>
+<text x="333" y="242" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="252" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="264" text-anchor="end" fill="#111827" font-size="12">intObjectGet, base</text>
+<text x="333" y="264" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="274" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="286" text-anchor="end" fill="#111827" font-size="12">intObjectGetIfAbsentPutPresent, adapter</text>
+<text x="333" y="286" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="296" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="308" text-anchor="end" fill="#111827" font-size="12">intObjectUpdateValue, adapter</text>
+<text x="333" y="308" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="318" width="0" height="16" fill="#2563eb"/>
+<text x="319" y="330" text-anchor="end" fill="#111827" font-size="12">objectObjectGet, adapter</text>
+<text x="333" y="330" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0 B</text>
+<rect x="327" y="340" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="352" text-anchor="end" fill="#111827" font-size="12">intIntAddToValue, base</text>
+<text x="334" y="352" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="362" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="374" text-anchor="end" fill="#111827" font-size="12">intIntPutOverwrite, base</text>
+<text x="334" y="374" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="384" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="396" text-anchor="end" fill="#111827" font-size="12">intObjectGetIfAbsentPutPresent, base</text>
+<text x="334" y="396" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="406" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="418" text-anchor="end" fill="#111827" font-size="12">intObjectPutOverwrite, adapter</text>
+<text x="334" y="418" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="428" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="440" text-anchor="end" fill="#111827" font-size="12">intObjectPutOverwrite, base</text>
+<text x="334" y="440" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="450" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="462" text-anchor="end" fill="#111827" font-size="12">intObjectUpdateValue, base</text>
+<text x="334" y="462" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="472" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="484" text-anchor="end" fill="#111827" font-size="12">objectObjectUpdateValue, adapter</text>
+<text x="334" y="484" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="494" width="1" height="16" fill="#2563eb"/>
+<text x="319" y="506" text-anchor="end" fill="#111827" font-size="12">objectObjectUpdateValue, base</text>
+<text x="334" y="506" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">&lt; 0.01 B</text>
+<rect x="327" y="516" width="13" height="16" fill="#2563eb"/>
+<text x="319" y="528" text-anchor="end" fill="#111827" font-size="12">objectObjectGetIfAbsentPutPresent, adapter</text>
+<text x="346" y="528" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.46 B</text>
+<rect x="327" y="538" width="13" height="16" fill="#2563eb"/>
+<text x="319" y="550" text-anchor="end" fill="#111827" font-size="12">objectObjectGetIfAbsentPutPresent, base</text>
+<text x="346" y="550" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.46 B</text>
+<rect x="327" y="560" width="212" height="16" fill="#2563eb"/>
+<text x="319" y="572" text-anchor="end" fill="#111827" font-size="12">objectObjectPutOverwrite, adapter</text>
+<text x="545" y="572" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">24.0 B</text>
+<rect x="327" y="582" width="212" height="16" fill="#2563eb"/>
+<text x="319" y="594" text-anchor="end" fill="#111827" font-size="12">objectObjectPutOverwrite, base</text>
+<text x="545" y="594" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">24.0 B</text>
+<rect x="327" y="604" width="282" height="16" fill="#2563eb"/>
+<text x="319" y="616" text-anchor="end" fill="#111827" font-size="12">intIntRemoveThenPut, adapter</text>
+<text x="615" y="616" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32.0 B</text>
+<rect x="327" y="626" width="282" height="16" fill="#2563eb"/>
+<text x="319" y="638" text-anchor="end" fill="#111827" font-size="12">intIntRemoveThenPut, base</text>
+<text x="615" y="638" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32.0 B</text>
+<rect x="327" y="648" width="282" height="16" fill="#2563eb"/>
+<text x="319" y="660" text-anchor="end" fill="#111827" font-size="12">intObjectRemoveThenPut, adapter</text>
+<text x="615" y="660" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32.0 B</text>
+<rect x="327" y="670" width="282" height="16" fill="#2563eb"/>
+<text x="319" y="682" text-anchor="end" fill="#111827" font-size="12">intObjectRemoveThenPut, base</text>
+<text x="615" y="682" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32.0 B</text>
+<rect x="327" y="692" width="308" height="16" fill="#2563eb"/>
+<text x="319" y="704" text-anchor="end" fill="#111827" font-size="12">objectObjectRemoveThenPut, base</text>
+<text x="641" y="704" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">34.9 B</text>
+<rect x="327" y="714" width="308" height="16" fill="#2563eb"/>
+<text x="319" y="726" text-anchor="end" fill="#111827" font-size="12">objectObjectRemoveThenPut, adapter</text>
+<text x="641" y="726" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">34.9 B</text>
+</svg>

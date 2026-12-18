@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" font-family="monospace" font-size="12" role="img">
+<title>Legend of the visual vocabulary</title>
+<desc>The vocabulary has 20 shapes and 3 kinds of arrow. Shapes: table slot (rectangle, fill #e5e7eb); empty slot (rectangle, fill #ffffff); list bin node (rectangle, fill #bfdbfe); tree node (ellipse, fill #fca5a5); tree node (red) (ellipse, fill #dc2626); tree node (black) (ellipse, fill #374151); tree-bin head (hexagon, fill #5eead4); forwarding node (tag (a pentagon pointing right), fill #fcd34d); reservation node (diamond, fill #c4b5fd); locked bin (rectangle, fill #fdba74); object header (rectangle, fill #cbd5e1); final field (rectangle, fill #bef264); plain field (rectangle, fill #f5f5f4); volatile field (rectangle, fill #f0abfc); explicit padding (rectangle, fill #a7f3d0); free tail bytes (rectangle, fill #fef9c3); hole (rectangle, fill #fb7185); step (rectangle, fill #ffffff); decision (diamond, fill #ffffff); start or end (circle, fill #334155). Arrows: next link (solid line, colour #111827); tree link (solid line, colour #6b7280); release/acquire edge (dashed line, colour #0369a1).</desc>
+<rect width="960" height="550" fill="#ffffff"/>
+<rect x="20" y="10" width="72" height="28" fill="#e5e7eb" stroke="#374151" stroke-width="1"/>
+<text x="108" y="28" font-size="12" text-anchor="start" fill="#111827">table slot</text>
+<rect x="20" y="50" width="72" height="28" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="108" y="68" font-size="12" text-anchor="start" fill="#111827">empty slot</text>
+<rect x="20" y="90" width="72" height="28" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="108" y="108" font-size="12" text-anchor="start" fill="#111827">list bin node</text>
+<ellipse cx="56" cy="144" rx="36" ry="14" fill="#fca5a5" stroke="#991b1b" stroke-width="1"/>
+<text x="108" y="148" font-size="12" text-anchor="start" fill="#111827">tree node</text>
+<ellipse cx="56" cy="184" rx="36" ry="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
+<text x="108" y="188" font-size="12" text-anchor="start" fill="#111827">tree node (red)</text>
+<ellipse cx="56" cy="224" rx="36" ry="14" fill="#374151" stroke="#111827" stroke-width="1"/>
+<text x="108" y="228" font-size="12" text-anchor="start" fill="#111827">tree node (black)</text>
+<polygon points="34,250 78,250 92,264 78,278 34,278 20,264" fill="#5eead4" stroke="#0f766e" stroke-width="1"/>
+<text x="108" y="268" font-size="12" text-anchor="start" fill="#111827">tree-bin head</text>
+<polygon points="20,290 78,290 92,304 78,318 20,318" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="108" y="308" font-size="12" text-anchor="start" fill="#111827">forwarding node</text>
+<polygon points="56,330 92,344 56,358 20,344" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1"/>
+<text x="108" y="348" font-size="12" text-anchor="start" fill="#111827">reservation node</text>
+<rect x="20" y="370" width="72" height="28" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+<text x="108" y="388" font-size="12" text-anchor="start" fill="#111827">locked bin</text>
+<rect x="470" y="10" width="72" height="28" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+<text x="558" y="28" font-size="12" text-anchor="start" fill="#111827">object header</text>
+<rect x="470" y="50" width="72" height="28" fill="#bef264" stroke="#4d7c0f" stroke-width="1"/>
+<text x="558" y="68" font-size="12" text-anchor="start" fill="#111827">final field</text>
+<rect x="470" y="90" width="72" height="28" fill="#f5f5f4" stroke="#78716c" stroke-width="1"/>
+<text x="558" y="108" font-size="12" text-anchor="start" fill="#111827">plain field</text>
+<rect x="470" y="130" width="72" height="28" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="558" y="148" font-size="12" text-anchor="start" fill="#111827">volatile field</text>
+<rect x="470" y="170" width="72" height="28" fill="#a7f3d0" stroke="#047857" stroke-width="1"/>
+<text x="558" y="188" font-size="12" text-anchor="start" fill="#111827">explicit padding</text>
+<rect x="470" y="210" width="72" height="28" fill="#fef9c3" stroke="#a16207" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="558" y="228" font-size="12" text-anchor="start" fill="#111827">free tail bytes</text>
+<rect x="470" y="250" width="72" height="28" fill="#fb7185" stroke="#be123c" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="558" y="268" font-size="12" text-anchor="start" fill="#111827">hole</text>
+<rect x="470" y="290" width="72" height="28" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="558" y="308" font-size="12" text-anchor="start" fill="#111827">step</text>
+<polygon points="506,330 542,344 506,358 470,344" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="558" y="348" font-size="12" text-anchor="start" fill="#111827">decision</text>
+<ellipse cx="506" cy="384" rx="36" ry="14" fill="#334155" stroke="#334155" stroke-width="1"/>
+<text x="558" y="388" font-size="12" text-anchor="start" fill="#111827">start or end</text>
+<line x1="20" y1="424" x2="83" y2="424" stroke="#111827" stroke-width="2"/>
+<polygon points="92,424 83,428 83,420" fill="#111827"/>
+<text x="108" y="428" font-size="12" text-anchor="start" fill="#111827">next link</text>
+<line x1="20" y1="464" x2="83" y2="464" stroke="#6b7280" stroke-width="1"/>
+<polygon points="92,464 83,468 83,460" fill="#6b7280"/>
+<text x="108" y="468" font-size="12" text-anchor="start" fill="#111827">tree link</text>
+<line x1="20" y1="504" x2="83" y2="504" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="92,504 83,508 83,500" fill="#0369a1"/>
+<text x="108" y="508" font-size="12" text-anchor="start" fill="#111827">release/acquire edge</text>
+</svg>

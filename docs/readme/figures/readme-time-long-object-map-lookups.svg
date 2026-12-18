@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="559" viewBox="0 0 760 559" font-family="monospace" font-size="12" role="img">
+<title>Time of a lookup in a map with long keys and object values, relative to the JDK's ConcurrentHashMap with boxed Long keys (1.00; lower is faster)</title>
+<desc>Time of get in a map with long keys and object values, one thread, as a multiple of the time of the JDK's ConcurrentHashMap with boxed Long keys in the same cell, from the time run time-d782ffaf3952: key present, 65.5K entries: JDK ConcurrentHashMap 1.00×, j4work LongObjectConcurrentHashMap 0.81×, JCTools NonBlockingHashMapLong 0.69×; key absent, 65.5K entries: JDK ConcurrentHashMap 1.00×, j4work LongObjectConcurrentHashMap 0.36×, JCTools NonBlockingHashMapLong 1.77×; key present, 1.05M entries: JDK ConcurrentHashMap 1.00×, j4work LongObjectConcurrentHashMap 0.89×, JCTools NonBlockingHashMapLong 0.63×; key absent, 1.05M entries: JDK ConcurrentHashMap 1.00×, j4work LongObjectConcurrentHashMap 0.46×, JCTools NonBlockingHashMapLong 0.70×.</desc>
+<rect width="760" height="559" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Time of a lookup in a map with long keys and object values,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">relative to the JDK's ConcurrentHashMap with boxed Long keys (1.00; lower is faster)</text>
+<line x1="16" y1="54" x2="744" y2="54" stroke="#d1d5db" stroke-width="1"/>
+<rect x="496" y="61" width="10" height="10" fill="#2563eb"/>
+<text x="512" y="70" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<rect x="576" y="61" width="10" height="10" fill="#9ca3af"/>
+<text x="592" y="70" text-anchor="start" fill="#111827" font-size="12">other concurrent maps</text>
+<line x1="269" y1="97" x2="269" y2="525" stroke="#e5e7eb"/>
+<text x="269" y="541" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="377" y1="97" x2="377" y2="525" stroke="#e5e7eb"/>
+<text x="377" y="541" text-anchor="middle" fill="#6b7280" font-size="11">0.50×</text>
+<line x1="486" y1="97" x2="486" y2="525" stroke="#e5e7eb"/>
+<text x="486" y="541" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="594" y1="97" x2="594" y2="525" stroke="#e5e7eb"/>
+<text x="594" y="541" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
+<line x1="702" y1="97" x2="702" y2="525" stroke="#e5e7eb"/>
+<text x="702" y="541" text-anchor="middle" fill="#6b7280" font-size="11">2.00×</text>
+<line x1="486" y1="95" x2="486" y2="525" stroke="#111827" stroke-width="1"/>
+<text x="486" y="93" text-anchor="middle" fill="#111827" font-size="11">JDK = 1.00</text>
+<text x="16" y="111" text-anchor="start" fill="#6b7280" font-size="12">key present, 65.5K entries</text>
+<rect x="269" y="125" width="217" height="16" fill="#9ca3af"/>
+<text x="261" y="137" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="492" y="137" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="269" y="147" width="175" height="16" fill="#2563eb"/>
+<text x="261" y="159" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongObjectConcurrentHashMap</text>
+<text x="450" y="159" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.81×</text>
+<rect x="269" y="169" width="149" height="16" fill="#9ca3af"/>
+<text x="261" y="181" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashMapLong</text>
+<text x="424" y="181" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.69×</text>
+<line x1="16" y1="201" x2="744" y2="201" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="221" text-anchor="start" fill="#6b7280" font-size="12">key absent, 65.5K entries</text>
+<rect x="269" y="235" width="217" height="16" fill="#9ca3af"/>
+<text x="261" y="247" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="492" y="247" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="269" y="257" width="77" height="16" fill="#2563eb"/>
+<text x="261" y="269" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongObjectConcurrentHashMap</text>
+<text x="352" y="269" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.36×</text>
+<rect x="269" y="279" width="383" height="16" fill="#9ca3af"/>
+<text x="261" y="291" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashMapLong</text>
+<text x="658" y="291" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.77×</text>
+<line x1="16" y1="311" x2="744" y2="311" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="331" text-anchor="start" fill="#6b7280" font-size="12">key present, 1.05M entries</text>
+<rect x="269" y="345" width="217" height="16" fill="#9ca3af"/>
+<text x="261" y="357" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="492" y="357" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="269" y="367" width="192" height="16" fill="#2563eb"/>
+<text x="261" y="379" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongObjectConcurrentHashMap</text>
+<text x="467" y="379" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.89×</text>
+<rect x="269" y="389" width="135" height="16" fill="#9ca3af"/>
+<text x="261" y="401" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashMapLong</text>
+<text x="410" y="401" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.63×</text>
+<line x1="16" y1="421" x2="744" y2="421" stroke="#d1d5db" stroke-width="1"/>
+<text x="16" y="441" text-anchor="start" fill="#6b7280" font-size="12">key absent, 1.05M entries</text>
+<rect x="269" y="455" width="217" height="16" fill="#9ca3af"/>
+<text x="261" y="467" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
+<text x="492" y="467" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="269" y="477" width="100" height="16" fill="#2563eb"/>
+<text x="261" y="489" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongObjectConcurrentHashMap</text>
+<text x="375" y="489" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.46×</text>
+<rect x="269" y="499" width="150" height="16" fill="#9ca3af"/>
+<text x="261" y="511" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashMapLong</text>
+<text x="425" y="511" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.70×</text>
+</svg>

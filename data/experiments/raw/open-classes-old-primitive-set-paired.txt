@@ -1,0 +1,52 @@
+interleaved paired run, 3 rounds; host load1 per round:
+  round 1: load1 2.84 -> 4.31
+  round 2: load1 4.31 -> 4.44
+  round 3: load1 4.44 -> 3.79
+
+Expectation (reported, not a build gate): j4work/jdk at most 1.00 on the contains cells; the other cells are informational.
+
+operation            threads ratio                   median     min     max  gate
+addExisting                1 j4work/jdk               0.336   0.327   0.343  
+addExisting                1 j4workLong/jdkLong       0.331   0.330   0.335  
+addExisting                1 j4work/j4work            1.021   0.974   1.025  
+addExisting                4 j4work/jdk               0.563   0.561   0.580  
+addExisting                4 j4workLong/jdkLong       0.352   0.351   0.518  
+addExisting                4 j4work/j4work            0.998   0.997   0.998  
+addNew                     1 j4work/jdk               0.792   0.788   0.841  
+addNew                     1 j4workLong/jdkLong       0.800   0.795   0.824  
+addNew                     1 j4work/j4work            1.015   0.992   1.067  
+addNew                     4 j4work/jdk               0.941   0.926   1.033  
+addNew                     4 j4workLong/jdkLong       1.003   0.922   1.041  
+addNew                     4 j4work/j4work            1.022   1.002   1.166  
+containsHitDependent       1 j4work/jdk               0.724   0.719   0.725  ok (<= 1.0)
+containsHitDependent       1 j4workLong/jdkLong       0.706   0.701   0.721  
+containsHitDependent       1 j4work/j4work            0.982   0.981   0.983  
+containsHitDependent       4 j4work/jdk               0.640   0.582   0.645  ok (<= 1.0)
+containsHitDependent       4 j4workLong/jdkLong       0.518   0.492   0.606  
+containsHitDependent       4 j4work/j4work            0.945   0.772   1.043  
+containsHit                1 j4work/jdk               0.647   0.639   0.663  ok (<= 1.0)
+containsHit                1 j4workLong/jdkLong       0.629   0.621   0.634  
+containsHit                1 j4work/j4work            0.996   0.966   1.001  
+containsHit                4 j4work/jdk               0.638   0.637   0.641  ok (<= 1.0)
+containsHit                4 j4workLong/jdkLong       0.609   0.605   0.612  
+containsHit                4 j4work/j4work            1.001   0.994   1.002  
+containsMissDependent       1 j4work/jdk               0.588   0.578   0.616  ok (<= 1.0)
+containsMissDependent       1 j4workLong/jdkLong       0.527   0.493   0.565  
+containsMissDependent       1 j4work/j4work            0.990   0.968   1.009  
+containsMissDependent       4 j4work/jdk               0.381   0.327   0.430  ok (<= 1.0)
+containsMissDependent       4 j4workLong/jdkLong       0.302   0.301   0.320  
+containsMissDependent       4 j4work/j4work            1.001   0.938   1.020  
+containsMiss               1 j4work/jdk               0.634   0.632   0.643  ok (<= 1.0)
+containsMiss               1 j4workLong/jdkLong       0.596   0.586   0.618  
+containsMiss               1 j4work/j4work            1.007   0.896   1.016  
+containsMiss               4 j4work/jdk               0.506   0.504   0.522  ok (<= 1.0)
+containsMiss               4 j4workLong/jdkLong       0.477   0.474   0.480  
+containsMiss               4 j4work/j4work            0.967   0.963   0.991  
+removePresent              1 j4work/jdk               0.815   0.803   0.822  
+removePresent              1 j4workLong/jdkLong       0.768   0.764   0.778  
+removePresent              1 j4work/j4work            1.000   0.990   1.002  
+removePresent              4 j4work/jdk               0.821   0.798   0.887  
+removePresent              4 j4workLong/jdkLong       0.748   0.747   0.766  
+removePresent              4 j4work/j4work            1.002   0.996   1.087  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

@@ -1,0 +1,7 @@
+target/
+*.iml
+.idea/
+*.class
+*.log
+# raw results of the quiet-host runs: kept locally (target/ is wiped by mvn clean), not committed
+collections/verification/j4work-collections-benchmarks/results/

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="248" viewBox="0 0 760 248" font-family="monospace" font-size="12" role="img">
+<title>Retained after clear() from HUGE (1,048,576 entries), object keys, default headers, measured (12 bytes; arrays 16)</title>
+<desc>Retained after clear() from HUGE (1,048,576 entries), object keys, default headers, measured (12 bytes; arrays 16): 5 rows, from 32 B (LinkedList) to 5.24 MB (Vector). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="248" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Retained after clear() from HUGE (1,048,576 entries), object keys, default headers,</text>
+<text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
+<rect x="706" y="53" width="10" height="10" fill="#6b7280"/>
+<text x="722" y="62" text-anchor="start" fill="#111827" font-size="12">JDK</text>
+<rect x="61" y="76" width="3" height="12" fill="#111827"/>
+<text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
+<line x1="176" y1="100" x2="176" y2="214" stroke="#e5e7eb"/>
+<text x="176" y="230" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="346" y1="100" x2="346" y2="214" stroke="#e5e7eb"/>
+<text x="346" y="230" text-anchor="middle" fill="#6b7280" font-size="11">2.00 MB</text>
+<line x1="517" y1="100" x2="517" y2="214" stroke="#e5e7eb"/>
+<text x="517" y="230" text-anchor="middle" fill="#6b7280" font-size="11">4.00 MB</text>
+<line x1="687" y1="100" x2="687" y2="214" stroke="#e5e7eb"/>
+<text x="687" y="230" text-anchor="middle" fill="#6b7280" font-size="11">6.00 MB</text>
+<rect x="176" y="100" width="1" height="16" fill="#6b7280"/>
+<rect x="175" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="112" text-anchor="end" fill="#111827" font-size="12">LinkedList</text>
+<text x="183" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32 B</text>
+<rect x="176" y="122" width="1" height="16" fill="#6b7280"/>
+<rect x="175" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="134" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedQueue</text>
+<text x="183" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="176" y="144" width="1" height="16" fill="#6b7280"/>
+<rect x="175" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="156" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedDeque</text>
+<text x="183" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">72 B</text>
+<rect x="176" y="166" width="414" height="16" fill="#6b7280"/>
+<rect x="589" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="178" text-anchor="end" fill="#111827" font-size="12">ArrayList</text>
+<text x="596" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">4.86 MB</text>
+<rect x="176" y="188" width="447" height="16" fill="#6b7280"/>
+<rect x="622" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="168" y="200" text-anchor="end" fill="#111827" font-size="12">Vector</text>
+<text x="629" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">5.24 MB</text>
+</svg>

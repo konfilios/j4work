@@ -1,0 +1,66 @@
+# Lists: object keys
+
+Deep sizes measured with JOL 0.17 on JDK 21.0.12.1, run `space-fixture`.
+
+**Which list costs least for object keys, at each size?**
+
+Up: [lists](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
+[sets](../sets/README.md). Data: [space-fixture.json](../../../../../data/scorecard/space-fixture.json).
+
+Input data: distinct String keys of equal length (8 characters), values are separate Strings. How to read the tables and
+charts is explained once in the [space scorecard](../README.md#how-to-read-it). The tick on a bar is the figure under
+compact object headers; its exact bytes are in the run file linked as Data above.
+
+## Structure bytes
+
+The container without the key and value objects. A chart per [size class](../../size-classes.md) with a tick at the
+compact figure, then the exact numbers under the default header.
+
+![Structure bytes at EMPTY (0 entries), object keys, default header (12 bytes; arrays 16): 2 rows, from 4 B (COW floor: list, holder reference (computed)) to 48 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-empty.svg)
+
+![Structure bytes at ONE (1 entry), object keys, default header (12 bytes; arrays 16): 2 rows, from 28 B (COW floor: list, holder reference (computed)) to 152 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-one.svg)
+
+![Structure bytes at TINY (4 entries), object keys, default header (12 bytes; arrays 16): 2 rows, from 36 B (COW floor: list, holder reference (computed)) to 224 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-tiny.svg)
+
+![Structure bytes at SMALL (16 entries), object keys, default header (12 bytes; arrays 16): 2 rows, from 84 B (COW floor: list, holder reference (computed)) to 576 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-small.svg)
+
+![Structure bytes at MEDIUM (256 entries), object keys, default header (12 bytes; arrays 16): 2 rows, from 1.04 KB (COW floor: list, holder reference (computed)) to 8.26 KB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-medium.svg)
+
+![Structure bytes at LARGE (65,536 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 2.10 MB (ArrayList) to 2.10 MB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-large.svg)
+
+![Structure bytes at HUGE (1,048,576 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 33.6 MB (ArrayList) to 33.6 MB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-structure-huge.svg)
+
+| implementation | class | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|----------------|-------|------:|------:|------:|------:|------:|------:|------:|
+| JDK | ArrayList | 48 | 152 | 224 | 576 | 8,256 | 2,097,216 | 33,554,496 |
+| floor | COW floor: list, holder reference (computed) | 4 | 28 | 36 | 84 | 1,044 | - | - |
+
+## Total bytes
+
+Keys and values included. A chart per [size class](../../size-classes.md) with a tick at the compact figure, then the
+exact numbers under the default header.
+
+![Total bytes at ONE (1 entry), object keys, default header (12 bytes; arrays 16): 1 rows, from 200 B (ArrayList) to 200 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-one.svg)
+
+![Total bytes at TINY (4 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 416 B (ArrayList) to 416 B (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-tiny.svg)
+
+![Total bytes at SMALL (16 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 1.34 KB (ArrayList) to 1.34 KB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-small.svg)
+
+![Total bytes at MEDIUM (256 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 20.5 KB (ArrayList) to 20.5 KB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-medium.svg)
+
+![Total bytes at LARGE (65,536 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 5.24 MB (ArrayList) to 5.24 MB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-large.svg)
+
+![Total bytes at HUGE (1,048,576 entries), object keys, default header (12 bytes; arrays 16): 1 rows, from 83.9 MB (ArrayList) to 83.9 MB (ArrayList). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/object-keys-total-huge.svg)
+
+| implementation | class | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
+|----------------|-------|------:|------:|------:|------:|------:|------:|------:|
+| JDK | ArrayList | 48 | 200 | 416 | 1,344 | 20,544 | 5,242,944 | 83,886,144 |
+
+## Growth with entries and ratio to the floor
+
+Fixed overhead, marginal cost, shape and ratio to the computed copy-on-write floor, default header.
+
+| implementation | class | Intercept (B) | Slope (B/entry) | Slope incl. payload (B/entry) | Objects per entry | Slots at ONE | Slots per entry | x floor at ONE | x floor at TINY | x floor at SMALL |
+|----------------|-------|--------------:|----------------:|------------------------------:|------------------:|-------------:|----------------:|---------------:|----------------:|-----------------:|
+| JDK | ArrayList | 82.1 | 32.0 | 80.0 | 1.0 | 16 | 2.0 (HUGE) | 5.43 | 6.22 | 6.86 |
+| floor | COW floor: list, holder reference (computed) | 21.4 | 4.0 | - | 0.0 | - | - | - | - | - |

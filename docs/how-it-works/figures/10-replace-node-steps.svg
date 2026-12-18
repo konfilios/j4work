@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1351" viewBox="0 0 960 1351" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 16 nodes</title>
+<desc>Flowchart, top to bottom. Nodes: start: replaceNode(key, value, expected): read table once; alloc: table unallocated? (a question); none: return null, nothing allocated; slot: first = nodeAt(table, index); empty: first is null? (a question); forwarding: first is a forwarding node? (a question); help: helpTransfer, continue with the table it returns; lock: synchronized (first), replaceInBin; same: first still the first node of the slot? (a question); found: a node has the key and valueMatches(expected, value)? (a question); unchanged: BinUpdate.unchanged, sizeDelta 0; kind: new value null? (a question); replace: write value in place, sizeDelta 0; unlink: unlink the node (list) or removeAndUntreeifyIfSmall (tree), sizeDelta -1; done: return the result; count: after the lock: addCount(-1, NO_RESIZE_CHECK), return the removed value. Edges: start to alloc; alloc to none (yes); alloc to slot (no); slot to empty; empty to none (yes); empty to forwarding (no); forwarding to help (yes); help to alloc; forwarding to lock (no); lock to same; same to alloc (no: null BinUpdate); same to found (yes); found to unchanged (no); found to kind (yes); kind to replace (no); kind to unlink (yes); unchanged to done; replace to done; unlink to count.</desc>
+<rect width="960" height="1351" fill="#ffffff"/>
+<g><title>Edge start to alloc</title>
+<polyline points="253,58 253,97" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="253,106 249,97 257,97" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to none</title>
+<polyline points="252,156 252,193 188,193 188,284 201,284 201,442" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="201,451 197,442 205,442" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge alloc to slot</title>
+<polyline points="252,156 252,218 317,218 317,221" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="317,230 313,221 321,221" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge slot to empty</title>
+<polyline points="317,260 317,284 303,284 303,299" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="303,308 299,299 307,299" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to none</title>
+<polyline points="303,358 303,395 201,395 201,442" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="201,451 197,442 205,442" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge empty to forwarding</title>
+<polyline points="303,358 303,420 405,420 405,423" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="405,432 401,423 409,423" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to help</title>
+<polyline points="405,512 405,549 298,549 298,577" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="298,586 294,577 302,577" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge help to alloc</title>
+<polyline points="193,607 105,607 105,131 143,131" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="152,131 143,135 143,127" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge forwarding to lock</title>
+<polyline points="405,512 405,574 512,574 512,577" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="512,586 508,577 516,577" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge lock to same</title>
+<polyline points="512,628 512,667" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="512,676 508,667 516,667" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge same to alloc</title>
+<polyline points="624,731 774,731 774,131 362,131" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="353,131 362,127 362,135" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge same to found</title>
+<polyline points="512,786 512,826" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="512,835 508,826 516,826" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge found to unchanged</title>
+<polyline points="512,975 512,1012 408,1012 408,1044" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="408,1053 404,1044 412,1044" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge found to kind</title>
+<polyline points="512,975 512,1037 615,1037 615,1040" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="615,1049 611,1040 619,1040" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to replace</title>
+<polyline points="615,1099 615,1136 512,1136 512,1171" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="512,1180 508,1171 516,1171" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge kind to unlink</title>
+<polyline points="615,1099 615,1161 718,1161 718,1164" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="718,1173 714,1164 722,1164" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge unchanged to done</title>
+<polyline points="408,1095 408,1254 445,1254 445,1282" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="445,1291 441,1282 449,1282" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge replace to done</title>
+<polyline points="512,1222 512,1254 445,1254 445,1282" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="445,1291 441,1282 449,1282" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge unlink to count</title>
+<polyline points="718,1230 718,1254 746,1254 746,1269" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="746,1278 742,1269 750,1269" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>replaceNode(key, value, expected): read table once</title>
+<rect x="151" y="16" width="204" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="253" y="33" font-size="12" text-anchor="middle" fill="#111827">replaceNode(key, value,</text>
+<text x="253" y="48" font-size="12" text-anchor="middle" fill="#111827">expected): read table once</text>
+</g>
+<g><title>table unallocated?</title>
+<polygon points="252,106 353,131 252,156 152,131" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="252" y="135" font-size="12" text-anchor="middle" fill="#111827">table unallocated?</text>
+</g>
+<g><title>return null, nothing allocated</title>
+<rect x="121" y="451" width="160" height="42" fill="#ffffff" stroke="#9ca3af" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="201" y="468" font-size="12" text-anchor="middle" fill="#111827">return null, nothing</text>
+<text x="201" y="483" font-size="12" text-anchor="middle" fill="#111827">allocated</text>
+</g>
+<g><title>first = nodeAt(table, index)</title>
+<rect x="208" y="230" width="218" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="317" y="249" font-size="12" text-anchor="middle" fill="#111827">first = nodeAt(table, index)</text>
+</g>
+<g><title>first is null?</title>
+<polygon points="303,308 383,333 303,358 223,333" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="303" y="337" font-size="12" text-anchor="middle" fill="#111827">first is null?</text>
+</g>
+<g><title>first is a forwarding node?</title>
+<polygon points="405,432 506,472 405,512 305,472" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="405" y="468" font-size="12" text-anchor="middle" fill="#111827">first is a</text>
+<text x="405" y="483" font-size="12" text-anchor="middle" fill="#111827">forwarding node?</text>
+</g>
+<g><title>helpTransfer, continue with the table it returns</title>
+<rect x="193" y="586" width="211" height="42" fill="#fcd34d" stroke="#b45309" stroke-width="1"/>
+<text x="298" y="603" font-size="12" text-anchor="middle" fill="#111827">helpTransfer, continue with</text>
+<text x="298" y="618" font-size="12" text-anchor="middle" fill="#111827">the table it returns</text>
+</g>
+<g><title>synchronized (first), replaceInBin</title>
+<rect x="428" y="586" width="168" height="42" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+<text x="512" y="603" font-size="12" text-anchor="middle" fill="#111827">synchronized (first),</text>
+<text x="512" y="618" font-size="12" text-anchor="middle" fill="#111827">replaceInBin</text>
+</g>
+<g><title>first still the first node of the slot?</title>
+<polygon points="512,676 624,731 512,786 400,731" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="512" y="720" font-size="12" text-anchor="middle" fill="#111827">first still the</text>
+<text x="512" y="735" font-size="12" text-anchor="middle" fill="#111827">first node of the</text>
+<text x="512" y="750" font-size="12" text-anchor="middle" fill="#111827">slot?</text>
+</g>
+<g><title>a node has the key and valueMatches(expected, value)?</title>
+<polygon points="512,835 659,905 512,975 365,905" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="512" y="886" font-size="12" text-anchor="middle" fill="#111827">a node has the key</text>
+<text x="512" y="901" font-size="12" text-anchor="middle" fill="#111827">and</text>
+<text x="512" y="916" font-size="12" text-anchor="middle" fill="#111827">valueMatches(expected,</text>
+<text x="512" y="931" font-size="12" text-anchor="middle" fill="#111827">value)?</text>
+</g>
+<g><title>BinUpdate.unchanged, sizeDelta 0</title>
+<rect x="328" y="1053" width="160" height="42" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="408" y="1070" font-size="12" text-anchor="middle" fill="#111827">BinUpdate.unchanged,</text>
+<text x="408" y="1085" font-size="12" text-anchor="middle" fill="#111827">sizeDelta 0</text>
+</g>
+<g><title>new value null?</title>
+<polygon points="615,1049 700,1074 615,1099 530,1074" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="615" y="1078" font-size="12" text-anchor="middle" fill="#111827">new value null?</text>
+</g>
+<g><title>write value in place, sizeDelta 0</title>
+<rect x="428" y="1180" width="168" height="42" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="512" y="1197" font-size="12" text-anchor="middle" fill="#111827">write value in place,</text>
+<text x="512" y="1212" font-size="12" text-anchor="middle" fill="#111827">sizeDelta 0</text>
+</g>
+<g><title>unlink the node (list) or removeAndUntreeifyIfSmall (tree), sizeDelta -1</title>
+<rect x="620" y="1173" width="196" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="718" y="1190" font-size="12" text-anchor="middle" fill="#111827">unlink the node (list) or</text>
+<text x="718" y="1205" font-size="12" text-anchor="middle" fill="#111827">removeAndUntreeifyIfSmall</text>
+<text x="718" y="1220" font-size="12" text-anchor="middle" fill="#111827">(tree), sizeDelta -1</text>
+</g>
+<g><title>return the result</title>
+<rect x="376" y="1291" width="139" height="30" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="445" y="1310" font-size="12" text-anchor="middle" fill="#111827">return the result</text>
+</g>
+<g><title>after the lock: addCount(-1, NO_RESIZE_CHECK), return the removed value</title>
+<rect x="637" y="1278" width="218" height="57" fill="#ffffff" stroke="#334155" stroke-width="1"/>
+<text x="746" y="1295" font-size="12" text-anchor="middle" fill="#111827">after the lock: addCount(-1,</text>
+<text x="746" y="1310" font-size="12" text-anchor="middle" fill="#111827">NO_RESIZE_CHECK), return the</text>
+<text x="746" y="1325" font-size="12" text-anchor="middle" fill="#111827">removed value</text>
+</g>
+<text x="226" y="186" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="278" y="211" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="277" y="388" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="347" y="413" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="379" y="542" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="451" y="567" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="628" y="724" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no: null BinUpdate</text>
+<text x="518" y="801" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="493" y="1005" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="552" y="1030" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+<text x="596" y="1129" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">no</text>
+<text x="655" y="1154" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">yes</text>
+</svg>

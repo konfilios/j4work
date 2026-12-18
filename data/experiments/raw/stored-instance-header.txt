@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-05
+suite: stored-instance
+run: 20261205T172543Z
+rounds: 3
+threads: 1,4
+loadavg before: 0.75 2.25 2.39 1/676 986377
+loadavg after: 3.85 2.99 2.62 1/682 994115

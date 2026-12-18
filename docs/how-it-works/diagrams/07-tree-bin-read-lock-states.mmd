@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> Free
+  Free: Free, lockState is {{const TreeBinLockState.UNLOCKED}}, a reader enters the tree
+  Inside: Readers inside, lockState is READER ({{const TreeBinLockState.READER}}) per reader, another may enter
+  Held: Writer holds, WRITER ({{const TreeBinLockState.WRITER}}) is set, a reader scans the list form
+  Draining: Writer waits, WAITER ({{const TreeBinLockState.WAITER}}) is set, a reader scans the list form
+  Free --> Inside: a reader adds READER with a compare-and-set
+  Inside --> Inside: a reader enters or leaves, the count changes by READER
+  Inside --> Free: the last reader leaves with getAndAdd(-READER)
+  Free --> Held: a writer sets WRITER
+  Inside --> Draining: a writer sets WAITER and parks
+  Draining --> Held: the last reader leaves and unparks the waiter, the writer sets WRITER
+  Held --> Free: the writer stores UNLOCKED

@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-05
+suite: eclipse-adapter
+run: 20261205T181905Z
+rounds: 9
+threads: 1,4
+loadavg before: 0.65 0.99 1.19 1/682 1011807
+loadavg after: 3.43 2.72 2.39 2/684 1024626

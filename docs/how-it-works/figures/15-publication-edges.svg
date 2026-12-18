@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" font-family="monospace" font-size="12" role="img">
+<title>Flowchart of 6 nodes</title>
+<desc>Flowchart, left to right. Nodes: build: writer: constructs the node, key, hash, value, next; publish: writer: CAS or setNodeAt, a release store, into table[i]; read: reader: nodeAt, an acquire read of table[i]; tablewrite: writer: volatile write of table, after the slots of the new table are filled; tableread: reader: volatile read of table, once; follow: reader: next and value, volatile reads; key and hash are final. Edges: build to publish; publish to read (release, then acquire) (release/acquire edge); tablewrite to tableread; tableread to read; read to follow.</desc>
+<rect width="960" height="200" fill="#ffffff"/>
+<g><title>Edge build to publish</title>
+<polyline points="218,44 242,44 242,55 257,55" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="266,55 257,59 257,51" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge publish to read</title>
+<polyline points="426,55 542,55 542,91 545,91" fill="none" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="554,91 545,95 545,87" fill="#0369a1" stroke="#0369a1"/>
+</g>
+<g><title>Edge tablewrite to tableread</title>
+<polyline points="211,140 242,140 242,129 261,129" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="270,129 261,133 261,125" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge tableread to read</title>
+<polyline points="423,129 542,129 542,91 545,91" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="554,91 545,95 545,87" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>Edge read to follow</title>
+<polyline points="700,91 739,91" fill="none" stroke="#111827" stroke-width="2"/>
+<polygon points="748,91 739,95 739,87" fill="#111827" stroke="#111827"/>
+</g>
+<g><title>writer: constructs the node, key, hash, value, next</title>
+<rect x="58" y="16" width="160" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="138" y="33" font-size="12" text-anchor="middle" fill="#111827">writer: constructs</text>
+<text x="138" y="48" font-size="12" text-anchor="middle" fill="#111827">the node, key, hash,</text>
+<text x="138" y="63" font-size="12" text-anchor="middle" fill="#111827">value, next</text>
+</g>
+<g><title>writer: CAS or setNodeAt, a release store, into table[i]</title>
+<rect x="266" y="27" width="160" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="346" y="44" font-size="12" text-anchor="middle" fill="#111827">writer: CAS or</text>
+<text x="346" y="59" font-size="12" text-anchor="middle" fill="#111827">setNodeAt, a release</text>
+<text x="346" y="74" font-size="12" text-anchor="middle" fill="#111827">store, into table[i]</text>
+</g>
+<g><title>reader: nodeAt, an acquire read of table[i]</title>
+<rect x="554" y="63" width="146" height="57" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="627" y="80" font-size="12" text-anchor="middle" fill="#111827">reader: nodeAt, an</text>
+<text x="627" y="95" font-size="12" text-anchor="middle" fill="#111827">acquire read of</text>
+<text x="627" y="110" font-size="12" text-anchor="middle" fill="#111827">table[i]</text>
+</g>
+<g><title>writer: volatile write of table, after the slots of the new table are filled</title>
+<rect x="65" y="97" width="146" height="87" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="138" y="114" font-size="12" text-anchor="middle" fill="#111827">writer: volatile</text>
+<text x="138" y="129" font-size="12" text-anchor="middle" fill="#111827">write of table,</text>
+<text x="138" y="144" font-size="12" text-anchor="middle" fill="#111827">after the slots of</text>
+<text x="138" y="159" font-size="12" text-anchor="middle" fill="#111827">the new table are</text>
+<text x="138" y="174" font-size="12" text-anchor="middle" fill="#111827">filled</text>
+</g>
+<g><title>reader: volatile read of table, once</title>
+<rect x="270" y="108" width="153" height="42" fill="#f0abfc" stroke="#a21caf" stroke-width="1"/>
+<text x="346" y="125" font-size="12" text-anchor="middle" fill="#111827">reader: volatile</text>
+<text x="346" y="140" font-size="12" text-anchor="middle" fill="#111827">read of table, once</text>
+</g>
+<g><title>reader: next and value, volatile reads; key and hash are final</title>
+<rect x="748" y="55" width="153" height="72" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+<text x="824" y="72" font-size="12" text-anchor="middle" fill="#111827">reader: next and</text>
+<text x="824" y="87" font-size="12" text-anchor="middle" fill="#111827">value, volatile</text>
+<text x="824" y="102" font-size="12" text-anchor="middle" fill="#111827">reads; key and hash</text>
+<text x="824" y="117" font-size="12" text-anchor="middle" fill="#111827">are final</text>
+</g>
+<text x="430" y="33" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">release, then</text>
+<text x="430" y="48" font-size="12" text-anchor="start" fill="#111827" stroke="#ffffff" stroke-width="3" paint-order="stroke">acquire</text>
+</svg>

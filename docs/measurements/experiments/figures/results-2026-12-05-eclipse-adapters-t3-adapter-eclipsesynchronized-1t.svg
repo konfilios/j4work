@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="175" viewBox="0 0 760 175" font-family="monospace" font-size="12" role="img">
+<title>adapter / eclipseSynchronized by operation, 1 thread</title>
+<desc>adapter / eclipseSynchronized by operation, 1 thread: 3 bars, from 0.864× (getMiss) to 2.68× (addAndGet)</desc>
+<rect width="760" height="175" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">adapter / eclipseSynchronized by operation, 1 thread</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="89" y1="71" x2="89" y2="141" stroke="#e5e7eb"/>
+<text x="89" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="291" y1="71" x2="291" y2="141" stroke="#e5e7eb"/>
+<text x="291" y="157" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<line x1="492" y1="71" x2="492" y2="141" stroke="#e5e7eb"/>
+<text x="492" y="157" text-anchor="middle" fill="#6b7280" font-size="11">2.00×</text>
+<line x1="694" y1="71" x2="694" y2="141" stroke="#e5e7eb"/>
+<text x="694" y="157" text-anchor="middle" fill="#6b7280" font-size="11">3.00×</text>
+<line x1="291" y1="69" x2="291" y2="141" stroke="#111827" stroke-width="1"/>
+<text x="291" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="89" y="71" width="174" height="16" fill="#2563eb"/>
+<text x="81" y="83" text-anchor="end" fill="#111827" font-size="12">getMiss</text>
+<text x="269" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.864×</text>
+<rect x="89" y="93" width="533" height="16" fill="#2563eb"/>
+<text x="81" y="105" text-anchor="end" fill="#111827" font-size="12">compute</text>
+<text x="628" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.65×</text>
+<rect x="89" y="115" width="540" height="16" fill="#2563eb"/>
+<text x="81" y="127" text-anchor="end" fill="#111827" font-size="12">addAndGet</text>
+<text x="635" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.68×</text>
+</svg>

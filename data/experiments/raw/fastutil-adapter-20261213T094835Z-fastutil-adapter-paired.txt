@@ -1,0 +1,24 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 4.84 -> 6.48
+  round 2: load1 6.48 -> 6.83
+  round 3: load1 6.83 -> 6.24
+  round 4: load1 6.24 -> 6.19
+  round 5: load1 6.19 -> 7.50
+  round 6: load1 7.50 -> 7.04
+  round 7: load1 7.04 -> 7.87
+  round 8: load1 7.87 -> 8.18
+  round 9: load1 8.18 -> 7.20
+
+Expectation (reported, not a build gate): fastutilAdapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational. The counter is mergeInt(key, 1, sum) for fastutilAdapter and fastutilSynchronized, which hold fastutil's interface type, and addTo for fastutilAdapterDirect, which holds the class.
+
+operation            threads ratio                   median     min     max  gate
+removeThenPut              1 fillValueMeasureValue/j4work   1.074   0.572   1.730  
+removeThenPut              1 fillVoidMeasureVoid/j4work   1.160   0.535   2.142  
+removeThenPut              1 fillVoidMeasureValue/j4work   1.047   0.508   1.517  
+removeThenPut              1 j4work/j4work            1.004   0.959   2.002  
+removeThenPut              4 fillValueMeasureValue/j4work   1.031   0.647   1.565  
+removeThenPut              4 fillVoidMeasureVoid/j4work   0.985   0.597   1.659  
+removeThenPut              4 fillVoidMeasureValue/j4work   1.023   0.616   1.557  
+removeThenPut              4 j4work/j4work            1.032   0.679   1.627  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

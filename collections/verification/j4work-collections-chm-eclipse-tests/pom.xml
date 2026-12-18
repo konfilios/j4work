@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.j4work</groupId>
+    <artifactId>j4work-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <artifactId>j4work-collections-chm-eclipse-tests</artifactId>
+  <name>j4work-collections-chm-eclipse-tests</name>
+  <description>The abstract test chain that Eclipse Collections wrote for its own ConcurrentHashMap, copied unmodified and run against the object-to-object adapter of j4work-collections-eclipse.</description>
+
+  <properties>
+    <!-- The Central publishing plugin leaves this module out of the bundle (it is not published). -->
+    <j4work.central.skipPublishing>true</j4work.central.skipPublishing>
+  </properties>
+
+  <licenses>
+    <license>
+      <name>Eclipse Public License v1.0 or Eclipse Distribution License v1.0</name>
+      <url>https://www.eclipse.org/legal/epl-v10.html</url>
+    </license>
+  </licenses>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <!-- Tests compile on the class path, as they run: they are not patched into a module. -->
+              <useModulePath>false</useModulePath>
+              <!-- upstream/java holds the unmodified copies of Eclipse's test classes, compiled with our own test class. -->
+              <compileSourceRoots>
+                <root>${project.basedir}/src/test/java</root>
+                <root>${project.basedir}/upstream/java</root>
+                <!-- Eclipse's abstract map test chains rendered from its templates by the project's code generator, and
+                     the concrete classes rendered from our templates by the same generator, and the object-valued
+                     values() tests derived from Eclipse's own by that generator. The templates and the generator are
+                     not part of the published tree, which holds the rendered classes. -->
+                <root>${project.basedir}/src/test/generated/eclipse</root>
+                <root>${project.basedir}/src/test/generated/derived</root>
+                <root>${project.basedir}/src/test/generated/j4work</root>
+              </compileSourceRoots>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>unpack-eclipse-unsigned</id>
+            <phase>process-test-classes</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <!-- The published jar of Eclipse's implementation is signed. The pristine copies of Eclipse's test classes are
+                   compiled into Eclipse's own packages, and the JVM refuses classes of one package with different signers
+                   (SecurityException). The class files stay the published ones; only the signature files are left out. -->
+              <includeGroupIds>org.eclipse.collections</includeGroupIds>
+              <includeArtifactIds>eclipse-collections</includeArtifactIds>
+              <excludes>META-INF/*.SF,META-INF/*.RSA,META-INF/*.DSA,META-INF/*.EC</excludes>
+              <outputDirectory>${project.build.directory}/eclipse-unsigned</outputDirectory>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- The tests run on the class path: Eclipse's testutils bring JUnit 4 classes, and the module has no descriptor. -->
+          <useModulePath>false</useModulePath>
+          <!-- The unsigned unpacking of the jar replaces the signed jar on the test class path (see unpack-eclipse-unsigned). -->
+          <classpathDependencyExcludes>
+            <classpathDependencyExclude>org.eclipse.collections:eclipse-collections</classpathDependencyExclude>
+          </classpathDependencyExcludes>
+          <additionalClasspathElements>
+            <additionalClasspathElement>${project.build.directory}/eclipse-unsigned</additionalClasspathElement>
+          </additionalClasspathElements>
+          <!-- Test discovery: every concrete *Test class of src/test/java runs; the abstract chain of upstream/java is
+               reached through it. -->
+          <includes>
+            <include>**/*Test.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!--
+    No Checkstyle and no -Werror on the copies: upstream/java is Eclipse's code, kept byte for byte. The line-length and
+    Javadoc-form checks of the parent read only src/main/java and src/test/java, so they apply to our test class alone,
+    and the parent's Error Prone run excludes every path with an upstream directory (-XepExcludedPaths), so no switch
+    is needed here.
+  -->
+
+  <dependencies>
+    <dependency>
+      <groupId>org.j4work.collections</groupId>
+      <artifactId>j4work-collections-eclipse</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections</artifactId>
+      <version>${eclipse-collections.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- Verify and the other test helpers of Eclipse. Their pom declares junit 4 (the classes of org.junit.Assert that
+           Verify calls) in compile scope, so it arrives here transitively in test scope; no declaration of it is made. -->
+      <groupId>org.eclipse.collections</groupId>
+      <artifactId>eclipse-collections-testutils</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- Matchers.isOneOf, which the trait suite of Eclipse (UnorderedIterableTestCase) calls. Eclipse declares
+           hamcrest-core and hamcrest-library 1.3 in test scope; hamcrest-core arrives with junit 4 and
+           eclipse-collections-testutils does not declare either, and hamcrest-library brings the core along. -->
+      <groupId>org.hamcrest</groupId>
+      <artifactId>hamcrest-library</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

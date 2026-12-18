@@ -1,0 +1,43 @@
+protected <T> java.util.Spliterator<T> org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.newMappedSpliterator(org.j4work.function.LongDoubleToObjectFunction<? extends T>) | returns java.util.Spliterator<T> | params org.j4work.function.LongDoubleToObjectFunction<? extends T>
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.containsEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.containsEntryValue(double) | returns boolean | params double
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.forEachEntryWhile(org.j4work.function.LongDoublePredicate) | returns boolean | params org.j4work.function.LongDoublePredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.hasNoEntries() | returns boolean | params -
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.hasSameEntriesAs(org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap) | returns boolean | params org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.putEntry(long,double,boolean) | returns boolean | params long, double, boolean
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.removeEntriesIf(org.j4work.function.LongDoublePredicate) | returns boolean | params org.j4work.function.LongDoublePredicate
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.removeEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.removeEntry(long,double) | returns boolean | params long, double
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.replaceEntry(long,double) | returns boolean | params long, double
+protected boolean org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.replaceEntry(long,double,double) | returns boolean | params long, double, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.addToEntry(long,double) | returns double | params long, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.computeEntryIfAbsent(long,java.util.function.LongToDoubleFunction) | returns double | params long, java.util.function.LongToDoubleFunction
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.computeEntryIfPresentValue(long,double,org.j4work.function.LongDoubleToDoubleFunction) | returns double | params long, double, org.j4work.function.LongDoubleToDoubleFunction
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.computeEntryValue(long,double,org.j4work.function.LongDoubleToDoubleFunction) | returns double | params long, double, org.j4work.function.LongDoubleToDoubleFunction
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.findEntryValue(long,double) | returns double | params long, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.getAndAddToEntry(long,double,double) | returns double | params long, double, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.mergeEntry(long,double,java.util.function.DoubleBinaryOperator) | returns double | params long, double, java.util.function.DoubleBinaryOperator
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.putEntryValue(long,double,boolean,double) | returns double | params long, double, boolean, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.removeEntryValue(long,double) | returns double | params long, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.replaceEntryValue(long,double,double) | returns double | params long, double, double
+protected double org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.updateEntry(long,double,org.j4work.function.LongDoubleToDoubleFunction) | returns double | params long, double, org.j4work.function.LongDoubleToDoubleFunction
+protected int org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.entriesHashCode() | returns int | params -
+protected int org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.entryCount() | returns int | params -
+protected java.lang.String org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.entriesToString() | returns java.lang.String | params -
+protected java.util.OptionalDouble org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.computeEntryOptional(long,org.j4work.function.LongObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>) | returns java.util.OptionalDouble | params long, org.j4work.function.LongObjectToObjectFunction<java.util.OptionalDouble, java.util.OptionalDouble>
+protected java.util.OptionalDouble org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.findEntryOptional(long) | returns java.util.OptionalDouble | params long
+protected java.util.PrimitiveIterator$OfDouble org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.newValueIterator() | returns java.util.PrimitiveIterator$OfDouble | params -
+protected java.util.PrimitiveIterator$OfLong org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.newKeyIterator() | returns java.util.PrimitiveIterator$OfLong | params -
+protected java.util.Spliterator$OfDouble org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.newValueSpliterator() | returns java.util.Spliterator$OfDouble | params -
+protected java.util.Spliterator$OfLong org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.newKeySpliterator() | returns java.util.Spliterator$OfLong | params -
+protected long org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.longEntryCount() | returns long | params -
+protected org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap() | params -
+protected org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap(int) | params int
+protected org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap(int,org.j4work.collections.chm.TablePolicy) | params int, org.j4work.collections.chm.TablePolicy
+protected org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap(org.j4work.collections.chm.TablePolicy) | params org.j4work.collections.chm.TablePolicy
+protected void org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.clearEntries() | returns void | params -
+protected void org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.forEachEntry(org.j4work.function.LongDoubleConsumer) | returns void | params org.j4work.function.LongDoubleConsumer
+protected void org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.readEntries(java.io.ObjectInputStream) throws java.io.IOException | returns void | params java.io.ObjectInputStream
+protected void org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.replaceAllEntries(org.j4work.function.LongDoubleToDoubleFunction) | returns void | params org.j4work.function.LongDoubleToDoubleFunction
+protected void org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.writeEntries(java.io.ObjectOutputStream) throws java.io.IOException | returns void | params java.io.ObjectOutputStream
+public org.j4work.collections.chm.TablePolicy org.j4work.collections.chm.primitive.map.AbstractLongDoubleConcurrentHashMap.policy() | returns org.j4work.collections.chm.TablePolicy | params -
