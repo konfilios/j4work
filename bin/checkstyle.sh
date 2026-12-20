@@ -47,7 +47,14 @@ table() {
       total[rule]++
     }
     END {
-      m = asorti(files, fileOrder)
+      # sorted by hand: the sort functions of GNU awk are not in every awk (mawk, the awk of busybox)
+      m = 0
+      for (name in files) { m++; fileOrder[m] = name }
+      for (a = 2; a <= m; a++) {
+        held = fileOrder[a]
+        for (b = a - 1; b >= 1 && fileOrder[b] > held; b--) { fileOrder[b + 1] = fileOrder[b] }
+        fileOrder[b + 1] = held
+      }
       if (m == 0) { print "(no violations)"; exit 0 }
       printf "%-34s", "file"
       for (i = 1; i <= n; i++) printf " %4s", code[order[i]]

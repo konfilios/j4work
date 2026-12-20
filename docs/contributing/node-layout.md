@@ -176,8 +176,14 @@ bytes).
 
 ## How to regenerate
 
-Run `./mvnw -B -o test -pl :j4work-collections -am -Dtest=NodeLayoutTest` and read the assertion message: it names the class, the
-model and the actual value. To see a whole layout, print `ClassLayout.parseClass(type).toPrintable()` and the same
+Run
+
+```
+./mvnw -B -o test -pl :j4work-collections -am -Dtest=NodeLayoutTest -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+and read the assertion message: it names the class, the model and the actual value. The last option is needed because
+the modules that are built along with this one have no test of that name. To see a whole layout, print `ClassLayout.parseClass(type).toPrintable()` and the same
 call with the simulated layouter (a `HotSpotLayouter` over `Model64_Lilliput(true, 8, false)` for JDK 21, the layouter
 of `HeaderModel.COMPACT` in the benchmarks module). Then edit the table in `NodeLayoutTest` and the four tables above in the
 same commit.

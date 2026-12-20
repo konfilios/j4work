@@ -18,8 +18,8 @@ Exception. It contains:
   commit, fetch date, hashes;
 - [`LOCAL-MODIFICATIONS.md`](../../collections/reference/j4work-collections-chm-reference/LOCAL-MODIFICATIONS.md), the list of
   every local modification with before and after;
-- `bin/diff-upstream.sh`, which prints the diff against `upstream/` (package and import lines ignored) and fails if any
-  hunk has no `J4WORK-LOCAL-MODIFICATION` marker.
+- `bin/diff-upstream.sh` of that module (not the `bin/` of the repository), which prints the diff against `upstream/`
+  (package and import lines ignored) and fails if any hunk has no `J4WORK-LOCAL-MODIFICATION` marker.
 
 The tag is `jdk-21.0.12.1+1` of the `jdk21u` repository, chosen because it is the build of the JDK this project is
 verified on. Reference extractions of other structures go under `...collections.reference.<structure>`.
