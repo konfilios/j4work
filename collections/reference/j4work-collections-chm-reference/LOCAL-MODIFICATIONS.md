@@ -3,8 +3,8 @@
 `src/main/java/org/j4work/collections/reference/chm/ConcurrentHashMap.java` is the upstream file
 (`upstream/ConcurrentHashMap.java`, tag `jdk-21.0.12.1+1`, see `UPSTREAM.md`) with the minimum edits needed
 to compile and run outside `java.base`. Every edit is marked `// J4WORK-LOCAL-MODIFICATION: <name>` and listed here;
-`bin/diff-upstream.sh` prints the full diff (package and import lines ignored) and fails if any hunk has no
-marker. Everything else, including Javadoc and implementation comments, is byte-identical to upstream.
+`bin/diff-upstream.sh` of this module prints the full diff (package and import lines ignored) and fails if any hunk
+has no marker. Everything else, including Javadoc and implementation comments, is byte-identical to upstream.
 Some upstream comments still mention `jdk.internal.misc.Unsafe`; they describe the original design and are
 deliberately left untouched.
 

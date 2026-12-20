@@ -29,8 +29,8 @@ Every file under `upstream/` is a pristine copy of the OpenJDK source, fetched u
 ## What is derived from what
 
 * `src/main/java/org/j4work/collections/reference/chm/ConcurrentHashMap.java` is `upstream/ConcurrentHashMap.java`
-  with only the compile-enabling local modifications listed in `LOCAL-MODIFICATIONS.md`. Run `bin/diff-upstream.sh` to see every hunk;
-  each must carry a `J4WORK-LOCAL-MODIFICATION` marker.
+  with only the compile-enabling local modifications listed in `LOCAL-MODIFICATIONS.md`. Run this module's
+  `bin/diff-upstream.sh` to see every hunk; each must carry a `J4WORK-LOCAL-MODIFICATION` marker.
 * The files in each arm below `collections/core/j4work-collections/src/test/generated/tck` are the files in
   `upstream/tck/` with a `package` line, the `ConcurrentHashMap` import turned into the class of the arm
   (`J4WORK-INDIRECTION`) and, in `JSR166TestCase`, the all-classes suite trimmed to the ported tests (`J4WORK-TRIM`).

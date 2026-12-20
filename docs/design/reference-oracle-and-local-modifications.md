@@ -18,8 +18,9 @@ Exception. It contains:
   commit, fetch date, hashes;
 - [`LOCAL-MODIFICATIONS.md`](../../collections/reference/j4work-collections-chm-reference/LOCAL-MODIFICATIONS.md), the list of
   every local modification with before and after;
-- `bin/diff-upstream.sh` of that module (not the `bin/` of the repository), which prints the diff against `upstream/`
-  (package and import lines ignored) and fails if any hunk has no `J4WORK-LOCAL-MODIFICATION` marker.
+- the module's own script `collections/reference/j4work-collections-chm-reference/bin/diff-upstream.sh`,
+  which prints the diff against `upstream/` (package and import lines ignored) and fails if any hunk has no
+  `J4WORK-LOCAL-MODIFICATION` marker.
 
 The tag is `jdk-21.0.12.1+1` of the `jdk21u` repository, chosen because it is the build of the JDK this project is
 verified on. Reference extractions of other structures go under `...collections.reference.<structure>`.
@@ -101,6 +102,6 @@ dropped because a generator over an unreadable monolith produces unreadable outp
 
 - Never edit `j4work-collections-chm-reference`. A behaviour question is answered by running the oracle: when a lint or
   a refactor and the oracle disagree, the oracle wins.
-- A new local modification needs a marker, an entry in `LOCAL-MODIFICATIONS.md` and a test; `bin/diff-upstream.sh` must
-  stay clean.
+- A new local modification needs a marker, an entry in `LOCAL-MODIFICATIONS.md` and a test; the module's `bin/diff-upstream.sh`
+  must stay clean.
 - Anything that `@Contended` would have done in JDK-derived code outside `java.base` must be done explicitly.
