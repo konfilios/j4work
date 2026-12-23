@@ -2,6 +2,7 @@ package org.j4work.collections.chm.internal.collection;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -135,6 +136,18 @@ class CollectionOpsToArrayTest {
         assertEquals(String[].class, result.getClass());
         assertEquals(size, result.length);
         assertArrayEquals(expected(size), result);
+    }
+
+    @ParameterizedTest(name = SIZES_NOTE + " {0}")
+    @ValueSource(ints = {1, 2, 1023, 1024, 1025, 2048, 5000})
+    void typedArrayAsLongAsTheCountButFewerThanTheElementsIsWrittenAndAGrownCopyIsReturned(int size) {
+        final int count = size - 1;
+        final String[] given = new String[count];
+        final String[] result = CollectionOps.toArray(elements(size), count, given);
+        assertNotSame(given, result);
+        assertEquals(String[].class, result.getClass());
+        assertArrayEquals(expected(size), result);
+        assertArrayEquals(Arrays.copyOf(expected(size), count), given);
     }
 
     @ParameterizedTest(name = SIZES_NOTE + " {0}")

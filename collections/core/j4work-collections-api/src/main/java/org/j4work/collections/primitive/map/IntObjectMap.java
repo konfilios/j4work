@@ -187,9 +187,12 @@ public interface IntObjectMap<V> {
      * is weakly consistent where the implementation is concurrent, and returns it, under the contract of
      * {@link java.util.Collection#toArray(Object[])}: if the array is long enough, the values are at the front and a
      * null follows the last of them, when the array has room for it; otherwise a new array of the same runtime type is
-     * returned, exactly as long as the number of values the traversal met. The keys come from {@link #keysToArray}, a
-     * second traversal, so the two arrays are index-aligned only if the map is not modified between the calls; to read
-     * keys with their values, use {@link #forEach}.
+     * returned, exactly as long as the number of values the traversal met. Where the implementation is concurrent, an
+     * array that was long enough for {@link #size} can still prove too short when the map grows during the traversal:
+     * the values met until then may already have been written into it, and the new array that is returned holds every
+     * value the traversal met. The keys come from {@link #keysToArray}, a second traversal, so the two arrays are
+     * index-aligned only if the map is not modified between the calls; to read keys with their values, use
+     * {@link #forEach}.
      *
      * @param into the array to fill, if it is long enough
      * @throws NullPointerException if the array is null
