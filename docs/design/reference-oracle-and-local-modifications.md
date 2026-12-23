@@ -102,6 +102,6 @@ dropped because a generator over an unreadable monolith produces unreadable outp
 
 - Never edit `j4work-collections-chm-reference`. A behaviour question is answered by running the oracle: when a lint or
   a refactor and the oracle disagree, the oracle wins.
-- A new local modification needs a marker, an entry in `LOCAL-MODIFICATIONS.md` and a test; the module's `bin/diff-upstream.sh`
-  must stay clean.
+- A new local modification needs a marker, an entry in `LOCAL-MODIFICATIONS.md` and a test; the module's script
+  `collections/reference/j4work-collections-chm-reference/bin/diff-upstream.sh` must stay clean.
 - Anything that `@Contended` would have done in JDK-derived code outside `java.base` must be done explicitly.

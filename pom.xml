@@ -569,6 +569,19 @@
             </configuration>
           </execution>
           <execution>
+            <id>check-docs-scripts</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>bash</executable>
+              <arguments>
+                <argument>${maven.multiModuleProjectDirectory}/bin/check-docs-scripts.sh</argument>
+              </arguments>
+            </configuration>
+          </execution>
+          <execution>
             <id>check-supersede</id>
             <phase>verify</phase>
             <goals>
