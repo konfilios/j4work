@@ -1,12 +1,12 @@
 # Maps: int keys, object values
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **Which map costs least for int keys, object values, boxed or primitive, at each size?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Input data: int keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures
 as distinct boxed Integer objects outside the box cache; values (maps) are Integer objects for every row. How to read
@@ -23,19 +23,19 @@ boxed key objects are the cost this page exists to show; structure bytes follow.
 Keys and values included. A chart per [size class](../../size-classes.md) with a tick at the compact figure, then the
 exact numbers under the default header.
 
-![Total bytes at EMPTY (0 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 48 B (HashMap (boxed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-empty.svg)
+![Total bytes at EMPTY (0 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 24 B (IntObjectConcurrentSkipListMap) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-empty.svg)
 
-![Total bytes at ONE (1 entry), int keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 64 B (Map.copyOf (immutable) (boxed)) to 1.14 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-one.svg)
+![Total bytes at ONE (1 entry), int keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 64 B (Map.copyOf (immutable) (boxed)) to 1.14 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-one.svg)
 
-![Total bytes at TINY (4 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 168 B (Int2ObjectArrayMap (linear scan)) to 1.24 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-tiny.svg)
+![Total bytes at TINY (4 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 168 B (Int2ObjectArrayMap (linear scan)) to 1.24 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-tiny.svg)
 
-![Total bytes at SMALL (16 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 456 B (Int2ObjectArrayMap (linear scan)) to 1.62 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-small.svg)
+![Total bytes at SMALL (16 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 456 B (Int2ObjectArrayMap (linear scan)) to 1.62 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-small.svg)
 
-![Total bytes at MEDIUM (256 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 6.22 KB (Int2ObjectArrayMap (linear scan)) to 20.6 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-medium.svg)
+![Total bytes at MEDIUM (256 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 6.22 KB (Int2ObjectArrayMap (linear scan)) to 20.6 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-medium.svg)
 
-![Total bytes at LARGE (65,536 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 28 rows, from 2.10 MB (IntObjectHashMap) to 5.24 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-large.svg)
+![Total bytes at LARGE (65,536 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 29 rows, from 2.10 MB (IntObjectHashMap) to 5.24 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-large.svg)
 
-![Total bytes at HUGE (1,048,576 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 28 rows, from 33.6 MB (IntObjectHashMap) to 83.9 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-huge.svg)
+![Total bytes at HUGE (1,048,576 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 29 rows, from 33.6 MB (IntObjectHashMap) to 83.9 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-huge.svg)
 
 | implementation | class | keys | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |----------------|-------|------|------:|------:|------:|------:|------:|------:|------:|
@@ -60,6 +60,7 @@ exact numbers under the default header.
 | j4work | IntObjectConcurrentHashMap | primitive | 48 | 176 | 320 | 960 | 14,400 | 3,670,080 | 58,720,320 |
 | j4work | IntObjectConcurrentHashMap(SMALL) | primitive | 48 | 120 | 288 | 960 | 14,400 | 3,670,080 | 58,720,320 |
 | j4work | IntObjectConcurrentHashMap(shrink-on-clear) | primitive | 48 | 176 | 320 | 960 | 14,400 | 3,670,080 | 58,720,320 |
+| j4work | IntObjectConcurrentSkipListMap | primitive | 24 | 144 | 288 | 888 | 12,120 | 3,020,040 | 48,222,072 |
 | extracted | ConcurrentHashMap | boxed | 64 | 208 | 400 | 1,232 | 18,512 | 4,718,672 | 75,497,552 |
 | fastutil | Object2ObjectOpenHashMap | boxed | 368 | 400 | 496 | 880 | 12,400 | 3,145,840 | 50,331,760 |
 | fastutil | Object2ObjectArrayMap (linear scan) | boxed | 56 | 120 | 232 | 712 | 10,312 | - | - |
@@ -75,17 +76,17 @@ exact numbers under the default header.
 The container without the key and value objects. A chart per [size class](../../size-classes.md) with a tick at the
 compact figure, then the exact numbers under the default header.
 
-![Structure bytes at ONE (1 entry), int keys, object values, default headers, measured (12 bytes; arrays 16): 34 rows, from 28 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-one.svg)
+![Structure bytes at ONE (1 entry), int keys, object values, default headers, measured (12 bytes; arrays 16): 35 rows, from 28 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-one.svg)
 
-![Structure bytes at TINY (4 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 34 rows, from 52 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-tiny.svg)
+![Structure bytes at TINY (4 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 35 rows, from 52 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-tiny.svg)
 
-![Structure bytes at SMALL (16 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 34 rows, from 148 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-small.svg)
+![Structure bytes at SMALL (16 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 35 rows, from 148 B (COW floor: map, holder reference (computed)) to 1.11 KB (NonBlockingHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-small.svg)
 
-![Structure bytes at MEDIUM (256 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 34 rows, from 2.07 KB (COW floor: map, holder reference (computed)) to 12.5 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-medium.svg)
+![Structure bytes at MEDIUM (256 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 35 rows, from 2.07 KB (COW floor: map, holder reference (computed)) to 12.5 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-medium.svg)
 
-![Structure bytes at LARGE (65,536 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 28 rows, from 1.05 MB (Map.copyOf (immutable) (boxed)) to 3.15 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-large.svg)
+![Structure bytes at LARGE (65,536 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 29 rows, from 1.05 MB (Map.copyOf (immutable) (boxed)) to 3.15 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-large.svg)
 
-![Structure bytes at HUGE (1,048,576 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 28 rows, from 16.8 MB (UnifiedMap (boxed)) to 50.3 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-huge.svg)
+![Structure bytes at HUGE (1,048,576 entries), int keys, object values, default headers, measured (12 bytes; arrays 16): 29 rows, from 16.8 MB (UnifiedMap (boxed)) to 50.3 MB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-huge.svg)
 
 | implementation | class | keys | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |----------------|-------|------|------:|------:|------:|------:|------:|------:|------:|
@@ -110,6 +111,7 @@ compact figure, then the exact numbers under the default header.
 | j4work | IntObjectConcurrentHashMap | primitive | 48 | 160 | 256 | 704 | 10,304 | 2,621,504 | 41,943,104 |
 | j4work | IntObjectConcurrentHashMap(SMALL) | primitive | 48 | 104 | 224 | 704 | 10,304 | 2,621,504 | 41,943,104 |
 | j4work | IntObjectConcurrentHashMap(shrink-on-clear) | primitive | 48 | 160 | 256 | 704 | 10,304 | 2,621,504 | 41,943,104 |
+| j4work | IntObjectConcurrentSkipListMap | primitive | 24 | 128 | 224 | 632 | 8,024 | 1,971,464 | 31,444,856 |
 | extracted | ConcurrentHashMap | boxed | 64 | 176 | 272 | 720 | 10,320 | 2,621,520 | 41,943,120 |
 | fastutil | Object2ObjectOpenHashMap | boxed | 368 | 368 | 368 | 368 | 4,208 | 1,048,688 | 16,777,328 |
 | fastutil | Object2ObjectArrayMap (linear scan) | boxed | 56 | 88 | 104 | 200 | 2,120 | - | - |
@@ -151,6 +153,7 @@ Fixed overhead, marginal cost, shape and ratio to the computed copy-on-write flo
 | j4work | IntObjectConcurrentHashMap | primitive | 82.1 | 40.0 | 56.0 | 1.0 | 16 | 2.0 (HUGE) | 3.08 | 3.76 | 4.29 |
 | j4work | IntObjectConcurrentHashMap(SMALL) | primitive | 64.0 | 40.0 | 56.0 | 1.0 | 2 | 2.0 (HUGE) | 2.00 | 3.29 | 4.29 |
 | j4work | IntObjectConcurrentHashMap(shrink-on-clear) | primitive | 82.1 | 40.0 | 56.0 | 1.0 | 16 | 2.0 (HUGE) | 3.08 | 3.76 | 4.29 |
+| j4work | IntObjectConcurrentSkipListMap | primitive | 1,323.9 | 30.0 | 46.0 | 1.2 | - | - | 2.46 | 3.29 | 3.85 |
 | extracted | ConcurrentHashMap | boxed | 98.1 | 40.0 | 72.0 | 1.0 | 16 | 2.0 (HUGE) | 6.29 | 5.23 | 4.86 |
 | fastutil | Object2ObjectOpenHashMap | boxed | 200.6 | 16.0 | 48.0 | 0.0 | 33 | 2.0 (HUGE) | 13.1 | 7.08 | 2.49 |
 | fastutil | Object2ObjectArrayMap (linear scan) | boxed | 74.8 | 8.0 | 40.0 | 0.0 | 2 | 1.0 (MEDIUM) | 3.14 | 2.00 | 1.35 |
@@ -169,6 +172,8 @@ Fixed overhead, marginal cost, shape and ratio to the computed copy-on-write flo
 
 - `JDK WeakHashMap`: On JDK 25 this class is laid out differently also without compact headers: its structure is 56 B
   smaller there at every size (176 B against 232 B on JDK 21 at EMPTY).
+- `j4work IntObjectConcurrentSkipListMap`: On JDK 25 this class is laid out differently also without compact headers: a
+  structure of 272 B against 224 B on JDK 21 (TINY), and of 31,434,896 B against 31,444,856 B on JDK 21 (HUGE).
 
 ## Rows that are absent
 

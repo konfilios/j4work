@@ -7,7 +7,7 @@
 
   <groupId>org.j4work</groupId>
   <artifactId>j4work-parent</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <packaging>pom</packaging>
   <name>j4work-parent</name>
   <description>The parent of the j4work libraries for Java.</description>

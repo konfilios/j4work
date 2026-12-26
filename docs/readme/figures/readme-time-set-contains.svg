@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" font-family="monospace" font-size="12" role="img">
 <title>Time of contains in a set, relative to the JDK's newKeySet() (1.00; lower is faster)</title>
-<desc>Time of contains in a set of int keys (boxed Integer elements for the object sets), one thread, 1.05M elements, as a multiple of the time of the JDK's ConcurrentHashMap.newKeySet() in the same cell, from the time run time-d782ffaf3952: element present, 1.05M entries: JDK ConcurrentHashMap.newKeySet() 1.00×, JCTools NonBlockingHashSet 0.70×, j4work ObjectConcurrentHashSet 0.73×, j4work IntConcurrentHashSet 0.49×; element absent, 1.05M entries: JDK ConcurrentHashMap.newKeySet() 1.00×, JCTools NonBlockingHashSet 1.01×, j4work ObjectConcurrentHashSet 0.60×, j4work IntConcurrentHashSet 0.29×.</desc>
+<desc>Time of contains in a set of int keys (boxed Integer elements for the object sets), one thread, 1.05M elements, as a multiple of the time of the JDK's ConcurrentHashMap.newKeySet() in the same cell, from the time run time-5de3cc3283b2: element present, 1.05M entries: JDK ConcurrentHashMap.newKeySet() 1.00×, JCTools NonBlockingHashSet 0.70×, j4work ObjectConcurrentHashSet 0.73×, j4work IntConcurrentHashSet 0.49×; element absent, 1.05M entries: JDK ConcurrentHashMap.newKeySet() 1.00×, JCTools NonBlockingHashSet 1.01×, j4work ObjectConcurrentHashSet 0.60×, j4work IntConcurrentHashSet 0.29×.</desc>
 <rect width="760" height="365" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Time of contains in a set, relative to the JDK's newKeySet() (1.00; lower is faster)</text>
 <line x1="16" y1="36" x2="744" y2="36" stroke="#d1d5db" stroke-width="1"/>
@@ -10,39 +10,45 @@
 <text x="592" y="52" text-anchor="start" fill="#111827" font-size="12">other concurrent sets</text>
 <line x1="262" y1="79" x2="262" y2="331" stroke="#e5e7eb"/>
 <text x="262" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="335" y1="79" x2="335" y2="331" stroke="#e5e7eb"/>
+<text x="335" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0.2</text>
 <line x1="409" y1="79" x2="409" y2="331" stroke="#e5e7eb"/>
-<text x="409" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0.50×</text>
+<text x="409" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0.4</text>
+<line x1="482" y1="79" x2="482" y2="331" stroke="#e5e7eb"/>
+<text x="482" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0.6</text>
 <line x1="555" y1="79" x2="555" y2="331" stroke="#e5e7eb"/>
-<text x="555" y="347" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<text x="555" y="347" text-anchor="middle" fill="#6b7280" font-size="11">0.8</text>
+<line x1="629" y1="79" x2="629" y2="331" stroke="#e5e7eb"/>
+<text x="629" y="347" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
 <line x1="702" y1="79" x2="702" y2="331" stroke="#e5e7eb"/>
-<text x="702" y="347" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
-<line x1="555" y1="77" x2="555" y2="331" stroke="#111827" stroke-width="1"/>
-<text x="555" y="75" text-anchor="middle" fill="#111827" font-size="11">JDK = 1.00</text>
+<text x="702" y="347" text-anchor="middle" fill="#6b7280" font-size="11">1.2</text>
+<line x1="629" y1="77" x2="629" y2="331" stroke="#111827" stroke-width="1"/>
+<text x="629" y="75" text-anchor="middle" fill="#111827" font-size="11">JDK = 1.00</text>
 <text x="16" y="93" text-anchor="start" fill="#6b7280" font-size="12">element present, 1.05M entries</text>
-<rect x="262" y="107" width="293" height="16" fill="#9ca3af"/>
+<rect x="262" y="107" width="367" height="16" fill="#9ca3af"/>
 <text x="254" y="119" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()</text>
-<text x="561" y="119" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
-<rect x="262" y="129" width="204" height="16" fill="#9ca3af"/>
+<text x="635" y="119" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="262" y="129" width="255" height="16" fill="#9ca3af"/>
 <text x="254" y="141" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashSet</text>
-<text x="472" y="141" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.70×</text>
-<rect x="262" y="151" width="213" height="16" fill="#2563eb"/>
+<text x="523" y="141" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.70×</text>
+<rect x="262" y="151" width="266" height="16" fill="#2563eb"/>
 <text x="254" y="163" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work ObjectConcurrentHashSet</text>
-<text x="481" y="163" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.73×</text>
-<rect x="262" y="173" width="143" height="16" fill="#2563eb"/>
+<text x="534" y="163" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.73×</text>
+<rect x="262" y="173" width="178" height="16" fill="#2563eb"/>
 <text x="254" y="185" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work IntConcurrentHashSet</text>
-<text x="411" y="185" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.49×</text>
+<text x="446" y="185" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.49×</text>
 <line x1="16" y1="205" x2="744" y2="205" stroke="#d1d5db" stroke-width="1"/>
 <text x="16" y="225" text-anchor="start" fill="#6b7280" font-size="12">element absent, 1.05M entries</text>
-<rect x="262" y="239" width="293" height="16" fill="#9ca3af"/>
+<rect x="262" y="239" width="367" height="16" fill="#9ca3af"/>
 <text x="254" y="251" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()</text>
-<text x="561" y="251" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
-<rect x="262" y="261" width="295" height="16" fill="#9ca3af"/>
+<text x="635" y="251" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.00×</text>
+<rect x="262" y="261" width="369" height="16" fill="#9ca3af"/>
 <text x="254" y="273" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashSet</text>
-<text x="563" y="273" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
-<rect x="262" y="283" width="176" height="16" fill="#2563eb"/>
+<text x="637" y="273" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="262" y="283" width="220" height="16" fill="#2563eb"/>
 <text x="254" y="295" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work ObjectConcurrentHashSet</text>
-<text x="444" y="295" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.60×</text>
-<rect x="262" y="305" width="85" height="16" fill="#2563eb"/>
+<text x="488" y="295" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.60×</text>
+<rect x="262" y="305" width="106" height="16" fill="#2563eb"/>
 <text x="254" y="317" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work IntConcurrentHashSet</text>
-<text x="353" y="317" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.29×</text>
+<text x="374" y="317" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.29×</text>
 </svg>

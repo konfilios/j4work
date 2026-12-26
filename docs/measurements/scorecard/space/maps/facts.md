@@ -1,12 +1,12 @@
 # Maps: hand-stated facts per row
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **What does a lookup touch in each map, and what decides its bytes at ONE?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Not measured. **Lookup objects** is the number of objects a successful lookup touches, container and key included
 (dimension A5). **Minimum** names the constant or parameter that decides the bytes at ONE (dimension A9); the number
@@ -45,6 +45,14 @@ itself is in the ONE column of the key-kind pages. The semantic facts about the 
 | j4work | LongIntConcurrentHashMap | 3: map, table, node | policy initialTableLength = 16 (the default) slots on first put; constructor argument | - |
 | j4work | LongLongConcurrentHashMap | 3: map, table, node | policy initialTableLength = 16 (the default) slots on first put; constructor argument | - |
 | j4work | LongDoubleConcurrentHashMap | 3: map, table, node | policy initialTableLength = 16 (the default) slots on first put; constructor argument | - |
+| j4work | IntIntConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | IntLongConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | IntDoubleConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | IntObjectConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | LongIntConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | LongLongConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | LongDoubleConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | LongObjectConcurrentSkipListMap | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
 | extracted | ConcurrentHashMap | 4: map, table, node, key | constant DEFAULT_CAPACITY = 16 slots on first put; constructor argument | - |
 | fastutil | Object2ObjectOpenHashMap | 3: map, key array, key | constant DEFAULT_INITIAL_SIZE = 16 expected entries: 33-slot key and value arrays (32 and the null-key slot) | - |
 | fastutil | Object2ObjectArrayMap (linear scan) | linear scan: map, key array, then the keys | structural: exact-size key and value arrays | - |

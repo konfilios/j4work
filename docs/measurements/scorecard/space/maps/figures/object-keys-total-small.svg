@@ -22,12 +22,19 @@
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="356" y1="100" x2="356" y2="654" stroke="#e5e7eb"/>
 <text x="356" y="670" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="411" y1="100" x2="411" y2="654" stroke="#e5e7eb"/>
+<text x="411" y="670" text-anchor="middle" fill="#6b7280" font-size="11">0.5</text>
 <line x1="466" y1="100" x2="466" y2="654" stroke="#e5e7eb"/>
-<text x="466" y="670" text-anchor="middle" fill="#6b7280" font-size="11">1.00 KB</text>
+<text x="466" y="670" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
+<line x1="522" y1="100" x2="522" y2="654" stroke="#e5e7eb"/>
+<text x="522" y="670" text-anchor="middle" fill="#6b7280" font-size="11">1.5</text>
 <line x1="577" y1="100" x2="577" y2="654" stroke="#e5e7eb"/>
-<text x="577" y="670" text-anchor="middle" fill="#6b7280" font-size="11">2.00 KB</text>
+<text x="577" y="670" text-anchor="middle" fill="#6b7280" font-size="11">2.0</text>
+<line x1="632" y1="100" x2="632" y2="654" stroke="#e5e7eb"/>
+<text x="632" y="670" text-anchor="middle" fill="#6b7280" font-size="11">2.5</text>
 <line x1="687" y1="100" x2="687" y2="654" stroke="#e5e7eb"/>
-<text x="687" y="670" text-anchor="middle" fill="#6b7280" font-size="11">3.00 KB</text>
+<text x="687" y="670" text-anchor="middle" fill="#6b7280" font-size="11">3.0</text>
+<text x="704" y="670" text-anchor="start" fill="#6b7280" font-size="11">KB</text>
 <rect x="356" y="100" width="192" height="16" fill="#d97706"/>
 <rect x="547" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="112" text-anchor="end" fill="#111827" font-size="12">Object2ObjectArrayMap (linear scan)</text>

@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
  *
  * <p>The page {@code docs/using/published-api-and-stability.md} has a table under the heading "What is
  * published". The rows of the hash map module (the row that starts with the module name and the rows after it that
- * leave the module cell empty) carry the published types of the six exported packages as backticked simple names in
+ * leave the module cell empty) carry the published types of the eight exported packages as backticked simple names in
  * their last cell. This test compares those names with the simple names of {@link PublishedApi#ALL}, in both
  * directions, and the message names each type that the page lacks and each name it has too many.
  */

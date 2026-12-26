@@ -19,14 +19,14 @@ The library is on Maven Central, and the dependency is
 <dependency>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
 or, with Gradle,
 
 ```kotlin
-implementation("org.j4work.collections:j4work-collections:1.0.0")
+implementation("org.j4work.collections:j4work-collections:1.1.0")
 ```
 
 It brings two more jars with it: `j4work-collections-api`, the interfaces of the primitive maps and sets, and
@@ -45,7 +45,7 @@ A program that uses several artifacts writes their version once by importing the
     <dependency>
       <groupId>org.j4work</groupId>
       <artifactId>j4work-bom</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -133,6 +133,7 @@ implement it, is on [the interfaces of the primitive collections](primitive-inte
 ## Where to go next
 
 - [Choosing a class](choosing-a-class.md): which class suits which need.
+- [Sorted collections](sorted-collections.md): the skip list maps and sets that keep `int` and `long` keys in order.
 - [Tuning](../how-it-works/18-tuning.md): what a constructor argument changes.
 - [Eclipse Collections adapters](eclipse-collections-adapters.md) and [fastutil adapters](fastutil-adapters.md): the
   classes for programs written against those libraries.

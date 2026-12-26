@@ -1,12 +1,12 @@
 # Maps: tail latency, int keys, int values
 
-INVENTED TEST DATA, NOT A MEASUREMENT: run `time-6be8a3200da6`, read with the space run `space-4b82e8f1ee48`.
+INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
 [time-fixture.json](../../../../../data/scorecard/time-fixture.json).
 
 The values are the same for every row: int values, boxed by the generic rows. The generic alternative is
-`JDK ConcurrentHashMap` over boxed keys and values.
+`JDK ConcurrentHashMap` over boxed keys and values and `JDK ConcurrentSkipListMap` over boxed keys and values.
 
 How bad is the worst put while a container grows, and the slow tail of a lookup and of an insert and remove? JMH's
 `SampleTime` mode times only a random subset of the invocations (a local run kept about 10^5 samples of some 10^7
@@ -26,7 +26,9 @@ and of their slowest operation), so the columns of a row are independent medians
 | implementation | class | p50 | p99 | p99.9 | p99.99 | slowest | at put number | collections |
 |---|---|--:|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 29 ns | 87 ns | 220 ns | 650 ns | 610 ns | 195 | 0 |
+| JDK | `ConcurrentSkipListMap` | 30 ns | 91 ns | 230 ns | 680 ns | 3.3 µs | 195 | 0 |
 | j4work | `IntIntConcurrentHashMap` | 30 ns | 91 ns | 230 ns | 680 ns | 630 ns | 195 | 0 |
+| j4work | `IntIntConcurrentSkipListMap` | 24 ns | 72 ns | 180 ns | 540 ns | 2.6 µs | 195 | 0 |
 | fastutil | `Int2IntOpenHashMap` | 59 ns | 180 ns | 440 ns | 1.3 µs | 7.4 µs | 195 | 0 |
 | Eclipse | `IntIntHashMap` | 55 ns | 160 ns | 410 ns | 1.2 µs | 6.9 µs | 195 | 0 |
 
@@ -37,7 +39,9 @@ and of their slowest operation), so the columns of a row are independent medians
 | implementation | class | p50 | p99 | p99.9 | p99.99 | slowest | at put number | collections |
 |---|---|--:|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 29 ns | 87 ns | 220 ns | 650 ns | 160 µs | 49155 | 0 |
+| JDK | `ConcurrentSkipListMap` | 30 ns | 91 ns | 230 ns | 680 ns | 3.3 µs | 49155 | 0 |
 | j4work | `IntIntConcurrentHashMap` | 30 ns | 91 ns | 230 ns | 680 ns | 160 µs | 49155 | 0 |
+| j4work | `IntIntConcurrentSkipListMap` | 24 ns | 72 ns | 180 ns | 540 ns | 2.6 µs | 49155 | 0 |
 | fastutil | `Int2IntOpenHashMap` | 59 ns | 180 ns | 440 ns | 1.3 µs | 1.9 ms | 49155 | 0 |
 | Eclipse | `IntIntHashMap` | 55 ns | 160 ns | 410 ns | 1.2 µs | 1.8 ms | 49155 | 0 |
 
@@ -48,7 +52,9 @@ and of their slowest operation), so the columns of a row are independent medians
 | implementation | class | p50 | p99 | p99.9 | p99.99 | slowest | at put number | collections |
 |---|---|--:|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 29 ns | 87 ns | 220 ns | 650 ns | 2.5 ms | 786435 | 0 |
+| JDK | `ConcurrentSkipListMap` | 30 ns | 91 ns | 230 ns | 680 ns | 3.3 µs | 786435 | 0 |
 | j4work | `IntIntConcurrentHashMap` | 30 ns | 91 ns | 230 ns | 680 ns | 2.6 ms | 786435 | 0 |
+| j4work | `IntIntConcurrentSkipListMap` | 24 ns | 72 ns | 180 ns | 540 ns | 2.6 µs | 786435 | 0 |
 | fastutil | `Int2IntOpenHashMap` | 59 ns | 180 ns | 440 ns | 1.3 µs | 30 ms | 786435 | 0 |
 | Eclipse | `IntIntHashMap` | 55 ns | 160 ns | 410 ns | 1.2 µs | 28 ms | 786435 | 0 |
 
@@ -58,8 +64,12 @@ and of their slowest operation), so the columns of a row are independent medians
 |---|---|---|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | LARGE | 29 ns | 87 ns | 110 ns | 160 µs |
 | JDK | `ConcurrentHashMap` | HUGE | 29 ns | 87 ns | 110 ns | 2.5 ms |
+| JDK | `ConcurrentSkipListMap` | LARGE | 30 ns | 91 ns | 120 ns | 3.3 µs |
+| JDK | `ConcurrentSkipListMap` | HUGE | 30 ns | 91 ns | 120 ns | 3.3 µs |
 | j4work | `IntIntConcurrentHashMap` | LARGE | 30 ns | 91 ns | 120 ns | 160 µs |
 | j4work | `IntIntConcurrentHashMap` | HUGE | 30 ns | 91 ns | 120 ns | 2.6 ms |
+| j4work | `IntIntConcurrentSkipListMap` | LARGE | 24 ns | 72 ns | 94 ns | 2.6 µs |
+| j4work | `IntIntConcurrentSkipListMap` | HUGE | 24 ns | 72 ns | 94 ns | 2.6 µs |
 | fastutil | `Int2IntOpenHashMap` | LARGE | 59 ns | 180 ns | 220 ns | 1.9 ms |
 | fastutil | `Int2IntOpenHashMap` | HUGE | 59 ns | 180 ns | 220 ns | 30 ms |
 | Eclipse | `IntIntHashMap` | LARGE | 55 ns | 160 ns | 210 ns | 1.8 ms |
@@ -71,8 +81,12 @@ and of their slowest operation), so the columns of a row are independent medians
 |---|---|---|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | LARGE | 29 ns | 87 ns | 110 ns | 160 µs |
 | JDK | `ConcurrentHashMap` | HUGE | 29 ns | 87 ns | 110 ns | 2.5 ms |
+| JDK | `ConcurrentSkipListMap` | LARGE | 30 ns | 91 ns | 120 ns | 3.3 µs |
+| JDK | `ConcurrentSkipListMap` | HUGE | 30 ns | 91 ns | 120 ns | 3.3 µs |
 | j4work | `IntIntConcurrentHashMap` | LARGE | 30 ns | 91 ns | 120 ns | 160 µs |
 | j4work | `IntIntConcurrentHashMap` | HUGE | 30 ns | 91 ns | 120 ns | 2.6 ms |
+| j4work | `IntIntConcurrentSkipListMap` | LARGE | 24 ns | 72 ns | 94 ns | 2.6 µs |
+| j4work | `IntIntConcurrentSkipListMap` | HUGE | 24 ns | 72 ns | 94 ns | 2.6 µs |
 | fastutil | `Int2IntOpenHashMap` | LARGE | 59 ns | 180 ns | 220 ns | 1.9 ms |
 | fastutil | `Int2IntOpenHashMap` | HUGE | 59 ns | 180 ns | 220 ns | 30 ms |
 | Eclipse | `IntIntHashMap` | LARGE | 55 ns | 160 ns | 210 ns | 1.8 ms |

@@ -79,6 +79,14 @@ of a tool's output that the next tool upgrade invalidates.
   the same tag; two `removeElementAndGet` of a present element give exactly one the stored tag and the other null;
   `addElementOrGet` against `removeElementAndGet` allows exactly the two orders; `findElement` during
   `addElementOrGet` of an absent element sees null or the added tag, and never goes back to null.
+- Lincheck on the primitive skip list sets and maps (`int` and `long` sets, `int` to `double`, `long` to `long` and
+  `long` to object maps): keys `1..6`, values `1..3`, three threads with three actors each, the point, conditional,
+  compute, merge and navigation operations against a `TreeSet` or `TreeMap`. Model checking 30 iterations of 1,000
+  invocations; stress 50 iterations of 5,000.
+- Lincheck on fixed scenarios of the primitive skip lists: a removal against a second removal and against a
+  reinsertion of the same element, judged by linearizability, and the polls (`pollFirst`, `pollLast`) against an
+  insertion at their end, judged against the results the promise of a poll allows, which is weaker than
+  linearizability. Each scenario runs model checking with 1,000 invocations and stress with 10,000.
 - TCK per arm: three groups of 62, 88 and 16 tests; the set runs the collection tests (16) with one by-name exclusion
   shared with the key-set view.
 - `./mvnw verify` ends with 0 failures and Checkstyle reports 0 violations.

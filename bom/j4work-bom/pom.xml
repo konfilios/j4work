@@ -8,7 +8,7 @@
 
   <groupId>org.j4work</groupId>
   <artifactId>j4work-bom</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <packaging>pom</packaging>
   <name>j4work-bom</name>
   <description>The versions of the published j4work jars, to import into dependencyManagement. Each artifact states its own licence in its own pom.</description>

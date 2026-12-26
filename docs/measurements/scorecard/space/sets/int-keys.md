@@ -1,12 +1,12 @@
 # Sets: int keys
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **Which set costs least for int keys, boxed or primitive, at each size?**
 
 Up: [sets](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Input data: int keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures
 as distinct boxed Integer objects outside the box cache; values (maps) are Integer objects for every row. How to read
@@ -23,19 +23,19 @@ boxed key objects are the cost this page exists to show; structure bytes follow.
 Keys and values included. A chart per [size class](../../size-classes.md) with a tick at the compact figure, then the
 exact numbers under the default header.
 
-![Total bytes at EMPTY (0 entries), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 40 B (ObjectArraySet (linear scan) (boxed)) to 1.13 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-empty.svg)
+![Total bytes at EMPTY (0 entries), int keys, default headers, measured (12 bytes; arrays 16): 25 rows, from 24 B (IntConcurrentSkipListSet) to 1.13 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-empty.svg)
 
-![Total bytes at ONE (1 entry), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.18 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-one.svg)
+![Total bytes at ONE (1 entry), int keys, default headers, measured (12 bytes; arrays 16): 25 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.18 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-one.svg)
 
-![Total bytes at TINY (4 entries), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.23 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-tiny.svg)
+![Total bytes at TINY (4 entries), int keys, default headers, measured (12 bytes; arrays 16): 25 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.23 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-tiny.svg)
 
-![Total bytes at SMALL (16 entries), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.42 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-small.svg)
+![Total bytes at SMALL (16 entries), int keys, default headers, measured (12 bytes; arrays 16): 25 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.42 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-small.svg)
 
-![Total bytes at MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 72 B (BitSet (dense: bit i for entry i)) to 16.5 KB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-medium.svg)
+![Total bytes at MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 25 rows, from 72 B (BitSet (dense: bit i for entry i)) to 16.5 KB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-medium.svg)
 
-![Total bytes at LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 8.23 KB (BitSet (dense: bit i for entry i)) to 4.19 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-large.svg)
+![Total bytes at LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 23 rows, from 8.23 KB (BitSet (dense: bit i for entry i)) to 4.19 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-large.svg)
 
-![Total bytes at HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 21 rows, from 131 KB (BitSet (dense: bit i for entry i)) to 67.1 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-huge.svg)
+![Total bytes at HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 131 KB (BitSet (dense: bit i for entry i)) to 67.1 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-total-huge.svg)
 
 | implementation | class | keys | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |----------------|-------|------|------:|------:|------:|------:|------:|------:|------:|
@@ -53,6 +53,7 @@ exact numbers under the default header.
 | j4work | ObjectConcurrentHashSet(SMALL) | boxed | 48 | 112 | 256 | 832 | 12,352 | 3,145,792 | 50,331,712 |
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | boxed | 48 | 168 | 288 | 832 | 12,352 | 3,145,792 | 50,331,712 |
 | j4work | IntConcurrentHashSet | primitive | 48 | 152 | 224 | 576 | 8,256 | 2,097,216 | 33,554,496 |
+| j4work | IntConcurrentSkipListSet | primitive | 24 | 128 | 224 | 632 | 8,024 | 1,971,464 | 31,444,856 |
 | extracted | ConcurrentHashMap.newKeySet() | boxed | 104 | 232 | 376 | 1,016 | 14,456 | 3,670,136 | 58,720,376 |
 | fastutil | ObjectOpenHashSet | boxed | 200 | 216 | 264 | 456 | 6,216 | 1,572,936 | 25,165,896 |
 | fastutil | ObjectArraySet (linear scan) | boxed | 40 | 64 | 120 | 360 | 5,160 | - | - |
@@ -69,17 +70,17 @@ exact numbers under the default header.
 The container without the key and value objects. A chart per [size class](../../size-classes.md) with a tick at the
 compact figure, then the exact numbers under the default header.
 
-![Structure bytes at ONE (1 entry), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 28 B (COW floor: set, holder reference (computed)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-one.svg)
+![Structure bytes at ONE (1 entry), int keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 28 B (COW floor: set, holder reference (computed)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-one.svg)
 
-![Structure bytes at TINY (4 entries), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 36 B (COW floor: set, holder reference (computed)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-tiny.svg)
+![Structure bytes at TINY (4 entries), int keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 36 B (COW floor: set, holder reference (computed)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-tiny.svg)
 
-![Structure bytes at SMALL (16 entries), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-small.svg)
+![Structure bytes at SMALL (16 entries), int keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 48 B (BitSet (dense: bit i for entry i)) to 1.17 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-small.svg)
 
-![Structure bytes at MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 72 B (BitSet (dense: bit i for entry i)) to 12.4 KB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-medium.svg)
+![Structure bytes at MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 72 B (BitSet (dense: bit i for entry i)) to 12.4 KB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-medium.svg)
 
-![Structure bytes at LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 8.23 KB (BitSet (dense: bit i for entry i)) to 3.15 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-large.svg)
+![Structure bytes at LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 23 rows, from 8.23 KB (BitSet (dense: bit i for entry i)) to 3.15 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-large.svg)
 
-![Structure bytes at HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 21 rows, from 131 KB (BitSet (dense: bit i for entry i)) to 50.3 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-huge.svg)
+![Structure bytes at HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 131 KB (BitSet (dense: bit i for entry i)) to 50.3 MB (LinkedHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/int-keys-structure-huge.svg)
 
 | implementation | class | keys | EMPTY | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |----------------|-------|------|------:|------:|------:|------:|------:|------:|------:|
@@ -97,6 +98,7 @@ compact figure, then the exact numbers under the default header.
 | j4work | ObjectConcurrentHashSet(SMALL) | boxed | 48 | 96 | 192 | 576 | 8,256 | 2,097,216 | 33,554,496 |
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | boxed | 48 | 152 | 224 | 576 | 8,256 | 2,097,216 | 33,554,496 |
 | j4work | IntConcurrentHashSet | primitive | 48 | 152 | 224 | 576 | 8,256 | 2,097,216 | 33,554,496 |
+| j4work | IntConcurrentSkipListSet | primitive | 24 | 128 | 224 | 632 | 8,024 | 1,971,464 | 31,444,856 |
 | extracted | ConcurrentHashMap.newKeySet() | boxed | 104 | 216 | 312 | 760 | 10,360 | 2,621,560 | 41,943,160 |
 | fastutil | ObjectOpenHashSet | boxed | 200 | 200 | 200 | 200 | 2,120 | 524,360 | 8,388,680 |
 | fastutil | ObjectArraySet (linear scan) | boxed | 40 | 48 | 56 | 104 | 1,064 | - | - |
@@ -132,6 +134,7 @@ Fixed overhead, marginal cost, shape and ratio to the computed copy-on-write flo
 | j4work | ObjectConcurrentHashSet(SMALL) | boxed | 64.0 | 32.0 | 48.0 | 1.0 | 2 | 2.0 (HUGE) | 3.43 | 5.33 | 6.86 |
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | boxed | 82.1 | 32.0 | 48.0 | 1.0 | 16 | 2.0 (HUGE) | 5.43 | 6.22 | 6.86 |
 | j4work | IntConcurrentHashSet | primitive | 82.1 | 32.0 | 32.0 | 1.0 | 16 | 2.0 (HUGE) | 5.43 | 6.22 | 6.86 |
+| j4work | IntConcurrentSkipListSet | primitive | 1,323.9 | 30.0 | 30.0 | 1.2 | - | - | 4.57 | 6.22 | 7.52 |
 | extracted | ConcurrentHashMap.newKeySet() | boxed | 138.1 | 40.0 | 56.0 | 1.0 | 16 | 2.0 (HUGE) | 7.71 | 8.67 | 9.05 |
 | fastutil | ObjectOpenHashSet | boxed | 116.3 | 8.0 | 24.0 | 0.0 | 33 | 2.0 (HUGE) | 7.14 | 5.56 | 2.38 |
 | fastutil | ObjectArraySet (linear scan) | boxed | 41.4 | 4.0 | 20.0 | 0.0 | 2 | 1.0 (MEDIUM) | 1.71 | 1.56 | 1.24 |
@@ -146,3 +149,8 @@ Fixed overhead, marginal cost, shape and ratio to the computed copy-on-write flo
 | floor | COW floor: set, holder object (computed) | boxed | 33.4 | 4.0 | - | 0.0 | - | - | - | - | - |
 | floor | COW floor: set, holder reference, primitive keys (computed) | primitive | 21.4 | 4.0 | - | 0.0 | - | - | - | - | - |
 | floor | COW floor: set, holder object, primitive keys (computed) | primitive | 33.4 | 4.0 | - | 0.0 | - | - | - | - | - |
+
+## Notes on the JDK 25 figures
+
+- `j4work IntConcurrentSkipListSet`: On JDK 25 this class is laid out differently also without compact headers: a
+  structure of 272 B against 224 B on JDK 21 (TINY), and of 31,434,896 B against 31,444,856 B on JDK 21 (HUGE).

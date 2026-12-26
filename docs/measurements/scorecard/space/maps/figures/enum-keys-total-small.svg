@@ -10,16 +10,25 @@
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="75" y1="100" x2="75" y2="126" stroke="#e5e7eb"/>
 <text x="75" y="142" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="232" y1="100" x2="232" y2="126" stroke="#e5e7eb"/>
-<text x="232" y="142" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
-<line x1="389" y1="100" x2="389" y2="126" stroke="#e5e7eb"/>
-<text x="389" y="142" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
-<line x1="545" y1="100" x2="545" y2="126" stroke="#e5e7eb"/>
-<text x="545" y="142" text-anchor="middle" fill="#6b7280" font-size="11">300 B</text>
-<line x1="702" y1="100" x2="702" y2="126" stroke="#e5e7eb"/>
-<text x="702" y="142" text-anchor="middle" fill="#6b7280" font-size="11">400 B</text>
-<rect x="75" y="100" width="589" height="16" fill="#6b7280"/>
-<rect x="663" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<line x1="153" y1="100" x2="153" y2="126" stroke="#e5e7eb"/>
+<text x="153" y="142" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="230" y1="100" x2="230" y2="126" stroke="#e5e7eb"/>
+<text x="230" y="142" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
+<line x1="308" y1="100" x2="308" y2="126" stroke="#e5e7eb"/>
+<text x="308" y="142" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
+<line x1="386" y1="100" x2="386" y2="126" stroke="#e5e7eb"/>
+<text x="386" y="142" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
+<line x1="463" y1="100" x2="463" y2="126" stroke="#e5e7eb"/>
+<text x="463" y="142" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
+<line x1="541" y1="100" x2="541" y2="126" stroke="#e5e7eb"/>
+<text x="541" y="142" text-anchor="middle" fill="#6b7280" font-size="11">300</text>
+<line x1="618" y1="100" x2="618" y2="126" stroke="#e5e7eb"/>
+<text x="618" y="142" text-anchor="middle" fill="#6b7280" font-size="11">350</text>
+<line x1="696" y1="100" x2="696" y2="126" stroke="#e5e7eb"/>
+<text x="696" y="142" text-anchor="middle" fill="#6b7280" font-size="11">400</text>
+<text x="713" y="142" text-anchor="start" fill="#6b7280" font-size="11">B</text>
+<rect x="75" y="100" width="584" height="16" fill="#6b7280"/>
+<rect x="658" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="67" y="112" text-anchor="end" fill="#111827" font-size="12">EnumMap</text>
-<text x="670" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">376 B</text>
+<text x="665" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">376 B</text>
 </svg>

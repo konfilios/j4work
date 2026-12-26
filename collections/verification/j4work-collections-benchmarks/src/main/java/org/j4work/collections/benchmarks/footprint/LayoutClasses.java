@@ -1,8 +1,10 @@
 package org.j4work.collections.benchmarks.footprint;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import org.openjdk.jol.info.ClassLayout;
 
 /**
@@ -11,7 +13,12 @@ import org.openjdk.jol.info.ClassLayout;
  */
 public final class LayoutClasses {
 
-    private static final List<String> NAMES = List.of(
+    private static final String SKIP_LIST_MAP_PACKAGE = "org.j4work.collections.skiplist.primitive.map.";
+    private static final String SKIP_LIST_SET_PACKAGE = "org.j4work.collections.skiplist.primitive.set.";
+    private static final List<String> KEY_KINDS = List.of("Int", "Long");
+    private static final List<String> VALUE_KINDS = List.of("Int", "Long", "Double", "Object");
+
+    private static final List<String> LIBRARY_NAMES = List.of(
             "java.util.HashMap",
             "java.util.HashMap$Node",
             "java.util.HashMap$TreeNode",
@@ -51,6 +58,8 @@ public final class LayoutClasses {
             "org.j4work.collections.chm.internal.table.CounterCell",
             "org.j4work.collections.chm.internal.table.Traverser");
 
+    private static final List<String> NAMES = Stream.concat(LIBRARY_NAMES.stream(), skipListNames().stream()).toList();
+
     private LayoutClasses() {
     }
 
@@ -86,6 +95,27 @@ public final class LayoutClasses {
             result.put(name, sizes);
         }
         return result;
+    }
+
+    /**
+     * The primitive skip list classes with their node and index classes, which are package-private: the maps of each
+     * key kind and value kind, then the set of each key kind.
+     */
+    private static List<String> skipListNames() {
+        final List<String> names = new ArrayList<>();
+        for (final String keyKind : KEY_KINDS) {
+            for (final String valueKind : VALUE_KINDS) {
+                final String stem = SKIP_LIST_MAP_PACKAGE + keyKind + valueKind;
+                names.add(stem + "ConcurrentSkipListMap");
+                names.add(stem + "MapNode");
+                names.add(stem + "MapIndex");
+            }
+            final String stem = SKIP_LIST_SET_PACKAGE + keyKind;
+            names.add(stem + "ConcurrentSkipListSet");
+            names.add(stem + "SetNode");
+            names.add(stem + "SetIndex");
+        }
+        return List.copyOf(names);
     }
 
     private static Class<?> load(String name) {

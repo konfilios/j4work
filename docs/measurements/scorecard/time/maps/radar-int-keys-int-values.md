@@ -1,14 +1,14 @@
 # Maps: radar charts, int keys, int values
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 The values are the same for every row: int values, boxed by the generic rows. The generic alternative is
-`JDK ConcurrentHashMap` over boxed keys and values.
+`JDK ConcurrentHashMap` over boxed keys and values and `JDK ConcurrentSkipListMap` over boxed keys and values.
 
 Where does each structure win? One radar chart per size class for hash maps with int keys and int values. Every axis is
 one measured cell (or a quoted fact) scaled against the **best structure on the chart**: the outer edge is the best, and

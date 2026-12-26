@@ -21,9 +21,8 @@ import org.junit.jupiter.api.Test;
  * (a {@code public final} method of the package-private class) is reported with a package-private declaring class and
  * cannot be invoked. A public method declared in a public class of a package the module does not export cannot be
  * invoked on the module path either. Both are what this test finds: it reads {@code getMethods()} of each of the
- * thirteen collections, of {@code TablePolicy} and of the thirteen bases (a base has no instance to hold, so only its
- * declaring class is judged), and invokes the methods that every collection
- * has.
+ * twenty-three collections, of {@code TablePolicy} and of the thirteen bases (a base has no instance to hold, so only
+ * its declaring class is judged), and invokes the methods that every hash table has.
  */
 class PublishedApiReflectionTest {
 

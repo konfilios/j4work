@@ -11,14 +11,23 @@
 <text x="170" y="44" text-anchor="start" fill="#111827" font-size="12">extracted</text>
 <line x1="89" y1="58" x2="89" y2="1102" stroke="#e5e7eb"/>
 <text x="89" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="164" y1="58" x2="164" y2="1102" stroke="#e5e7eb"/>
+<text x="164" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
 <line x1="239" y1="58" x2="239" y2="1102" stroke="#e5e7eb"/>
-<text x="239" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">100 ns</text>
+<text x="239" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
+<line x1="313" y1="58" x2="313" y2="1102" stroke="#e5e7eb"/>
+<text x="313" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
 <line x1="388" y1="58" x2="388" y2="1102" stroke="#e5e7eb"/>
-<text x="388" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">200 ns</text>
+<text x="388" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
+<line x1="463" y1="58" x2="463" y2="1102" stroke="#e5e7eb"/>
+<text x="463" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
 <line x1="538" y1="58" x2="538" y2="1102" stroke="#e5e7eb"/>
-<text x="538" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">300 ns</text>
+<text x="538" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">300</text>
+<line x1="612" y1="58" x2="612" y2="1102" stroke="#e5e7eb"/>
+<text x="612" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">350</text>
 <line x1="687" y1="58" x2="687" y2="1102" stroke="#e5e7eb"/>
-<text x="687" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">400 ns</text>
+<text x="687" y="1118" text-anchor="middle" fill="#6b7280" font-size="11">400</text>
+<text x="704" y="1118" text-anchor="start" fill="#6b7280" font-size="11">ns</text>
 <text x="16" y="72" text-anchor="start" fill="#6b7280" font-size="12">getHit</text>
 <rect x="89" y="86" width="169" height="16" fill="#2563eb"/>
 <text x="81" y="98" text-anchor="end" fill="#111827" font-size="12">pretask</text>

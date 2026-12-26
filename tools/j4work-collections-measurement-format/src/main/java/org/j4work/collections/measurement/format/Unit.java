@@ -68,6 +68,32 @@ public enum Unit {
         };
     }
 
+    /**
+     * The number a value is divided by to be written in the one multiple of an axis that ends at {@code top}: 1 for
+     * a top below 1,000, 1,000 for a top up to 999,999, and so on up to the largest multiple of the unit.
+     */
+    public double axisDivisor(double top) {
+        return Multiples.axisDivisor(Multiples.axisLevel(top, axisSymbols()));
+    }
+
+    /**
+     * The symbol of that multiple, written once at the end of the axis ({@code B}, {@code KB}, {@code ns},
+     * {@code µs}); empty for a plain ratio or count below 1,000.
+     */
+    public String axisSymbol(double top) {
+        final String[] symbols = axisSymbols();
+        return symbols[Multiples.axisLevel(top, symbols)];
+    }
+
+    private String[] axisSymbols() {
+        return switch (this) {
+            case BYTES, BYTES_PER_ENTRY, RECORDED_BYTES_PER_ENTRY, BYTES_PER_OPERATION -> Multiples.BYTE_UNITS;
+            case NANOSECONDS, RECORDED_NANOSECONDS -> Multiples.TIME_UNITS;
+            case RATIO, RECORDED_RATIO -> Multiples.RATIO_AXIS_SYMBOLS;
+            case COUNT -> Multiples.COUNT_SUFFIXES;
+        };
+    }
+
     private static String bytesPerOperation(double value) {
         if (value > 0.0 && value < SMALLEST_BYTES_PER_OPERATION) {
             return BELOW_SMALLEST_BYTES_PER_OPERATION;

@@ -42,7 +42,8 @@ import org.jspecify.annotations.Nullable;
  * interface of the kind, its concurrent interface and its concurrent hash class. A subclass or another implementation
  * is not read by this module, because the class that is constructed is the concurrent hash class and a caller who
  * names another type would otherwise get an object of a type that he did not ask for. The kinds are asked in three
- * groups, the maps with primitive values, the maps with object values and the sets.
+ * groups, the maps with primitive values, the maps with object values and the sets. The sorted interfaces of the kinds
+ * are matched by {@code J4workSortedCollectionsDeserializers}, which reads them into the skip list classes.
  */
 class J4workCollectionsDeserializers extends Deserializers.Base {
 

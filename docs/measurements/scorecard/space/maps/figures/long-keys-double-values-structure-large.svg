@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="226" viewBox="0 0 760 226" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="monospace" font-size="12" role="img">
 <title>Structure bytes at LARGE (65,536 entries), long keys, double values, default headers, measured (12 bytes; arrays 16)</title>
-<desc>Structure bytes at LARGE (65,536 entries), long keys, double values, default headers, measured (12 bytes; arrays 16): 4 rows, from 2.10 MB (LongDoubleHashMap) to 3.15 MB (LongDoubleConcurrentHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
-<rect width="760" height="226" fill="#ffffff"/>
+<desc>Structure bytes at LARGE (65,536 entries), long keys, double values, default headers, measured (12 bytes; arrays 16): 6 rows, from 2.10 MB (LongDoubleHashMap) to 3.15 MB (LongDoubleConcurrentHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="270" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Structure bytes at LARGE (65,536 entries), long keys, double values, default headers,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
 <rect x="445" y="53" width="10" height="10" fill="#6b7280"/>
@@ -14,30 +14,45 @@
 <text x="686" y="62" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
 <rect x="61" y="76" width="3" height="12" fill="#111827"/>
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
-<line x1="219" y1="100" x2="219" y2="192" stroke="#e5e7eb"/>
-<text x="219" y="208" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="336" y1="100" x2="336" y2="192" stroke="#e5e7eb"/>
-<text x="336" y="208" text-anchor="middle" fill="#6b7280" font-size="11">1.00 MB</text>
-<line x1="453" y1="100" x2="453" y2="192" stroke="#e5e7eb"/>
-<text x="453" y="208" text-anchor="middle" fill="#6b7280" font-size="11">2.00 MB</text>
-<line x1="570" y1="100" x2="570" y2="192" stroke="#e5e7eb"/>
-<text x="570" y="208" text-anchor="middle" fill="#6b7280" font-size="11">3.00 MB</text>
-<line x1="687" y1="100" x2="687" y2="192" stroke="#e5e7eb"/>
-<text x="687" y="208" text-anchor="middle" fill="#6b7280" font-size="11">4.00 MB</text>
-<rect x="219" y="100" width="245" height="16" fill="#16a34a"/>
-<rect x="463" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="211" y="112" text-anchor="end" fill="#111827" font-size="12">LongDoubleHashMap</text>
-<text x="470" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.10 MB</text>
-<rect x="219" y="122" width="245" height="16" fill="#d97706"/>
-<rect x="463" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="211" y="134" text-anchor="end" fill="#111827" font-size="12">Long2DoubleOpenHashMap</text>
-<text x="470" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.10 MB</text>
-<rect x="219" y="144" width="307" height="16" fill="#6b7280"/>
-<rect x="463" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="211" y="156" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
-<text x="532" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.62 MB</text>
-<rect x="219" y="166" width="368" height="16" fill="#2563eb"/>
-<rect x="525" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="211" y="178" text-anchor="end" fill="#111827" font-size="12">LongDoubleConcurrentHashMap</text>
-<text x="593" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.15 MB</text>
+<line x1="248" y1="100" x2="248" y2="236" stroke="#e5e7eb"/>
+<text x="248" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="311" y1="100" x2="311" y2="236" stroke="#e5e7eb"/>
+<text x="311" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0.5</text>
+<line x1="373" y1="100" x2="373" y2="236" stroke="#e5e7eb"/>
+<text x="373" y="252" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
+<line x1="436" y1="100" x2="436" y2="236" stroke="#e5e7eb"/>
+<text x="436" y="252" text-anchor="middle" fill="#6b7280" font-size="11">1.5</text>
+<line x1="499" y1="100" x2="499" y2="236" stroke="#e5e7eb"/>
+<text x="499" y="252" text-anchor="middle" fill="#6b7280" font-size="11">2.0</text>
+<line x1="562" y1="100" x2="562" y2="236" stroke="#e5e7eb"/>
+<text x="562" y="252" text-anchor="middle" fill="#6b7280" font-size="11">2.5</text>
+<line x1="624" y1="100" x2="624" y2="236" stroke="#e5e7eb"/>
+<text x="624" y="252" text-anchor="middle" fill="#6b7280" font-size="11">3.0</text>
+<line x1="687" y1="100" x2="687" y2="236" stroke="#e5e7eb"/>
+<text x="687" y="252" text-anchor="middle" fill="#6b7280" font-size="11">3.5</text>
+<text x="704" y="252" text-anchor="start" fill="#6b7280" font-size="11">MB</text>
+<rect x="248" y="100" width="263" height="16" fill="#16a34a"/>
+<rect x="510" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="112" text-anchor="end" fill="#111827" font-size="12">LongDoubleHashMap</text>
+<text x="517" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.10 MB</text>
+<rect x="248" y="122" width="263" height="16" fill="#d97706"/>
+<rect x="510" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="134" text-anchor="end" fill="#111827" font-size="12">Long2DoubleOpenHashMap</text>
+<text x="517" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.10 MB</text>
+<rect x="248" y="144" width="296" height="16" fill="#6b7280"/>
+<rect x="543" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="156" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap (boxed)</text>
+<text x="550" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.36 MB</text>
+<rect x="248" y="166" width="313" height="16" fill="#2563eb"/>
+<rect x="559" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="178" text-anchor="end" fill="#111827" font-size="12">LongDoubleConcurrentSkipListMap</text>
+<text x="567" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.50 MB</text>
+<rect x="248" y="188" width="329" height="16" fill="#6b7280"/>
+<rect x="510" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="200" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="583" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.62 MB</text>
+<rect x="248" y="210" width="395" height="16" fill="#2563eb"/>
+<rect x="576" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="240" y="222" text-anchor="end" fill="#111827" font-size="12">LongDoubleConcurrentHashMap</text>
+<text x="649" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.15 MB</text>
 </svg>

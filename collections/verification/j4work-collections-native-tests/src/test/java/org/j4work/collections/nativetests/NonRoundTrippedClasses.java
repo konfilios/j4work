@@ -43,6 +43,10 @@ class NonRoundTrippedClasses {
         }
         reasons.put("org.j4work.collections.chm.internal.table.AddStep",
                 "enum of the resize protocol, never reachable by a user and never stored");
+        final String outcome =
+                "enum of how one attempt on the base list ended, never reachable by a user and never stored";
+        reasons.put("org.j4work.collections.skiplist.primitive.set.IntSkipListOutcome", outcome);
+        reasons.put("org.j4work.collections.skiplist.primitive.set.LongSkipListOutcome", outcome);
         return reasons;
     }
 }

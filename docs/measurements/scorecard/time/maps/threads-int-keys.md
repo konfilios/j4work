@@ -1,11 +1,11 @@
 # Maps: scaling from one to four threads, int keys
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 How much faster do four threads make a shared structure? **Speedup** is four times the one-thread time divided by the
 four-thread time of the same cell: 4 is perfect scaling, 1 is no gain, below 1 is slower in total. Only structures that
@@ -22,6 +22,7 @@ hot-key case.
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 4.00× | 4.00× | 4.00× | 4.03× | 4.11× | 5.57× |
 | j4work | `ViewlessConcurrentHashMap` | - | - | - | - | - | - |
 | j4work | `IntObjectConcurrentHashMap` | 4.00× | 4.00× | 4.00× | 3.99× | 3.69× | 5.40× |
+| j4work | `IntObjectConcurrentSkipListMap` | 4.38× | 3.71× | 3.65× | 3.77× | 4.27× | 3.77× |
 | JCTools | `NonBlockingHashMap` | 4.00× | 4.00× | 4.00× | 3.99× | 4.22× | 4.60× |
 
 ### containsHit
@@ -34,6 +35,7 @@ hot-key case.
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 4.00× | 4.00× | 4.00× | 4.00× | 4.15× | 4.37× |
 | j4work | `ViewlessConcurrentHashMap` | - | - | - | - | - | - |
 | j4work | `IntObjectConcurrentHashMap` | 4.00× | 4.00× | 4.00× | 4.00× | 3.03× | 4.26× |
+| j4work | `IntObjectConcurrentSkipListMap` | 4.35× | 3.57× | 3.68× | 3.90× | 4.12× | 3.63× |
 | JCTools | `NonBlockingHashMap` | 4.00× | 4.00× | 4.00× | 4.00× | 3.61× | 4.29× |
 
 ### putNewChurn
@@ -46,6 +48,7 @@ hot-key case.
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 0.35× | 0.50× | 0.59× | 1.89× | 2.19× | 5.04× |
 | j4work | `ViewlessConcurrentHashMap` | - | - | - | - | - | - |
 | j4work | `IntObjectConcurrentHashMap` | 0.35× | 0.46× | 0.53× | 1.77× | 2.25× | 2.92× |
+| j4work | `IntObjectConcurrentSkipListMap` | 0.28× | 0.21× | 0.30× | 0.34× | 0.50× | 0.77× |
 | JCTools | `NonBlockingHashMap` | 0.45× | 0.34× | 0.44× | 1.01× | 2.63× | 3.70× |
 
 ### mixed90To10
@@ -58,5 +61,6 @@ hot-key case.
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 0.22× | 0.06× | 0.87× | 2.41× | 3.29× | 5.40× |
 | j4work | `ViewlessConcurrentHashMap` | - | - | - | - | - | - |
 | j4work | `IntObjectConcurrentHashMap` | 0.04× | 0.16× | 0.72× | 2.16× | 3.35× | 5.03× |
+| j4work | `IntObjectConcurrentSkipListMap` | 0.20× | 0.67× | 2.23× | 3.27× | 4.05× | 3.70× |
 | JCTools | `NonBlockingHashMap` | 4.00× | 4.00× | 4.00× | 3.98× | 4.32× | 4.95× |
 

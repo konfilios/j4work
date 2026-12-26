@@ -1,0 +1,218 @@
+// Generated; do not edit by hand.
+
+package org.j4work.collections.primitive.set;
+
+import java.util.OptionalInt;
+import java.util.function.IntConsumer;
+import java.util.function.IntPredicate;
+import org.j4work.collections.primitive.stream.EnhancedIntStream;
+
+/**
+ * A set of {@code int} elements in ascending order, extending {@code IntSet}. Every traversal ({@code forEach},
+ * {@code forEachWhile}, the iterator), every array and every sequential stream of the set is in that order. Only the
+ * range operations whose names end in {@code Descending} traverse in descending order, and no view of a part of the set
+ * exists: a range is given as two arguments to the operation that needs it, with both bounds inclusive, because a
+ * half-open range of whole numbers cannot include the greatest value, and for whole numbers {@code [a, b)} is {@code
+ * [a, b - 1]}.
+ *
+ * <p>Absence is never an exception and never a boxed null: a method either returns an optional or takes the value to
+ * return when there is no such element. A range operation throws {@code IllegalArgumentException} when the first
+ * element is greater than the last element; equal bounds give the range of that one element.
+ *
+ * <p>This interface declares what needs an order; the concurrent guarantees are stated by
+ * {@code ConcurrentSortedIntSet}.
+ */
+public interface SortedIntSet extends IntSet {
+
+    // ---- the ends ----
+
+    /**
+     * Returns the least element, or an empty optional if the set is empty.
+     */
+    OptionalInt findFirst();
+
+    /**
+     * Returns the greatest element, or an empty optional if the set is empty.
+     */
+    OptionalInt findLast();
+
+    /**
+     * Returns the least element, or the absent value if the set is empty.
+     */
+    int firstOrDefault(int absentValue);
+
+    /**
+     * Returns the greatest element, or the absent value if the set is empty.
+     */
+    int lastOrDefault(int absentValue);
+
+    // ---- neighbours ----
+
+    /**
+     * Returns the greatest element that is less than or equal to the given one, or an empty optional if there is none.
+     */
+    OptionalInt findFloor(int element);
+
+    /**
+     * Returns the least element that is greater than or equal to the given one, or an empty optional if there is none.
+     */
+    OptionalInt findCeiling(int element);
+
+    /**
+     * Returns the greatest element that is less than the given one, or an empty optional if there is none.
+     */
+    OptionalInt findLower(int element);
+
+    /**
+     * Returns the least element that is greater than the given one, or an empty optional if there is none.
+     */
+    OptionalInt findHigher(int element);
+
+    /**
+     * Returns the greatest element that is less than or equal to the given one, or the absent value if there is none.
+     */
+    int floorOrDefault(int element, int absentValue);
+
+    /**
+     * Returns the least element that is greater than or equal to the given one, or the absent value if there is none.
+     */
+    int ceilingOrDefault(int element, int absentValue);
+
+    /**
+     * Returns the greatest element that is less than the given one, or the absent value if there is none.
+     */
+    int lowerOrDefault(int element, int absentValue);
+
+    /**
+     * Returns the least element that is greater than the given one, or the absent value if there is none.
+     */
+    int higherOrDefault(int element, int absentValue);
+
+    // ---- polls ----
+
+    /**
+     * Removes the least element and returns it, or returns an empty optional if the set is empty.
+     */
+    OptionalInt pollFirst();
+
+    /**
+     * Removes the greatest element and returns it, or returns an empty optional if the set is empty.
+     */
+    OptionalInt pollLast();
+
+    // ---- ranges ----
+
+    /**
+     * Performs the action, in ascending order, on every element from the first element to the last element, both
+     * inclusive.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @param action the action to perform
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    void forEach(int firstElement, int lastElement, IntConsumer action);
+
+    /**
+     * Tests the elements from the first element to the last element, both inclusive, in ascending order, until the
+     * predicate returns false. Returns true if the predicate accepted every element seen (the walk ran to the end),
+     * false if it stopped the walk.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @param predicate the test to apply
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    boolean forEachWhile(int firstElement, int lastElement, IntPredicate predicate);
+
+    /**
+     * Returns the elements from the first element to the last element, both inclusive, in a new array, in ascending
+     * order.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    int[] toArray(int firstElement, int lastElement);
+
+    /**
+     * Returns a sequential stream, in ascending order and without boxing, of the elements from the first element to
+     * the last element, both inclusive. The stream is bound to the set when this method is called.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    EnhancedIntStream stream(int firstElement, int lastElement);
+
+    /**
+     * Removes the elements from the first element to the last element, both inclusive; returns whether the set
+     * changed.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    boolean removeRange(int firstElement, int lastElement);
+
+    // ---- descending ranges ----
+
+    /**
+     * Performs the action, in descending order, on every element from the last element down to the first element,
+     * both inclusive.
+     *
+     * <p>The walk costs one search, O(log n), per element; it is weakly consistent: an element inserted or removed
+     * during the walk may or may not be seen, no element is seen twice, and the elements are seen in strictly
+     * descending order.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @param action the action to perform
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    void forEachDescending(int firstElement, int lastElement, IntConsumer action);
+
+    /**
+     * Tests the elements from the last element down to the first element, both inclusive, in descending order, until
+     * the predicate returns false. Returns true if the predicate accepted every element seen (the walk ran to the
+     * end), false if it stopped the walk.
+     *
+     * <p>The walk costs one search, O(log n), per element; it is weakly consistent: an element inserted or removed
+     * during the walk may or may not be seen, no element is seen twice, and the elements are seen in strictly
+     * descending order.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @param predicate the test to apply
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    boolean forEachWhileDescending(int firstElement, int lastElement, IntPredicate predicate);
+
+    /**
+     * Returns the elements from the last element down to the first element, both inclusive, in a new array, in
+     * descending order.
+     *
+     * <p>The walk costs one search, O(log n), per element; it is weakly consistent: an element inserted or removed
+     * during the walk may or may not be seen, no element is seen twice, and the elements are seen in strictly
+     * descending order.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    int[] toArrayDescending(int firstElement, int lastElement);
+
+    /**
+     * Returns a sequential, ordered stream, in descending order and without boxing, of the elements from the last
+     * element down to the first element, both inclusive. The stream is bound to the set when this method is called.
+     *
+     * <p>The walk costs one search, O(log n), per element; it is weakly consistent: an element inserted or removed
+     * during the walk may or may not be seen, no element is seen twice, and the elements are seen in strictly
+     * descending order.
+     *
+     * @param firstElement the least element of the range, inclusive
+     * @param lastElement the greatest element of the range, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    EnhancedIntStream streamDescending(int firstElement, int lastElement);
+}

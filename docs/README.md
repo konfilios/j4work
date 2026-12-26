@@ -5,8 +5,8 @@ developer without giving up their guarantees or their speed. It contains a reada
 `ConcurrentHashMap` (`ObjectObjectConcurrentHashMap` in the module `j4work-collections-chm-readable`, proven against a
 verbatim copy of the JDK 21 class), a shared
 hash-table core, a map-free `ObjectConcurrentHashSet` that is smaller and faster than the JDK's key set, and primitive
-maps and sets built on the same core. The full statement is in
-[mission and principles](design/mission-and-principles.md). The front page of the repository is the
+maps and sets built on the same core, and sorted primitive maps and sets, skip lists of `int` and `long` keys. The full
+statement is in [mission and principles](design/mission-and-principles.md). The front page of the repository is the
 [README](../README.md); this page is the contents of everything under `docs/`, and each area has an index page of its
 own.
 

@@ -27,6 +27,16 @@ import org.j4work.collections.chm.primitive.map.LongLongConcurrentHashMap;
 import org.j4work.collections.chm.primitive.map.LongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.IntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.LongConcurrentHashSet;
+import org.j4work.collections.skiplist.primitive.map.IntIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -34,14 +44,16 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- * What the two gate tests of the published API share: the thirteen published collection classes and {@code TablePolicy}
- * and the thirteen public abstract bases of the extension layer, and the class of collectors (the twenty-eight types
- * that make the API), the six exported packages of the module, and one instance of each type.
+ * What the gate tests of the published API share: the twenty-three published collection classes (thirteen hash
+ * collections and ten skip lists) and {@code TablePolicy}, the thirteen public abstract bases of the extension layer of
+ * the hash collections, and the class of collectors (the thirty-eight types that make the API), the eight exported
+ * packages of the module, and one instance of each type. The abstract bases of the skip lists are package-private and
+ * not in the list.
  */
 final class PublishedApi {
 
     /**
-     * The six packages that {@code module-info} exports.
+     * The eight packages that {@code module-info} exports.
      */
     static final Set<String> EXPORTED_PACKAGES = Set.of(
             "org.j4work.collections.chm",
@@ -49,12 +61,16 @@ final class PublishedApi {
             "org.j4work.collections.chm.generic.set",
             "org.j4work.collections.chm.primitive",
             "org.j4work.collections.chm.primitive.map",
-            "org.j4work.collections.chm.primitive.set");
+            "org.j4work.collections.chm.primitive.set",
+            "org.j4work.collections.skiplist.primitive.map",
+            "org.j4work.collections.skiplist.primitive.set");
 
     /**
-     * The prefix of every package of this module, exported or not.
+     * The package roots of this module: every package of the module, exported or not, is one of these or below one.
      */
-    static final String MODULE_PACKAGE_PREFIX = "org.j4work.collections.chm";
+    static final List<String> MODULE_PACKAGE_ROOTS = List.of(
+            "org.j4work.collections.chm",
+            "org.j4work.collections.skiplist");
 
     /**
      * The one instance of each type, from a public constructor or factory; the key set view is that of a map.
@@ -72,12 +88,22 @@ final class PublishedApi {
             Map.entry(LongLongConcurrentHashMap.class, LongLongConcurrentHashMap::new),
             Map.entry(LongDoubleConcurrentHashMap.class, LongDoubleConcurrentHashMap::new),
             Map.entry(IntConcurrentHashSet.class, IntConcurrentHashSet::new),
-            Map.entry(LongConcurrentHashSet.class, LongConcurrentHashSet::new));
+            Map.entry(LongConcurrentHashSet.class, LongConcurrentHashSet::new),
+            Map.entry(IntIntConcurrentSkipListMap.class, IntIntConcurrentSkipListMap::new),
+            Map.entry(IntLongConcurrentSkipListMap.class, IntLongConcurrentSkipListMap::new),
+            Map.entry(IntDoubleConcurrentSkipListMap.class, IntDoubleConcurrentSkipListMap::new),
+            Map.entry(IntObjectConcurrentSkipListMap.class, IntObjectConcurrentSkipListMap::new),
+            Map.entry(LongIntConcurrentSkipListMap.class, LongIntConcurrentSkipListMap::new),
+            Map.entry(LongLongConcurrentSkipListMap.class, LongLongConcurrentSkipListMap::new),
+            Map.entry(LongDoubleConcurrentSkipListMap.class, LongDoubleConcurrentSkipListMap::new),
+            Map.entry(LongObjectConcurrentSkipListMap.class, LongObjectConcurrentSkipListMap::new),
+            Map.entry(IntConcurrentSkipListSet.class, IntConcurrentSkipListSet::new),
+            Map.entry(LongConcurrentSkipListSet.class, LongConcurrentSkipListSet::new));
 
     /**
-     * The thirteen collection classes: two of the generic maps, the set, eight primitive maps and two sets.
+     * The thirteen hash collection classes: two of the generic maps, the set, eight primitive maps and two sets.
      */
-    static final List<Class<?>> COLLECTIONS = List.of(
+    private static final List<Class<?>> HASH_COLLECTIONS = List.of(
             ViewlessConcurrentHashMap.class, ConcurrentHashMapKeySetView.class, ObjectConcurrentHashSet.class,
             IntObjectConcurrentHashMap.class, IntIntConcurrentHashMap.class, IntLongConcurrentHashMap.class,
             IntDoubleConcurrentHashMap.class, LongObjectConcurrentHashMap.class, LongIntConcurrentHashMap.class,
@@ -85,10 +111,27 @@ final class PublishedApi {
             IntConcurrentHashSet.class, LongConcurrentHashSet.class);
 
     /**
-     * The twelve collection classes that are a table of their own: every collection but the key set view.
+     * The ten skip list classes: eight primitive maps and two sets.
      */
-    static final List<Class<?>> TABLES = COLLECTIONS.stream().filter(type -> type != ConcurrentHashMapKeySetView.class)
-            .toList();
+    private static final List<Class<?>> SKIP_LISTS = List.of(
+            IntObjectConcurrentSkipListMap.class, IntIntConcurrentSkipListMap.class,
+            IntLongConcurrentSkipListMap.class, IntDoubleConcurrentSkipListMap.class,
+            LongObjectConcurrentSkipListMap.class, LongIntConcurrentSkipListMap.class,
+            LongLongConcurrentSkipListMap.class, LongDoubleConcurrentSkipListMap.class,
+            IntConcurrentSkipListSet.class, LongConcurrentSkipListSet.class);
+
+    /**
+     * The twenty-three collection classes: the thirteen hash collections, then the ten skip lists.
+     */
+    static final List<Class<?>> COLLECTIONS = Stream.of(HASH_COLLECTIONS, SKIP_LISTS)
+            .flatMap(List::stream).toList();
+
+    /**
+     * The twelve hash collection classes that are a table of their own, with a table policy: every hash collection
+     * but the key set view. A skip list has no table and no policy.
+     */
+    static final List<Class<?>> TABLES = HASH_COLLECTIONS.stream()
+            .filter(type -> type != ConcurrentHashMapKeySetView.class).toList();
 
     /**
      * The thirteen public abstract bases: the generic map base and its java.util layer, the
@@ -111,13 +154,27 @@ final class PublishedApi {
     static final List<Class<?>> FACTORIES = List.of(PrimitiveCollectors.class);
 
     /**
-     * The fourteen types of the published API that are not an extension point (the thirteen collections and the table
-     * policy), then the thirteen bases, then the class of collectors: twenty-eight types.
+     * The twenty-four types of the published API that are not an extension point (the twenty-three collections and the
+     * table policy), then the thirteen bases, then the class of collectors: thirty-eight types.
      */
     static final List<Class<?>> ALL = Stream.of(COLLECTIONS, POLICY, BASES, FACTORIES)
             .flatMap(List::stream).toList();
 
     private PublishedApi() {
+    }
+
+    /**
+     * Whether a package belongs to this module: it is a package root of the module or lies below one. A package of
+     * another module that merely starts with the same letters (as {@code org.j4work.collections.primitive}, which is
+     * in the api module) does not belong.
+     */
+    static boolean isPackageOfThisModule(String packageName) {
+        for (final String root : MODULE_PACKAGE_ROOTS) {
+            if (packageName.equals(root) || packageName.startsWith(root + ".")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

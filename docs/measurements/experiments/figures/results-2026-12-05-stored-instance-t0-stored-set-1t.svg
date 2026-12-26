@@ -7,32 +7,38 @@
 <text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
 <line x1="147" y1="84" x2="147" y2="220" stroke="#e5e7eb"/>
 <text x="147" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="238" y1="84" x2="238" y2="220" stroke="#e5e7eb"/>
+<text x="238" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0.2</text>
 <line x1="329" y1="84" x2="329" y2="220" stroke="#e5e7eb"/>
-<text x="329" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0.500×</text>
+<text x="329" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0.4</text>
+<line x1="421" y1="84" x2="421" y2="220" stroke="#e5e7eb"/>
+<text x="421" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0.6</text>
 <line x1="512" y1="84" x2="512" y2="220" stroke="#e5e7eb"/>
-<text x="512" y="236" text-anchor="middle" fill="#6b7280" font-size="11">1.00×</text>
+<text x="512" y="236" text-anchor="middle" fill="#6b7280" font-size="11">0.8</text>
+<line x1="603" y1="84" x2="603" y2="220" stroke="#e5e7eb"/>
+<text x="603" y="236" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
 <line x1="694" y1="84" x2="694" y2="220" stroke="#e5e7eb"/>
-<text x="694" y="236" text-anchor="middle" fill="#6b7280" font-size="11">1.50×</text>
-<line x1="512" y1="82" x2="512" y2="220" stroke="#111827" stroke-width="1"/>
-<text x="512" y="80" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
-<line x1="530" y1="82" x2="530" y2="220" stroke="#111827" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="530" y="67" text-anchor="middle" fill="#111827" font-size="11">gate 1.05</text>
-<rect x="147" y="84" width="361" height="16" fill="#2563eb"/>
+<text x="694" y="236" text-anchor="middle" fill="#6b7280" font-size="11">1.2</text>
+<line x1="603" y1="82" x2="603" y2="220" stroke="#111827" stroke-width="1"/>
+<text x="603" y="80" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<line x1="626" y1="82" x2="626" y2="220" stroke="#111827" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="626" y="67" text-anchor="middle" fill="#111827" font-size="11">gate 1.05</text>
+<rect x="147" y="84" width="452" height="16" fill="#2563eb"/>
 <text x="139" y="96" text-anchor="end" fill="#111827" font-size="12">findMissDependent</text>
-<text x="514" y="96" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.991×</text>
-<rect x="147" y="106" width="362" height="16" fill="#2563eb"/>
+<text x="605" y="96" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.991×</text>
+<rect x="147" y="106" width="453" height="16" fill="#2563eb"/>
 <text x="139" y="118" text-anchor="end" fill="#111827" font-size="12">addPresent</text>
-<text x="515" y="118" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.994×</text>
-<rect x="147" y="128" width="364" height="16" fill="#2563eb"/>
+<text x="606" y="118" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.994×</text>
+<rect x="147" y="128" width="455" height="16" fill="#2563eb"/>
 <text x="139" y="140" text-anchor="end" fill="#111827" font-size="12">findMiss</text>
-<text x="517" y="140" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.998×</text>
-<rect x="147" y="150" width="364" height="16" fill="#2563eb"/>
+<text x="608" y="140" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.998×</text>
+<rect x="147" y="150" width="455" height="16" fill="#2563eb"/>
 <text x="139" y="162" text-anchor="end" fill="#111827" font-size="12">addNew</text>
-<text x="517" y="162" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.999×</text>
-<rect x="147" y="172" width="367" height="16" fill="#2563eb"/>
+<text x="608" y="162" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.999×</text>
+<rect x="147" y="172" width="459" height="16" fill="#2563eb"/>
 <text x="139" y="184" text-anchor="end" fill="#111827" font-size="12">findHit</text>
-<text x="520" y="184" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
-<rect x="147" y="194" width="368" height="16" fill="#2563eb"/>
+<text x="612" y="184" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<rect x="147" y="194" width="460" height="16" fill="#2563eb"/>
 <text x="139" y="206" text-anchor="end" fill="#111827" font-size="12">removePresent</text>
-<text x="521" y="206" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
+<text x="613" y="206" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.01×</text>
 </svg>

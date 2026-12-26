@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="398" viewBox="0 0 760 398" font-family="monospace" font-size="12" role="img">
 <title>Bytes per element of a concurrent set, at 1.05M entries (lower is better)</title>
-<desc>Bytes per element at 1.05M entries, elements included (boxed Integer elements in the generic sets, boxed Integer or Long elements in the JDK's set where it is drawn beside the primitive sets), measured with JOL in run space-4b82e8f1ee48: sets of Integer elements: JDK ConcurrentHashMap.newKeySet() 56 B, JCTools NonBlockingHashSet 40 B, j4work ObjectConcurrentHashSet 48 B; sets of int elements: JDK ConcurrentHashMap.newKeySet()&lt;Integer&gt; 56 B, j4work IntConcurrentHashSet 32 B; sets of long elements: JDK ConcurrentHashMap.newKeySet()&lt;Long&gt; 64 B, j4work LongConcurrentHashSet 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<desc>Bytes per element at 1.05M entries, elements included (boxed Integer elements in the generic sets, boxed Integer or Long elements in the JDK's set where it is drawn beside the primitive sets), measured with JOL in run space-c9db66c731cd: sets of Integer elements: JDK ConcurrentHashMap.newKeySet() 56 B, JCTools NonBlockingHashSet 40 B, j4work ObjectConcurrentHashSet 48 B; sets of int elements: JDK ConcurrentHashMap.newKeySet()&lt;Integer&gt; 56 B, j4work IntConcurrentHashSet 32 B; sets of long elements: JDK ConcurrentHashMap.newKeySet()&lt;Long&gt; 64 B, j4work LongConcurrentHashSet 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
 <rect width="760" height="398" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Bytes per element of a concurrent set, at 1.05M entries (lower is better)</text>
 <line x1="16" y1="36" x2="744" y2="36" stroke="#d1d5db" stroke-width="1"/>
@@ -12,45 +12,52 @@
 <text x="74" y="76" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="327" y1="90" x2="327" y2="364" stroke="#e5e7eb"/>
 <text x="327" y="380" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="423" y1="90" x2="423" y2="364" stroke="#e5e7eb"/>
-<text x="423" y="380" text-anchor="middle" fill="#6b7280" font-size="11">20 B</text>
-<line x1="518" y1="90" x2="518" y2="364" stroke="#e5e7eb"/>
-<text x="518" y="380" text-anchor="middle" fill="#6b7280" font-size="11">40 B</text>
-<line x1="614" y1="90" x2="614" y2="364" stroke="#e5e7eb"/>
-<text x="614" y="380" text-anchor="middle" fill="#6b7280" font-size="11">60 B</text>
-<line x1="709" y1="90" x2="709" y2="364" stroke="#e5e7eb"/>
-<text x="709" y="380" text-anchor="middle" fill="#6b7280" font-size="11">80 B</text>
+<line x1="380" y1="90" x2="380" y2="364" stroke="#e5e7eb"/>
+<text x="380" y="380" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="432" y1="90" x2="432" y2="364" stroke="#e5e7eb"/>
+<text x="432" y="380" text-anchor="middle" fill="#6b7280" font-size="11">20</text>
+<line x1="485" y1="90" x2="485" y2="364" stroke="#e5e7eb"/>
+<text x="485" y="380" text-anchor="middle" fill="#6b7280" font-size="11">30</text>
+<line x1="538" y1="90" x2="538" y2="364" stroke="#e5e7eb"/>
+<text x="538" y="380" text-anchor="middle" fill="#6b7280" font-size="11">40</text>
+<line x1="591" y1="90" x2="591" y2="364" stroke="#e5e7eb"/>
+<text x="591" y="380" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="643" y1="90" x2="643" y2="364" stroke="#e5e7eb"/>
+<text x="643" y="380" text-anchor="middle" fill="#6b7280" font-size="11">60</text>
+<line x1="696" y1="90" x2="696" y2="364" stroke="#e5e7eb"/>
+<text x="696" y="380" text-anchor="middle" fill="#6b7280" font-size="11">70</text>
+<text x="709" y="380" text-anchor="start" fill="#6b7280" font-size="11">B</text>
 <text x="16" y="104" text-anchor="start" fill="#6b7280" font-size="12">sets of Integer elements</text>
-<rect x="327" y="118" width="267" height="16" fill="#9ca3af"/>
-<rect x="555" y="115" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="327" y="118" width="295" height="16" fill="#9ca3af"/>
+<rect x="579" y="115" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="130" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()</text>
-<text x="600" y="130" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
-<rect x="327" y="140" width="191" height="16" fill="#9ca3af"/>
-<rect x="517" y="137" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="628" y="130" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
+<rect x="327" y="140" width="211" height="16" fill="#9ca3af"/>
+<rect x="537" y="137" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="152" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashSet</text>
-<text x="524" y="152" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
-<rect x="327" y="162" width="229" height="16" fill="#2563eb"/>
-<rect x="555" y="159" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="544" y="152" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<rect x="327" y="162" width="253" height="16" fill="#2563eb"/>
+<rect x="579" y="159" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="174" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work ObjectConcurrentHashSet</text>
-<text x="562" y="174" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<text x="586" y="174" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
 <line x1="16" y1="194" x2="744" y2="194" stroke="#d1d5db" stroke-width="1"/>
 <text x="16" y="214" text-anchor="start" fill="#6b7280" font-size="12">sets of int elements</text>
-<rect x="327" y="228" width="267" height="16" fill="#9ca3af"/>
-<rect x="555" y="225" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="327" y="228" width="295" height="16" fill="#9ca3af"/>
+<rect x="579" y="225" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="240" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()&lt;Integer&gt;</text>
-<text x="600" y="240" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
-<rect x="327" y="250" width="153" height="16" fill="#2563eb"/>
-<rect x="479" y="247" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="628" y="240" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
+<rect x="327" y="250" width="169" height="16" fill="#2563eb"/>
+<rect x="495" y="247" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="262" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work IntConcurrentHashSet</text>
-<text x="486" y="262" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32 B</text>
+<text x="502" y="262" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">32 B</text>
 <line x1="16" y1="282" x2="744" y2="282" stroke="#d1d5db" stroke-width="1"/>
 <text x="16" y="302" text-anchor="start" fill="#6b7280" font-size="12">sets of long elements</text>
-<rect x="327" y="316" width="306" height="16" fill="#9ca3af"/>
-<rect x="555" y="313" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="327" y="316" width="337" height="16" fill="#9ca3af"/>
+<rect x="579" y="313" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="328" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()&lt;Long&gt;</text>
-<text x="639" y="328" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="327" y="338" width="191" height="16" fill="#2563eb"/>
-<rect x="479" y="335" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="670" y="328" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="327" y="338" width="211" height="16" fill="#2563eb"/>
+<rect x="495" y="335" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="319" y="350" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongConcurrentHashSet</text>
-<text x="524" y="350" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<text x="544" y="350" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
 </svg>

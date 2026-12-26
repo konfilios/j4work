@@ -14,13 +14,23 @@ import org.j4work.collections.chm.primitive.map.LongLongConcurrentHashMap;
 import org.j4work.collections.chm.primitive.map.LongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.IntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.LongConcurrentHashSet;
+import org.j4work.collections.skiplist.primitive.map.IntIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.map.LongIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet;
 import java.util.List;
 
 /**
  * The j4work rows: the readable ObjectObjectConcurrentHashMap, its viewless sibling, its key set view and
  * ObjectConcurrentHashSet, and the specialised classes of the key kinds the scorecard measures: the int and long keyed
- * maps with object, int, long and double values, and the int and long sets. The primitive-valued maps are built with
- * the default policy only.
+ * maps with object, int, long and double values, and the int and long sets, and the ten primitive skip list classes
+ * of the same key and value kinds. The primitive-valued maps are built with the default policy only.
  */
 public final class J4workRows {
 
@@ -121,7 +131,53 @@ public final class J4workRows {
                                 LongDoubleConcurrentHashMap::clear))
                         .slots(SlotCounters.arrayLength(TABLE))
                         .timedBy(LongDoubleMapContainer.j4work(LongDoubleConcurrentHashMap::new)),
-                longSet());
+                longSet(),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work IntIntConcurrentSkipListMap",
+                        Fillers.entriesOf(IntIntConcurrentSkipListMap::new,
+                                (IntIntConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.intKey(index), keys.intKey(index))))
+                        .clearedBy(Fillers.clearerOf(IntIntConcurrentSkipListMap.class,
+                                IntIntConcurrentSkipListMap::clear))
+                        .timedBy(IntIntMapContainer.j4workSkipList(IntIntConcurrentSkipListMap::new))),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work IntLongConcurrentSkipListMap",
+                        Fillers.entriesOf(IntLongConcurrentSkipListMap::new,
+                                (IntLongConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.intKey(index), (long) keys.intKey(index))))
+                        .clearedBy(Fillers.clearerOf(IntLongConcurrentSkipListMap.class,
+                                IntLongConcurrentSkipListMap::clear))
+                        .timedBy(IntLongMapContainer.j4workSkipList(IntLongConcurrentSkipListMap::new))),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work IntDoubleConcurrentSkipListMap",
+                        Fillers.entriesOf(IntDoubleConcurrentSkipListMap::new,
+                                (IntDoubleConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.intKey(index), (double) keys.intKey(index))))
+                        .clearedBy(Fillers.clearerOf(IntDoubleConcurrentSkipListMap.class,
+                                IntDoubleConcurrentSkipListMap::clear))
+                        .timedBy(IntDoubleMapContainer.j4workSkipList(IntDoubleConcurrentSkipListMap::new))),
+                intObjectSkipListMap(),
+                intSkipListSet(),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work LongIntConcurrentSkipListMap",
+                        Fillers.entriesOf(LongIntConcurrentSkipListMap::new,
+                                (LongIntConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.longKey(index), (int) keys.longKey(index))))
+                        .clearedBy(Fillers.clearerOf(LongIntConcurrentSkipListMap.class,
+                                LongIntConcurrentSkipListMap::clear))
+                        .timedBy(LongIntMapContainer.j4workSkipList(LongIntConcurrentSkipListMap::new))),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work LongLongConcurrentSkipListMap",
+                        Fillers.entriesOf(LongLongConcurrentSkipListMap::new,
+                                (LongLongConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.longKey(index), keys.longKey(index))))
+                        .clearedBy(Fillers.clearerOf(LongLongConcurrentSkipListMap.class,
+                                LongLongConcurrentSkipListMap::clear))
+                        .timedBy(LongLongMapContainer.j4workSkipList(LongLongConcurrentSkipListMap::new))),
+                Fillers.pinningPrimaryRandomSeed(Row.of("j4work LongDoubleConcurrentSkipListMap",
+                        Fillers.entriesOf(LongDoubleConcurrentSkipListMap::new,
+                                (LongDoubleConcurrentSkipListMap map, Keys keys, int index) ->
+                                        map.put(keys.longKey(index), (double) keys.longKey(index))))
+                        .clearedBy(Fillers.clearerOf(LongDoubleConcurrentSkipListMap.class,
+                                LongDoubleConcurrentSkipListMap::clear))
+                        .timedBy(LongDoubleMapContainer.j4workSkipList(LongDoubleConcurrentSkipListMap::new))),
+                longObjectSkipListMap(),
+                longSkipListSet());
     }
 
     private static Row intObjectMap(TablePolicy policy, String name) {
@@ -178,5 +234,57 @@ public final class J4workRows {
                 .clearedBy(set -> ((LongConcurrentHashSet) set).clear())
                 .slots(SlotCounters.arrayLength(TABLE))
                 .timedBy(TimedContainers.ofJ4workLongSet(LongConcurrentHashSet::new));
+    }
+
+    private static Row intObjectSkipListMap() {
+        return Fillers.pinningPrimaryRandomSeed(Row.of("j4work IntObjectConcurrentSkipListMap",
+                keys -> {
+                    final IntObjectConcurrentSkipListMap<Object> map = new IntObjectConcurrentSkipListMap<>();
+                    for (int index = 0; index < keys.count(); index++) {
+                        map.put(keys.intKey(index), keys.value(index));
+                    }
+                    return map;
+                })
+                .clearedBy(map -> ((IntObjectConcurrentSkipListMap<?>) map).clear())
+                .timedBy(TimedContainers.ofJ4workIntSkipListMap(IntObjectConcurrentSkipListMap::new)));
+    }
+
+    private static Row intSkipListSet() {
+        return Fillers.pinningPrimaryRandomSeed(Row.of("j4work IntConcurrentSkipListSet",
+                keys -> {
+                    final IntConcurrentSkipListSet set = new IntConcurrentSkipListSet();
+                    for (int index = 0; index < keys.count(); index++) {
+                        set.add(keys.intKey(index));
+                    }
+                    return set;
+                })
+                .clearedBy(set -> ((IntConcurrentSkipListSet) set).clear())
+                .timedBy(TimedContainers.ofJ4workIntSkipListSet(IntConcurrentSkipListSet::new)));
+    }
+
+    private static Row longObjectSkipListMap() {
+        return Fillers.pinningPrimaryRandomSeed(Row.of("j4work LongObjectConcurrentSkipListMap",
+                keys -> {
+                    final LongObjectConcurrentSkipListMap<Object> map = new LongObjectConcurrentSkipListMap<>();
+                    for (int index = 0; index < keys.count(); index++) {
+                        map.put(keys.longKey(index), keys.value(index));
+                    }
+                    return map;
+                })
+                .clearedBy(map -> ((LongObjectConcurrentSkipListMap<?>) map).clear())
+                .timedBy(TimedContainers.ofJ4workLongSkipListMap(LongObjectConcurrentSkipListMap::new)));
+    }
+
+    private static Row longSkipListSet() {
+        return Fillers.pinningPrimaryRandomSeed(Row.of("j4work LongConcurrentSkipListSet",
+                keys -> {
+                    final LongConcurrentSkipListSet set = new LongConcurrentSkipListSet();
+                    for (int index = 0; index < keys.count(); index++) {
+                        set.add(keys.longKey(index));
+                    }
+                    return set;
+                })
+                .clearedBy(set -> ((LongConcurrentSkipListSet) set).clear())
+                .timedBy(TimedContainers.ofJ4workLongSkipListSet(LongConcurrentSkipListSet::new)));
     }
 }

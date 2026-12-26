@@ -10,36 +10,43 @@
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="356" y1="100" x2="356" y2="236" stroke="#e5e7eb"/>
 <text x="356" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="443" y1="100" x2="443" y2="236" stroke="#e5e7eb"/>
-<text x="443" y="252" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
-<line x1="529" y1="100" x2="529" y2="236" stroke="#e5e7eb"/>
-<text x="529" y="252" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
-<line x1="616" y1="100" x2="616" y2="236" stroke="#e5e7eb"/>
-<text x="616" y="252" text-anchor="middle" fill="#6b7280" font-size="11">300 B</text>
-<line x1="702" y1="100" x2="702" y2="236" stroke="#e5e7eb"/>
-<text x="702" y="252" text-anchor="middle" fill="#6b7280" font-size="11">400 B</text>
-<rect x="356" y="100" width="228" height="16" fill="#6b7280"/>
-<rect x="570" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<line x1="405" y1="100" x2="405" y2="236" stroke="#e5e7eb"/>
+<text x="405" y="252" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="453" y1="100" x2="453" y2="236" stroke="#e5e7eb"/>
+<text x="453" y="252" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
+<line x1="502" y1="100" x2="502" y2="236" stroke="#e5e7eb"/>
+<text x="502" y="252" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
+<line x1="550" y1="100" x2="550" y2="236" stroke="#e5e7eb"/>
+<text x="550" y="252" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
+<line x1="599" y1="100" x2="599" y2="236" stroke="#e5e7eb"/>
+<text x="599" y="252" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
+<line x1="647" y1="100" x2="647" y2="236" stroke="#e5e7eb"/>
+<text x="647" y="252" text-anchor="middle" fill="#6b7280" font-size="11">300</text>
+<line x1="696" y1="100" x2="696" y2="236" stroke="#e5e7eb"/>
+<text x="696" y="252" text-anchor="middle" fill="#6b7280" font-size="11">350</text>
+<text x="713" y="252" text-anchor="start" fill="#6b7280" font-size="11">B</text>
+<rect x="356" y="100" width="256" height="16" fill="#6b7280"/>
+<rect x="596" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="112" text-anchor="end" fill="#111827" font-size="12">CopyOnWriteArrayList (weak floor: 2-3 objects)</text>
-<text x="590" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">264 B</text>
-<rect x="356" y="122" width="235" height="16" fill="#6b7280"/>
-<rect x="590" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="618" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">264 B</text>
+<rect x="356" y="122" width="264" height="16" fill="#6b7280"/>
+<rect x="619" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="134" text-anchor="end" fill="#111827" font-size="12">ArrayList</text>
-<text x="597" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">272 B</text>
-<rect x="356" y="144" width="242" height="16" fill="#6b7280"/>
-<rect x="590" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="626" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">272 B</text>
+<rect x="356" y="144" width="272" height="16" fill="#6b7280"/>
+<rect x="619" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="156" text-anchor="end" fill="#111827" font-size="12">Vector</text>
-<text x="604" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">280 B</text>
-<rect x="356" y="166" width="277" height="16" fill="#6b7280"/>
-<rect x="625" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="634" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">280 B</text>
+<rect x="356" y="166" width="311" height="16" fill="#6b7280"/>
+<rect x="658" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="178" text-anchor="end" fill="#111827" font-size="12">LinkedList</text>
-<text x="639" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">320 B</text>
-<rect x="356" y="188" width="291" height="16" fill="#6b7280"/>
-<rect x="604" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="673" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">320 B</text>
+<rect x="356" y="188" width="326" height="16" fill="#6b7280"/>
+<rect x="635" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="200" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedQueue</text>
-<text x="653" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">336 B</text>
-<rect x="356" y="210" width="291" height="16" fill="#6b7280"/>
-<rect x="639" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="688" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">336 B</text>
+<rect x="356" y="210" width="326" height="16" fill="#6b7280"/>
+<rect x="674" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="222" text-anchor="end" fill="#111827" font-size="12">ConcurrentLinkedDeque</text>
-<text x="653" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">336 B</text>
+<text x="688" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">336 B</text>
 </svg>

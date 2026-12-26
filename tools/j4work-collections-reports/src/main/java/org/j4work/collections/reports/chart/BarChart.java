@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -44,7 +45,37 @@ public final class BarChart {
     private static final int GROUP_BASELINE = 14;
     private static final int AXIS_HEIGHT = 34;
     private static final int REFERENCE_LABEL_LINE = 13;
-    private static final int TARGET_TICKS = 5;
+    /**
+     * The number of grid lines the linear axis aims at; every one is drawn, and labelled where the labels fit.
+     */
+    private static final int TARGET_TICKS = 10;
+    /**
+     * The multiples of the grid step that a labelled step may be, tried in order: the smallest whose labels fit and
+     * whose step is again 1, 2 or 5 times a power of ten is used.
+     */
+    private static final int[] LABEL_MULTIPLIERS = {1, 2, 5, 10, 20, 50, 100, 200, 500, 1000};
+    /**
+     * The tolerance when counting how many whole label steps fit under the top of the axis, against the rounding of
+     * a division.
+     */
+    private static final double STEP_ROUNDING = 1e-9;
+    /**
+     * The least space in pixels between the texts of two neighbouring tick labels.
+     */
+    private static final int TICK_CLEARANCE = 8;
+    /**
+     * The baseline of the tick labels below the plot.
+     */
+    private static final int TICK_BASELINE = 16;
+    /**
+     * The space in pixels between the last tick label and the unit written after it.
+     */
+    private static final int UNIT_GAP = 6;
+    /**
+     * The room right of the plot that the unit of the axis needs when the value labels leave less: half of the widest
+     * tick label (five characters), the gap, and a unit of two characters.
+     */
+    private static final int UNIT_ROOM = 48;
     private static final int LABEL_GAP = 8;
     private static final int CAPTION_BASELINE = 30;
     private static final String LOGARITHMIC_NOTE = "The axis is logarithmic: it starts at 1 and has one tick per "
@@ -87,6 +118,7 @@ public final class BarChart {
     private static final String INK = ChartSupport.INK;
     private static final String MUTED = ChartSupport.MUTED;
     private static final String GRID = ChartSupport.GRID;
+    private static final String FINE_GRID = ChartSupport.FINE_GRID;
     /**
      * The colour of the rule above a group, slightly darker than the grid so that it reads across the grid lines.
      */
@@ -215,13 +247,13 @@ public final class BarChart {
         final int legendTop = titleBottom + (style.titleDivider() ? TITLE_DIVIDER_ROOM : 0);
         final int plotTop = legendTop + legendHeight() + referenceRoom();
         final int plotLeft = MARGIN + labelWidth() + LABEL_GAP;
-        final int plotRight = WIDTH - MARGIN - valueWidth() - VALUE_GAP;
         final double axisMax = axisMax();
         if (logarithmic) {
             decades = decadesUpTo(axisMax);
         }
         final double step = logarithmic ? 1 : ChartSupport.niceStep(axisMax, TARGET_TICKS);
-        final double top = logarithmic ? decades : Math.ceil(axisMax / step) * step;
+        final double top = logarithmic ? decades : linearTop();
+        final int plotRight = WIDTH - MARGIN - Math.max(valueWidth() + VALUE_GAP, unitRoom());
         final int plotHeight = plotHeight();
         final int height = plotTop + plotHeight + AXIS_HEIGHT;
 
@@ -389,32 +421,113 @@ public final class BarChart {
         return (int) Math.round(fraction * width);
     }
 
+    /**
+     * The symbol of the base unit of the chart ({@code ns}, {@code B}; empty for a ratio or a count): what a
+     * logarithmic axis writes once at its end, because its tick labels carry the multiple themselves.
+     */
+    private String baseSymbol() {
+        return unit.axisSymbol(1);
+    }
+
+    /**
+     * The room right of the plot that the unit of the axis needs, none for a unit with no symbol: for a logarithmic
+     * axis the base unit's symbol, for a linear one the symbol of the multiple its top is written in.
+     */
+    private int unitRoom() {
+        final String symbol = logarithmic ? baseSymbol() : unit.axisSymbol(linearTop());
+        return symbol.isEmpty() ? 0 : UNIT_ROOM;
+    }
+
+    private double linearTop() {
+        final double axisMax = axisMax();
+        final double step = ChartSupport.niceStep(axisMax, TARGET_TICKS);
+        return Math.ceil(axisMax / step) * step;
+    }
+
     private void axis(int plotLeft, int plotRight, int plotTop, int plotHeight, double top, double step) {
         if (logarithmic) {
             logarithmicAxis(plotLeft, plotRight, plotTop, plotHeight);
             return;
         }
+        final double divisor = unit.axisDivisor(top);
+        final int multiplier = labelMultiplier(step, top, plotRight - plotLeft, divisor);
+        final int decimals = ChartSupport.decimalsOf(step * multiplier / divisor);
         final int ticks = (int) Math.round(top / step);
+        int lastLabelX = plotLeft;
+        String lastLabel = "0";
         for (int index = 0; index <= ticks; index++) {
             final double value = index * step;
             final int x = plotLeft + (int) Math.round(value / top * (plotRight - plotLeft));
-            svg.append("<line x1=\"").append(x).append("\" y1=\"").append(plotTop).append("\" x2=\"").append(x)
-                    .append("\" y2=\"").append(plotTop + plotHeight).append("\" stroke=\"").append(GRID)
-                    .append("\"/>\n");
-            text(x, plotTop + plotHeight + 16, "middle", MUTED, "11", false, index == 0 ? "0" : unit.format(value));
+            final boolean labelled = index % multiplier == 0;
+            gridLine(x, plotTop, plotHeight, labelled ? GRID : FINE_GRID);
+            if (labelled) {
+                lastLabel = index == 0 ? "0" : number(value, divisor, decimals);
+                lastLabelX = x;
+                text(x, plotTop + plotHeight + TICK_BASELINE, "middle", MUTED, "11", false, lastLabel);
+            }
         }
+        unitLabel(lastLabelX, lastLabel, plotTop + plotHeight, unit.axisSymbol(top));
+    }
+
+    private void gridLine(int x, int plotTop, int plotHeight, String colour) {
+        svg.append("<line x1=\"").append(x).append("\" y1=\"").append(plotTop).append("\" x2=\"").append(x)
+                .append("\" y2=\"").append(plotTop + plotHeight).append("\" stroke=\"").append(colour)
+                .append("\"/>\n");
+    }
+
+    /**
+     * A tick value as a bare number of the axis multiple, with the given number of decimals.
+     */
+    private static String number(double value, double divisor, int decimals) {
+        return String.format(Locale.ROOT, "%." + decimals + "f", value / divisor);
+    }
+
+    /**
+     * The number of grid steps between two labelled ticks: the smallest of {@link #LABEL_MULTIPLIERS} that makes a
+     * step of 1, 2 or 5 times a power of ten and whose widest label, with {@link #TICK_CLEARANCE}, fits between two
+     * neighbouring labelled ticks. When no multiplier fits, the last. With 1 every grid line is labelled; with more,
+     * the lines between the labelled ones are the lighter secondary grid.
+     */
+    private int labelMultiplier(double step, double top, int plotWidth, double divisor) {
+        for (final int multiplier : LABEL_MULTIPLIERS) {
+            if (ChartSupport.isNiceStep(step * multiplier) && labelsFit(step * multiplier, top, plotWidth, divisor)) {
+                return multiplier;
+            }
+        }
+        return LABEL_MULTIPLIERS[LABEL_MULTIPLIERS.length - 1];
+    }
+
+    private boolean labelsFit(double labelStep, double top, int plotWidth, double divisor) {
+        final int decimals = ChartSupport.decimalsOf(labelStep / divisor);
+        final double largest = Math.floor(top / labelStep + STEP_ROUNDING) * labelStep;
+        final int widest = textWidth(number(largest, divisor, decimals));
+        return labelStep / top * plotWidth >= widest + TICK_CLEARANCE;
+    }
+
+    /**
+     * The unit of the axis, once, in the style of the tick labels, right of the last tick label. A unit with no symbol
+     * writes nothing.
+     */
+    private void unitLabel(int lastLabelX, String lastLabel, int plotBottom, String symbol) {
+        if (symbol.isEmpty()) {
+            return;
+        }
+        final int x = lastLabelX + textWidth(lastLabel) / 2 + UNIT_GAP;
+        text(x, plotBottom + TICK_BASELINE, "start", MUTED, "11", false, symbol);
     }
 
     private void logarithmicAxis(int plotLeft, int plotRight, int plotTop, int plotHeight) {
         double power = 1;
+        int x = plotLeft;
+        String label = "";
         for (int decade = 0; decade <= decades; decade++) {
-            final int x = plotLeft + offset(power, decades, plotRight - plotLeft);
-            svg.append("<line x1=\"").append(x).append("\" y1=\"").append(plotTop).append("\" x2=\"").append(x)
-                    .append("\" y2=\"").append(plotTop + plotHeight).append("\" stroke=\"").append(GRID)
-                    .append("\"/>\n");
-            text(x, plotTop + plotHeight + 16, "middle", MUTED, "11", false, unit.format(power));
+            x = plotLeft + offset(power, decades, plotRight - plotLeft);
+            gridLine(x, plotTop, plotHeight, GRID);
+            label = ChartSupport.logarithmicTick(power);
+            text(x, plotTop + plotHeight + TICK_BASELINE, "middle", MUTED, "11", false, label);
             power *= 10;
         }
+        unitLabel(x, label, plotTop + plotHeight, baseSymbol());
         text(plotRight, plotTop + plotHeight + CAPTION_BASELINE, "end", MUTED, "11", false, CAPTION);
     }
 

@@ -11,6 +11,7 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import org.eclipse.collections.api.map.primitive.MutableIntIntMap;
 import org.j4work.collections.chm.primitive.map.IntIntConcurrentHashMap;
+import org.j4work.collections.skiplist.primitive.map.IntIntConcurrentSkipListMap;
 import org.j4work.function.IntIntConsumer;
 import org.j4work.function.IntIntToIntFunction;
 
@@ -18,8 +19,8 @@ import org.j4work.function.IntIntToIntFunction;
  * A map with {@code int} keys and {@code int} values behind {@link TimedContainer}, driven only through the
  * primitive methods of the map and its library: no key and no value is boxed on the way in or out, and nothing is
  * widened. A lookup, a replacement and a removal use the one-probe form of the library that answers {@link #MISSING}
- * for an absent key. The wiring of each library is a factory of this class: {@link #ofJ4work}, {@link #ofFastutil} and
- * {@link #ofEclipse}.
+ * for an absent key. The wiring of each library is a factory of this class: {@link #ofJ4work},
+ * {@link #ofJ4workSkipList}, {@link #ofFastutil} and {@link #ofEclipse}.
  */
 class IntIntMapContainer extends TimedContainer {
 
@@ -66,6 +67,17 @@ class IntIntMapContainer extends TimedContainer {
     }
 
     /**
+     * The container over a j4work skip list map: the same one-probe methods as the hash map, and the key and value
+     * walks of the skip list, which are in ascending key order.
+     */
+    static IntIntMapContainer ofJ4workSkipList(IntIntConcurrentSkipListMap map) {
+        return new IntIntMapContainer(map::containsKey, key -> map.getOrDefault(key, MISSING), map::put,
+                (key, value) -> map.putOrDefault(key, value, MISSING), key -> map.removeOrDefault(key, MISSING),
+                map::size, map::isEmpty, map::clear, () -> PrimitiveWalks.drain(map.keyIterator()),
+                () -> PrimitiveWalks.drain(map.valueIterator()));
+    }
+
+    /**
      * The container over a fastutil map: {@code getOrDefault}, and {@code put} and {@code remove} with the default
      * return value of the map set once, here, to {@link #MISSING}.
      */
@@ -94,6 +106,13 @@ class IntIntMapContainer extends TimedContainer {
      */
     static Function<Keys, TimedContainer> j4work(Supplier<IntIntConcurrentHashMap> factory) {
         return TimedContainers.ofContainer(() -> ofJ4work(factory.get()));
+    }
+
+    /**
+     * The factory of the timed container of a j4work skip list map, filled with the keys of the input data.
+     */
+    static Function<Keys, TimedContainer> j4workSkipList(Supplier<IntIntConcurrentSkipListMap> factory) {
+        return TimedContainers.ofContainer(() -> ofJ4workSkipList(factory.get()));
     }
 
     /**

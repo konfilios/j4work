@@ -1,6 +1,6 @@
 # Time scorecard
 
-INVENTED TEST DATA, NOT A MEASUREMENT: run `time-6be8a3200da6`, read with the space run `space-4b82e8f1ee48`.
+INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-c9db66c731cd`.
 
 Up: [scorecard](../README.md).
 
@@ -8,7 +8,7 @@ The time per operation of the structures of the [evaluation framework](../README
 [size classes](../size-classes.md), with thread scaling, tail latency and radar charts that put them beside their bytes
 and what they give back. Every number is rendered from [time-fixture.json](../../../../data/scorecard/time-fixture.json)
 (merged from the raw segment files of the run) and the space run
-[space-4b82e8f1ee48.json](../../../../data/scorecard/space-4b82e8f1ee48.json); none is typed by hand.
+[space-c9db66c731cd.json](../../../../data/scorecard/space-c9db66c731cd.json); none is typed by hand.
 
 ## The families
 

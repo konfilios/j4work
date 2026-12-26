@@ -1,0 +1,690 @@
+// Generated; do not edit by hand.
+
+package org.j4work.collections.skiplist.primitive.map;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.OptionalLong;
+import java.util.Random;
+import java.util.Set;
+import java.util.Spliterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.IntFunction;
+import org.junit.jupiter.api.Test;
+
+/**
+ * The contract of the sorted map to objects that the differential test does not pin by comparison: the order of every
+ * traversal, the results on an empty map, the constructors, the refusal of a range with its bounds the wrong way
+ * round, null as a value or a function, the comparison of values by {@code equals}, a function that returns null, and
+ * the outcome of several threads updating one map. The concurrent tests are the ones a lost update or a deletion that
+ * races a replacement would fail: the final counts of {@code merge}, {@code compute}, {@code computeIfPresent} and
+ * {@code replace} on shared keys must be exact, and a removal and a replacement of one value never both succeed.
+ */
+class LongObjectConcurrentSkipListMapContractTest {
+
+    private static final long ABSENT_KEY = -777;
+
+    private static final int THREADS = 4;
+
+    private static final int SHARED_KEYS = 8;
+
+    private static final int INCREMENTS_PER_THREAD = 20_000;
+
+    private static final int KEYS = 4_000;
+
+    private static final String SHARED_TOTAL = String.valueOf(THREADS * INCREMENTS_PER_THREAD / SHARED_KEYS);
+
+    private static final long TIMEOUT_SECONDS = 120L;
+
+    private static LongObjectConcurrentSkipListMap<String> shuffledMap(long... keys) {
+        final List<Long> boxed = new ArrayList<>();
+        for (final long key : keys) {
+            boxed.add(key);
+        }
+        Collections.shuffle(boxed, new Random(17L));
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        for (final long key : boxed) {
+            map.put(key, String.valueOf(key * 10));
+        }
+        return map;
+    }
+
+    @Test
+    void everyTraversalIsAscendingByKey() {
+        final long[] sorted = {Long.MIN_VALUE, -5, -1, 0, 3, 4, 100, Long.MAX_VALUE};
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(sorted);
+        assertArrayEquals(sorted, map.keysToArray());
+        final List<Long> keysSeen = new ArrayList<>();
+        final List<String> valuesSeen = new ArrayList<>();
+        map.forEach((key, value) -> {
+            keysSeen.add(key);
+            valuesSeen.add(value);
+        });
+        final List<Long> expectedKeys = new ArrayList<>();
+        final List<String> expectedValues = new ArrayList<>();
+        for (final long key : sorted) {
+            expectedKeys.add(key);
+            expectedValues.add(String.valueOf(key * 10));
+        }
+        assertEquals(expectedKeys, keysSeen);
+        assertEquals(expectedValues, valuesSeen);
+        final Iterator<String> values = map.valueIterator();
+        for (final String value : expectedValues) {
+            assertEquals(value, values.next());
+        }
+        assertFalse(values.hasNext());
+        assertArrayEquals(sorted, map.keyStream().toArray());
+        assertArrayEquals(sorted, map.keyStream().parallel().toArray());
+        assertEquals(expectedValues, map.valueStream().toList());
+        assertEquals(expectedValues, map.stream((key, value) -> value).toList());
+        assertArrayEquals(expectedValues.toArray(new String[0]), map.valuesToArray(new String[0]));
+        assertThrows(UnsupportedOperationException.class, () -> map.keyIterator().remove());
+    }
+
+    @Test
+    void anEmptyMapHasNoEndNoNeighbourAndNothingToPoll() {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        assertTrue(map.isEmpty());
+        assertEquals(0, map.size());
+        assertEquals("{}", map.toString());
+        assertEquals(0, map.hashCode());
+        assertEquals(OptionalLong.empty(), map.findFirstKey());
+        assertEquals(OptionalLong.empty(), map.findLastKey());
+        assertEquals(ABSENT_KEY, map.lastKeyOrDefault(ABSENT_KEY));
+        assertEquals(OptionalLong.empty(), map.findCeilingKey(0));
+        assertEquals(ABSENT_KEY, map.floorKeyOrDefault(0, ABSENT_KEY));
+        assertFalse(map.pollFirst((key, value) -> {
+            throw new AssertionError("the consumer must not run");
+        }));
+        assertFalse(map.pollLast((key, value) -> {
+            throw new AssertionError("the consumer must not run");
+        }));
+        assertNull(map.get(1));
+        assertEquals("none", map.getOrDefault(1, "none"));
+        assertNull(map.remove(1));
+        assertFalse(map.remove(1, "one"));
+        assertNull(map.replace(1, "one"));
+        assertFalse(map.replace(1, "one", "two"));
+        assertNull(map.computeIfPresent(1, (key, value) -> value + "!"));
+        assertFalse(map.containsValue("one"));
+        assertEquals(0, map.keysToArray().length);
+        assertEquals(0, map.valuesToArray(new String[0]).length);
+        assertTrue(map.isEmpty());
+    }
+
+    @Test
+    void theConstructorsEnterTheirMappings() {
+        final LongObjectConcurrentSkipListMap<String> fromArrays =
+                new LongObjectConcurrentSkipListMap<>(new long[] {3, 1, 3}, new String[] {"30", "10", "31"});
+        assertEquals("{1=10, 3=31}", fromArrays.toString());
+        final LongObjectConcurrentSkipListMap<String> copy = new LongObjectConcurrentSkipListMap<>(fromArrays);
+        assertEquals(fromArrays, copy);
+        final Map<Long, String> boxed = new HashMap<>();
+        boxed.put(Long.valueOf(2), "20");
+        assertEquals("{2=20}", new LongObjectConcurrentSkipListMap<>(boxed).toString());
+        final Map<Long, String> withNullValue = new HashMap<>();
+        withNullValue.put(Long.valueOf(5), null);
+        assertThrows(NullPointerException.class, () -> new LongObjectConcurrentSkipListMap<>(withNullValue));
+        boxed.put(null, "1");
+        assertThrows(NullPointerException.class, () -> new LongObjectConcurrentSkipListMap<>(boxed));
+        assertThrows(IllegalArgumentException.class,
+                () -> new LongObjectConcurrentSkipListMap<>(new long[] {1}, new String[0]));
+        assertThrows(NullPointerException.class,
+                () -> new LongObjectConcurrentSkipListMap<>(new long[] {1}, new String[1]));
+        assertThrows(NullPointerException.class,
+                () -> new LongObjectConcurrentSkipListMap<>((long[]) null, new String[0]));
+    }
+
+    @Test
+    void aRangeWithItsBoundsTheWrongWayRoundIsRefusedAndNamesThem() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3, 4, 5);
+        assertThrows(IllegalArgumentException.class, () -> map.keysToArray(3, 2));
+        assertThrows(IllegalArgumentException.class, () -> map.keyStream(3, 2));
+        assertThrows(IllegalArgumentException.class, () -> map.removeRange(3, 2));
+        assertThrows(IllegalArgumentException.class, () -> map.forEach(3, 2, (key, value) -> { }));
+        assertThrows(IllegalArgumentException.class, () -> map.forEachWhile(3, 2, (key, value) -> true));
+        final String message = "firstKey (3) is greater than lastKey (2)";
+        assertEquals(message,
+                assertThrows(IllegalArgumentException.class, () -> map.keysToArray(3, 2)).getMessage());
+        assertEquals(message, assertThrows(IllegalArgumentException.class, () -> map.removeRange(3, 2)).getMessage());
+        assertEquals(5, map.size());
+    }
+
+    @Test
+    void aRangeOfOneKeyHoldsThatKeyAndARangeIncludesBothBounds() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3, 4, 5);
+        assertArrayEquals(new long[] {3}, map.keysToArray(3, 3));
+        assertArrayEquals(new long[] {3}, map.keyStream(3, 3).toArray());
+        assertArrayEquals(new long[] {2, 3, 4, 5}, map.keysToArray(2, 5));
+        assertEquals(0, map.keysToArray(6, 6).length);
+        assertFalse(map.removeRange(6, 7));
+        assertTrue(map.removeRange(3, 3));
+        assertTrue(map.removeRange(2, 5));
+        assertEquals("{1=10}", map.toString());
+    }
+
+    @Test
+    void aRangeThatEndsAtTheGreatestLongIncludesItAndOneThatStartsAtTheLeastLongIncludesIt() {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        map.put(Long.MIN_VALUE, "1");
+        map.put(0, "2");
+        map.put(Long.MAX_VALUE, "3");
+        assertArrayEquals(new long[] {0, Long.MAX_VALUE}, map.keysToArray(0, Long.MAX_VALUE));
+        assertArrayEquals(new long[] {Long.MAX_VALUE}, map.keyStream(Long.MAX_VALUE, Long.MAX_VALUE).toArray());
+        assertArrayEquals(new long[] {Long.MIN_VALUE, 0}, map.keysToArray(Long.MIN_VALUE, 0));
+        assertEquals(3, map.keysToArray(Long.MIN_VALUE, Long.MAX_VALUE).length);
+        assertTrue(map.removeRange(Long.MAX_VALUE, Long.MAX_VALUE));
+        assertTrue(map.removeRange(Long.MIN_VALUE, Long.MIN_VALUE));
+        assertEquals("{0=2}", map.toString());
+    }
+
+    @Test
+    void aValueIsReadWithItsKeyAfterAReplacementAndNeverAfterARemoval() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2);
+        assertEquals("10", map.replace(1, "99"));
+        assertEquals("99", map.get(1));
+        assertEquals("99", map.remove(1));
+        assertNull(map.replace(1, "5"));
+        assertNull(map.get(1));
+        assertEquals("none", map.getOrDefault(1, "none"));
+        assertEquals("20", map.putIfAbsent(2, "7"));
+        assertEquals("20", map.get(2));
+        assertEquals("20", map.compute(2, (key, value) -> value));
+        assertNull(map.compute(2, (key, value) -> null));
+        assertTrue(map.isEmpty());
+    }
+
+    @Test
+    void mergeOfTextsOnSharedKeysLosesNoUpdate() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        runConcurrently(THREADS, thread -> {
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                map.merge(count % SHARED_KEYS, "1", (old, added) -> plus(old, added));
+            }
+            return null;
+        });
+        assertEveryKeyHolds(map, SHARED_TOTAL);
+    }
+
+    @Test
+    void computeOnSharedKeysLosesNoUpdate() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        runConcurrently(THREADS, thread -> {
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                map.compute(count % SHARED_KEYS, (key, old) -> old == null ? "1" : plus(old, "1"));
+            }
+            return null;
+        });
+        assertEveryKeyHolds(map, SHARED_TOTAL);
+    }
+
+    @Test
+    void computeIfPresentOnSharedKeysLosesNoUpdate() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        for (int key = 0; key < SHARED_KEYS; key++) {
+            map.put(key, "0");
+        }
+        runConcurrently(THREADS, thread -> {
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                map.computeIfPresent(count % SHARED_KEYS, (key, old) -> plus(old, "1"));
+            }
+            return null;
+        });
+        assertEveryKeyHolds(map, SHARED_TOTAL);
+    }
+
+    @Test
+    void replaceWithTheExpectedValueOnSharedKeysLosesNoUpdate() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        for (int key = 0; key < SHARED_KEYS; key++) {
+            map.put(key, "0");
+        }
+        runConcurrently(THREADS, thread -> {
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                final int key = count % SHARED_KEYS;
+                boolean replaced = false;
+                while (!replaced) {
+                    final String current = map.get(key);
+                    replaced = map.replace(key, current, plus(current, "1"));
+                }
+            }
+            return null;
+        });
+        assertEveryKeyHolds(map, SHARED_TOTAL);
+    }
+
+    private static String plus(String first, String second) {
+        return String.valueOf(Integer.parseInt(first) + Integer.parseInt(second));
+    }
+
+    @Test
+    void aRemovalAndReplacementsOfOneKeyNeverBothSucceedOnTheSameValue() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        final AtomicInteger rounds = new AtomicInteger();
+        final List<List<String>> returned = runConcurrently(THREADS, thread -> {
+            final List<String> removedValues = new ArrayList<>();
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                if (thread == 0) {
+                    final String removed = map.remove(1);
+                    if (removed != null) {
+                        removedValues.add(removed);
+                    }
+                } else {
+                    map.put(1, String.valueOf(thread * INCREMENTS_PER_THREAD + count));
+                    rounds.incrementAndGet();
+                }
+            }
+            return removedValues;
+        });
+        assertEveryRemovedValueWasPutOnceAndRemovedOnce(returned.get(0));
+        assertTrue(rounds.get() > 0);
+    }
+
+    @Test
+    void aRemovalWithTheExpectedValueAndReplacementsOfOneKeyNeverBothSucceedOnTheSameValue() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        final List<List<String>> returned = runConcurrently(THREADS, thread -> {
+            final List<String> removedValues = new ArrayList<>();
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                if (thread == 0) {
+                    final String seen = map.get(1);
+                    if (seen != null && map.remove(1, String.valueOf(Integer.parseInt(seen)))) {
+                        removedValues.add(seen);
+                    }
+                } else {
+                    map.put(1, String.valueOf(thread * INCREMENTS_PER_THREAD + count));
+                }
+            }
+            return removedValues;
+        });
+        assertEveryRemovedValueWasPutOnceAndRemovedOnce(returned.get(0));
+    }
+
+    private static void assertEveryRemovedValueWasPutOnceAndRemovedOnce(List<String> removedValues) {
+        final Set<String> removed = new HashSet<>(removedValues);
+        assertEquals(removedValues.size(), removed.size(), "a value was removed twice");
+        for (final String value : removed) {
+            final int number = Integer.parseInt(value);
+            assertTrue(number >= INCREMENTS_PER_THREAD && number < THREADS * INCREMENTS_PER_THREAD,
+                    "a removed value that no thread put: " + value);
+        }
+    }
+
+    @Test
+    void threadsInsertingDisjointKeysLeaveAnAscendingMapOfTheRightSize() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        runConcurrently(THREADS, thread -> {
+            for (int key = thread; key < KEYS; key += THREADS) {
+                map.put(key, String.valueOf(key * 2));
+            }
+            return null;
+        });
+        assertEquals(KEYS, map.size());
+        final long[] keys = map.keysToArray();
+        for (int index = 0; index < KEYS; index++) {
+            assertEquals(index, keys[index]);
+            assertEquals(String.valueOf(index * 2), map.get(index));
+        }
+    }
+
+    @Test
+    void threadsPollingTheFirstMappingGetEachMappingExactlyOnce() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        for (int key = 0; key < KEYS; key++) {
+            map.put(key, String.valueOf(key * 3));
+        }
+        final List<List<Long>> polled = runConcurrently(THREADS, thread -> {
+            final List<Long> keys = new ArrayList<>();
+            boolean polledOne = true;
+            while (polledOne) {
+                if (thread % 2 == 0) {
+                    polledOne = map.pollFirst((key, value) -> record(keys, key, value));
+                } else {
+                    polledOne = map.pollLast((key, value) -> record(keys, key, value));
+                }
+            }
+            return keys;
+        });
+        final Set<Long> distinct = new HashSet<>();
+        int total = 0;
+        for (final List<Long> keys : polled) {
+            total += keys.size();
+            distinct.addAll(keys);
+        }
+        assertEquals(KEYS, total);
+        assertEquals(KEYS, distinct.size());
+        assertTrue(map.isEmpty());
+    }
+
+    private static void record(List<Long> keys, long key, String value) {
+        assertEquals(String.valueOf(key * 3), value, "a polled key came with another mapping's value");
+        keys.add(key);
+    }
+
+    @Test
+    void threadsMixingEveryUpdateLeaveAConsistentAscendingMap() throws Exception {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        runConcurrently(THREADS, thread -> {
+            final Random random = new Random(thread);
+            for (int count = 0; count < INCREMENTS_PER_THREAD; count++) {
+                mixedUpdate(map, random.nextInt(8), random.nextInt(64));
+            }
+            return null;
+        });
+        final long[] keys = map.keysToArray();
+        for (int index = 1; index < keys.length; index++) {
+            assertTrue(keys[index - 1] < keys[index], "keys not strictly ascending at " + index);
+        }
+        assertEquals(keys.length, map.size());
+        assertEquals(keys.length, map.valuesToArray(new String[0]).length);
+        for (final long key : keys) {
+            assertTrue(map.containsKey(key));
+            assertTrue(map.get(key) != null);
+        }
+    }
+
+    private static void mixedUpdate(LongObjectConcurrentSkipListMap<String> map, int operation, long key) {
+        switch (operation) {
+            case 0 -> map.put(key, String.valueOf(key));
+            case 1 -> map.remove(key);
+            case 2 -> map.compute(key, (k, value) -> value == null ? String.valueOf(k) : null);
+            case 3 -> map.merge(key, "1", (old, added) -> old.length() > 3 ? null : old + added);
+            case 4 -> map.pollFirst((k, value) -> { });
+            case 5 -> map.putIfAbsent(key, String.valueOf(key));
+            case 6 -> map.replace(key, String.valueOf(key + 1));
+            default -> map.computeIfAbsent(key, k -> String.valueOf(k));
+        }
+    }
+
+    private static void assertEveryKeyHolds(LongObjectConcurrentSkipListMap<String> map, String expected) {
+        assertEquals(SHARED_KEYS, map.size());
+        for (int key = 0; key < SHARED_KEYS; key++) {
+            assertEquals(expected, map.get(key), "key " + key);
+        }
+    }
+
+    /**
+     * Runs the task on the given number of threads, started together, and returns what each returned, in thread order.
+     */
+    private static <T> List<T> runConcurrently(int threads, IntFunction<T> task) throws Exception {
+        final ExecutorService executor = Executors.newFixedThreadPool(threads);
+        try {
+            final CountDownLatch start = new CountDownLatch(1);
+            final List<Future<T>> futures = new ArrayList<>();
+            for (int thread = 0; thread < threads; thread++) {
+                final int index = thread;
+                final Callable<T> call = () -> {
+                    start.await();
+                    return task.apply(index);
+                };
+                futures.add(executor.submit(call));
+            }
+            start.countDown();
+            final List<T> results = new ArrayList<>();
+            for (final Future<T> future : futures) {
+                results.add(await(future));
+            }
+            return results;
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private static <T> T await(Future<T> future) throws InterruptedException, ExecutionException, TimeoutException {
+        return future.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+    }
+
+    @Test
+    void descendingRangesRunFromTheGreatestKeyOfTheRangeDownAndStopEarly() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3, 4, 5, 6, 7, 8, 9);
+        final long[] expected = {7, 6, 5, 4, 3};
+        assertArrayEquals(expected, map.keysToArrayDescending(3, 7));
+        assertArrayEquals(expected, map.keyStreamDescending(3, 7).toArray());
+        final List<Long> seen = new ArrayList<>();
+        map.forEachDescending(3, 7, (key, value) -> {
+            assertEquals(String.valueOf(key * 10), value);
+            seen.add(key);
+        });
+        assertEquals(Arrays.stream(new long[] {7, 6, 5, 4, 3}).boxed().toList(), seen);
+        final List<Long> prefix = new ArrayList<>();
+        assertFalse(map.forEachWhileDescending(3, 7, (key, value) -> {
+            prefix.add(key);
+            return key > 6;
+        }));
+        assertEquals(Arrays.stream(new long[] {7, 6}).boxed().toList(), prefix);
+        assertTrue(map.forEachWhileDescending(3, 7, (key, value) -> true));
+        assertEquals(9, map.keysToArrayDescending(Long.MIN_VALUE, Long.MAX_VALUE)[0]);
+    }
+
+    @Test
+    void aDescendingRangeIncludesBothBoundsAtTheExtremesOfLong() {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        map.put(Long.MIN_VALUE, "1");
+        map.put(0, "2");
+        map.put(Long.MAX_VALUE, "3");
+        assertArrayEquals(new long[] {Long.MAX_VALUE, 0}, map.keysToArrayDescending(0, Long.MAX_VALUE));
+        assertArrayEquals(new long[] {0, Long.MIN_VALUE}, map.keysToArrayDescending(Long.MIN_VALUE, 0));
+        assertArrayEquals(new long[] {Long.MIN_VALUE},
+                map.keyStreamDescending(Long.MIN_VALUE, Long.MIN_VALUE).toArray());
+        assertArrayEquals(new long[] {Long.MAX_VALUE, 0, Long.MIN_VALUE},
+                map.keysToArrayDescending(Long.MIN_VALUE, Long.MAX_VALUE));
+        final List<String> seen = new ArrayList<>();
+        map.forEachDescending(Long.MAX_VALUE, Long.MAX_VALUE, (key, value) -> seen.add(value));
+        assertEquals(List.of("3"), seen);
+    }
+
+    @Test
+    void aDescendingRangeWithNoKeyIsEmptyAndOneWithTheBoundsTheWrongWayRoundIsRefused() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        assertEquals(0, map.keysToArrayDescending(6, 7).length);
+        assertEquals(0, map.keyStreamDescending(-5, 0).count());
+        assertTrue(map.forEachWhileDescending(6, 7, (key, value) -> false));
+        final LongObjectConcurrentSkipListMap<String> empty = new LongObjectConcurrentSkipListMap<>();
+        assertEquals(0, empty.keysToArrayDescending(Long.MIN_VALUE, Long.MAX_VALUE).length);
+        final String message = "firstKey (5) is greater than lastKey (3)";
+        assertEquals(message, assertThrows(IllegalArgumentException.class,
+                () -> map.forEachDescending(5, 3, (key, value) -> { })).getMessage());
+        assertEquals(message, assertThrows(IllegalArgumentException.class,
+                () -> map.forEachWhileDescending(5, 3, (key, value) -> true)).getMessage());
+        assertEquals(message,
+                assertThrows(IllegalArgumentException.class, () -> map.keysToArrayDescending(5, 3)).getMessage());
+        assertEquals(message,
+                assertThrows(IllegalArgumentException.class, () -> map.keyStreamDescending(5, 3)).getMessage());
+    }
+
+    @Test
+    void thePollsHandOverTheLeastAndTheGreatestMappingWithItsCurrentValueAndRemoveIt() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(3, 1, 2, 5, 4);
+        map.replace(1, "111");
+        map.replace(5, "555");
+        final List<Object> handed = new ArrayList<>();
+        assertTrue(map.pollFirst((key, value) -> {
+            handed.add(key);
+            handed.add(value);
+        }));
+        assertEquals(List.of(Long.valueOf(1), "111"), handed);
+        handed.clear();
+        assertTrue(map.pollLast((key, value) -> {
+            handed.add(key);
+            handed.add(value);
+        }));
+        assertEquals(List.of(Long.valueOf(5), "555"), handed);
+        assertArrayEquals(new long[] {2, 3, 4}, map.keysToArray());
+        assertEquals(3, map.size());
+        assertFalse(map.containsKey(1));
+        assertFalse(map.containsKey(5));
+    }
+
+    @Test
+    void theKeyStreamsOfAMapReportOrderedDistinctNonNullConcurrentAndNeitherSizedNorSorted() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        assertStreamCharacteristics(map.keyStream().spliterator());
+        assertStreamCharacteristics(map.keyStream(1, 3).spliterator());
+        assertStreamCharacteristics(map.keyStreamDescending(1, 3).spliterator());
+    }
+
+    @Test
+    void theValueStreamOfAMapIsOrderedAndNotDistinctBecauseValuesRepeat() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        final int characteristics = map.valueStream().spliterator().characteristics();
+        final int required = Spliterator.ORDERED | Spliterator.NONNULL | Spliterator.CONCURRENT;
+        assertEquals(required, characteristics & required, "a characteristic is missing");
+        assertEquals(0, characteristics & (Spliterator.DISTINCT | Spliterator.SIZED | Spliterator.SORTED),
+                "the stream claims distinct values, a size or a sort order");
+    }
+
+    @Test
+    void theKeyStreamOfAMapIsDistinct() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        assertEquals(Spliterator.DISTINCT, map.keyStream().spliterator().characteristics() & Spliterator.DISTINCT);
+    }
+
+    private static void assertStreamCharacteristics(Spliterator<?> spliterator) {
+        final int required = Spliterator.ORDERED | Spliterator.DISTINCT | Spliterator.NONNULL | Spliterator.CONCURRENT;
+        assertEquals(required, spliterator.characteristics() & required, "a characteristic is missing");
+        assertEquals(0, spliterator.characteristics() & (Spliterator.SIZED | Spliterator.SORTED),
+                "the stream claims a size or a sort order");
+    }
+
+    @Test
+    void aNullValueIsRefusedAndChangesNothing() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2);
+        assertThrows(NullPointerException.class, () -> map.put(3, null));
+        assertThrows(NullPointerException.class, () -> map.putIfAbsent(3, null));
+        assertThrows(NullPointerException.class, () -> map.replace(1, null));
+        assertThrows(NullPointerException.class, () -> map.replace(1, "10", null));
+        assertThrows(NullPointerException.class, () -> map.replace(1, null, "11"));
+        assertThrows(NullPointerException.class, () -> map.remove(1, null));
+        assertThrows(NullPointerException.class, () -> map.merge(1, null, (old, added) -> added));
+        assertThrows(NullPointerException.class, () -> map.merge(3, null, (old, added) -> added));
+        assertThrows(NullPointerException.class, () -> map.putAll(new long[] {4}, new String[1]));
+        assertEquals("{1=10, 2=20}", map.toString());
+        assertEquals(2, map.size());
+    }
+
+    @Test
+    void aNullFunctionIsRefusedAndChangesNothing() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2);
+        assertThrows(NullPointerException.class, () -> map.computeIfAbsent(3, null));
+        assertThrows(NullPointerException.class, () -> map.computeIfAbsent(1, null));
+        assertThrows(NullPointerException.class, () -> map.computeIfPresent(1, null));
+        assertThrows(NullPointerException.class, () -> map.compute(1, null));
+        assertThrows(NullPointerException.class, () -> map.merge(1, "x", null));
+        assertEquals("{1=10, 2=20}", map.toString());
+    }
+
+    @Test
+    void aConditionalRemoveOrReplaceComparesTheValuesByEquals() {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        final String stored = String.valueOf(10);
+        final String equal = String.valueOf(10);
+        assertNotSame(stored, equal);
+        map.put(1, stored);
+        assertFalse(map.remove(1, String.valueOf(11)));
+        assertFalse(map.replace(1, String.valueOf(11), "x"));
+        assertTrue(map.containsValue(equal));
+        assertFalse(map.containsValue(String.valueOf(11)));
+        assertTrue(map.replace(1, equal, "12"));
+        assertEquals("12", map.get(1));
+        assertTrue(map.remove(1, String.valueOf(12)));
+        assertTrue(map.isEmpty());
+    }
+
+    @Test
+    void removeHandsBackTheValueItRemovedAndNullTheSecondTime() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        assertEquals("20", map.remove(2));
+        assertNull(map.remove(2));
+        assertEquals(2, map.size());
+        assertEquals("{1=10, 3=30}", map.toString());
+    }
+
+    @Test
+    void computeIfAbsentWithANullResultEntersNothingAndCallsItsFunctionAtMostOnce() {
+        final LongObjectConcurrentSkipListMap<String> map = new LongObjectConcurrentSkipListMap<>();
+        final AtomicInteger calls = new AtomicInteger();
+        assertNull(map.computeIfAbsent(5, key -> {
+            calls.incrementAndGet();
+            return null;
+        }));
+        assertFalse(map.containsKey(5));
+        assertEquals(0, map.size());
+        assertEquals(1, calls.get());
+        assertEquals("5", map.computeIfAbsent(5, key -> {
+            calls.incrementAndGet();
+            return String.valueOf(key);
+        }));
+        assertEquals(2, calls.get());
+        assertEquals("5", map.computeIfAbsent(5, key -> {
+            calls.incrementAndGet();
+            return "other";
+        }));
+        assertEquals(2, calls.get());
+        assertEquals(1, map.size());
+    }
+
+    @Test
+    void aFunctionThatReturnsNullRemovesTheMappingInComputeComputeIfPresentAndMerge() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2, 3);
+        assertNull(map.compute(1, (key, value) -> null));
+        assertFalse(map.containsKey(1));
+        assertNull(map.computeIfPresent(2, (key, value) -> null));
+        assertFalse(map.containsKey(2));
+        assertNull(map.merge(3, "x", (old, added) -> null));
+        assertFalse(map.containsKey(3));
+        assertNull(map.compute(9, (key, value) -> null));
+        assertFalse(map.containsKey(9));
+        assertTrue(map.isEmpty());
+        assertEquals(0, map.size());
+        assertEquals("new", map.merge(4, "new", (old, added) -> "never"));
+        assertEquals("new!", map.merge(4, "!", (old, added) -> old + added));
+        assertEquals("new!", map.computeIfPresent(4, (key, value) -> value));
+        assertEquals(1, map.size());
+    }
+
+    @Test
+    void twoMapsWithEqualButNotIdenticalValuesAreEqualAndShareAHashCode() {
+        final LongObjectConcurrentSkipListMap<String> first = new LongObjectConcurrentSkipListMap<>();
+        final LongObjectConcurrentSkipListMap<String> second = new LongObjectConcurrentSkipListMap<>();
+        first.put(1, String.valueOf(10));
+        second.put(1, String.valueOf(10));
+        assertEquals(first, second);
+        assertEquals(first.hashCode(), second.hashCode());
+        second.put(1, String.valueOf(11));
+        assertNotEquals(first, second);
+    }
+
+    @Test
+    void valuesToArrayEndsWithANullInALongerArrayAndFillsAShorterOneByAGrownCopy() {
+        final LongObjectConcurrentSkipListMap<String> map = shuffledMap(1, 2);
+        final String[] longer = {"a", "b", "c", "d"};
+        assertSame(longer, map.valuesToArray(longer));
+        assertArrayEquals(new String[] {"10", "20", null, "d"}, longer);
+        final String[] shorter = new String[1];
+        assertArrayEquals(new String[] {"10", "20"}, map.valuesToArray(shorter));
+    }
+}

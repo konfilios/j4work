@@ -14,11 +14,37 @@ public final class Multiples {
 
     private static final double STEP = 1000.0;
     private static final int DIGITS = 3;
-    private static final String[] BYTE_UNITS = {"B", "KB", "MB", "GB", "TB"};
-    private static final String[] TIME_UNITS = {"ns", "µs", "ms", "s"};
-    private static final String[] COUNT_SUFFIXES = {"", "K", "M", "G"};
+    static final String[] BYTE_UNITS = {"B", "KB", "MB", "GB", "TB"};
+    static final String[] TIME_UNITS = {"ns", "µs", "ms", "s"};
+    static final String[] COUNT_SUFFIXES = {"", "K", "M", "G"};
+
+    /**
+     * The symbols of the multiples of a ratio on an axis: none below 1,000, then {@code K×}, {@code M×}, {@code G×}.
+     */
+    static final String[] RATIO_AXIS_SYMBOLS = {"", "K×", "M×", "G×"};
 
     private Multiples() {
+    }
+
+    /**
+     * The index of the multiple an axis that ends at the given top value is written in: the largest power of 1,000
+     * that is at most the top, but not beyond the last of {@code multiples}; 0 for a top below 1,000.
+     */
+    static int axisLevel(double top, String[] multiples) {
+        int level = 0;
+        double scaledTop = top;
+        while (level < multiples.length - 1 && scaledTop >= STEP) {
+            scaledTop /= STEP;
+            level++;
+        }
+        return level;
+    }
+
+    /**
+     * The number a value of the base unit is divided by to be written in the multiple at the index.
+     */
+    static double axisDivisor(int level) {
+        return Math.pow(STEP, level);
     }
 
     /**

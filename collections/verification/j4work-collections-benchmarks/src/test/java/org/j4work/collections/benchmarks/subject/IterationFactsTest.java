@@ -18,7 +18,9 @@ import org.j4work.collections.measurement.format.TimeRowSet;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.ConcurrentModificationException;
+import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +49,18 @@ class IterationFactsTest {
             "fastutil Long2DoubleOpenHashMap", "Eclipse IntIntHashMap", "Eclipse IntLongHashMap",
             "Eclipse IntDoubleHashMap", "Eclipse LongIntHashMap", "Eclipse LongLongHashMap",
             "Eclipse LongDoubleHashMap");
+
+    private static final String PRIMITIVE_API_PACKAGE = "org.j4work.collections.primitive.";
+
+    /**
+     * The rows whose iteration is in key order, sorted: the JDK's sorted rows and the ten primitive skip lists.
+     */
+    private static final List<String> SORTED_ROWS = List.of("JDK ConcurrentSkipListMap", "JDK ConcurrentSkipListSet",
+            "JDK TreeMap", "JDK TreeSet", "j4work IntConcurrentSkipListSet", "j4work IntDoubleConcurrentSkipListMap",
+            "j4work IntIntConcurrentSkipListMap", "j4work IntLongConcurrentSkipListMap",
+            "j4work IntObjectConcurrentSkipListMap", "j4work LongConcurrentSkipListSet",
+            "j4work LongDoubleConcurrentSkipListMap", "j4work LongIntConcurrentSkipListMap",
+            "j4work LongLongConcurrentSkipListMap", "j4work LongObjectConcurrentSkipListMap");
 
     /**
      * The text of a source file with the comment stars, the Javadoc markup and the line breaks removed.
@@ -169,11 +183,31 @@ class IterationFactsTest {
             final KeyKind kind = row.metadata().kinds().iterator().next();
             final Object container = row.builder().apply(TimeInputData.of(row, kind, 4).present());
             final boolean byInterface = container instanceof SortedMap || container instanceof SortedSet
-                    || container instanceof ConcurrentSkipListMap;
+                    || container instanceof ConcurrentSkipListMap || implementsASortedPrimitiveInterface(container);
 
             assertEquals(byInterface, IterationFacts.sorted(row.metadata()), row.key());
         }
-        assertEquals(List.of("JDK TreeMap", "JDK TreeSet", "JDK ConcurrentSkipListMap").stream().sorted().toList(),
-                TimeRowSet.rows().stream().filter(IterationFacts::sorted).map(RowMetadata::key).sorted().toList());
+        assertEquals(SORTED_ROWS, TimeRowSet.rows().stream().filter(IterationFacts::sorted).map(RowMetadata::key)
+                .sorted().toList());
+    }
+
+    /**
+     * Whether the container implements one of the library's sorted primitive interfaces ({@code SortedIntSet},
+     * {@code ConcurrentSortedIntIntMap} and their siblings), directly or through a superinterface or a superclass.
+     */
+    private static boolean implementsASortedPrimitiveInterface(Object container) {
+        final Deque<Class<?>> pending = new ArrayDeque<>();
+        pending.add(container.getClass());
+        while (!pending.isEmpty()) {
+            final Class<?> type = pending.remove();
+            if (type.getPackageName().startsWith(PRIMITIVE_API_PACKAGE) && type.getSimpleName().contains("Sorted")) {
+                return true;
+            }
+            if (type.getSuperclass() != null) {
+                pending.add(type.getSuperclass());
+            }
+            pending.addAll(List.of(type.getInterfaces()));
+        }
+        return false;
     }
 }

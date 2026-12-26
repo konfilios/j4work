@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="798" viewBox="0 0 760 798" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" font-family="monospace" font-size="12" role="img">
 <title>Total bytes at MEDIUM (256 entries), long keys, object values, default headers, measured (12 bytes; arrays 16)</title>
-<desc>Total bytes at MEDIUM (256 entries), long keys, object values, default headers, measured (12 bytes; arrays 16): 30 rows, from 7.24 KB (Long2ObjectArrayMap (linear scan)) to 22.7 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
-<rect width="760" height="798" fill="#ffffff"/>
+<desc>Total bytes at MEDIUM (256 entries), long keys, object values, default headers, measured (12 bytes; arrays 16): 31 rows, from 7.24 KB (Long2ObjectArrayMap (linear scan)) to 22.7 KB (WeakHashMap (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="820" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Total bytes at MEDIUM (256 entries), long keys, object values, default headers,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
 <rect x="257" y="53" width="10" height="10" fill="#6b7280"/>
@@ -18,18 +18,19 @@
 <text x="693" y="62" text-anchor="start" fill="#111827" font-size="12">JCTools</text>
 <rect x="61" y="76" width="3" height="12" fill="#111827"/>
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
-<line x1="413" y1="100" x2="413" y2="764" stroke="#e5e7eb"/>
-<text x="413" y="780" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="468" y1="100" x2="468" y2="764" stroke="#e5e7eb"/>
-<text x="468" y="780" text-anchor="middle" fill="#6b7280" font-size="11">5.00 KB</text>
-<line x1="523" y1="100" x2="523" y2="764" stroke="#e5e7eb"/>
-<text x="523" y="780" text-anchor="middle" fill="#6b7280" font-size="11">10.0 KB</text>
-<line x1="577" y1="100" x2="577" y2="764" stroke="#e5e7eb"/>
-<text x="577" y="780" text-anchor="middle" fill="#6b7280" font-size="11">15.0 KB</text>
-<line x1="632" y1="100" x2="632" y2="764" stroke="#e5e7eb"/>
-<text x="632" y="780" text-anchor="middle" fill="#6b7280" font-size="11">20.0 KB</text>
-<line x1="687" y1="100" x2="687" y2="764" stroke="#e5e7eb"/>
-<text x="687" y="780" text-anchor="middle" fill="#6b7280" font-size="11">25.0 KB</text>
+<line x1="413" y1="100" x2="413" y2="786" stroke="#e5e7eb"/>
+<text x="413" y="802" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="468" y1="100" x2="468" y2="786" stroke="#e5e7eb"/>
+<text x="468" y="802" text-anchor="middle" fill="#6b7280" font-size="11">5</text>
+<line x1="523" y1="100" x2="523" y2="786" stroke="#e5e7eb"/>
+<text x="523" y="802" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="577" y1="100" x2="577" y2="786" stroke="#e5e7eb"/>
+<text x="577" y="802" text-anchor="middle" fill="#6b7280" font-size="11">15</text>
+<line x1="632" y1="100" x2="632" y2="786" stroke="#e5e7eb"/>
+<text x="632" y="802" text-anchor="middle" fill="#6b7280" font-size="11">20</text>
+<line x1="687" y1="100" x2="687" y2="786" stroke="#e5e7eb"/>
+<text x="687" y="802" text-anchor="middle" fill="#6b7280" font-size="11">25</text>
+<text x="700" y="802" text-anchor="start" fill="#6b7280" font-size="11">KB</text>
 <rect x="413" y="100" width="79" height="16" fill="#d97706"/>
 <rect x="491" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="405" y="112" text-anchor="end" fill="#111827" font-size="12">Long2ObjectArrayMap (linear scan)</text>
@@ -50,104 +51,108 @@
 <rect x="525" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="405" y="200" text-anchor="end" fill="#111827" font-size="12">Object2ObjectArrayMap (linear scan) (boxed)</text>
 <text x="554" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">12.4 KB</text>
-<rect x="413" y="210" width="158" height="16" fill="#16a34a"/>
-<rect x="547" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="222" text-anchor="end" fill="#111827" font-size="12">UnifiedMap (boxed)</text>
-<text x="577" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
-<rect x="413" y="232" width="158" height="16" fill="#6b7280"/>
+<rect x="413" y="210" width="155" height="16" fill="#2563eb"/>
+<rect x="543" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="222" text-anchor="end" fill="#111827" font-size="12">LongObjectConcurrentSkipListMap</text>
+<text x="574" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.2 KB</text>
+<rect x="413" y="232" width="158" height="16" fill="#16a34a"/>
 <rect x="547" y="229" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="244" text-anchor="end" fill="#111827" font-size="12">Map.copyOf (immutable) (boxed)</text>
+<text x="405" y="244" text-anchor="end" fill="#111827" font-size="12">UnifiedMap (boxed)</text>
 <text x="577" y="244" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
 <rect x="413" y="254" width="158" height="16" fill="#6b7280"/>
 <rect x="547" y="251" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="266" text-anchor="end" fill="#111827" font-size="12">IdentityHashMap (boxed)</text>
+<text x="405" y="266" text-anchor="end" fill="#111827" font-size="12">Map.copyOf (immutable) (boxed)</text>
 <text x="577" y="266" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
-<rect x="413" y="276" width="158" height="16" fill="#2563eb"/>
-<rect x="570" y="273" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="288" text-anchor="end" fill="#111827" font-size="12">LongObjectConcurrentHashMap</text>
+<rect x="413" y="276" width="158" height="16" fill="#6b7280"/>
+<rect x="547" y="273" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="288" text-anchor="end" fill="#111827" font-size="12">IdentityHashMap (boxed)</text>
 <text x="577" y="288" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
 <rect x="413" y="298" width="158" height="16" fill="#2563eb"/>
 <rect x="570" y="295" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="310" text-anchor="end" fill="#111827" font-size="12">LongObjectConcurrentHashMap(SMALL)</text>
+<text x="405" y="310" text-anchor="end" fill="#111827" font-size="12">LongObjectConcurrentHashMap</text>
 <text x="577" y="310" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
-<rect x="413" y="320" width="158" height="16" fill="#d97706"/>
-<rect x="548" y="317" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="332" text-anchor="end" fill="#111827" font-size="12">Object2ObjectOpenHashMap (boxed)</text>
+<rect x="413" y="320" width="158" height="16" fill="#2563eb"/>
+<rect x="570" y="317" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="332" text-anchor="end" fill="#111827" font-size="12">LongObjectConcurrentHashMap(SMALL)</text>
 <text x="577" y="332" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
-<rect x="413" y="342" width="188" height="16" fill="#7c3aed"/>
-<rect x="577" y="339" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="354" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashMap (boxed)</text>
-<text x="607" y="354" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">17.1 KB</text>
-<rect x="413" y="364" width="218" height="16" fill="#6b7280"/>
-<rect x="608" y="361" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="376" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap (boxed)</text>
-<text x="637" y="376" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">19.9 KB</text>
-<rect x="413" y="386" width="220" height="16" fill="#6b7280"/>
-<rect x="586" y="383" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="398" text-anchor="end" fill="#111827" font-size="12">Hashtable (boxed)</text>
-<text x="639" y="398" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.0 KB</text>
-<rect x="413" y="408" width="225" height="16" fill="#6b7280"/>
-<rect x="592" y="405" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="420" text-anchor="end" fill="#111827" font-size="12">TreeMap (boxed)</text>
-<text x="644" y="420" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
+<rect x="413" y="342" width="158" height="16" fill="#d97706"/>
+<rect x="548" y="339" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="354" text-anchor="end" fill="#111827" font-size="12">Object2ObjectOpenHashMap (boxed)</text>
+<text x="577" y="354" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">14.4 KB</text>
+<rect x="413" y="364" width="188" height="16" fill="#7c3aed"/>
+<rect x="577" y="361" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="376" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashMap (boxed)</text>
+<text x="607" y="376" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">17.1 KB</text>
+<rect x="413" y="386" width="218" height="16" fill="#6b7280"/>
+<rect x="608" y="383" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="398" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap (boxed)</text>
+<text x="637" y="398" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">19.9 KB</text>
+<rect x="413" y="408" width="220" height="16" fill="#6b7280"/>
+<rect x="586" y="405" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="420" text-anchor="end" fill="#111827" font-size="12">Hashtable (boxed)</text>
+<text x="639" y="420" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.0 KB</text>
 <rect x="413" y="430" width="225" height="16" fill="#6b7280"/>
 <rect x="592" y="427" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="442" text-anchor="end" fill="#111827" font-size="12">HashMap (boxed)</text>
+<text x="405" y="442" text-anchor="end" fill="#111827" font-size="12">TreeMap (boxed)</text>
 <text x="644" y="442" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
 <rect x="413" y="452" width="225" height="16" fill="#6b7280"/>
 <rect x="592" y="449" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="464" text-anchor="end" fill="#111827" font-size="12">HashMap(1) (boxed)</text>
+<text x="405" y="464" text-anchor="end" fill="#111827" font-size="12">HashMap (boxed)</text>
 <text x="644" y="464" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
-<rect x="413" y="474" width="225" height="16" fill="#2563eb"/>
+<rect x="413" y="474" width="225" height="16" fill="#6b7280"/>
 <rect x="592" y="471" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="486" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap (boxed)</text>
+<text x="405" y="486" text-anchor="end" fill="#111827" font-size="12">HashMap(1) (boxed)</text>
 <text x="644" y="486" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
 <rect x="413" y="496" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="493" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="508" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(SMALL) (boxed)</text>
+<text x="405" y="508" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap (boxed)</text>
 <text x="644" y="508" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
 <rect x="413" y="518" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="515" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="530" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(shrink-on-clear) (boxed)</text>
+<text x="405" y="530" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(SMALL) (boxed)</text>
 <text x="644" y="530" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
-<rect x="413" y="540" width="225" height="16" fill="#6b7280"/>
+<rect x="413" y="540" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="537" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="552" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
-<text x="644" y="552" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
+<text x="405" y="552" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(shrink-on-clear) (boxed)</text>
+<text x="644" y="552" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.5 KB</text>
 <rect x="413" y="562" width="225" height="16" fill="#6b7280"/>
 <rect x="592" y="559" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="574" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap(1) (boxed)</text>
+<text x="405" y="574" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
 <text x="644" y="574" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
-<rect x="413" y="584" width="225" height="16" fill="#2563eb"/>
+<rect x="413" y="584" width="225" height="16" fill="#6b7280"/>
 <rect x="592" y="581" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="596" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap (boxed)</text>
+<text x="405" y="596" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap(1) (boxed)</text>
 <text x="644" y="596" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
 <rect x="413" y="606" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="603" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="618" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(1) (boxed)</text>
+<text x="405" y="618" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap (boxed)</text>
 <text x="644" y="618" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
 <rect x="413" y="628" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="625" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="640" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL) (boxed)</text>
+<text x="405" y="640" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(1) (boxed)</text>
 <text x="644" y="640" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
 <rect x="413" y="650" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="647" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="662" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(shrink-on-clear) (boxed)</text>
+<text x="405" y="662" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL) (boxed)</text>
 <text x="644" y="662" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
-<rect x="413" y="672" width="225" height="16" fill="#9ca3af"/>
+<rect x="413" y="672" width="225" height="16" fill="#2563eb"/>
 <rect x="592" y="669" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="684" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="405" y="684" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(shrink-on-clear) (boxed)</text>
 <text x="644" y="684" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
-<rect x="413" y="694" width="226" height="16" fill="#6b7280"/>
-<rect x="593" y="691" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="706" text-anchor="end" fill="#111827" font-size="12">Collections.synchronizedMap(HashMap) (boxed)</text>
-<text x="645" y="706" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
-<rect x="413" y="716" width="248" height="16" fill="#6b7280"/>
-<rect x="615" y="713" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="728" text-anchor="end" fill="#111827" font-size="12">LinkedHashMap (boxed)</text>
-<text x="667" y="728" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">22.6 KB</text>
-<rect x="413" y="738" width="249" height="16" fill="#6b7280"/>
-<rect x="638" y="735" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="405" y="750" text-anchor="end" fill="#111827" font-size="12">WeakHashMap (boxed)</text>
-<text x="668" y="750" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">22.7 KB</text>
+<rect x="413" y="694" width="225" height="16" fill="#9ca3af"/>
+<rect x="592" y="691" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="706" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="644" y="706" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
+<rect x="413" y="716" width="226" height="16" fill="#6b7280"/>
+<rect x="593" y="713" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="728" text-anchor="end" fill="#111827" font-size="12">Collections.synchronizedMap(HashMap) (boxed)</text>
+<text x="645" y="728" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">20.6 KB</text>
+<rect x="413" y="738" width="248" height="16" fill="#6b7280"/>
+<rect x="615" y="735" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="750" text-anchor="end" fill="#111827" font-size="12">LinkedHashMap (boxed)</text>
+<text x="667" y="750" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">22.6 KB</text>
+<rect x="413" y="760" width="249" height="16" fill="#6b7280"/>
+<rect x="638" y="757" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="405" y="772" text-anchor="end" fill="#111827" font-size="12">WeakHashMap (boxed)</text>
+<text x="668" y="772" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">22.7 KB</text>
 </svg>

@@ -18,6 +18,16 @@ interface would box every key. Jackson therefore finds nothing in them that it k
 them as beans. The module `j4work-collections-jackson3` writes them as a JSON object or array and reads them back,
 and it does so without boxing a key, an element or a primitive value, which is the reason for the collections to exist.
 
+## A sorted type is read into a sorted object
+
+A caller who names a sorted interface or a skip list class, such as `SortedIntLongMap` or `IntConcurrentSkipListSet`,
+expects an object that keeps its keys in order, and a hash class would give him one that does not. The modules therefore
+read a sorted target into the skip list class of its kind, and the JSON is written in ascending key order, which is the
+iteration order of the skip list. A target is matched by its exact class, as for the hash family: a subclass or another
+implementation of a sorted interface is not read, because the class that is constructed would not be the type that was
+asked for. The plain interfaces keep reading into the hash classes, so that adding the skip list changes no existing
+input.
+
 ## The object map and the object set have no serializers of ours
 
 The map with object keys, the map with object keys that has no views and the set of objects are a `java.util.Map` and a

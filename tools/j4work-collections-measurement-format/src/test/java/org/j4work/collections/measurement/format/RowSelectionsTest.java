@@ -28,7 +28,11 @@ class RowSelectionsTest {
             "j4work IntObjectConcurrentHashMap", "j4work IntIntConcurrentHashMap", "j4work IntLongConcurrentHashMap",
             "j4work IntDoubleConcurrentHashMap", "j4work LongObjectConcurrentHashMap",
             "j4work LongIntConcurrentHashMap", "j4work LongLongConcurrentHashMap",
-            "j4work LongDoubleConcurrentHashMap", "fastutil Object2ObjectOpenHashMap",
+            "j4work LongDoubleConcurrentHashMap", "j4work IntIntConcurrentSkipListMap",
+            "j4work IntLongConcurrentSkipListMap", "j4work IntDoubleConcurrentSkipListMap",
+            "j4work IntObjectConcurrentSkipListMap", "j4work LongIntConcurrentSkipListMap",
+            "j4work LongLongConcurrentSkipListMap", "j4work LongDoubleConcurrentSkipListMap",
+            "j4work LongObjectConcurrentSkipListMap", "fastutil Object2ObjectOpenHashMap",
             "fastutil Int2ObjectOpenHashMap", "fastutil Int2IntOpenHashMap", "fastutil Int2LongOpenHashMap",
             "fastutil Int2DoubleOpenHashMap", "fastutil Long2ObjectOpenHashMap", "fastutil Long2IntOpenHashMap",
             "fastutil Long2LongOpenHashMap", "fastutil Long2DoubleOpenHashMap", "Eclipse UnifiedMap",
@@ -37,12 +41,13 @@ class RowSelectionsTest {
             "Eclipse LongDoubleHashMap", "JCTools NonBlockingHashMap", "JCTools NonBlockingHashMapLong",
             "Scala TrieMap");
     private static final List<String> TIME_SETS = List.of("JDK HashSet", "JDK TreeSet",
-            "JDK ConcurrentHashMap.newKeySet()", "j4work ObjectConcurrentHashSet", "j4work IntConcurrentHashSet",
-            "j4work LongConcurrentHashSet", "fastutil ObjectOpenHashSet", "fastutil IntOpenHashSet",
+            "JDK ConcurrentHashMap.newKeySet()", "JDK ConcurrentSkipListSet", "j4work ObjectConcurrentHashSet",
+            "j4work IntConcurrentHashSet", "j4work LongConcurrentHashSet", "j4work IntConcurrentSkipListSet",
+            "j4work LongConcurrentSkipListSet", "fastutil ObjectOpenHashSet", "fastutil IntOpenHashSet",
             "fastutil LongOpenHashSet", "Eclipse UnifiedSet", "Eclipse IntHashSet", "Eclipse LongHashSet",
             "JCTools NonBlockingHashSet");
-    private static final int TIME_MAP_COUNT = 36;
-    private static final int TIME_SET_COUNT = 13;
+    private static final int TIME_MAP_COUNT = 44;
+    private static final int TIME_SET_COUNT = 16;
     private static final Pattern STRING_LITERAL = Pattern.compile("\"((?:[^\"\\\\]|\\\\.)*)\"");
 
     @Test
@@ -56,7 +61,7 @@ class RowSelectionsTest {
     }
 
     @Test
-    void theRadarRowsOfAPrimitiveValuedShapeAreItsTimedRowsAndAtMostFour() {
+    void theRadarRowsOfAPrimitiveValuedShapeAreItsTimedHashRowsAndAtMostFour() {
         for (final KeyKind keyKind : new KeyKind[] {KeyKind.INT, KeyKind.LONG}) {
             for (final ValueKind valueKind : new ValueKind[] {ValueKind.INT, ValueKind.LONG, ValueKind.DOUBLE}) {
                 final MapShape shape = new MapShape(keyKind, valueKind);

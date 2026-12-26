@@ -1,0 +1,107 @@
+// Generated; do not edit by hand.
+
+package org.j4work.collections.skiplist.primitive.set;
+
+import java.util.NoSuchElementException;
+import java.util.PrimitiveIterator;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * An ascending, weakly consistent iterator over the base list of a skip list, from a first node to the end of the list
+ * or to an inclusive upper bound. It reads the list without writing: deleted nodes and markers are stepped over, so the
+ * iterator shows an element that is deleted after the iterator has passed it, or one that is inserted ahead of it, or
+ * not, and never throws for a change made by another thread.
+ *
+ * <p>The iterator is for one thread. {@code remove} deletes the element last returned from the list, which is its own
+ * operation and is atomic like {@code remove} of the set; it does nothing if another thread removed the element first.
+ */
+class IntSkipListIterator implements PrimitiveIterator.OfInt {
+
+    private final AbstractIntSkipList list;
+
+    private final boolean bounded;
+
+    /**
+     * The inclusive upper bound; of no meaning unless {@code bounded}.
+     */
+    private final int upperBound;
+
+    /**
+     * The node whose element the next call to {@code nextInt} returns, or null when there is none.
+     */
+    @Nullable
+    private IntSetNode upcoming;
+
+    /**
+     * The node whose element {@code nextInt} returned last, or null before the first call and after a {@code remove}.
+     */
+    @Nullable
+    private IntSetNode lastReturned;
+
+    /**
+     * Creates an iterator from the given node to the end of the list.
+     *
+     * @param list the list, which {@code remove} deletes from
+     * @param first the first live node to show, or null for an empty walk
+     */
+    IntSkipListIterator(AbstractIntSkipList list, @Nullable IntSetNode first) {
+        this.list = list;
+        this.bounded = false;
+        this.upperBound = 0;
+        this.upcoming = first;
+    }
+
+    /**
+     * Creates an iterator from the given node to the elements up to the upper bound.
+     *
+     * @param list the list, which {@code remove} deletes from
+     * @param first the first live node to show, or null for an empty walk
+     * @param upperBound the greatest element to show
+     */
+    IntSkipListIterator(AbstractIntSkipList list, @Nullable IntSetNode first, int upperBound) {
+        this.list = list;
+        this.bounded = true;
+        this.upperBound = upperBound;
+        this.upcoming = withinBound(first);
+    }
+
+    /**
+     * Returns the node if its element is at most the upper bound (or there is none), otherwise null.
+     */
+    @Nullable
+    private IntSetNode withinBound(@Nullable IntSetNode node) {
+        if (node == null) {
+            return null;
+        }
+        if (bounded && node.key > upperBound) {
+            return null;
+        }
+        return node;
+    }
+
+    @Override
+    public boolean hasNext() {
+        return upcoming != null;
+    }
+
+    @Override
+    public int nextInt() {
+        final IntSetNode node = upcoming;
+        if (node == null) {
+            throw new NoSuchElementException("the iterator has no more elements");
+        }
+        lastReturned = node;
+        upcoming = withinBound(AbstractIntSkipList.nextLive(node));
+        return node.key;
+    }
+
+    @Override
+    public void remove() {
+        final IntSetNode node = lastReturned;
+        if (node == null) {
+            throw new IllegalStateException("nextInt has not been called, or remove has been called since");
+        }
+        lastReturned = null;
+        list.removeElement(node.key);
+    }
+}

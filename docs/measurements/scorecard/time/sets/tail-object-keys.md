@@ -1,11 +1,11 @@
 # Sets: tail latency, object keys
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [sets](README.md), [time scorecard](../README.md). Other families: [maps](../maps/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 How bad is the worst put while a container grows, and the slow tail of a lookup and of an insert and remove? JMH's
 `SampleTime` mode times only a random subset of the invocations (a local run kept about 10^5 samples of some 10^7
@@ -27,6 +27,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | JDK | `HashSet` | 120 ns | 5.0 µs | 16 µs | 16 µs | 16 µs | 192 | 0 |
 | JDK | `TreeSet` | 460 ns | 2.5 µs | 5.7 µs | 5.7 µs | 5.7 µs | 8 | 0 |
 | JDK | `ConcurrentHashMap.newKeySet()` | 140 ns | 23 µs | 72 µs | 72 µs | 72 µs | 191 | 0 |
+| JDK | `ConcurrentSkipListSet` | 620 ns | 6.0 µs | 13 µs | 13 µs | 13 µs | 7 | 0 |
 | j4work | `ObjectConcurrentHashSet` | 1.3 µs | 36 µs | 110 µs | 110 µs | 110 µs | 191 | 0 |
 | fastutil | `ObjectOpenHashSet` | 100 ns | 8.3 µs | 19 µs | 19 µs | 19 µs | 192 | 0 |
 | Eclipse | `UnifiedSet` | 87 ns | 7.8 µs | 21 µs | 21 µs | 21 µs | 192 | 0 |
@@ -41,6 +42,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | JDK | `HashSet` | 53 ns | 130 ns | 240 ns | 15 µs | 1.2 ms | 49152 | 0 |
 | JDK | `TreeSet` | 470 ns | 800 ns | 970 ns | 5.0 µs | 9.3 µs | 31751 | 0 |
 | JDK | `ConcurrentHashMap.newKeySet()` | 69 ns | 150 ns | 220 ns | 32 µs | 2.6 ms | 49151 | 0 |
+| JDK | `ConcurrentSkipListSet` | 890 ns | 2.1 µs | 2.9 µs | 6.1 µs | 25 µs | 33974 | 0 |
 | j4work | `ObjectConcurrentHashSet` | 68 ns | 130 ns | 200 ns | 41 µs | 2.8 ms | 49151 | 0 |
 | fastutil | `ObjectOpenHashSet` | 58 ns | 240 ns | 480 ns | 74 µs | 960 µs | 49152 | 0 |
 | Eclipse | `UnifiedSet` | 51 ns | 140 ns | 280 ns | 21 µs | 1.6 ms | 49152 | 0 |
@@ -55,6 +57,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | JDK | `HashSet` | 88 ns | 380 ns | 520 ns | 4.5 µs | 43 ms | 786432 | 0 |
 | JDK | `TreeSet` | 1.4 µs | 2.3 µs | 6.0 µs | 8.1 µs | 93 µs | 477558 | 0 |
 | JDK | `ConcurrentHashMap.newKeySet()` | 120 ns | 410 ns | 540 ns | 4.4 µs | 75 ms | 786431 | 0 |
+| JDK | `ConcurrentSkipListSet` | 2.8 µs | 6.2 µs | 9.8 µs | 14 µs | 94 µs | 277527 | 0 |
 | j4work | `ObjectConcurrentHashSet` | 110 ns | 400 ns | 530 ns | 4.4 µs | 89 ms | 786431 | 0 |
 | fastutil | `ObjectOpenHashSet` | 240 ns | 650 ns | 1.1 µs | 5.4 µs | 35 ms | 786432 | 0 |
 | Eclipse | `UnifiedSet` | 130 ns | 430 ns | 560 ns | 4.4 µs | 85 ms | 786432 | 0 |
@@ -70,6 +73,8 @@ and of their slowest operation), so the columns of a row are independent medians
 | JDK | `TreeSet` | HUGE | 1.5 µs | 2.3 µs | 6.5 µs | 31 µs |
 | JDK | `ConcurrentHashMap.newKeySet()` | LARGE | 150 ns | 310 ns | 400 ns | 11 µs |
 | JDK | `ConcurrentHashMap.newKeySet()` | HUGE | 380 ns | 720 ns | 3.5 µs | 31 µs |
+| JDK | `ConcurrentSkipListSet` | LARGE | 970 ns | 1.9 µs | 4.5 µs | 30 µs |
+| JDK | `ConcurrentSkipListSet` | HUGE | 3.3 µs | 6.4 µs | 10 µs | 60 µs |
 | j4work | `ObjectConcurrentHashSet` | LARGE | 110 ns | 300 ns | 380 ns | 12 µs |
 | j4work | `ObjectConcurrentHashSet` | HUGE | 420 ns | 720 ns | 1.0 µs | 28 µs |
 | fastutil | `ObjectOpenHashSet` | LARGE | 67 ns | 250 ns | 340 ns | 9.0 µs |
@@ -89,6 +94,8 @@ and of their slowest operation), so the columns of a row are independent medians
 | JDK | `TreeSet` | HUGE | 360 ns | 580 ns | 680 ns | 40 µs |
 | JDK | `ConcurrentHashMap.newKeySet()` | LARGE | 190 ns | 410 ns | 530 ns | 27 µs |
 | JDK | `ConcurrentHashMap.newKeySet()` | HUGE | 350 ns | 710 ns | 890 ns | 35 µs |
+| JDK | `ConcurrentSkipListSet` | LARGE | 530 ns | 860 ns | 1.2 µs | 44 µs |
+| JDK | `ConcurrentSkipListSet` | HUGE | 820 ns | 1.3 µs | 2.1 µs | 37 µs |
 | j4work | `ObjectConcurrentHashSet` | LARGE | 180 ns | 380 ns | 490 ns | 30 µs |
 | j4work | `ObjectConcurrentHashSet` | HUGE | 360 ns | 710 ns | 880 ns | 27 µs |
 | fastutil | `ObjectOpenHashSet` | LARGE | 210 ns | 460 ns | 620 ns | 28 µs |

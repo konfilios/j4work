@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240" font-family="monospace" font-size="12" role="img">
 <title>Bytes per entry of a concurrent map with long keys and object values, at 1.05M entries (lower is better)</title>
-<desc>Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-4b82e8f1ee48: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<desc>Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-c9db66c731cd: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
 <rect width="760" height="240" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Bytes per entry of a concurrent map with long keys and object values,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">at 1.05M entries (lower is better)</text>
@@ -13,27 +13,36 @@
 <text x="74" y="94" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="269" y1="108" x2="269" y2="206" stroke="#e5e7eb"/>
 <text x="269" y="222" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="357" y1="108" x2="357" y2="206" stroke="#e5e7eb"/>
-<text x="357" y="222" text-anchor="middle" fill="#6b7280" font-size="11">20 B</text>
-<line x1="445" y1="108" x2="445" y2="206" stroke="#e5e7eb"/>
-<text x="445" y="222" text-anchor="middle" fill="#6b7280" font-size="11">40 B</text>
-<line x1="533" y1="108" x2="533" y2="206" stroke="#e5e7eb"/>
-<text x="533" y="222" text-anchor="middle" fill="#6b7280" font-size="11">60 B</text>
-<line x1="621" y1="108" x2="621" y2="206" stroke="#e5e7eb"/>
-<text x="621" y="222" text-anchor="middle" fill="#6b7280" font-size="11">80 B</text>
-<line x1="709" y1="108" x2="709" y2="206" stroke="#e5e7eb"/>
-<text x="709" y="222" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
+<line x1="316" y1="108" x2="316" y2="206" stroke="#e5e7eb"/>
+<text x="316" y="222" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="364" y1="108" x2="364" y2="206" stroke="#e5e7eb"/>
+<text x="364" y="222" text-anchor="middle" fill="#6b7280" font-size="11">20</text>
+<line x1="411" y1="108" x2="411" y2="206" stroke="#e5e7eb"/>
+<text x="411" y="222" text-anchor="middle" fill="#6b7280" font-size="11">30</text>
+<line x1="459" y1="108" x2="459" y2="206" stroke="#e5e7eb"/>
+<text x="459" y="222" text-anchor="middle" fill="#6b7280" font-size="11">40</text>
+<line x1="506" y1="108" x2="506" y2="206" stroke="#e5e7eb"/>
+<text x="506" y="222" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="554" y1="108" x2="554" y2="206" stroke="#e5e7eb"/>
+<text x="554" y="222" text-anchor="middle" fill="#6b7280" font-size="11">60</text>
+<line x1="601" y1="108" x2="601" y2="206" stroke="#e5e7eb"/>
+<text x="601" y="222" text-anchor="middle" fill="#6b7280" font-size="11">70</text>
+<line x1="649" y1="108" x2="649" y2="206" stroke="#e5e7eb"/>
+<text x="649" y="222" text-anchor="middle" fill="#6b7280" font-size="11">80</text>
+<line x1="696" y1="108" x2="696" y2="206" stroke="#e5e7eb"/>
+<text x="696" y="222" text-anchor="middle" fill="#6b7280" font-size="11">90</text>
+<text x="709" y="222" text-anchor="start" fill="#6b7280" font-size="11">B</text>
 <text x="16" y="122" text-anchor="start" fill="#6b7280" font-size="12">long keys and object values</text>
-<rect x="269" y="136" width="352" height="16" fill="#9ca3af"/>
-<rect x="550" y="133" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="269" y="136" width="380" height="16" fill="#9ca3af"/>
+<rect x="572" y="133" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="261" y="148" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap&lt;Long,Object&gt;</text>
-<text x="627" y="148" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">80 B</text>
-<rect x="269" y="158" width="246" height="16" fill="#2563eb"/>
-<rect x="514" y="155" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="655" y="148" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">80 B</text>
+<rect x="269" y="158" width="266" height="16" fill="#2563eb"/>
+<rect x="534" y="155" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="261" y="170" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongObjectConcurrentHashMap</text>
-<text x="521" y="170" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
-<rect x="269" y="180" width="176" height="16" fill="#9ca3af"/>
-<rect x="444" y="177" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="541" y="170" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">56 B</text>
+<rect x="269" y="180" width="190" height="16" fill="#9ca3af"/>
+<rect x="458" y="177" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="261" y="192" text-anchor="end" fill="#111827" font-size="12">JCTools NonBlockingHashMapLong</text>
-<text x="451" y="192" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<text x="465" y="192" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
 </svg>

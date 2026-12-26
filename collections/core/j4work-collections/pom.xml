@@ -6,13 +6,13 @@
   <parent>
     <groupId>org.j4work</groupId>
     <artifactId>j4work-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <relativePath>../../../pom.xml</relativePath>
   </parent>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
   <name>j4work-collections</name>
-  <description>Concurrent hash maps and sets for Java: a readable rewrite of the JDK's ConcurrentHashMap, a sibling without cached views for very many small maps, a concurrent hash set that is its own table, and maps and sets with int and long keys that do not box.</description>
+  <description>Concurrent hash maps and sets for Java: a readable rewrite of the JDK's ConcurrentHashMap, a sibling without cached views for very many small maps, a concurrent hash set that is its own table, and maps and sets with int and long keys that do not box, among them concurrent sorted sets and maps (skip lists).</description>
 
   <licenses>
     <license>
@@ -193,7 +193,7 @@
       </plugin>
       <plugin>
         <!--
-          Fail mode on the whole package ...collections.chm, with no suppression: no class is exempt. The
+          Fail mode on every package below ...collections (chm and skiplist), with no suppression: no class is exempt. The
           j4work-collections-checks-report execution (run by bin/checkstyle.sh, bound to no phase) checks the same
           sources with the same rules, but does not fail the build and does not log to the console; it only writes
           the XML report from which the script prints the per-file x per-rule table.
@@ -210,7 +210,7 @@
             <configuration>
               <failOnViolation>true</failOnViolation>
               <consoleOutput>true</consoleOutput>
-              <includes>org/j4work/collections/chm/**/*.java</includes>
+              <includes>org/j4work/collections/**/*.java</includes>
               <sourceDirectories>
                 <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
               </sourceDirectories>
@@ -224,7 +224,7 @@
             <configuration>
               <failOnViolation>false</failOnViolation>
               <logViolationsToConsole>false</logViolationsToConsole>
-              <includes>org/j4work/collections/chm/**/*.java</includes>
+              <includes>org/j4work/collections/**/*.java</includes>
               <sourceDirectories>
                 <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
               </sourceDirectories>

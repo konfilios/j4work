@@ -19,6 +19,7 @@ class RowValueKindsTest {
 
     private static final List<RowMetadata> CATALOGUE = RowMetadataCatalog.builtIns();
     private static final int CATALOGUE_ROWS_BEFORE_THE_VALUE_KINDS = 71;
+    private static final int SKIP_LIST_ROWS = 10;
 
     @Test
     void everyMapHasValueKindsAndNoSetOrListHasAny() {
@@ -45,6 +46,22 @@ class RowValueKindsTest {
         assertTrue(row.supports(KeyKind.OBJECT, ValueKind.OBJECT, 1));
         assertFalse(row.supports(KeyKind.OBJECT, ValueKind.INT, 1));
         assertEquals(9, row.shapes().size());
+    }
+
+    @Test
+    void theJdkConcurrentSkipListMapDeclaresAllFourValueKindsLikeTheJdkConcurrentHashMapAndIsNoRadarRow() {
+        final RowMetadata row = RowMetadataCatalog.byKey("JDK ConcurrentSkipListMap");
+        assertEquals(EnumSet.allOf(ValueKind.class), row.valueKinds());
+        assertTrue(row.supports(KeyKind.INT, ValueKind.DOUBLE, 1));
+        assertTrue(row.supports(KeyKind.LONG, ValueKind.LONG, 1));
+        assertFalse(row.supports(KeyKind.OBJECT, ValueKind.INT, 1));
+        assertEquals(9, row.shapes().size());
+        assertTrue(row.selections().timeScorecard());
+        for (final MapShape shape : row.shapes()) {
+            if (shape.valueKind() != ValueKind.OBJECT) {
+                assertFalse(RowMetadataCatalog.radarKeys(shape).contains(row.key()), shape.id());
+            }
+        }
     }
 
     @Test
@@ -88,7 +105,7 @@ class RowValueKindsTest {
     void theNewRowsAreInTheCatalogueEachAfterItsSiblingInTheOrderOfTheKindsInt_Long_Double() {
         final List<String> keys = CATALOGUE.stream().map(RowMetadata::key).toList();
         assertEquals(CATALOGUE_ROWS_BEFORE_THE_VALUE_KINDS
-                + RowMetadataChecks.PRIMITIVE_VALUED_AND_LONG_ARRAY_ROWS.size(), keys.size());
+                + RowMetadataChecks.PRIMITIVE_VALUED_AND_LONG_ARRAY_ROWS.size() + SKIP_LIST_ROWS, keys.size());
         assertAfter(keys, "j4work IntObjectConcurrentHashMap(shrink-on-clear)", "j4work IntIntConcurrentHashMap",
                 "j4work IntLongConcurrentHashMap", "j4work IntDoubleConcurrentHashMap");
         assertAfter(keys, "fastutil Int2ObjectOpenHashMap", "fastutil Int2IntOpenHashMap",

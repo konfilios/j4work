@@ -1,4 +1,4 @@
-{"schema":"j4work-collections-time-raw-1","segment":"sets-object-lookup-t1","tranche":"core","invented":true,"note":"INVENTED NUMBERS FOR TESTS, NOT A MEASUREMENT","host":"fixture","date":"2000-01-01","java":"21.0.0","cpus":8,"memoryBytes":7900000000,"jvmArgs":"-Xms3g -Xmx3g -XX:+UseG1GC -XX:+AlwaysPreTouch","commit":"fixture","forks":2,"warmup":"3x1s","measurement":"5x1s","unit":"ns/op","tail":"3 warm-up and 7 recorded runs per tail cell","cellCount":90,"loadBefore":0.4}
+{"schema":"j4work-collections-time-raw-1","segment":"sets-object-lookup-t1","tranche":"core","invented":true,"note":"INVENTED NUMBERS FOR TESTS, NOT A MEASUREMENT","host":"fixture","date":"2000-01-01","java":"21.0.0","cpus":8,"memoryBytes":7900000000,"jvmArgs":"-Xms3g -Xmx3g -XX:+UseG1GC -XX:+AlwaysPreTouch","commit":"fixture","forks":2,"warmup":"3x1s","measurement":"5x1s","unit":"ns/op","tail":"3 warm-up and 7 recorded runs per tail cell","cellCount":102,"loadBefore":0.4}
 {"cell":"JDK HashSet|OBJECT|ONE|containsHit|1","status":"ok","score":23.6712,"error":0.236712,"forkScores":[23.434487999999998,23.907912],"iterations":10}
 {"cell":"JDK HashSet|OBJECT|ONE|containsMiss|1","status":"ok","score":18.598799999999997,"error":0.185988,"forkScores":[18.412811999999995,18.784788],"iterations":10}
 {"cell":"JDK HashSet|OBJECT|ONE|chainOnly|1","status":"ok","score":1.5,"error":0.015,"forkScores":[1.4849999999999999,1.5150000000000001],"iterations":10}
@@ -41,6 +41,18 @@
 {"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|LARGE|containsMiss|1","status":"ok","score":42.01295999999999,"error":0.42012959999999994,"forkScores":[41.59283039999999,42.433089599999995],"iterations":10}
 {"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|HUGE|containsHit|1","status":"ok","score":98.8848,"error":0.9888480000000001,"forkScores":[97.895952,99.873648],"iterations":10}
 {"cell":"JDK ConcurrentHashMap.newKeySet()|OBJECT|HUGE|containsMiss|1","status":"ok","score":77.6952,"error":0.776952,"forkScores":[76.918248,78.472152],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|ONE|containsHit|1","status":"ok","score":8.786399999999999,"error":0.08786399999999998,"forkScores":[8.698535999999999,8.874263999999998],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|ONE|containsMiss|1","status":"ok","score":6.903599999999999,"error":0.06903599999999999,"forkScores":[6.834563999999999,6.972635999999999],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|TINY|containsHit|1","status":"ok","score":18.521731199999998,"error":0.185217312,"forkScores":[18.336513888,18.706948511999997],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|TINY|containsMiss|1","status":"ok","score":14.552788799999998,"error":0.145527888,"forkScores":[14.407260911999998,14.698316687999998],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|SMALL|containsHit|1","status":"ok","score":31.209292799999993,"error":0.31209292799999994,"forkScores":[30.897199871999995,31.52138572799999],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|SMALL|containsMiss|1","status":"ok","score":24.521587199999995,"error":0.24521587199999997,"forkScores":[24.276371327999996,24.766803071999995],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|MEDIUM|containsHit|1","status":"ok","score":65.44110719999999,"error":0.6544110719999999,"forkScores":[64.78669612799999,66.09551827199999],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|MEDIUM|containsMiss|1","status":"ok","score":51.41801279999999,"error":0.5141801279999999,"forkScores":[50.90383267199999,51.93219292799999],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|LARGE|containsHit|1","status":"ok","score":169.33150079999996,"error":1.6933150079999997,"forkScores":[167.63818579199994,171.02481580799997],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|LARGE|containsMiss|1","status":"ok","score":133.04617919999998,"error":1.330461792,"forkScores":[131.715717408,134.37664099199998],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|HUGE|containsHit|1","status":"ok","score":379.57248,"error":3.7957248,"forkScores":[375.77675519999997,383.3682048],"iterations":10}
+{"cell":"JDK ConcurrentSkipListSet|OBJECT|HUGE|containsMiss|1","status":"ok","score":298.23551999999995,"error":2.9823551999999998,"forkScores":[295.2531647999999,301.2178752],"iterations":10}
 {"cell":"j4work ObjectConcurrentHashSet|OBJECT|ONE|containsHit|1","status":"ok","score":21.0504,"error":0.210504,"forkScores":[20.839896,21.260904],"iterations":10}
 {"cell":"j4work ObjectConcurrentHashSet|OBJECT|ONE|containsMiss|1","status":"ok","score":16.5396,"error":0.16539600000000002,"forkScores":[16.374204,16.704996],"iterations":10}
 {"cell":"j4work ObjectConcurrentHashSet|OBJECT|TINY|containsHit|1","status":"ok","score":26.102496,"error":0.26102496,"forkScores":[25.84147104,26.36352096],"iterations":10}
@@ -89,4 +101,4 @@
 {"cell":"JCTools NonBlockingHashSet|OBJECT|LARGE|containsMiss|1","status":"ok","score":24.822336,"error":0.24822336,"forkScores":[24.57411264,25.07055936],"iterations":10}
 {"cell":"JCTools NonBlockingHashSet|OBJECT|HUGE|containsHit|1","status":"ok","score":58.42368,"error":0.5842368,"forkScores":[57.8394432,59.0079168],"iterations":10}
 {"cell":"JCTools NonBlockingHashSet|OBJECT|HUGE|containsMiss|1","status":"ok","score":45.904320000000006,"error":0.45904320000000004,"forkScores":[45.4452768,46.36336320000001],"iterations":10}
-{"end":true,"ok":90,"failed":0,"notApplicable":0,"outOfMemory":0,"skippedSettled":0,"maxLoad1":1.2,"loadAfter":0.5,"seconds":1000}
+{"end":true,"ok":102,"failed":0,"notApplicable":0,"outOfMemory":0,"skippedSettled":0,"maxLoad1":1.2,"loadAfter":0.5,"seconds":1000}

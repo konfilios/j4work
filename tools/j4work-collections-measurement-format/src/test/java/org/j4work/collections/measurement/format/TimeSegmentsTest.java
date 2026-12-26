@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 class TimeSegmentsTest {
 
     private static final int FORKS = 2;
-    private static final int TOTAL = 6744;
+    private static final int TOTAL = 8383;
     /**
      * The cells before the Viewless row and the primitive-valued rows were selected.
      */
@@ -27,11 +27,17 @@ class TimeSegmentsTest {
      */
     private static final int VIEWLESS_CELLS = 273;
     /**
-     * Six shapes of 322 cells each: 78 + 24 + 96 + 24 + 72 + 28 for four rows (the JDK map and the three libraries).
+     * Six shapes of 504 cells each: 114 + 48 + 144 + 48 + 108 + 42 for six rows (the JDK hash map, the three libraries,
+     * the skip list of j4work and the JDK skip list map).
      */
-    private static final int PRIMITIVE_VALUED_CELLS = 1932;
+    private static final int PRIMITIVE_VALUED_CELLS = 3024;
+    /**
+     * The cells of the skip list rows (the ten of j4work and the JDK set) in the segments of the object-valued shapes.
+     */
+    private static final int SKIP_LIST_OBJECT_VALUED_CELLS = 547;
     private static final int RECORDED_INT_LOOKUP_CELLS = 222;
     private static final int VIEWLESS_LOOKUP_CELLS = 18;
+    private static final int SKIP_LIST_INT_LOOKUP_CELLS = 18;
 
     @Test
     void noSegmentIsLongerThanOneWindowAtTwoOrThreeForks() {
@@ -116,78 +122,79 @@ class TimeSegmentsTest {
             maps-object-update-t4=84
             maps-object-structure-t1=210
             maps-object-tail-t1=84
-            maps-int-lookup-t1=240
-            maps-int-lookup-t4=84
-            maps-int-update-t1=312
-            maps-int-update-t4=84
-            maps-int-structure-t1=234
-            maps-int-tail-t1=91
-            maps-long-lookup-t1=258
-            maps-long-lookup-t4=96
-            maps-long-update-t1=336
-            maps-long-update-t4=96
-            maps-long-structure-t1=252
-            maps-long-tail-t1=98
-            maps-int-int-lookup-t1=78
-            maps-int-int-lookup-t4=24
-            maps-int-int-update-t1=96
-            maps-int-int-update-t4=24
-            maps-int-int-structure-t1=72
-            maps-int-int-tail-t1=28
-            maps-int-long-lookup-t1=78
-            maps-int-long-lookup-t4=24
-            maps-int-long-update-t1=96
-            maps-int-long-update-t4=24
-            maps-int-long-structure-t1=72
-            maps-int-long-tail-t1=28
-            maps-int-double-lookup-t1=78
-            maps-int-double-lookup-t4=24
-            maps-int-double-update-t1=96
-            maps-int-double-update-t4=24
-            maps-int-double-structure-t1=72
-            maps-int-double-tail-t1=28
-            maps-long-int-lookup-t1=78
-            maps-long-int-lookup-t4=24
-            maps-long-int-update-t1=96
-            maps-long-int-update-t4=24
-            maps-long-int-structure-t1=72
-            maps-long-int-tail-t1=28
-            maps-long-long-lookup-t1=78
-            maps-long-long-lookup-t4=24
-            maps-long-long-update-t1=96
-            maps-long-long-update-t4=24
-            maps-long-long-structure-t1=72
-            maps-long-long-tail-t1=28
-            maps-long-double-lookup-t1=78
-            maps-long-double-lookup-t4=24
-            maps-long-double-update-t1=96
-            maps-long-double-update-t4=24
-            maps-long-double-structure-t1=72
-            maps-long-double-tail-t1=28
-            sets-object-lookup-t1=90
-            sets-object-lookup-t4=18
-            sets-object-update-t1=126
-            sets-object-update-t4=36
-            sets-object-structure-t1=126
-            sets-object-tail-t1=49
-            sets-int-lookup-t1=126
-            sets-int-lookup-t4=24
-            sets-int-update-t1=180
-            sets-int-update-t4=48
-            sets-int-structure-t1=180
-            sets-int-tail-t1=70
-            sets-long-lookup-t1=126
-            sets-long-lookup-t4=24
-            sets-long-update-t1=180
-            sets-long-update-t4=48
-            sets-long-structure-t1=180
-            sets-long-tail-t1=70
+            maps-int-lookup-t1=258
+            maps-int-lookup-t4=96
+            maps-int-update-t1=336
+            maps-int-update-t4=96
+            maps-int-structure-t1=252
+            maps-int-tail-t1=98
+            maps-long-lookup-t1=276
+            maps-long-lookup-t4=108
+            maps-long-update-t1=360
+            maps-long-update-t4=108
+            maps-long-structure-t1=270
+            maps-long-tail-t1=105
+            maps-int-int-lookup-t1=114
+            maps-int-int-lookup-t4=48
+            maps-int-int-update-t1=144
+            maps-int-int-update-t4=48
+            maps-int-int-structure-t1=108
+            maps-int-int-tail-t1=42
+            maps-int-long-lookup-t1=114
+            maps-int-long-lookup-t4=48
+            maps-int-long-update-t1=144
+            maps-int-long-update-t4=48
+            maps-int-long-structure-t1=108
+            maps-int-long-tail-t1=42
+            maps-int-double-lookup-t1=114
+            maps-int-double-lookup-t4=48
+            maps-int-double-update-t1=144
+            maps-int-double-update-t4=48
+            maps-int-double-structure-t1=108
+            maps-int-double-tail-t1=42
+            maps-long-int-lookup-t1=114
+            maps-long-int-lookup-t4=48
+            maps-long-int-update-t1=144
+            maps-long-int-update-t4=48
+            maps-long-int-structure-t1=108
+            maps-long-int-tail-t1=42
+            maps-long-long-lookup-t1=114
+            maps-long-long-lookup-t4=48
+            maps-long-long-update-t1=144
+            maps-long-long-update-t4=48
+            maps-long-long-structure-t1=108
+            maps-long-long-tail-t1=42
+            maps-long-double-lookup-t1=114
+            maps-long-double-lookup-t4=48
+            maps-long-double-update-t1=144
+            maps-long-double-update-t4=48
+            maps-long-double-structure-t1=108
+            maps-long-double-tail-t1=42
+            sets-object-lookup-t1=102
+            sets-object-lookup-t4=24
+            sets-object-update-t1=144
+            sets-object-update-t4=48
+            sets-object-structure-t1=144
+            sets-object-tail-t1=56
+            sets-int-lookup-t1=150
+            sets-int-lookup-t4=36
+            sets-int-update-t1=216
+            sets-int-update-t4=72
+            sets-int-structure-t1=216
+            sets-int-tail-t1=84
+            sets-long-lookup-t1=150
+            sets-long-lookup-t4=36
+            sets-long-update-t1=216
+            sets-long-update-t4=72
+            sets-long-structure-t1=216
+            sets-long-tail-t1=84
             """, plan.toString());
         assertEquals(TOTAL, total);
     }
 
     /**
-     * The segments of the object-valued shapes before the Viewless row and the primitive-valued rows were selected.
+     * The segments of the object-valued shapes before the Viewless row, the primitive-valued rows and the skip list
+     * rows were selected.
      */
     private static final String BEFORE = """
             maps-object-lookup-t1=186
@@ -230,6 +237,15 @@ class TimeSegmentsTest {
 
     private static final String VIEWLESS = "j4work ViewlessConcurrentHashMap";
 
+    /**
+     * Whether the row is one of the skip list rows that joined the time scorecard after the segments of BEFORE were
+     * planned: a primitive skip list of j4work, or the JDK skip list set (the JDK skip list map was there before).
+     */
+    private static boolean isLateSkipListRow(String row) {
+        return row.equals("JDK ConcurrentSkipListSet")
+                || row.startsWith("j4work ") && row.contains("ConcurrentSkipList");
+    }
+
     @Test
     void withoutTheViewlessRowTheOldSegmentsAreExactlyWhatTheyWereAt4539Cells() {
         final StringBuilder plan = new StringBuilder();
@@ -238,7 +254,8 @@ class TimeSegmentsTest {
             if (segment.shape().valueKind() != ValueKind.OBJECT) {
                 continue;
             }
-            final long cells = segment.cells().stream().filter(cell -> !cell.row().equals(VIEWLESS)).count();
+            final long cells = segment.cells().stream()
+                    .filter(cell -> !cell.row().equals(VIEWLESS) && !isLateSkipListRow(cell.row())).count();
             plan.append(segment.id()).append('=').append(cells).append('\n');
             total += (int) cells;
         }
@@ -253,9 +270,10 @@ class TimeSegmentsTest {
         for (final TimeSegment segment : TimeSegments.all(true, FORKS)) {
             final long viewless = segment.cells().stream().filter(cell -> cell.row().equals(VIEWLESS)).count();
             if (viewless > 0) {
-                final long before = segment.cells().size() - viewless;
+                final long before = segment.cells().stream().filter(cell -> !cell.row().equals(VIEWLESS)
+                        && !isLateSkipListRow(cell.row())).count();
                 table.append(segment.id()).append('=').append(before).append('+').append(viewless).append('=')
-                        .append(segment.cells().size()).append('\n');
+                        .append(before + viewless).append('\n');
                 added += (int) viewless;
                 assertEquals(ValueKind.OBJECT, segment.shape().valueKind(), segment.id());
                 assertEquals("map", segment.family(), segment.id());
@@ -282,7 +300,7 @@ class TimeSegmentsTest {
             maps-long-tail-t1=91+7=98
             """, table.toString());
         assertEquals(VIEWLESS_CELLS, added);
-        assertEquals(OLD_TOTAL + VIEWLESS_CELLS, TOTAL - PRIMITIVE_VALUED_CELLS);
+        assertEquals(OLD_TOTAL + VIEWLESS_CELLS, TOTAL - PRIMITIVE_VALUED_CELLS - SKIP_LIST_OBJECT_VALUED_CELLS);
     }
 
     @Test
@@ -298,13 +316,13 @@ class TimeSegmentsTest {
                 primitiveValuedCells++;
                 assertEquals(segment.shape().toToken(), cell.kind(), cell.id());
             }
-            assertTrue(RowMetadataCatalog.radarKeys(segment.shape()).containsAll(rows), segment.id());
+            assertTrue(timedRowsOf(segment.shape()).containsAll(rows), segment.id());
         }
         assertEquals(PRIMITIVE_VALUED_CELLS, primitiveValuedCells);
     }
 
     @Test
-    void everyCellOfTheRecordedSegmentOfIntKeysIsStillPlannedBySameSegmentAndTheViewlessCellsAreTheOnlyNewOnes()
+    void everyCellOfTheRecordedSegmentOfIntKeysIsStillPlannedAndTheViewlessAndSkipListCellsAreTheOnlyNewOnes()
             throws IOException {
         final Path recorded = RepositoryRoot.path().resolve("data/scorecard/time-raw/maps-int-lookup-t1.jsonl");
         final List<TimeCellResult> results = TimeRawFile.read(recorded).cells();
@@ -318,10 +336,17 @@ class TimeSegmentsTest {
         final Set<String> recordedIds = new HashSet<>();
         results.forEach(result -> recordedIds.add(result.cell()));
         final List<String> newIds = plannedIds.stream().filter(id -> !recordedIds.contains(id)).toList();
-        assertEquals(VIEWLESS_LOOKUP_CELLS, newIds.size());
+        assertEquals(VIEWLESS_LOOKUP_CELLS + SKIP_LIST_INT_LOOKUP_CELLS, newIds.size());
         for (final String id : newIds) {
-            assertEquals(VIEWLESS, TimeCell.parse(id).row(), id);
+            final String row = TimeCell.parse(id).row();
+            assertTrue(row.equals(VIEWLESS) || isLateSkipListRow(row), id);
         }
+    }
+
+    private static List<String> timedRowsOf(MapShape shape) {
+        return RowMetadataCatalog.builtIns().stream()
+                .filter(row -> row.selections().timeScorecard() && row.shapes().contains(shape))
+                .map(RowMetadata::key).toList();
     }
 
     /**

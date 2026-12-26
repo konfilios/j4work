@@ -1,6 +1,7 @@
 package org.j4work.collections.reports.cost;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -13,7 +14,8 @@ import java.util.Set;
 public final class CostScopes {
 
     /**
-     * The module directory of the chm module.
+     * The module directory that holds the hash map packages. It holds other packages too, so the directory is not the
+     * scope {@code chm-module}, which covers only the packages of the eight package scopes.
      */
     public static final String CHM_MODULE = "collections/core/j4work-collections";
 
@@ -29,7 +31,7 @@ public final class CostScopes {
         final List<ScopeRule> all = new ArrayList<>(packageScopes());
         all.add(new ScopeRule("jdk", "collections/reference/j4work-collections-chm-reference",
                 Set.of("org.j4work.collections.reference.chm"), "ConcurrentHashMap"));
-        all.add(wholeModule("chm-module", CHM_MODULE));
+        all.add(new ScopeRule("chm-module", CHM_MODULE, hashMapPackages(), null));
         all.add(wholeModule("eclipse-module", "collections/adapters/j4work-collections-eclipse"));
         all.add(wholeModule("fastutil-module", "collections/adapters/j4work-collections-fastutil"));
         all.add(wholeModule("primitive-module", "collections/core/j4work-collections-api"));
@@ -50,6 +52,14 @@ public final class CostScopes {
                 chmPackages("primitive-map", BASE + ".primitive.map"),
                 chmPackages("primitive-set", BASE + ".primitive.set"),
                 chmPackages("primitive-shared", BASE + ".internal.primitive", BASE + ".primitive"));
+    }
+
+    private static Set<String> hashMapPackages() {
+        final Set<String> packages = new LinkedHashSet<>();
+        for (final ScopeRule scope : packageScopes()) {
+            packages.addAll(scope.packages());
+        }
+        return Set.copyOf(packages);
     }
 
     private static ScopeRule chmPackages(String id, String... packages) {

@@ -51,7 +51,7 @@ public final class CostCountsPage {
         scopes.put("primitive-set", "The sets of primitive elements and their views.");
         scopes.put("primitive-shared",
                 "The nodes, iterators, spliterators and collectors that primitive maps and sets share.");
-        scopes.put("chm-module", "The whole chm module.");
+        scopes.put("chm-module", "The hash map packages of the module: the eight scopes above together.");
         scopes.put("eclipse-module", "The adapters for Eclipse Collections.");
         scopes.put("fastutil-module", "The adapters for fastutil.");
         scopes.put("primitive-module", "The interfaces of the primitive collections.");

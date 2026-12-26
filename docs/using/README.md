@@ -10,6 +10,7 @@ further reading.
 |------|-----------------|
 | [Getting started](getting-started.md) | How to get from nothing to a running program: the dependency, which artifact for which need, and a first program of four short examples. |
 | [Choosing a class](choosing-a-class.md) | Which class of the library suits which need, and when the JDK or another library is the better choice. |
+| [Sorted collections](sorted-collections.md) | The ten skip list maps and sets of `int` and `long` keys: the operations an order adds (ends, neighbours of a key, ranges, descending traversal, polls), what several threads see, the natural order of the key and the interfaces that state it. |
 | [Published API and stability](published-api-and-stability.md) | Which types are published, what the stability promise covers, the subclassing rule, the three remaining `final`s and the gates. |
 | [The interfaces of the primitive collections](primitive-interfaces.md) | The two levels of interfaces of the primitive maps and sets, which one to declare, and which classes implement them. |
 | [Streams of the primitive collections](primitive-streams.md) | The unboxed streams that a primitive map or set gives, the enhanced stream types and their collectors, and what a stream shows of a collection that changes. |

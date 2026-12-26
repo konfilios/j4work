@@ -1,12 +1,12 @@
 # Sets: what clear() leaves behind
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **How much does a set keep after clear(), for each key kind?**
 
 Up: [sets](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Structure bytes of the container after it was filled to the named class and cleared, default header, with a tick at the
 figure under compact object headers. A table that is kept shows up here; read it against the same implementation at
@@ -48,11 +48,11 @@ table of the size class it was cleared from.
 
 ## Int keys
 
-![Retained after clear() from MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 23 rows, from 64 B (TreeSet (boxed)) to 2.17 KB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-medium.svg)
+![Retained after clear() from MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 24 rows, from 64 B (TreeSet (boxed)) to 2.17 KB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-medium.svg)
 
-![Retained after clear() from LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 21 rows, from 64 B (TreeSet (boxed)) to 524 KB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-large.svg)
+![Retained after clear() from LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 64 B (TreeSet (boxed)) to 524 KB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-large.svg)
 
-![Retained after clear() from HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 20 rows, from 64 B (TreeSet (boxed)) to 8.39 MB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-huge.svg)
+![Retained after clear() from HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 21 rows, from 64 B (TreeSet (boxed)) to 8.39 MB (ConcurrentHashMap.newKeySet() (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-huge.svg)
 
 | implementation | class | keys | cleared from MEDIUM (256) | cleared from LARGE (65,536) | cleared from HUGE (1,048,576) |
 |----------------|-------|------|------:|------:|------:|
@@ -70,6 +70,7 @@ table of the size class it was cleared from.
 | j4work | ObjectConcurrentHashSet(SMALL) | boxed | 2,112 | 524,352 | 8,388,672 |
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | boxed | 128 | 128 | 128 |
 | j4work | IntConcurrentHashSet | primitive | 2,112 | 524,352 | 8,388,672 |
+| j4work | IntConcurrentSkipListSet | primitive | 128 | 128 | 128 |
 | extracted | ConcurrentHashMap.newKeySet() | boxed | 2,168 | 524,408 | 8,388,728 |
 | fastutil | ObjectOpenHashSet | boxed | 2,120 | 524,360 | 8,388,680 |
 | fastutil | ObjectArraySet (linear scan) | boxed | 1,064 | - | - |
@@ -80,13 +81,18 @@ table of the size class it was cleared from.
 | JCTools | NonBlockingHashSet | boxed | 1,128 | 1,128 | 1,128 |
 | JCTools | NonBlockingSetInt (dense bit set) | primitive | 392 | 392 | 392 |
 
+Notes on the JDK 25 figures of int keys:
+
+- `j4work IntConcurrentSkipListSet`: On JDK 25 this class is laid out differently also without compact headers: its
+  structure is 24 B larger there from every size class (152 B against 128 B on JDK 21 after a clear from MEDIUM).
+
 ## Long keys
 
-![Retained after clear() from MEDIUM (256 entries), long keys, default headers, measured (12 bytes; arrays 16): 21 rows, from 64 B (TreeSet (boxed)) to 4.17 KB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-medium.svg)
+![Retained after clear() from MEDIUM (256 entries), long keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 64 B (TreeSet (boxed)) to 4.17 KB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-medium.svg)
 
-![Retained after clear() from LARGE (65,536 entries), long keys, default headers, measured (12 bytes; arrays 16): 19 rows, from 64 B (TreeSet (boxed)) to 1.05 MB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-large.svg)
+![Retained after clear() from LARGE (65,536 entries), long keys, default headers, measured (12 bytes; arrays 16): 20 rows, from 64 B (TreeSet (boxed)) to 1.05 MB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-large.svg)
 
-![Retained after clear() from HUGE (1,048,576 entries), long keys, default headers, measured (12 bytes; arrays 16): 18 rows, from 64 B (TreeSet (boxed)) to 16.8 MB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-huge.svg)
+![Retained after clear() from HUGE (1,048,576 entries), long keys, default headers, measured (12 bytes; arrays 16): 19 rows, from 64 B (TreeSet (boxed)) to 16.8 MB (LongOpenHashSet). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-huge.svg)
 
 | implementation | class | keys | cleared from MEDIUM (256) | cleared from LARGE (65,536) | cleared from HUGE (1,048,576) |
 |----------------|-------|------|------:|------:|------:|
@@ -103,6 +109,7 @@ table of the size class it was cleared from.
 | j4work | ObjectConcurrentHashSet(SMALL) | boxed | 2,112 | 524,352 | 8,388,672 |
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | boxed | 128 | 128 | 128 |
 | j4work | LongConcurrentHashSet | primitive | 2,112 | 524,352 | 8,388,672 |
+| j4work | LongConcurrentSkipListSet | primitive | 128 | 128 | 128 |
 | extracted | ConcurrentHashMap.newKeySet() | boxed | 2,168 | 524,408 | 8,388,728 |
 | fastutil | ObjectOpenHashSet | boxed | 2,120 | 524,360 | 8,388,680 |
 | fastutil | ObjectArraySet (linear scan) | boxed | 1,064 | - | - |
@@ -111,3 +118,8 @@ table of the size class it was cleared from.
 | Eclipse | UnifiedSet | boxed | 2,096 | 524,336 | 8,388,656 |
 | Eclipse | LongHashSet | primitive | 4,152 | 1,048,632 | 16,777,272 |
 | JCTools | NonBlockingHashSet | boxed | 1,128 | 1,128 | 1,128 |
+
+Notes on the JDK 25 figures of long keys:
+
+- `j4work LongConcurrentSkipListSet`: On JDK 25 this class is laid out differently also without compact headers: its
+  structure is 24 B larger there from every size class (152 B against 128 B on JDK 21 after a clear from MEDIUM).

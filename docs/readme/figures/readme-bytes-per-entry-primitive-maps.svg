@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="306" viewBox="0 0 760 306" font-family="monospace" font-size="12" role="img">
 <title>Bytes per entry of a concurrent map with primitive keys and values, at 1.05M entries (lower is better)</title>
-<desc>Bytes per entry at 1.05M entries, keys and values included, measured with JOL in run space-4b82e8f1ee48: long keys and long values: JDK ConcurrentHashMap&lt;Long,Long&gt; 88 B, j4work LongLongConcurrentHashMap 48 B; int keys and int values: JDK ConcurrentHashMap&lt;Integer,Integer&gt; 72 B, j4work IntIntConcurrentHashMap 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<desc>Bytes per entry at 1.05M entries, keys and values included, measured with JOL in run space-c9db66c731cd: long keys and long values: JDK ConcurrentHashMap&lt;Long,Long&gt; 88 B, j4work LongLongConcurrentHashMap 48 B; int keys and int values: JDK ConcurrentHashMap&lt;Integer,Integer&gt; 72 B, j4work IntIntConcurrentHashMap 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
 <rect width="760" height="306" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Bytes per entry of a concurrent map with primitive keys and values,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">at 1.05M entries (lower is better)</text>
@@ -13,33 +13,42 @@
 <text x="74" y="94" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="298" y1="108" x2="298" y2="272" stroke="#e5e7eb"/>
 <text x="298" y="288" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="380" y1="108" x2="380" y2="272" stroke="#e5e7eb"/>
-<text x="380" y="288" text-anchor="middle" fill="#6b7280" font-size="11">20 B</text>
-<line x1="462" y1="108" x2="462" y2="272" stroke="#e5e7eb"/>
-<text x="462" y="288" text-anchor="middle" fill="#6b7280" font-size="11">40 B</text>
-<line x1="545" y1="108" x2="545" y2="272" stroke="#e5e7eb"/>
-<text x="545" y="288" text-anchor="middle" fill="#6b7280" font-size="11">60 B</text>
-<line x1="627" y1="108" x2="627" y2="272" stroke="#e5e7eb"/>
-<text x="627" y="288" text-anchor="middle" fill="#6b7280" font-size="11">80 B</text>
-<line x1="709" y1="108" x2="709" y2="272" stroke="#e5e7eb"/>
-<text x="709" y="288" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
+<line x1="342" y1="108" x2="342" y2="272" stroke="#e5e7eb"/>
+<text x="342" y="288" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="386" y1="108" x2="386" y2="272" stroke="#e5e7eb"/>
+<text x="386" y="288" text-anchor="middle" fill="#6b7280" font-size="11">20</text>
+<line x1="431" y1="108" x2="431" y2="272" stroke="#e5e7eb"/>
+<text x="431" y="288" text-anchor="middle" fill="#6b7280" font-size="11">30</text>
+<line x1="475" y1="108" x2="475" y2="272" stroke="#e5e7eb"/>
+<text x="475" y="288" text-anchor="middle" fill="#6b7280" font-size="11">40</text>
+<line x1="519" y1="108" x2="519" y2="272" stroke="#e5e7eb"/>
+<text x="519" y="288" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="563" y1="108" x2="563" y2="272" stroke="#e5e7eb"/>
+<text x="563" y="288" text-anchor="middle" fill="#6b7280" font-size="11">60</text>
+<line x1="608" y1="108" x2="608" y2="272" stroke="#e5e7eb"/>
+<text x="608" y="288" text-anchor="middle" fill="#6b7280" font-size="11">70</text>
+<line x1="652" y1="108" x2="652" y2="272" stroke="#e5e7eb"/>
+<text x="652" y="288" text-anchor="middle" fill="#6b7280" font-size="11">80</text>
+<line x1="696" y1="108" x2="696" y2="272" stroke="#e5e7eb"/>
+<text x="696" y="288" text-anchor="middle" fill="#6b7280" font-size="11">90</text>
+<text x="709" y="288" text-anchor="start" fill="#6b7280" font-size="11">B</text>
 <text x="16" y="122" text-anchor="start" fill="#6b7280" font-size="12">long keys and long values</text>
-<rect x="298" y="136" width="362" height="16" fill="#9ca3af"/>
-<rect x="560" y="133" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="298" y="136" width="389" height="16" fill="#9ca3af"/>
+<rect x="580" y="133" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="290" y="148" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap&lt;Long,Long&gt;</text>
-<text x="666" y="148" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">88 B</text>
-<rect x="298" y="158" width="197" height="16" fill="#2563eb"/>
-<rect x="461" y="155" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="693" y="148" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">88 B</text>
+<rect x="298" y="158" width="212" height="16" fill="#2563eb"/>
+<rect x="474" y="155" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="290" y="170" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work LongLongConcurrentHashMap</text>
-<text x="501" y="170" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<text x="516" y="170" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
 <line x1="16" y1="190" x2="744" y2="190" stroke="#d1d5db" stroke-width="1"/>
 <text x="16" y="210" text-anchor="start" fill="#6b7280" font-size="12">int keys and int values</text>
-<rect x="298" y="224" width="296" height="16" fill="#9ca3af"/>
-<rect x="560" y="221" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<rect x="298" y="224" width="318" height="16" fill="#9ca3af"/>
+<rect x="580" y="221" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="290" y="236" text-anchor="end" fill="#111827" font-size="12">JDK ConcurrentHashMap&lt;Integer,Integer&gt;</text>
-<text x="600" y="236" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">72 B</text>
-<rect x="298" y="246" width="164" height="16" fill="#2563eb"/>
-<rect x="429" y="243" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="622" y="236" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">72 B</text>
+<rect x="298" y="246" width="177" height="16" fill="#2563eb"/>
+<rect x="439" y="243" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="290" y="258" text-anchor="end" fill="#111827" font-size="12" font-weight="bold">j4work IntIntConcurrentHashMap</text>
-<text x="468" y="258" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<text x="481" y="258" text-anchor="start" fill="#111827" font-size="12" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
 </svg>

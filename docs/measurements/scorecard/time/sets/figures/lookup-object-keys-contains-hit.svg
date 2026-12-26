@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="590" viewBox="0 0 760 590" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="608" viewBox="0 0 760 608" font-family="monospace" font-size="12" role="img">
 <title>containsHit time against size, sets with object keys, ns per operation, log-log axes</title>
 <desc>Scaling chart of containsHit: time in nanoseconds against the number of entries on logarithmic axes, one line per set structure, object keys.</desc>
-<rect width="760" height="590" fill="#ffffff"/>
+<rect width="760" height="608" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">containsHit time against size, sets with object keys, ns per operation, log-log axes</text>
 <line x1="80" y1="338" x2="740" y2="338" stroke="#f3f4f6"/>
 <line x1="80" y1="306" x2="740" y2="306" stroke="#f3f4f6"/>
@@ -61,6 +61,13 @@
 <polygon points="344,279 349,288 339,288" fill="#6b7280"/>
 <polygon points="608,218 613,227 603,227" fill="#6b7280"/>
 <polygon points="740,183 745,192 735,192" fill="#6b7280"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4 2 4" points="80,281 146,250 212,221 344,178 608,119 740,79"/>
+<polygon points="80,276 85,281 80,286 75,281" fill="#6b7280"/>
+<polygon points="146,245 151,250 146,255 141,250" fill="#6b7280"/>
+<polygon points="212,216 217,221 212,226 207,221" fill="#6b7280"/>
+<polygon points="344,173 349,178 344,183 339,178" fill="#6b7280"/>
+<polygon points="608,114 613,119 608,124 603,119" fill="#6b7280"/>
+<polygon points="740,74 745,79 740,84 735,79" fill="#6b7280"/>
 <polyline fill="none" stroke="#2563eb" stroke-width="2" points="80,301 146,301 212,300 344,303 608,233 740,197"/>
 <circle cx="80" cy="301" r="4" fill="#2563eb"/>
 <circle cx="146" cy="301" r="4" fill="#2563eb"/>
@@ -103,22 +110,26 @@
 <polygon points="30,457 35,466 25,466" fill="#6b7280"/>
 <text x="54" y="466" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentHashMap.newKeySet()</text>
 <text x="312" y="466" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="480" x2="44" y2="480" stroke="#2563eb" stroke-width="2"/>
-<circle cx="30" cy="480" r="4" fill="#2563eb"/>
-<text x="54" y="484" text-anchor="start" fill="#111827" font-size="12">j4work ObjectConcurrentHashSet</text>
-<text x="312" y="484" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="498" x2="44" y2="498" stroke="#d97706" stroke-width="2"/>
-<circle cx="30" cy="498" r="4" fill="#d97706"/>
-<text x="54" y="502" text-anchor="start" fill="#111827" font-size="12">fastutil ObjectOpenHashSet</text>
+<line x1="16" y1="480" x2="44" y2="480" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4 2 4"/>
+<polygon points="30,475 35,480 30,485 25,480" fill="#6b7280"/>
+<text x="54" y="484" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentSkipListSet</text>
+<text x="312" y="484" text-anchor="start" fill="#111827" font-size="12">sorted</text>
+<line x1="16" y1="498" x2="44" y2="498" stroke="#2563eb" stroke-width="2"/>
+<circle cx="30" cy="498" r="4" fill="#2563eb"/>
+<text x="54" y="502" text-anchor="start" fill="#111827" font-size="12">j4work ObjectConcurrentHashSet</text>
 <text x="312" y="502" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="516" x2="44" y2="516" stroke="#16a34a" stroke-width="2"/>
-<circle cx="30" cy="516" r="4" fill="#16a34a"/>
-<text x="54" y="520" text-anchor="start" fill="#111827" font-size="12">Eclipse UnifiedSet</text>
+<line x1="16" y1="516" x2="44" y2="516" stroke="#d97706" stroke-width="2"/>
+<circle cx="30" cy="516" r="4" fill="#d97706"/>
+<text x="54" y="520" text-anchor="start" fill="#111827" font-size="12">fastutil ObjectOpenHashSet</text>
 <text x="312" y="520" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="534" x2="44" y2="534" stroke="#7c3aed" stroke-width="2"/>
-<circle cx="30" cy="534" r="4" fill="#7c3aed"/>
-<text x="54" y="538" text-anchor="start" fill="#111827" font-size="12">JCTools NonBlockingHashSet</text>
+<line x1="16" y1="534" x2="44" y2="534" stroke="#16a34a" stroke-width="2"/>
+<circle cx="30" cy="534" r="4" fill="#16a34a"/>
+<text x="54" y="538" text-anchor="start" fill="#111827" font-size="12">Eclipse UnifiedSet</text>
 <text x="312" y="538" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="552" x2="44" y2="552" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3"/>
-<text x="54" y="556" text-anchor="start" fill="#6b7280" font-size="12">harness floor (the loop with no container call)</text>
+<line x1="16" y1="552" x2="44" y2="552" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="30" cy="552" r="4" fill="#7c3aed"/>
+<text x="54" y="556" text-anchor="start" fill="#111827" font-size="12">JCTools NonBlockingHashSet</text>
+<text x="312" y="556" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="570" x2="44" y2="570" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3"/>
+<text x="54" y="574" text-anchor="start" fill="#6b7280" font-size="12">harness floor (the loop with no container call)</text>
 </svg>

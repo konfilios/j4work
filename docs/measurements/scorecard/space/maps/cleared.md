@@ -1,12 +1,12 @@
 # Maps: what clear() leaves behind
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **How much does a map keep after clear(), for each key kind?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Structure bytes of the container after it was filled to the named class and cleared, default header, with a tick at the
 figure under compact object headers. A table that is kept shows up here; read it against the same implementation at
@@ -63,11 +63,11 @@ Notes on the JDK 25 figures of object keys:
 
 ## Int keys
 
-![Retained after clear() from MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 48 B (TreeMap (boxed)) to 4.21 KB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-medium.svg)
+![Retained after clear() from MEDIUM (256 entries), int keys, default headers, measured (12 bytes; arrays 16): 30 rows, from 48 B (TreeMap (boxed)) to 4.21 KB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-medium.svg)
 
-![Retained after clear() from LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 27 rows, from 48 B (TreeMap (boxed)) to 1.05 MB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-large.svg)
+![Retained after clear() from LARGE (65,536 entries), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 48 B (TreeMap (boxed)) to 1.05 MB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-large.svg)
 
-![Retained after clear() from HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 27 rows, from 48 B (TreeMap (boxed)) to 16.8 MB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-huge.svg)
+![Retained after clear() from HUGE (1,048,576 entries), int keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 48 B (TreeMap (boxed)) to 16.8 MB (Int2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-int-huge.svg)
 
 | implementation | class | keys | cleared from MEDIUM (256) | cleared from LARGE (65,536) | cleared from HUGE (1,048,576) |
 |----------------|-------|------|------:|------:|------:|
@@ -92,6 +92,7 @@ Notes on the JDK 25 figures of object keys:
 | j4work | IntObjectConcurrentHashMap | primitive | 2,112 | 524,352 | 8,388,672 |
 | j4work | IntObjectConcurrentHashMap(SMALL) | primitive | 2,112 | 524,352 | 8,388,672 |
 | j4work | IntObjectConcurrentHashMap(shrink-on-clear) | primitive | 128 | 128 | 128 |
+| j4work | IntObjectConcurrentSkipListMap | primitive | 128 | 128 | 128 |
 | extracted | ConcurrentHashMap | boxed | 2,128 | 524,368 | 8,388,688 |
 | fastutil | Object2ObjectOpenHashMap | boxed | 4,208 | 1,048,688 | 16,777,328 |
 | fastutil | Object2ObjectArrayMap (linear scan) | boxed | 2,120 | - | - |
@@ -105,14 +106,16 @@ Notes on the JDK 25 figures of int keys:
 
 - `JDK WeakHashMap`: On JDK 25 this class is laid out differently also without compact headers: its structure is 56 B
   smaller there from every size class (2.16 KB against 2.22 KB on JDK 21 after a clear from MEDIUM).
+- `j4work IntObjectConcurrentSkipListMap`: On JDK 25 this class is laid out differently also without compact headers:
+  its structure is 24 B larger there from every size class (152 B against 128 B on JDK 21 after a clear from MEDIUM).
 
 ## Long keys
 
-![Retained after clear() from MEDIUM (256 entries), long keys, default headers, measured (12 bytes; arrays 16): 29 rows, from 48 B (TreeMap (boxed)) to 6.26 KB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-medium.svg)
+![Retained after clear() from MEDIUM (256 entries), long keys, default headers, measured (12 bytes; arrays 16): 30 rows, from 48 B (TreeMap (boxed)) to 6.26 KB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-medium.svg)
 
-![Retained after clear() from LARGE (65,536 entries), long keys, default headers, measured (12 bytes; arrays 16): 27 rows, from 48 B (TreeMap (boxed)) to 1.57 MB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-large.svg)
+![Retained after clear() from LARGE (65,536 entries), long keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 48 B (TreeMap (boxed)) to 1.57 MB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-large.svg)
 
-![Retained after clear() from HUGE (1,048,576 entries), long keys, default headers, measured (12 bytes; arrays 16): 27 rows, from 48 B (TreeMap (boxed)) to 25.2 MB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-huge.svg)
+![Retained after clear() from HUGE (1,048,576 entries), long keys, default headers, measured (12 bytes; arrays 16): 28 rows, from 48 B (TreeMap (boxed)) to 25.2 MB (Long2ObjectOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/cleared-long-huge.svg)
 
 | implementation | class | keys | cleared from MEDIUM (256) | cleared from LARGE (65,536) | cleared from HUGE (1,048,576) |
 |----------------|-------|------|------:|------:|------:|
@@ -136,6 +139,7 @@ Notes on the JDK 25 figures of int keys:
 | j4work | ViewlessConcurrentHashMap(shrink-on-clear) | boxed | 128 | 128 | 128 |
 | j4work | LongObjectConcurrentHashMap | primitive | 2,112 | 524,352 | 8,388,672 |
 | j4work | LongObjectConcurrentHashMap(SMALL) | primitive | 2,112 | 524,352 | 8,388,672 |
+| j4work | LongObjectConcurrentSkipListMap | primitive | 136 | 136 | 136 |
 | extracted | ConcurrentHashMap | boxed | 2,128 | 524,368 | 8,388,688 |
 | fastutil | Object2ObjectOpenHashMap | boxed | 4,208 | 1,048,688 | 16,777,328 |
 | fastutil | Object2ObjectArrayMap (linear scan) | boxed | 2,120 | - | - |
@@ -150,3 +154,5 @@ Notes on the JDK 25 figures of long keys:
 
 - `JDK WeakHashMap`: On JDK 25 this class is laid out differently also without compact headers: its structure is 56 B
   smaller there from every size class (2.16 KB against 2.22 KB on JDK 21 after a clear from MEDIUM).
+- `j4work LongObjectConcurrentSkipListMap`: On JDK 25 this class is laid out differently also without compact headers:
+  its structure is 24 B larger there from every size class (160 B against 136 B on JDK 21 after a clear from MEDIUM).

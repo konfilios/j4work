@@ -7,7 +7,8 @@ Jackson 2 and reads them back. The sections describe the Jackson 3 module; the s
 2 line has in common with it and where it differs. The module `j4work-collections-jackson3` writes a map with `int`
 or `long` keys as a JSON object and a set of `int` or `long` elements as a JSON array, and it does so without boxing a
 key, an element or a primitive value. It covers eight maps and two sets: the keys `int` and `long`, each with the values
-`int`, `long`, `double` and object, and the two sets. The module is built and tested against `jackson-databind` 3.3.0.
+`int`, `long`, `double` and object, and the two sets, each as the plain kind and as the sorted kind of the skip list.
+The module is built and tested against `jackson-databind` 3.3.0.
 The adapters for Eclipse Collections and for fastutil are written and read as well; [the page of the
 adapters](jackson-adapters.md) says how.
 
@@ -68,11 +69,19 @@ with 2.21.9. The tests of the fastutil adapters and of the native image also run
 A collection is written when its class implements one of the interfaces of the primitive collections, so any
 implementation of `IntLongMap`, `LongSet` or their siblings is written, also one that is not from this library.
 
-A collection is read only when the type that is asked for is exactly one of three types of its kind: the interface
+A plain collection is read only when the type that is asked for is exactly one of three types of its kind: the interface
 (`IntLongMap`), the concurrent interface (`ConcurrentIntLongMap`) or the concurrent hash class
 (`IntLongConcurrentHashMap`). Whichever of the three is asked for, the collection that is built is the concurrent hash
 class, made with its constructor without arguments. A subclass of that class, or another implementation, is not read by
 this module. The sets are read the same way, into `IntConcurrentHashSet` and `LongConcurrentHashSet`.
+
+A sorted target is read into the skip list class of its kind. The types that are asked for exactly are the sorted
+interface (`SortedIntLongMap`), the concurrent sorted interface (`ConcurrentSortedIntLongMap`) and the skip list class
+(`IntLongConcurrentSkipListMap`), and the collection that is built is the skip list class, made with its constructor
+without arguments. The sets are read into `IntConcurrentSkipListSet` and `LongConcurrentSkipListSet`, and the object
+maps into `IntObjectConcurrentSkipListMap` and `LongObjectConcurrentSkipListMap`. The skip list iterates in ascending
+key order, so a skip list is written with its keys or elements in ascending order, whatever the order in which they were
+added. The plain interfaces keep reading into the hash classes.
 
 The table policy of a collection is not part of the JSON. A collection that is read has the default policy, and one that
 is written loses its own.
@@ -94,9 +103,10 @@ A map is a JSON object whose field names are the keys, and a set is a JSON array
 | `IntSet` | `[1]` |
 | `LongSet` | `[10000000000]` |
 
-The order of the entries is the order of the table, which is not stable, so a program that compares JSON text compares
-it as a tree. A `double` value that is not a number, or infinite, is written as a string, as Jackson writes it for a
-`double` field, and is read back from that string: `{"1":"NaN"}`.
+The order of the entries of a hash collection is the order of its table, which is not stable, so a program that compares
+JSON text compares it as a tree. The entries of a skip list are in ascending key order. A `double` value that is not a
+number, or infinite, is written as a string, as Jackson writes it for a `double` field, and is read back from that
+string: `{"1":"NaN"}`.
 
 ## Reading
 

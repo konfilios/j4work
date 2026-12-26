@@ -1,14 +1,14 @@
 # Maps: size, emptiness and iteration, long keys, long values
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 The values are the same for every row: long values, boxed by the generic rows. The generic alternative is
-`JDK ConcurrentHashMap` over boxed keys and values.
+`JDK ConcurrentHashMap` over boxed keys and values and `JDK ConcurrentSkipListMap` over boxed keys and values.
 
 How does the time of each operation scale with the number of entries, for long keys, long values? One chart per
 operation, one line per structure. **Both axes are logarithmic** (this page's scaling charts are one of the three places
@@ -25,7 +25,9 @@ entries).
 | implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |---|---|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 8.8 ns | 7.7 ns | 8.8 ns | 7.8 ns | 8.8 ns | 7.9 ns |
+| JDK | `ConcurrentSkipListMap` | 8.7 ns | 8.7 ns | 8.7 ns | 8.7 ns | 8.7 ns | 8.7 ns |
 | j4work | `LongLongConcurrentHashMap` | 8.5 ns | 8.5 ns | 8.5 ns | 8.5 ns | 8.5 ns | 8.5 ns |
+| j4work | `LongLongConcurrentSkipListMap` | 9.6 ns | 9.6 ns | 9.6 ns | 9.6 ns | 11 ns | 11 ns |
 | fastutil | `Long2LongOpenHashMap` | 8.1 ns | 9.0 ns | 8.6 ns | 8.1 ns | 8.3 ns | 8.7 ns |
 | Eclipse | `LongLongHashMap` | 8.5 ns | 8.8 ns | 8.6 ns | 8.6 ns | 8.7 ns | 8.5 ns |
 
@@ -36,7 +38,9 @@ entries).
 | implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |---|---|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 2.6 ns | 2.6 ns | 2.6 ns | 2.6 ns | 2.6 ns | 2.6 ns |
+| JDK | `ConcurrentSkipListMap` | 3.5 ns | 3.5 ns | 3.6 ns | 3.6 ns | 3.5 ns | 3.6 ns |
 | j4work | `LongLongConcurrentHashMap` | 3.0 ns | 3.0 ns | 3.0 ns | 3.0 ns | 3.0 ns | 3.0 ns |
+| j4work | `LongLongConcurrentSkipListMap` | 4.1 ns | 4.5 ns | 4.5 ns | 4.4 ns | 4.4 ns | 4.4 ns |
 | fastutil | `Long2LongOpenHashMap` | 2.7 ns | 2.7 ns | 2.7 ns | 2.7 ns | 2.9 ns | 2.8 ns |
 | Eclipse | `LongLongHashMap` | 2.7 ns | 2.7 ns | 2.7 ns | 2.7 ns | 2.7 ns | 2.9 ns |
 
@@ -47,7 +51,9 @@ entries).
 | implementation | class | ONE | TINY | SMALL | MEDIUM | LARGE | HUGE |
 |---|---|--:|--:|--:|--:|--:|--:|
 | JDK | `ConcurrentHashMap` | 26 ns | 9.2 ns | 8.0 ns | 8.8 ns | 9.5 ns | 35 ns |
+| JDK | `ConcurrentSkipListMap` | 4.2 ns | 2.2 ns | 1.9 ns | 1.9 ns | 12 ns | 100 ns |
 | j4work | `LongLongConcurrentHashMap` | 16 ns | 6.2 ns | 6.9 ns | 6.7 ns | 8.8 ns | 10 ns |
+| j4work | `LongLongConcurrentSkipListMap` | 3.5 ns | 2.4 ns | 2.0 ns | 1.9 ns | 14 ns | 4.1 ns |
 | fastutil | `Long2LongOpenHashMap` | 17 ns | 7.5 ns | 4.6 ns | 7.4 ns | 11 ns | 12 ns |
 | Eclipse | `LongLongHashMap` | 12 ns | 9.2 ns | 8.6 ns | 7.6 ns | 8.6 ns | 10 ns |
 

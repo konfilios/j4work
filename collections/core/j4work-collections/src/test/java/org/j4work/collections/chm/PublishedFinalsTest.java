@@ -49,7 +49,7 @@ class PublishedFinalsTest {
 
     private static void addFinalMethods(Class<?> type, Set<String> entries) {
         Class<?> current = type;
-        while (current != null && current.getPackageName().startsWith(PublishedApi.MODULE_PACKAGE_PREFIX)) {
+        while (current != null && PublishedApi.isPackageOfThisModule(current.getPackageName())) {
             for (final Method method : current.getDeclaredMethods()) {
                 if (isFinalMethodOfTheSurface(method)) {
                     entries.add(methodEntry(method));

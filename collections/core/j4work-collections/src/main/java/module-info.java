@@ -1,10 +1,12 @@
 import org.jspecify.annotations.NullMarked;
 
 /**
- * A readable rewrite of the JDK's {@code ConcurrentHashMap}.
+ * Concurrent hash maps and sets, among them a readable rewrite of the JDK's {@code ConcurrentHashMap}, and concurrent
+ * sorted sets and maps with {@code int} and {@code long} keys.
  *
- * <p>Six packages are API: {@code org.j4work.collections.chm} (one type, {@code TablePolicy}: the variation points a
- * table is built with, passed to a constructor of the map, the set or a primitive collection),
+ * <p>Eight packages are API, six of the hash collections and two of the skip lists: {@code org.j4work.collections.chm}
+ * (one type, {@code TablePolicy}: the variation points a table is built with, passed to a constructor of the map, the
+ * set or a primitive collection),
  * {@code chm.generic.map} (the map {@code ViewlessConcurrentHashMap},
  * the key set view {@code ConcurrentHashMapKeySetView}, and the abstract bases of the maps),
  * {@code chm.generic.set} (the set and its abstract base), {@code chm.primitive.map} (the eight primitive-keyed maps,
@@ -27,6 +29,15 @@ import org.jspecify.annotations.NullMarked;
  * packages below {@code chm.internal} are public so the parts can see each other across packages, but they are not
  * exported. A consumer that puts the jar on the
  * class path instead of the module path bypasses the exports and can reach them; nothing there is supported.
+ *
+ * <p>The two skip list packages hold the ten concurrent sorted collections with primitive keys:
+ * {@code skiplist.primitive.set} the sets {@code IntConcurrentSkipListSet} and {@code LongConcurrentSkipListSet},
+ * which implement {@code ConcurrentSortedIntSet} and {@code ConcurrentSortedLongSet} of the
+ * {@code j4work-collections-api} module, and {@code skiplist.primitive.map} the eight maps with {@code int} and
+ * {@code long} keys and {@code int}, {@code long}, {@code double} or object values, such as
+ * {@code LongObjectConcurrentSkipListMap}, which implement the matching {@code ConcurrentSorted...Map} interfaces of
+ * that module. The abstract base of each class and the nodes, indexes and iterators it is built on are package-private,
+ * so these two packages export exactly those ten classes.
  */
 @NullMarked
 module org.j4work.collections {
@@ -44,4 +55,8 @@ module org.j4work.collections {
     // the generated primitive-keyed maps and sets
     exports org.j4work.collections.chm.primitive.map;
     exports org.j4work.collections.chm.primitive.set;
+    // the generated concurrent sorted maps with primitive keys
+    exports org.j4work.collections.skiplist.primitive.map;
+    // the generated concurrent sorted sets with primitive keys
+    exports org.j4work.collections.skiplist.primitive.set;
 }

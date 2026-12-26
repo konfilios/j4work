@@ -69,10 +69,11 @@ class ThreadSafeRowsTest {
     }
 
     @Test
-    void everyThreadSafeRowOfTheTimeRowSetIsAConcurrentStructureAndTheTimeRowSetHas49Rows() {
+    void everyThreadSafeRowOfTheTimeRowSetIsAConcurrentStructureAndTheTimeRowSetHas60Rows() {
         // 17 object-valued maps and 13 sets (30), the 18 primitive-valued maps (6 of j4work, fastutil and Eclipse
-        // Collections each) and the default variant of the Viewless map
-        assertEquals(30 + 18 + 1, TimeRowSet.rows().size());
+        // Collections each), the default variant of the Viewless map, the 10 skip lists of j4work and the JDK
+        // skip list set
+        assertEquals(30 + 18 + 1 + 10 + 1, TimeRowSet.rows().size());
         assertTrue(RowMetadataCatalog.byKey("JDK ConcurrentHashMap").threadSafe());
         assertFalse(RowMetadataCatalog.byKey("JDK HashMap").threadSafe());
         assertFalse(RowMetadataCatalog.byKey("Eclipse UnifiedMap").threadSafe());

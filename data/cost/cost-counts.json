@@ -10,7 +10,7 @@
     {"id": "generic-set", "classes": 10, "methods": 75, "public": 36, "protected": 18, "packagePrivate": 3, "private": 18, "constructors": 27, "codeLines": 877},
     {"id": "jdk", "classes": 55, "methods": 242, "public": 195, "protected": 0, "packagePrivate": 31, "private": 16, "constructors": 60, "codeLines": 4291},
     {"id": "primitive-map", "classes": 65, "methods": 1120, "public": 440, "protected": 290, "packagePrivate": 182, "private": 208, "constructors": 140, "codeLines": 11317},
-    {"id": "primitive-module", "classes": 32, "methods": 595, "public": 595, "protected": 0, "packagePrivate": 0, "private": 0, "constructors": 6, "codeLines": 1486},
+    {"id": "primitive-module", "classes": 52, "methods": 825, "public": 825, "protected": 0, "packagePrivate": 0, "private": 0, "constructors": 6, "codeLines": 1816},
     {"id": "primitive-set", "classes": 11, "methods": 134, "public": 58, "protected": 32, "packagePrivate": 14, "private": 30, "constructors": 32, "codeLines": 1263},
     {"id": "primitive-shared", "classes": 7, "methods": 78, "public": 50, "protected": 0, "packagePrivate": 0, "private": 28, "constructors": 7, "codeLines": 616},
     {"id": "shared", "classes": 5, "methods": 48, "public": 30, "protected": 0, "packagePrivate": 5, "private": 13, "constructors": 6, "codeLines": 429},

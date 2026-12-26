@@ -21,7 +21,7 @@ class PrimitiveValuedTimedRowsTest {
 
     private static final int TINY = 3;
     private static final int SMALL = 64;
-    private static final int PRIMITIVE_VALUED_ROWS = 18;
+    private static final int PRIMITIVE_VALUED_ROWS = 24;
     private static final String MAP_FAMILY = "map";
     private static final String ECLIPSE_PREFIX = "Eclipse ";
 
@@ -50,7 +50,7 @@ class PrimitiveValuedTimedRowsTest {
     }
 
     @Test
-    void theEighteenPrimitiveValuedRowsAllHaveATimedAdapter() {
+    void theTwentyFourPrimitiveValuedRowsAllHaveATimedAdapter() {
         int rows = 0;
         for (final Row row : RowCatalog.builtIn()) {
             if (primitiveValuedRow(row)) {

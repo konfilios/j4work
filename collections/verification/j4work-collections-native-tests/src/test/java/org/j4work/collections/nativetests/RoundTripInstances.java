@@ -40,11 +40,22 @@ import org.j4work.collections.chm.primitive.map.LongLongConcurrentHashMap;
 import org.j4work.collections.chm.primitive.map.LongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.IntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.LongConcurrentHashSet;
+import org.j4work.collections.skiplist.primitive.map.IntDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.IntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet;
 
 /**
  * One filled instance of every serializable class that a user can obtain through the public API of the library
- * modules {@code chm}, {@code chm-eclipse} and {@code chm-fastutil}: the collections, the table policy, the key set,
- * values and entry set views, the live read-only and synchronized wrappers of the Eclipse adapters and their key sets.
+ * modules {@code chm} (the hash collections and the skip lists), {@code chm-eclipse} and {@code chm-fastutil}: the
+ * collections, the table policy, the key set, values and entry set views, the live read-only and synchronized wrappers
+ * of the Eclipse adapters and their key sets.
  * The list is written out, not scanned, so that it is the same in a native image, where there is no class path to
  * scan; {@link SerializableClassesGuardTest} holds it equal to the scan of the compiled classes on the JVM.
  */
@@ -68,6 +79,7 @@ class RoundTripInstances {
     static List<Object> create() {
         final List<Object> instances = new ArrayList<>();
         addChm(instances);
+        addSkipLists(instances);
         addEclipse(instances);
         addFastutil(instances);
         return instances;
@@ -112,6 +124,31 @@ class RoundTripInstances {
         final IntConcurrentHashSet intSet = new IntConcurrentHashSet();
         intSet.add(1);
         final LongConcurrentHashSet longSet = new LongConcurrentHashSet();
+        longSet.add(1L);
+        instances.addAll(List.of(intInt, intLong, intDouble, intObject, longInt, longLong, longDouble, longObject,
+                intSet, longSet));
+    }
+
+    private static void addSkipLists(final List<Object> instances) {
+        final IntIntConcurrentSkipListMap intInt = new IntIntConcurrentSkipListMap();
+        intInt.put(1, FIRST_VALUE);
+        final IntLongConcurrentSkipListMap intLong = new IntLongConcurrentSkipListMap();
+        intLong.put(1, (long) FIRST_VALUE);
+        final IntDoubleConcurrentSkipListMap intDouble = new IntDoubleConcurrentSkipListMap();
+        intDouble.put(1, FRACTION);
+        final IntObjectConcurrentSkipListMap<String> intObject = new IntObjectConcurrentSkipListMap<>();
+        intObject.put(1, ONE);
+        final LongIntConcurrentSkipListMap longInt = new LongIntConcurrentSkipListMap();
+        longInt.put(1L, FIRST_VALUE);
+        final LongLongConcurrentSkipListMap longLong = new LongLongConcurrentSkipListMap();
+        longLong.put(1L, (long) FIRST_VALUE);
+        final LongDoubleConcurrentSkipListMap longDouble = new LongDoubleConcurrentSkipListMap();
+        longDouble.put(1L, FRACTION);
+        final LongObjectConcurrentSkipListMap<String> longObject = new LongObjectConcurrentSkipListMap<>();
+        longObject.put(1L, ONE);
+        final IntConcurrentSkipListSet intSet = new IntConcurrentSkipListSet();
+        intSet.add(1);
+        final LongConcurrentSkipListSet longSet = new LongConcurrentSkipListSet();
         longSet.add(1L);
         instances.addAll(List.of(intInt, intLong, intDouble, intObject, longInt, longLong, longDouble, longObject,
                 intSet, longSet));

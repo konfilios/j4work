@@ -13,28 +13,24 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: no class in {@code org.j4work.collections.chm}, or in any package below it (the
- * {@code internal} packages), is nested, local or anonymous.
+ * Gate: no class in a package root of this module (see {@code PublishedApi.MODULE_PACKAGE_ROOTS}), or in any package
+ * below one (the {@code internal} packages), is nested, local or anonymous.
  *
- * <p>It walks the compiled classes of the whole package tree on disk (the directory that holds
+ * <p>It walks the compiled classes of every package tree on disk (the directory that holds
  * {@link ViewlessConcurrentHashMap}), so a nested type is found even if nothing else references it. The
  * verbatim extraction in {@code org.j4work.collections.reference.chm} (module
  * {@code j4work-collections-chm-reference}) is the reference oracle and is deliberately not scanned.
  */
 class NoNestedClassesTest {
 
-    private static final String PACKAGE = "org.j4work.collections.chm";
-
     @Test
     void noClassInThePackageIsNested() throws IOException, URISyntaxException, ClassNotFoundException {
         Path classesDir = Path.of(
                 ViewlessConcurrentHashMap.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-        Path packageDir = classesDir.resolve(PACKAGE.replace('.', '/'));
-        List<Path> classFiles;
-        try (Stream<Path> files = Files.walk(packageDir)) {
-            classFiles = files.filter(p -> p.getFileName().toString().endsWith(".class")).sorted().toList();
+        List<Path> classFiles = new ArrayList<>();
+        for (String root : PublishedApi.MODULE_PACKAGE_ROOTS) {
+            classFiles.addAll(classFilesOfRoot(classesDir, root));
         }
-        assertTrue(!classFiles.isEmpty(), "no classes found in " + packageDir);
 
         List<String> offenders = new ArrayList<>();
         for (Path classFile : classFiles) {
@@ -53,5 +49,20 @@ class NoNestedClassesTest {
             }
         }
         assertTrue(offenders.isEmpty(), offenders.size() + " nested/local/anonymous classes: " + offenders);
+    }
+
+    /**
+     * The class files below a package root. A root with no directory or no class file fails the test, so that a root
+     * that has lost its classes (or is misspelled) cannot pass unnoticed.
+     */
+    private static List<Path> classFilesOfRoot(Path classesDir, String root) throws IOException {
+        Path packageDir = classesDir.resolve(root.replace('.', '/'));
+        assertTrue(Files.isDirectory(packageDir), "the package root " + root + " has no directory " + packageDir);
+        List<Path> classFiles;
+        try (Stream<Path> files = Files.walk(packageDir)) {
+            classFiles = files.filter(p -> p.getFileName().toString().endsWith(".class")).sorted().toList();
+        }
+        assertTrue(!classFiles.isEmpty(), "the package root " + root + " has no class file below " + packageDir);
+        return classFiles;
     }
 }

@@ -21,6 +21,8 @@ the hash map module are explained on [package layout](../design/package-layout.m
 | `j4work-collections` | `org.j4work.collections.chm.primitive` | `PrimitiveCollectors`, the collectors of the primitive maps and sets. |
 | `j4work-collections` | `org.j4work.collections.chm.primitive.map` | The eight primitive-keyed maps, generated, with their bases, nodes, list bins and value iterators. |
 | `j4work-collections` | `org.j4work.collections.chm.primitive.set` | The two primitive sets, generated, with their bases, nodes and list bins. |
+| `j4work-collections` | `org.j4work.collections.skiplist.primitive.map` | The eight concurrent sorted maps with `int` and `long` keys, generated, with their package-private bases, nodes, indexes, iterators and serial forms. |
+| `j4work-collections` | `org.j4work.collections.skiplist.primitive.set` | The two concurrent sorted sets, generated, with their package-private bases, nodes, indexes, iterators and serial forms. |
 | `j4work-collections-eclipse` | `org.j4work.collections.chm.eclipse.generic.map` | `EclipseObjectObjectConcurrentHashMap`, the generic map as Eclipse Collections' `ConcurrentMutableMap`, with its live wrappers and its serial form. |
 | `j4work-collections-eclipse` | `org.j4work.collections.chm.eclipse.generic.set` | `EclipseObjectConcurrentHashSet`, the generic set as Eclipse Collections' `MutableSet` and `Pool`, with its parallel iterable and its serial form. |
 | `j4work-collections-eclipse` | `org.j4work.collections.chm.eclipse.internal` | Not exported. The marker of a stored null and the traversals that the adapters of the maps and of the sets share. |

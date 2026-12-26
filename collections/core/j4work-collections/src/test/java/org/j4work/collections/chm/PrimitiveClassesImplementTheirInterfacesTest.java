@@ -13,7 +13,8 @@ import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: each of the ten primitive map and set classes implements the concurrent interface of its kind, and every
+ * Gate: each of the twenty primitive map and set classes (the ten hash collections and the ten skip lists)
+ * implements the concurrent interface of its kind, the concurrent sorted interface for a skip list, and every
  * public instance method it has (declared or inherited, except those of {@code Object}) is a method of that
  * interface, apart from the class-only members listed here with one reason each. A public method that the interface
  * does not declare could be called on a variable of the class and on no variable of the interface, which is how an
@@ -24,6 +25,10 @@ class PrimitiveClassesImplementTheirInterfacesTest {
     private static final String MAP_PACKAGE = "org.j4work.collections.chm.primitive.map.";
 
     private static final String SET_PACKAGE = "org.j4work.collections.chm.primitive.set.";
+
+    private static final String SKIP_LIST_MAP_PACKAGE = "org.j4work.collections.skiplist.primitive.map.";
+
+    private static final String SKIP_LIST_SET_PACKAGE = "org.j4work.collections.skiplist.primitive.set.";
 
     private static final String MAP_INTERFACE_PACKAGE = "org.j4work.collections.primitive.map.";
 
@@ -90,9 +95,13 @@ class PrimitiveClassesImplementTheirInterfacesTest {
             for (final String value : VALUES) {
                 pairs.add(new String[] {MAP_PACKAGE + key + value + "ConcurrentHashMap",
                         MAP_INTERFACE_PACKAGE + "Concurrent" + key + value + "Map"});
+                pairs.add(new String[] {SKIP_LIST_MAP_PACKAGE + key + value + "ConcurrentSkipListMap",
+                        MAP_INTERFACE_PACKAGE + "ConcurrentSorted" + key + value + "Map"});
             }
             pairs.add(new String[] {SET_PACKAGE + key + "ConcurrentHashSet",
                     SET_INTERFACE_PACKAGE + "Concurrent" + key + "Set"});
+            pairs.add(new String[] {SKIP_LIST_SET_PACKAGE + key + "ConcurrentSkipListSet",
+                    SET_INTERFACE_PACKAGE + "ConcurrentSorted" + key + "Set"});
         }
         return pairs;
     }

@@ -1,6 +1,6 @@
 # Hidden decisions
 
-The numbers on this page are rendered from the space run `space-4b82e8f1ee48` (deep sizes measured with JOL 0.17 on JDK
+The numbers on this page are rendered from the space run `space-c9db66c731cd` (deep sizes measured with JOL 0.17 on JDK
 21.0.13.1) and from the narrowing audit `narrowing-009414d77a52`.
 
 Up: [scorecard](README.md).
@@ -10,7 +10,7 @@ recomposition would shift. The format is always the same: **decision, what it co
 item is then marked:
 
 - **measured**: the quantitative core of the claim has a number on this page, taken from the committed run file
-  `data/scorecard/space-4b82e8f1ee48.json` (the space scorecard pages for [maps](space/maps/README.md),
+  `data/scorecard/space-c9db66c731cd.json` (the space scorecard pages for [maps](space/maps/README.md),
   [sets](space/sets/README.md) and [lists](space/lists/README.md) are rendered from the same file), or is proven by a
   test;
 - **not measured**: no number; the last column says what it would take.

@@ -37,14 +37,14 @@ dependency is
 <dependency>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
 </dependency>
 ```
 
 or, with Gradle,
 
 ```kotlin
-implementation("org.j4work.collections:j4work-collections:1.0.0")
+implementation("org.j4work.collections:j4work-collections:1.1.0")
 ```
 
 It brings the interfaces of the primitive maps and sets (`j4work-collections-api`) and their functional
@@ -55,6 +55,10 @@ interfaces (`j4work-function`) with it. The classes:
 - `ObjectConcurrentHashSet<E>`: a concurrent `Set` that is its own hash table, with 24-byte nodes.
 - Eight primitive-keyed maps (`int` and `long` keys; object, `int`, `long` and `double` values) and two primitive
   sets (`IntConcurrentHashSet`, `LongConcurrentHashSet`).
+- Ten concurrent sorted collections, skip lists that box nothing: sets of `int` and `long` elements and maps from `int`
+  and `long` keys to `int`, `long`, `double` and object values. They keep their keys in ascending order, answer
+  first, last, floor, ceiling and range questions and take the least or greatest entry out in one call; see
+  [sorted collections](docs/using/sorted-collections.md).
 
 A map with primitive keys takes and returns the primitives:
 
@@ -244,7 +248,7 @@ text is typed:
 
 ## Versioning and compatibility
 
-The latest release is `1.0.0`. Releases follow semantic versioning: a published type or method is not removed or changed
+The latest release is `1.1.0`. Releases follow semantic versioning: a published type or method is not removed or changed
 incompatibly without a deprecation in an earlier release. What is published API and what the promise covers is on
 the page [published API and stability](docs/using/published-api-and-stability.md). The jars run on Java 17 and
 newer; the build compiles with JDK 21 and runs the tests of `j4work-collections` and

@@ -1,11 +1,11 @@
 # Maps: updates, int keys
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 How does the time of each operation scale with the number of entries, for int keys? One chart per operation, one line
 per structure. **Both axes are logarithmic** (this page's scaling charts are one of the three places the
@@ -29,6 +29,7 @@ entries).
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 59 ns | 59 ns | 59 ns | 60 ns | 68 ns | 250 ns |
 | j4work | `ViewlessConcurrentHashMap` | not-run | not-run | not-run | not-run | not-run | not-run |
 | j4work | `IntObjectConcurrentHashMap` | 60 ns | 60 ns | 58 ns | 60 ns | 64 ns | 130 ns |
+| j4work | `IntObjectConcurrentSkipListMap` | 91 ns | 93 ns | 130 ns | 140 ns | 230 ns | 340 ns |
 | fastutil | `Object2ObjectOpenHashMap` | 16 ns | 19 ns | 27 ns | 27 ns | 120 ns | 360 ns |
 | fastutil | `Int2ObjectOpenHashMap` | 14 ns | 16 ns | 21 ns | 21 ns | 59 ns | 130 ns |
 | Eclipse | `UnifiedMap` | 13 ns | 13 ns | 13 ns | 19 ns | 86 ns | 180 ns |
@@ -49,6 +50,7 @@ entries).
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 25 ns | 25 ns | 25 ns | 26 ns | 94 ns | 480 ns |
 | j4work | `ViewlessConcurrentHashMap` | not-run | not-run | not-run | not-run | not-run | not-run |
 | j4work | `IntObjectConcurrentHashMap` | 24 ns | 24 ns | 24 ns | 25 ns | 100 ns | 370 ns |
+| j4work | `IntObjectConcurrentSkipListMap` | 12 ns | 18 ns | 20 ns | 41 ns | 420 ns | 2.0 µs |
 | fastutil | `Object2ObjectOpenHashMap` | 7.6 ns | 9.8 ns | 11 ns | 11 ns | 73 ns | 310 ns |
 | fastutil | `Int2ObjectOpenHashMap` | 7.1 ns | 8.3 ns | 9.0 ns | 8.9 ns | 53 ns | 210 ns |
 | Eclipse | `UnifiedMap` | 9.5 ns | 11 ns | 11 ns | 12 ns | 76 ns | 260 ns |
@@ -69,6 +71,7 @@ entries).
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 55 ns | 99 ns | 93 ns | 78 ns | 120 ns | 210 ns |
 | j4work | `ViewlessConcurrentHashMap` | not-run | not-run | not-run | not-run | not-run | not-run |
 | j4work | `IntObjectConcurrentHashMap` | 62 ns | 40 ns | 59 ns | 84 ns | 120 ns | 200 ns |
+| j4work | `IntObjectConcurrentSkipListMap` | 86 ns | 56 ns | 44 ns | 51 ns | 360 ns | 1.2 µs |
 | fastutil | `Object2ObjectOpenHashMap` | 38 ns | 17 ns | 14 ns | 31 ns | 75 ns | 280 ns |
 | fastutil | `Int2ObjectOpenHashMap` | 37 ns | 13 ns | 11 ns | 24 ns | 52 ns | 85 ns |
 | Eclipse | `UnifiedMap` | 22 ns | 12 ns | 18 ns | 30 ns | 80 ns | 190 ns |
@@ -89,6 +92,7 @@ entries).
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 27 ns | 13 ns | 12 ns | 13 ns | 98 ns | 470 ns |
 | j4work | `ViewlessConcurrentHashMap` | not-run | not-run | not-run | not-run | not-run | not-run |
 | j4work | `IntObjectConcurrentHashMap` | 27 ns | 12 ns | 10 ns | 11 ns | 66 ns | 370 ns |
+| j4work | `IntObjectConcurrentSkipListMap` | 12 ns | 13 ns | 18 ns | 38 ns | 420 ns | 2.0 µs |
 | fastutil | `Object2ObjectOpenHashMap` | 9.7 ns | 11 ns | 11 ns | 11 ns | 73 ns | 310 ns |
 | fastutil | `Int2ObjectOpenHashMap` | 7.1 ns | 8.8 ns | 8.9 ns | 9.0 ns | 51 ns | 210 ns |
 | Eclipse | `UnifiedMap` | 11 ns | 11 ns | 11 ns | 11 ns | 70 ns | 250 ns |

@@ -1,12 +1,12 @@
 # Lists: what clear() leaves behind
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **How much does a list keep after clear(), for each key kind?**
 
 Up: [lists](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[sets](../sets/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[sets](../sets/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Structure bytes of the container after it was filled to the named class and cleared, default header, with a tick at the
 figure under compact object headers. A table that is kept shows up here; read it against the same implementation at

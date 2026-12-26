@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="622" viewBox="0 0 760 622" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="644" viewBox="0 0 760 644" font-family="monospace" font-size="12" role="img">
 <title>Total bytes at EMPTY (0 entries), long keys, default headers, measured (12 bytes; arrays 16)</title>
-<desc>Total bytes at EMPTY (0 entries), long keys, default headers, measured (12 bytes; arrays 16): 22 rows, from 40 B (ObjectArraySet (linear scan) (boxed)) to 1.13 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
-<rect width="760" height="622" fill="#ffffff"/>
+<desc>Total bytes at EMPTY (0 entries), long keys, default headers, measured (12 bytes; arrays 16): 23 rows, from 24 B (LongConcurrentSkipListSet) to 1.13 KB (NonBlockingHashSet (boxed)). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="644" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Total bytes at EMPTY (0 entries), long keys, default headers,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
 <rect x="257" y="53" width="10" height="10" fill="#6b7280"/>
@@ -18,100 +18,111 @@
 <text x="693" y="62" text-anchor="start" fill="#111827" font-size="12">JCTools</text>
 <rect x="61" y="76" width="3" height="12" fill="#111827"/>
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
-<line x1="406" y1="100" x2="406" y2="588" stroke="#e5e7eb"/>
-<text x="406" y="604" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="500" y1="100" x2="500" y2="588" stroke="#e5e7eb"/>
-<text x="500" y="604" text-anchor="middle" fill="#6b7280" font-size="11">500 B</text>
-<line x1="593" y1="100" x2="593" y2="588" stroke="#e5e7eb"/>
-<text x="593" y="604" text-anchor="middle" fill="#6b7280" font-size="11">1.00 KB</text>
-<line x1="687" y1="100" x2="687" y2="588" stroke="#e5e7eb"/>
-<text x="687" y="604" text-anchor="middle" fill="#6b7280" font-size="11">1.50 KB</text>
-<rect x="406" y="100" width="7" height="16" fill="#d97706"/>
-<rect x="411" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="112" text-anchor="end" fill="#111827" font-size="12">ObjectArraySet (linear scan) (boxed)</text>
-<text x="419" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
-<rect x="406" y="122" width="7" height="16" fill="#d97706"/>
-<rect x="411" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="134" text-anchor="end" fill="#111827" font-size="12">LongArraySet (linear scan)</text>
-<text x="419" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
-<rect x="406" y="144" width="7" height="16" fill="#6b7280"/>
-<rect x="411" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="156" text-anchor="end" fill="#111827" font-size="12">Set.copyOf (immutable) (boxed)</text>
-<text x="419" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
-<rect x="406" y="166" width="9" height="16" fill="#2563eb"/>
-<rect x="414" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="178" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet (boxed)</text>
-<text x="421" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
-<rect x="406" y="188" width="9" height="16" fill="#2563eb"/>
-<rect x="414" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="200" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(1) (boxed)</text>
-<text x="421" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
-<rect x="406" y="210" width="9" height="16" fill="#2563eb"/>
-<rect x="414" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="222" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(SMALL) (boxed)</text>
-<text x="421" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
-<rect x="406" y="232" width="9" height="16" fill="#2563eb"/>
-<rect x="414" y="229" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="244" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(shrink-on-clear) (boxed)</text>
-<text x="421" y="244" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
-<rect x="406" y="254" width="9" height="16" fill="#2563eb"/>
-<rect x="414" y="251" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="266" text-anchor="end" fill="#111827" font-size="12">LongConcurrentHashSet</text>
-<text x="421" y="266" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
-<rect x="406" y="276" width="12" height="16" fill="#6b7280"/>
-<rect x="415" y="273" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="288" text-anchor="end" fill="#111827" font-size="12">HashSet (boxed)</text>
-<text x="424" y="288" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="406" y="298" width="12" height="16" fill="#6b7280"/>
-<rect x="415" y="295" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="310" text-anchor="end" fill="#111827" font-size="12">HashSet(1) (boxed)</text>
-<text x="424" y="310" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="406" y="320" width="12" height="16" fill="#6b7280"/>
-<rect x="417" y="317" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="332" text-anchor="end" fill="#111827" font-size="12">TreeSet (boxed)</text>
-<text x="424" y="332" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="406" y="342" width="12" height="16" fill="#6b7280"/>
-<rect x="417" y="339" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="354" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListSet (boxed)</text>
-<text x="424" y="354" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="406" y="364" width="13" height="16" fill="#6b7280"/>
-<rect x="415" y="361" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="376" text-anchor="end" fill="#111827" font-size="12">CopyOnWriteArraySet (weak floor: 2-3 objects) (boxed)</text>
-<text x="425" y="376" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">72 B</text>
-<rect x="406" y="386" width="15" height="16" fill="#6b7280"/>
+<line x1="406" y1="100" x2="406" y2="610" stroke="#e5e7eb"/>
+<text x="406" y="626" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="453" y1="100" x2="453" y2="610" stroke="#e5e7eb"/>
+<text x="453" y="626" text-anchor="middle" fill="#6b7280" font-size="11">0.2</text>
+<line x1="500" y1="100" x2="500" y2="610" stroke="#e5e7eb"/>
+<text x="500" y="626" text-anchor="middle" fill="#6b7280" font-size="11">0.4</text>
+<line x1="547" y1="100" x2="547" y2="610" stroke="#e5e7eb"/>
+<text x="547" y="626" text-anchor="middle" fill="#6b7280" font-size="11">0.6</text>
+<line x1="593" y1="100" x2="593" y2="610" stroke="#e5e7eb"/>
+<text x="593" y="626" text-anchor="middle" fill="#6b7280" font-size="11">0.8</text>
+<line x1="640" y1="100" x2="640" y2="610" stroke="#e5e7eb"/>
+<text x="640" y="626" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
+<line x1="687" y1="100" x2="687" y2="610" stroke="#e5e7eb"/>
+<text x="687" y="626" text-anchor="middle" fill="#6b7280" font-size="11">1.2</text>
+<text x="704" y="626" text-anchor="start" fill="#6b7280" font-size="11">KB</text>
+<rect x="406" y="100" width="6" height="16" fill="#2563eb"/>
+<rect x="409" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="112" text-anchor="end" fill="#111827" font-size="12">LongConcurrentSkipListSet</text>
+<text x="418" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">24 B</text>
+<rect x="406" y="122" width="9" height="16" fill="#d97706"/>
+<rect x="412" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="134" text-anchor="end" fill="#111827" font-size="12">ObjectArraySet (linear scan) (boxed)</text>
+<text x="421" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<rect x="406" y="144" width="9" height="16" fill="#d97706"/>
+<rect x="412" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="156" text-anchor="end" fill="#111827" font-size="12">LongArraySet (linear scan)</text>
+<text x="421" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<rect x="406" y="166" width="9" height="16" fill="#6b7280"/>
+<rect x="412" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="178" text-anchor="end" fill="#111827" font-size="12">Set.copyOf (immutable) (boxed)</text>
+<text x="421" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">40 B</text>
+<rect x="406" y="188" width="11" height="16" fill="#2563eb"/>
+<rect x="416" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="200" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet (boxed)</text>
+<text x="423" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="406" y="210" width="11" height="16" fill="#2563eb"/>
+<rect x="416" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="222" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(1) (boxed)</text>
+<text x="423" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="406" y="232" width="11" height="16" fill="#2563eb"/>
+<rect x="416" y="229" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="244" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(SMALL) (boxed)</text>
+<text x="423" y="244" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="406" y="254" width="11" height="16" fill="#2563eb"/>
+<rect x="416" y="251" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="266" text-anchor="end" fill="#111827" font-size="12">ObjectConcurrentHashSet(shrink-on-clear) (boxed)</text>
+<text x="423" y="266" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="406" y="276" width="11" height="16" fill="#2563eb"/>
+<rect x="416" y="273" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="288" text-anchor="end" fill="#111827" font-size="12">LongConcurrentHashSet</text>
+<text x="423" y="288" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">48 B</text>
+<rect x="406" y="298" width="15" height="16" fill="#6b7280"/>
+<rect x="418" y="295" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="310" text-anchor="end" fill="#111827" font-size="12">HashSet (boxed)</text>
+<text x="427" y="310" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="406" y="320" width="15" height="16" fill="#6b7280"/>
+<rect x="418" y="317" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="332" text-anchor="end" fill="#111827" font-size="12">HashSet(1) (boxed)</text>
+<text x="427" y="332" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="406" y="342" width="15" height="16" fill="#6b7280"/>
+<rect x="420" y="339" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="354" text-anchor="end" fill="#111827" font-size="12">TreeSet (boxed)</text>
+<text x="427" y="354" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="406" y="364" width="15" height="16" fill="#6b7280"/>
+<rect x="420" y="361" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="376" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListSet (boxed)</text>
+<text x="427" y="376" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="406" y="386" width="17" height="16" fill="#6b7280"/>
 <rect x="418" y="383" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="398" text-anchor="end" fill="#111827" font-size="12">LinkedHashSet (boxed)</text>
-<text x="427" y="398" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">80 B</text>
+<text x="398" y="398" text-anchor="end" fill="#111827" font-size="12">CopyOnWriteArraySet (weak floor: 2-3 objects) (boxed)</text>
+<text x="429" y="398" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">72 B</text>
 <rect x="406" y="408" width="19" height="16" fill="#6b7280"/>
-<rect x="423" y="405" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="420" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap.newKeySet() (boxed)</text>
-<text x="431" y="420" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
-<rect x="406" y="430" width="19" height="16" fill="#2563eb"/>
-<rect x="421" y="427" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="442" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap.newKeySet() (boxed)</text>
-<text x="431" y="442" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
-<rect x="406" y="452" width="19" height="16" fill="#9ca3af"/>
-<rect x="423" y="449" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="464" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap.newKeySet() (boxed)</text>
-<text x="431" y="464" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
-<rect x="406" y="474" width="21" height="16" fill="#16a34a"/>
-<rect x="424" y="471" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="486" text-anchor="end" fill="#111827" font-size="12">UnifiedSet (boxed)</text>
-<text x="433" y="486" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">112 B</text>
-<rect x="406" y="496" width="34" height="16" fill="#16a34a"/>
-<rect x="438" y="493" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="508" text-anchor="end" fill="#111827" font-size="12">LongHashSet</text>
-<text x="446" y="508" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">184 B</text>
-<rect x="406" y="518" width="37" height="16" fill="#d97706"/>
-<rect x="439" y="515" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="530" text-anchor="end" fill="#111827" font-size="12">ObjectOpenHashSet (boxed)</text>
-<text x="449" y="530" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 B</text>
-<rect x="406" y="540" width="61" height="16" fill="#d97706"/>
-<rect x="465" y="537" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="552" text-anchor="end" fill="#111827" font-size="12">LongOpenHashSet</text>
-<text x="473" y="552" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">328 B</text>
-<rect x="406" y="562" width="211" height="16" fill="#7c3aed"/>
-<rect x="610" y="559" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="398" y="574" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashSet (boxed)</text>
-<text x="623" y="574" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.13 KB</text>
+<rect x="422" y="405" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="420" text-anchor="end" fill="#111827" font-size="12">LinkedHashSet (boxed)</text>
+<text x="431" y="420" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">80 B</text>
+<rect x="406" y="430" width="24" height="16" fill="#6b7280"/>
+<rect x="427" y="427" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="442" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap.newKeySet() (boxed)</text>
+<text x="436" y="442" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
+<rect x="406" y="452" width="24" height="16" fill="#2563eb"/>
+<rect x="426" y="449" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="464" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap.newKeySet() (boxed)</text>
+<text x="436" y="464" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
+<rect x="406" y="474" width="24" height="16" fill="#9ca3af"/>
+<rect x="427" y="471" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="486" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap.newKeySet() (boxed)</text>
+<text x="436" y="486" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">104 B</text>
+<rect x="406" y="496" width="26" height="16" fill="#16a34a"/>
+<rect x="429" y="493" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="508" text-anchor="end" fill="#111827" font-size="12">UnifiedSet (boxed)</text>
+<text x="438" y="508" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">112 B</text>
+<rect x="406" y="518" width="43" height="16" fill="#16a34a"/>
+<rect x="446" y="515" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="530" text-anchor="end" fill="#111827" font-size="12">LongHashSet</text>
+<text x="455" y="530" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">184 B</text>
+<rect x="406" y="540" width="47" height="16" fill="#d97706"/>
+<rect x="448" y="537" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="552" text-anchor="end" fill="#111827" font-size="12">ObjectOpenHashSet (boxed)</text>
+<text x="459" y="552" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 B</text>
+<rect x="406" y="562" width="77" height="16" fill="#d97706"/>
+<rect x="480" y="559" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="574" text-anchor="end" fill="#111827" font-size="12">LongOpenHashSet</text>
+<text x="489" y="574" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">328 B</text>
+<rect x="406" y="584" width="264" height="16" fill="#7c3aed"/>
+<rect x="662" y="581" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="398" y="596" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashSet (boxed)</text>
+<text x="676" y="596" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">1.13 KB</text>
 </svg>

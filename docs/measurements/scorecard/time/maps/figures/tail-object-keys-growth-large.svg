@@ -17,14 +17,21 @@
 <text x="708" y="44" text-anchor="start" fill="#111827" font-size="12">Scala</text>
 <line x1="284" y1="58" x2="284" y2="282" stroke="#e5e7eb"/>
 <text x="284" y="298" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="387" y1="58" x2="387" y2="282" stroke="#e5e7eb"/>
-<text x="387" y="298" text-anchor="middle" fill="#6b7280" font-size="11">2.0 ms</text>
-<line x1="489" y1="58" x2="489" y2="282" stroke="#e5e7eb"/>
-<text x="489" y="298" text-anchor="middle" fill="#6b7280" font-size="11">4.0 ms</text>
-<line x1="592" y1="58" x2="592" y2="282" stroke="#e5e7eb"/>
-<text x="592" y="298" text-anchor="middle" fill="#6b7280" font-size="11">6.0 ms</text>
+<line x1="343" y1="58" x2="343" y2="282" stroke="#e5e7eb"/>
+<text x="343" y="298" text-anchor="middle" fill="#6b7280" font-size="11">1</text>
+<line x1="401" y1="58" x2="401" y2="282" stroke="#e5e7eb"/>
+<text x="401" y="298" text-anchor="middle" fill="#6b7280" font-size="11">2</text>
+<line x1="460" y1="58" x2="460" y2="282" stroke="#e5e7eb"/>
+<text x="460" y="298" text-anchor="middle" fill="#6b7280" font-size="11">3</text>
+<line x1="518" y1="58" x2="518" y2="282" stroke="#e5e7eb"/>
+<text x="518" y="298" text-anchor="middle" fill="#6b7280" font-size="11">4</text>
+<line x1="577" y1="58" x2="577" y2="282" stroke="#e5e7eb"/>
+<text x="577" y="298" text-anchor="middle" fill="#6b7280" font-size="11">5</text>
+<line x1="635" y1="58" x2="635" y2="282" stroke="#e5e7eb"/>
+<text x="635" y="298" text-anchor="middle" fill="#6b7280" font-size="11">6</text>
 <line x1="694" y1="58" x2="694" y2="282" stroke="#e5e7eb"/>
-<text x="694" y="298" text-anchor="middle" fill="#6b7280" font-size="11">8.0 ms</text>
+<text x="694" y="298" text-anchor="middle" fill="#6b7280" font-size="11">7</text>
+<text x="704" y="298" text-anchor="start" fill="#6b7280" font-size="11">ms</text>
 <rect x="284" y="58" width="1" height="16" fill="#6b7280"/>
 <text x="276" y="70" text-anchor="end" fill="#111827" font-size="12">TreeMap</text>
 <text x="291" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">9.9 µs</text>
@@ -34,25 +41,25 @@
 <rect x="284" y="102" width="1" height="16" fill="#6b7280"/>
 <text x="276" y="114" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap</text>
 <text x="291" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">23 µs</text>
-<rect x="284" y="124" width="10" height="16" fill="#7c3aed"/>
+<rect x="284" y="124" width="12" height="16" fill="#7c3aed"/>
 <text x="276" y="136" text-anchor="end" fill="#111827" font-size="12">NonBlockingHashMap</text>
-<text x="300" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 µs</text>
-<rect x="284" y="146" width="129" height="16" fill="#6b7280"/>
+<text x="302" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 µs</text>
+<rect x="284" y="146" width="147" height="16" fill="#6b7280"/>
 <text x="276" y="158" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap</text>
-<text x="419" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.5 ms</text>
-<rect x="284" y="168" width="150" height="16" fill="#2563eb"/>
+<text x="437" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.5 ms</text>
+<rect x="284" y="168" width="171" height="16" fill="#2563eb"/>
 <text x="276" y="180" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL)</text>
-<text x="440" y="180" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.9 ms</text>
-<rect x="284" y="190" width="153" height="16" fill="#16a34a"/>
+<text x="461" y="180" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.9 ms</text>
+<rect x="284" y="190" width="175" height="16" fill="#16a34a"/>
 <text x="276" y="202" text-anchor="end" fill="#111827" font-size="12">UnifiedMap</text>
-<text x="443" y="202" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.0 ms</text>
-<rect x="284" y="212" width="166" height="16" fill="#2563eb"/>
+<text x="465" y="202" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.0 ms</text>
+<rect x="284" y="212" width="190" height="16" fill="#2563eb"/>
 <text x="276" y="224" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap</text>
-<text x="456" y="224" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.2 ms</text>
-<rect x="284" y="234" width="214" height="16" fill="#6b7280"/>
+<text x="480" y="224" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.2 ms</text>
+<rect x="284" y="234" width="244" height="16" fill="#6b7280"/>
 <text x="276" y="246" text-anchor="end" fill="#111827" font-size="12">HashMap</text>
-<text x="504" y="246" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">4.2 ms</text>
-<rect x="284" y="256" width="324" height="16" fill="#d97706"/>
+<text x="534" y="246" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">4.2 ms</text>
+<rect x="284" y="256" width="371" height="16" fill="#d97706"/>
 <text x="276" y="268" text-anchor="end" fill="#111827" font-size="12">Object2ObjectOpenHashMap</text>
-<text x="614" y="268" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.3 ms</text>
+<text x="661" y="268" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.3 ms</text>
 </svg>

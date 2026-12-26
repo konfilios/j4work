@@ -30,7 +30,7 @@ public class J4workCollectionsEclipseModule extends Module {
     /**
      * The version of this artifact, which the version test compares with the version of the project.
      */
-    static final String VERSION_TEXT = "1.0.0";
+    static final String VERSION_TEXT = "1.1.0";
 
     private static final String MODULE_NAME = "J4workCollectionsEclipseModule";
 

@@ -16,15 +16,16 @@
 <line x1="96" y1="58" x2="96" y2="1586" stroke="#e5e7eb"/>
 <text x="96" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
 <line x1="214" y1="58" x2="214" y2="1586" stroke="#e5e7eb"/>
-<text x="214" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">50.0 ns</text>
+<text x="214" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
 <line x1="332" y1="58" x2="332" y2="1586" stroke="#e5e7eb"/>
-<text x="332" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">100 ns</text>
+<text x="332" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
 <line x1="451" y1="58" x2="451" y2="1586" stroke="#e5e7eb"/>
-<text x="451" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">150 ns</text>
+<text x="451" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
 <line x1="569" y1="58" x2="569" y2="1586" stroke="#e5e7eb"/>
-<text x="569" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">200 ns</text>
+<text x="569" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
 <line x1="687" y1="58" x2="687" y2="1586" stroke="#e5e7eb"/>
-<text x="687" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">250 ns</text>
+<text x="687" y="1602" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
+<text x="704" y="1602" text-anchor="start" fill="#6b7280" font-size="11">ns</text>
 <text x="16" y="72" text-anchor="start" fill="#6b7280" font-size="12">containsHit</text>
 <rect x="96" y="86" width="183" height="16" fill="#6b7280"/>
 <text x="88" y="98" text-anchor="end" fill="#111827" font-size="12">jdk</text>

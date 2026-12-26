@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="226" viewBox="0 0 760 226" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="monospace" font-size="12" role="img">
 <title>Retained after clear() from HUGE (1,048,576 entries), int keys, int values, default headers, measured (12 bytes; arrays 16)</title>
-<desc>Retained after clear() from HUGE (1,048,576 entries), int keys, int values, default headers, measured (12 bytes; arrays 16): 4 rows, from 8.39 MB (IntIntConcurrentHashMap) to 16.8 MB (Int2IntOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
-<rect width="760" height="226" fill="#ffffff"/>
+<desc>Retained after clear() from HUGE (1,048,576 entries), int keys, int values, default headers, measured (12 bytes; arrays 16): 6 rows, from 128 B (ConcurrentSkipListMap (boxed)) to 16.8 MB (Int2IntOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="270" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Retained after clear() from HUGE (1,048,576 entries), int keys, int values,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">default headers, measured (12 bytes; arrays 16)</text>
 <rect x="445" y="53" width="10" height="10" fill="#6b7280"/>
@@ -14,30 +14,49 @@
 <text x="686" y="62" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
 <rect x="61" y="76" width="3" height="12" fill="#111827"/>
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
-<line x1="204" y1="100" x2="204" y2="192" stroke="#e5e7eb"/>
-<text x="204" y="208" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="325" y1="100" x2="325" y2="192" stroke="#e5e7eb"/>
-<text x="325" y="208" text-anchor="middle" fill="#6b7280" font-size="11">5.00 MB</text>
-<line x1="446" y1="100" x2="446" y2="192" stroke="#e5e7eb"/>
-<text x="446" y="208" text-anchor="middle" fill="#6b7280" font-size="11">10.0 MB</text>
-<line x1="566" y1="100" x2="566" y2="192" stroke="#e5e7eb"/>
-<text x="566" y="208" text-anchor="middle" fill="#6b7280" font-size="11">15.0 MB</text>
-<line x1="687" y1="100" x2="687" y2="192" stroke="#e5e7eb"/>
-<text x="687" y="208" text-anchor="middle" fill="#6b7280" font-size="11">20.0 MB</text>
-<rect x="204" y="100" width="203" height="16" fill="#2563eb"/>
-<rect x="406" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="112" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentHashMap</text>
-<text x="413" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">8.39 MB</text>
-<rect x="204" y="122" width="203" height="16" fill="#6b7280"/>
-<rect x="406" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="134" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
-<text x="413" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">8.39 MB</text>
-<rect x="204" y="144" width="405" height="16" fill="#16a34a"/>
-<rect x="608" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="156" text-anchor="end" fill="#111827" font-size="12">IntIntHashMap</text>
-<text x="615" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">16.8 MB</text>
-<rect x="204" y="166" width="405" height="16" fill="#d97706"/>
-<rect x="608" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="178" text-anchor="end" fill="#111827" font-size="12">Int2IntOpenHashMap</text>
-<text x="615" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">16.8 MB</text>
+<line x1="233" y1="100" x2="233" y2="236" stroke="#e5e7eb"/>
+<text x="233" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="283" y1="100" x2="283" y2="236" stroke="#e5e7eb"/>
+<text x="283" y="252" text-anchor="middle" fill="#6b7280" font-size="11">2</text>
+<line x1="334" y1="100" x2="334" y2="236" stroke="#e5e7eb"/>
+<text x="334" y="252" text-anchor="middle" fill="#6b7280" font-size="11">4</text>
+<line x1="384" y1="100" x2="384" y2="236" stroke="#e5e7eb"/>
+<text x="384" y="252" text-anchor="middle" fill="#6b7280" font-size="11">6</text>
+<line x1="435" y1="100" x2="435" y2="236" stroke="#e5e7eb"/>
+<text x="435" y="252" text-anchor="middle" fill="#6b7280" font-size="11">8</text>
+<line x1="485" y1="100" x2="485" y2="236" stroke="#e5e7eb"/>
+<text x="485" y="252" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="536" y1="100" x2="536" y2="236" stroke="#e5e7eb"/>
+<text x="536" y="252" text-anchor="middle" fill="#6b7280" font-size="11">12</text>
+<line x1="586" y1="100" x2="586" y2="236" stroke="#e5e7eb"/>
+<text x="586" y="252" text-anchor="middle" fill="#6b7280" font-size="11">14</text>
+<line x1="637" y1="100" x2="637" y2="236" stroke="#e5e7eb"/>
+<text x="637" y="252" text-anchor="middle" fill="#6b7280" font-size="11">16</text>
+<line x1="687" y1="100" x2="687" y2="236" stroke="#e5e7eb"/>
+<text x="687" y="252" text-anchor="middle" fill="#6b7280" font-size="11">18</text>
+<text x="700" y="252" text-anchor="start" fill="#6b7280" font-size="11">MB</text>
+<rect x="233" y="100" width="1" height="16" fill="#6b7280"/>
+<rect x="232" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="112" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap (boxed)</text>
+<text x="240" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">128 B</text>
+<rect x="233" y="122" width="1" height="16" fill="#2563eb"/>
+<rect x="232" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="134" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentSkipListMap</text>
+<text x="240" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">128 B</text>
+<rect x="233" y="144" width="212" height="16" fill="#2563eb"/>
+<rect x="444" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="156" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentHashMap</text>
+<text x="451" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">8.39 MB</text>
+<rect x="233" y="166" width="212" height="16" fill="#6b7280"/>
+<rect x="444" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="178" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="451" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">8.39 MB</text>
+<rect x="233" y="188" width="423" height="16" fill="#16a34a"/>
+<rect x="655" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="200" text-anchor="end" fill="#111827" font-size="12">IntIntHashMap</text>
+<text x="662" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">16.8 MB</text>
+<rect x="233" y="210" width="423" height="16" fill="#d97706"/>
+<rect x="655" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="222" text-anchor="end" fill="#111827" font-size="12">Int2IntOpenHashMap</text>
+<text x="662" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">16.8 MB</text>
 </svg>

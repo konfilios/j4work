@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="184" viewBox="0 0 760 184" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="228" viewBox="0 0 760 228" font-family="monospace" font-size="12" role="img">
 <title>Slowest put while growing to MEDIUM (256 entries), int keys, int values, ns</title>
 <desc>Bar chart of the slowest put while a map grows from empty to MEDIUM: the median over the recorded runs of each run's maximum.</desc>
-<rect width="760" height="184" fill="#ffffff"/>
+<rect width="760" height="228" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Slowest put while growing to MEDIUM (256 entries), int keys, int values, ns</text>
 <rect x="445" y="35" width="10" height="10" fill="#6b7280"/>
 <text x="461" y="44" text-anchor="start" fill="#111827" font-size="12">JDK</text>
@@ -11,26 +11,41 @@
 <text x="599" y="44" text-anchor="start" fill="#111827" font-size="12">Eclipse</text>
 <rect x="670" y="35" width="10" height="10" fill="#d97706"/>
 <text x="686" y="44" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
-<line x1="190" y1="58" x2="190" y2="150" stroke="#e5e7eb"/>
-<text x="190" y="166" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="316" y1="58" x2="316" y2="150" stroke="#e5e7eb"/>
-<text x="316" y="166" text-anchor="middle" fill="#6b7280" font-size="11">2.0 µs</text>
-<line x1="442" y1="58" x2="442" y2="150" stroke="#e5e7eb"/>
-<text x="442" y="166" text-anchor="middle" fill="#6b7280" font-size="11">4.0 µs</text>
-<line x1="568" y1="58" x2="568" y2="150" stroke="#e5e7eb"/>
-<text x="568" y="166" text-anchor="middle" fill="#6b7280" font-size="11">6.0 µs</text>
-<line x1="694" y1="58" x2="694" y2="150" stroke="#e5e7eb"/>
-<text x="694" y="166" text-anchor="middle" fill="#6b7280" font-size="11">8.0 µs</text>
-<rect x="190" y="58" width="38" height="16" fill="#6b7280"/>
-<text x="182" y="70" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap</text>
-<text x="234" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">610 ns</text>
-<rect x="190" y="80" width="40" height="16" fill="#2563eb"/>
-<text x="182" y="92" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentHashMap</text>
-<text x="236" y="92" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">630 ns</text>
-<rect x="190" y="102" width="432" height="16" fill="#16a34a"/>
-<text x="182" y="114" text-anchor="end" fill="#111827" font-size="12">IntIntHashMap</text>
-<text x="628" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.9 µs</text>
-<rect x="190" y="124" width="464" height="16" fill="#d97706"/>
-<text x="182" y="136" text-anchor="end" fill="#111827" font-size="12">Int2IntOpenHashMap</text>
-<text x="660" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">7.4 µs</text>
+<line x1="219" y1="58" x2="219" y2="194" stroke="#e5e7eb"/>
+<text x="219" y="210" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="278" y1="58" x2="278" y2="194" stroke="#e5e7eb"/>
+<text x="278" y="210" text-anchor="middle" fill="#6b7280" font-size="11">1</text>
+<line x1="338" y1="58" x2="338" y2="194" stroke="#e5e7eb"/>
+<text x="338" y="210" text-anchor="middle" fill="#6b7280" font-size="11">2</text>
+<line x1="397" y1="58" x2="397" y2="194" stroke="#e5e7eb"/>
+<text x="397" y="210" text-anchor="middle" fill="#6b7280" font-size="11">3</text>
+<line x1="457" y1="58" x2="457" y2="194" stroke="#e5e7eb"/>
+<text x="457" y="210" text-anchor="middle" fill="#6b7280" font-size="11">4</text>
+<line x1="516" y1="58" x2="516" y2="194" stroke="#e5e7eb"/>
+<text x="516" y="210" text-anchor="middle" fill="#6b7280" font-size="11">5</text>
+<line x1="575" y1="58" x2="575" y2="194" stroke="#e5e7eb"/>
+<text x="575" y="210" text-anchor="middle" fill="#6b7280" font-size="11">6</text>
+<line x1="635" y1="58" x2="635" y2="194" stroke="#e5e7eb"/>
+<text x="635" y="210" text-anchor="middle" fill="#6b7280" font-size="11">7</text>
+<line x1="694" y1="58" x2="694" y2="194" stroke="#e5e7eb"/>
+<text x="694" y="210" text-anchor="middle" fill="#6b7280" font-size="11">8</text>
+<text x="704" y="210" text-anchor="start" fill="#6b7280" font-size="11">µs</text>
+<rect x="219" y="58" width="36" height="16" fill="#6b7280"/>
+<text x="211" y="70" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap</text>
+<text x="261" y="70" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">610 ns</text>
+<rect x="219" y="80" width="38" height="16" fill="#2563eb"/>
+<text x="211" y="92" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentHashMap</text>
+<text x="263" y="92" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">630 ns</text>
+<rect x="219" y="102" width="156" height="16" fill="#2563eb"/>
+<text x="211" y="114" text-anchor="end" fill="#111827" font-size="12">IntIntConcurrentSkipListMap</text>
+<text x="381" y="114" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">2.6 µs</text>
+<rect x="219" y="124" width="195" height="16" fill="#6b7280"/>
+<text x="211" y="136" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap</text>
+<text x="420" y="136" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">3.3 µs</text>
+<rect x="219" y="146" width="407" height="16" fill="#16a34a"/>
+<text x="211" y="158" text-anchor="end" fill="#111827" font-size="12">IntIntHashMap</text>
+<text x="632" y="158" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">6.9 µs</text>
+<rect x="219" y="168" width="437" height="16" fill="#d97706"/>
+<text x="211" y="180" text-anchor="end" fill="#111827" font-size="12">Int2IntOpenHashMap</text>
+<text x="662" y="180" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">7.4 µs</text>
 </svg>

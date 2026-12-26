@@ -19,6 +19,8 @@ public final class RowMetadataCatalog {
     private static final Set<KeyKind> INT_KINDS = EnumSet.of(KeyKind.INT);
     private static final Set<KeyKind> LONG_KINDS = EnumSet.of(KeyKind.LONG);
     private static final Set<KeyKind> ENUM_KINDS = EnumSet.of(KeyKind.ENUM);
+    private static final String SKIP_LIST_NOTE = "The index towers are random coin flips (one element in eight "
+            + "starts a tower); another run gives a structure of about the same size.";
     private static final RowSelections TIME = RowSelections.NONE.withTimeScorecard();
 
     /**
@@ -53,6 +55,8 @@ public final class RowMetadataCatalog {
         rows.addAll(j4work1());
         rows.addAll(j4work2());
         rows.addAll(j4work3());
+        rows.addAll(j4workIntSkipLists());
+        rows.addAll(j4workLongSkipLists());
         rows.addAll(oracle());
         rows.addAll(fastutil1());
         rows.addAll(fastutil2());
@@ -100,7 +104,9 @@ public final class RowMetadataCatalog {
 
     /**
      * The keys of the built-in map rows drawn on the radar chart of a primitive-valued shape: the rows selected for the
-     * time scorecard that are measured in that shape, in catalogue order. A radar chart carries at most four of them.
+     * time scorecard that are measured in that shape, in catalogue order, without the sorted rows: the radar charts of
+     * these shapes compare hash maps, and a skip list is read against its own kind. A radar chart carries at most four
+     * of them.
      * The radar charts of the object-valued shapes are chosen by {@link RowSelections#radarKinds()} instead.
      */
     public static List<String> radarKeys(MapShape shape) {
@@ -108,7 +114,8 @@ public final class RowMetadataCatalog {
             throw new IllegalArgumentException("the radar rows of the object-valued shape " + shape.id()
                     + " are chosen by the key kinds of the rows, not by the shape");
         }
-        return builtIns().stream().filter(row -> row.selections().timeScorecard() && row.shapes().contains(shape))
+        return builtIns().stream().filter(row -> row.selections().timeScorecard() && row.shapes().contains(shape)
+                        && !IterationFacts.sorted(row))
                 .map(RowMetadata::key).toList();
     }
 
@@ -167,6 +174,7 @@ public final class RowMetadataCatalog {
                         "structural: head index and base head node, one node per key plus index nodes",
                         "The index levels are random coin flips; the generator pins the thread's random seed so "
                                 + "the figures repeat, and another seed gives a structure of about the same size.")
+                        .withValueKinds(ValueKind.OBJECT, ValueKind.INT, ValueKind.LONG, ValueKind.DOUBLE)
                         .withSelections(TIME),
                 new RowMetadata(Implementation.JDK, "Hashtable", "map", GENERIC_KINDS, UNLIMITED,
                         true, true, false,
@@ -237,7 +245,8 @@ public final class RowMetadataCatalog {
                         "container + map + about 2 x log2(n) index and node objects + key",
                         "structural: set, map, head index and base head node",
                         "The index levels are random coin flips; the generator pins the thread's random seed so "
-                                + "the figures repeat, and another seed gives a structure of about the same size."));
+                                + "the figures repeat, and another seed gives a structure of about the same size.")
+                        .withSelections(TIME));
     }
 
     private static List<RowMetadata> jdk3() {
@@ -485,6 +494,82 @@ public final class RowMetadataCatalog {
                         "")
                         .withSelections(TIME.withRadar(KeyKind.LONG)
                                 .withReadme(ReadmeChart.SET_BYTES_PER_ELEMENT, 5)));
+    }
+
+    private static List<RowMetadata> j4workIntSkipLists() {
+        return List.of(
+                new RowMetadata(Implementation.J4WORK, "IntIntConcurrentSkipListMap", "map", INT_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.INT)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "IntLongConcurrentSkipListMap", "map", INT_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.LONG)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "IntDoubleConcurrentSkipListMap", "map", INT_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.DOUBLE)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "IntObjectConcurrentSkipListMap", "map", INT_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.OBJECT)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "IntConcurrentSkipListSet", "set", INT_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withSelections(TIME));
+    }
+
+    private static List<RowMetadata> j4workLongSkipLists() {
+        return List.of(
+                new RowMetadata(Implementation.J4WORK, "LongIntConcurrentSkipListMap", "map", LONG_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.INT)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "LongLongConcurrentSkipListMap", "map", LONG_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.LONG)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "LongDoubleConcurrentSkipListMap", "map", LONG_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.DOUBLE)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "LongObjectConcurrentSkipListMap", "map", LONG_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withValueKinds(ValueKind.OBJECT)
+                        .withSelections(TIME),
+                new RowMetadata(Implementation.J4WORK, "LongConcurrentSkipListSet", "set", LONG_KINDS, UNLIMITED,
+                        true, true, false,
+                        "container + the index and node objects on the search path, no key object",
+                        "structural: the container, and from the first insertion a head node and a head index",
+                        SKIP_LIST_NOTE)
+                        .withSelections(TIME));
     }
 
     private static List<RowMetadata> oracle() {

@@ -19,13 +19,15 @@ class PlannedCellsHaveTimedAdaptersTest {
     private static final int FORKS = 2;
     private static final int POPULATION = 4;
     /**
-     * The pairs of a row and the token of a shape the plan holds: 62 of maps and 27 of sets. Maps: the JDK maps 27 (six
-     * rows of three key kinds, and the ConcurrentHashMap in six primitive-valued shapes more), j4work 8, fastutil 11,
-     * Eclipse Collections 11 (each a generic map in three shapes, two primitive-keyed object-valued maps, six
-     * primitive-valued maps), JCTools 4 and the Scala trie 1. Sets: the five generic sets in three key kinds (15) and
-     * the int and long sets of j4work, fastutil and Eclipse (12).
+     * The pairs of a row and the token of a shape the plan holds: 76 of maps and 32 of sets. Maps: the JDK maps 33 (six
+     * rows of three key kinds, and the ConcurrentHashMap and the ConcurrentSkipListMap in six primitive-valued shapes
+     * more each), j4work 16 (8 hash maps
+     * and the 8 skip list maps, one shape each), fastutil 11, Eclipse Collections 11 (each a generic map in three
+     * shapes, two primitive-keyed object-valued maps, six primitive-valued maps), JCTools 4 and the Scala trie 1.
+     * Sets: the six generic sets (the JDK skip list set among them) in three key kinds (18) and the int and long sets
+     * of j4work, fastutil and Eclipse (12) and of the j4work skip lists (2).
      */
-    private static final int PAIRS = 89;
+    private static final int PAIRS = 108;
 
     @Test
     void everyRowAndShapeOfThePlanBuildsItsTimedContainer() {

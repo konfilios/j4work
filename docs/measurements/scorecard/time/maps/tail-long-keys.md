@@ -1,11 +1,11 @@
 # Maps: tail latency, long keys
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
-7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-07, run `time-d782ffaf3952`, read with the space run
-`space-4b82e8f1ee48`.
+7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
+`space-c9db66c731cd`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
-[time-d782ffaf3952.json](../../../../../data/scorecard/time-d782ffaf3952.json).
+[time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).
 
 How bad is the worst put while a container grows, and the slow tail of a lookup and of an insert and remove? JMH's
 `SampleTime` mode times only a random subset of the invocations (a local run kept about 10^5 samples of some 10^7
@@ -31,6 +31,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | j4work | `ObjectObjectConcurrentHashMap` | 900 ns | 42 µs | 150 µs | 150 µs | 150 µs | 191 | 0 |
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 1.5 µs | 35 µs | 100 µs | 100 µs | 100 µs | 191 | 0 |
 | j4work | `LongObjectConcurrentHashMap` | 1.2 µs | 37 µs | 110 µs | 110 µs | 110 µs | 191 | 0 |
+| j4work | `LongObjectConcurrentSkipListMap` | 400 ns | 5.9 µs | 18 µs | 18 µs | 18 µs | 0 | 0 |
 | fastutil | `Object2ObjectOpenHashMap` | 120 ns | 8.5 µs | 23 µs | 23 µs | 23 µs | 192 | 0 |
 | fastutil | `Long2ObjectOpenHashMap` | 110 ns | 8.2 µs | 18 µs | 18 µs | 18 µs | 192 | 0 |
 | Eclipse | `UnifiedMap` | 95 ns | 8.9 µs | 21 µs | 21 µs | 21 µs | 192 | 0 |
@@ -51,6 +52,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | j4work | `ObjectObjectConcurrentHashMap` | 59 ns | 170 ns | 310 ns | 43 µs | 3.1 ms | 49151 | 0 |
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 58 ns | 210 ns | 390 ns | 43 µs | 3.1 ms | 49151 | 0 |
 | j4work | `LongObjectConcurrentHashMap` | 66 ns | 110 ns | 170 ns | 42 µs | 3.4 ms | 49151 | 0 |
+| j4work | `LongObjectConcurrentSkipListMap` | 370 ns | 860 ns | 1.1 µs | 4.0 µs | 25 µs | 9202 | 0 |
 | fastutil | `Object2ObjectOpenHashMap` | 57 ns | 130 ns | 200 ns | 77 µs | 1.3 ms | 49152 | 0 |
 | fastutil | `Long2ObjectOpenHashMap` | 51 ns | 150 ns | 290 ns | 21 µs | 820 µs | 49152 | 0 |
 | Eclipse | `UnifiedMap` | 54 ns | 110 ns | 230 ns | 23 µs | 1.8 ms | 49152 | 0 |
@@ -71,6 +73,7 @@ and of their slowest operation), so the columns of a row are independent medians
 | j4work | `ObjectObjectConcurrentHashMap` | 84 ns | 320 ns | 430 ns | 4.0 µs | 72 ms | 786431 | 0 |
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | 83 ns | 320 ns | 430 ns | 4.1 µs | 71 ms | 786431 | 0 |
 | j4work | `LongObjectConcurrentHashMap` | 86 ns | 270 ns | 350 ns | 3.4 µs | 78 ms | 786431 | 0 |
+| j4work | `LongObjectConcurrentSkipListMap` | 1.2 µs | 4.1 µs | 6.7 µs | 9.8 µs | 98 µs | 682412 | 0 |
 | fastutil | `Object2ObjectOpenHashMap` | 160 ns | 460 ns | 700 ns | 5.1 µs | 93 ms | 786432 | 0 |
 | fastutil | `Long2ObjectOpenHashMap` | 110 ns | 280 ns | 380 ns | 4.5 µs | 13 ms | 786432 | 0 |
 | Eclipse | `UnifiedMap` | 74 ns | 280 ns | 390 ns | 3.6 µs | 64 ms | 786432 | 0 |
@@ -96,6 +99,8 @@ and of their slowest operation), so the columns of a row are independent medians
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | HUGE | 470 ns | 720 ns | 940 ns | 27 µs |
 | j4work | `LongObjectConcurrentHashMap` | LARGE | 90 ns | 250 ns | 350 ns | 8.9 µs |
 | j4work | `LongObjectConcurrentHashMap` | HUGE | 440 ns | 630 ns | 780 ns | 29 µs |
+| j4work | `LongObjectConcurrentSkipListMap` | LARGE | 450 ns | 940 ns | 1.3 µs | 25 µs |
+| j4work | `LongObjectConcurrentSkipListMap` | HUGE | 1.9 µs | 5.0 µs | 7.5 µs | 43 µs |
 | fastutil | `Object2ObjectOpenHashMap` | LARGE | 86 ns | 220 ns | 320 ns | 7.7 µs |
 | fastutil | `Object2ObjectOpenHashMap` | HUGE | 280 ns | 770 ns | 1.1 µs | 27 µs |
 | fastutil | `Long2ObjectOpenHashMap` | LARGE | 70 ns | 170 ns | 280 ns | 6.9 µs |
@@ -127,6 +132,8 @@ and of their slowest operation), so the columns of a row are independent medians
 | j4work | `ObjectObjectConcurrentHashMap(SMALL)` | HUGE | 300 ns | 520 ns | 620 ns | 29 µs |
 | j4work | `LongObjectConcurrentHashMap` | LARGE | 96 ns | 180 ns | 270 ns | 27 µs |
 | j4work | `LongObjectConcurrentHashMap` | HUGE | 220 ns | 420 ns | 490 ns | 37 µs |
+| j4work | `LongObjectConcurrentSkipListMap` | LARGE | 270 ns | 400 ns | 510 ns | 65 µs |
+| j4work | `LongObjectConcurrentSkipListMap` | HUGE | 390 ns | 580 ns | 710 ns | 32 µs |
 | fastutil | `Object2ObjectOpenHashMap` | LARGE | 150 ns | 380 ns | 560 ns | 27 µs |
 | fastutil | `Object2ObjectOpenHashMap` | HUGE | 410 ns | 800 ns | 1.1 µs | 34 µs |
 | fastutil | `Long2ObjectOpenHashMap` | LARGE | 94 ns | 190 ns | 250 ns | 8.2 µs |

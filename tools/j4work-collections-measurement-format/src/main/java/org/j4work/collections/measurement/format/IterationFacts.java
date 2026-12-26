@@ -26,7 +26,12 @@ public final class IterationFacts {
     private static final String TRIE_MAP_QUOTE = "It supports O(1), atomic, lock-free snapshots which are used to "
             + "implement linearizable lock-free size, iterator and clear operations.";
     private static final String TRIE_MAP_SOURCE = "Scala library TrieMap class documentation (Scaladoc)";
-    private static final Set<String> SORTED = Set.of("JDK TreeMap", "JDK TreeSet", "JDK ConcurrentSkipListMap");
+    private static final String SKIP_LIST_QUOTE = "Ordering, iteration consistency: ascending; iterators and "
+            + "traversals are weakly consistent.";
+    private static final String SKIP_LIST_SOURCE = "j4work skip list class documentation, \"Trade-offs\"";
+    private static final String SKIP_LIST_NAME_PART = "ConcurrentSkipList";
+    private static final Set<String> SORTED = Set.of("JDK TreeMap", "JDK TreeSet", "JDK ConcurrentSkipListMap",
+            "JDK ConcurrentSkipListSet");
 
     private IterationFacts() {
     }
@@ -52,7 +57,7 @@ public final class IterationFacts {
                 return own;
             }
         }
-        final boolean sorted = SORTED.contains(row.key());
+        final boolean sorted = sorted(row);
         return switch (row.implementation()) {
             case JDK -> BaselineFacts.all().stream().filter(fact -> fact.rowName().equals(row.name())).findFirst()
                     .map(fact -> new IterationFact(row.key(), fact.semantics(), sorted, "-", "FactsTest"));
@@ -65,9 +70,14 @@ public final class IterationFacts {
     }
 
     /**
-     * The live iterators of the table maps are weakly consistent, by the documentation of the class.
+     * The live iterators of the table maps are weakly consistent, by the documentation of the class; those of the
+     * skip lists are ascending and weakly consistent, by the trade-offs of their class documentation.
      */
     private static IterationFact j4work(RowMetadata row) {
+        if (isSkipList(row)) {
+            return new IterationFact(row.key(), IterationSemantics.WEAKLY_CONSISTENT, true, SKIP_LIST_QUOTE,
+                    SKIP_LIST_SOURCE);
+        }
         return new IterationFact(row.key(), IterationSemantics.WEAKLY_CONSISTENT, false, J4WORK_QUOTE,
                 J4WORK_SOURCE);
     }
@@ -89,6 +99,10 @@ public final class IterationFacts {
      * interfaces.
      */
     public static boolean sorted(RowMetadata row) {
-        return SORTED.contains(row.key());
+        return SORTED.contains(row.key()) || isSkipList(row);
+    }
+
+    private static boolean isSkipList(RowMetadata row) {
+        return row.implementation() == Implementation.J4WORK && row.name().contains(SKIP_LIST_NAME_PART);
     }
 }

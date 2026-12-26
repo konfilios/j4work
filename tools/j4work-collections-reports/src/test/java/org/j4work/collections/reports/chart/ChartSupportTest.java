@@ -40,4 +40,14 @@ class ChartSupportTest {
         assertEquals("<text x=\"10\" y=\"20\" text-anchor=\"middle\" fill=\"#111827\" font-size=\"12\" "
                 + "font-weight=\"bold\">a&lt;b &amp; &quot;c&quot;&gt;</text>\n", svg.toString());
     }
+
+    @Test
+    void aLogarithmicTickIsABareNumberBelowAThousandAndAWholeMultipleFromThere() {
+        assertEquals("1", ChartSupport.logarithmicTick(1));
+        assertEquals("100", ChartSupport.logarithmicTick(100));
+        assertEquals("1K", ChartSupport.logarithmicTick(1000));
+        assertEquals("100K", ChartSupport.logarithmicTick(1e5));
+        assertEquals("1M", ChartSupport.logarithmicTick(1e6));
+        assertEquals("1G", ChartSupport.logarithmicTick(1e9));
+    }
 }

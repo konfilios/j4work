@@ -16,13 +16,13 @@ import org.junit.jupiter.api.Test;
  * Gate: the only way a class of this module is {@link Serializable} is by inheriting it from Jackson's
  * {@code StdSerializer} or {@code StdDeserializer}, which implement it in Jackson 2. No class names
  * {@code Serializable} or {@code Externalizable} itself, none declares a {@code serialVersionUID} or a method of the
- * serial form, and the four hand-written classes are not serializable. The lint category {@code serial} is switched
+ * serial form, and the five hand-written classes are not serializable. The lint category {@code serial} is switched
  * off for the module because of that inheritance (see the lint policy); this test keeps it from hiding a serial form
  * that someone adds.
  */
 class SerializableOnlyThroughJacksonTest {
 
-    private static final int HAND_WRITTEN_CLASSES = 4;
+    private static final int HAND_WRITTEN_CLASSES = 5;
 
     private static final int CLASSES_THROUGH_JACKSON = 20;
 

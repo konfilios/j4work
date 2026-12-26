@@ -203,7 +203,7 @@ class TimePrimitiveValuedPagesTest {
     }
 
     @Test
-    void aReMergeOfTheRecordedRawFilesDiffersFromTheRecordedMergeOnlyByTheViewlessCellsThatNoFileAnswers()
+    void aReMergeOfTheRecordedRawFilesDiffersFromTheRecordedMergeOnlyByTheViewlessAndSkipListCellsThatNoFileAnswers()
             throws IOException {
         final Map<String, Object> remerged = TimeScorecardMerge.merge(TimeScorecardMerge.rawFilesIn(DATA.resolve(
                 "time-raw")));
@@ -217,10 +217,30 @@ class TimePrimitiveValuedPagesTest {
         }
         for (final Map.Entry<String, Map<?, ?>> cell : after.entrySet()) {
             if (!before.containsKey(cell.getKey())) {
-                assertTrue(cell.getKey().startsWith("j4work ViewlessConcurrentHashMap|"), cell.getKey());
+                assertTrue(cell.getKey().startsWith("j4work ViewlessConcurrentHashMap|")
+                        || isSkipListCell(cell.getKey()), cell.getKey());
                 assertEquals("not-run", cell.getValue().get("status"), cell.getKey());
             }
         }
+    }
+
+    /**
+     * Whether the id of a cell is one of a skip list row that joined the time scorecard after the recorded run: a
+     * primitive skip list of j4work, the JDK skip list set, or the JDK skip list map in a primitive-valued shape (its
+     * cells of the object-valued shapes are recorded).
+     */
+    private static boolean isSkipListCell(String cellId) {
+        return cellId.startsWith("JDK ConcurrentSkipListSet|")
+                || cellId.startsWith("JDK ConcurrentSkipListMap|") && isPrimitiveValuedToken(cellId)
+                || cellId.startsWith("j4work ") && cellId.contains("ConcurrentSkipList");
+    }
+
+    /**
+     * Whether the shape token of a cell id ({@code row|token|size|operation|threads}) names a primitive-valued shape
+     * such as {@code INT-LONG}.
+     */
+    private static boolean isPrimitiveValuedToken(String cellId) {
+        return cellId.split("\\|")[1].contains("-");
     }
 
     /**

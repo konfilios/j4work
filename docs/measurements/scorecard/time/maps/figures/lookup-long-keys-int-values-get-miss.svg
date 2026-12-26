@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="554" viewBox="0 0 760 554" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="590" viewBox="0 0 760 590" font-family="monospace" font-size="12" role="img">
 <title>getMiss time against size, maps with long keys, int values, ns per operation, log-log axes</title>
 <desc>Scaling chart of getMiss: time in nanoseconds against the number of entries on logarithmic axes, one line per map structure, long keys, int values.</desc>
-<rect width="760" height="554" fill="#ffffff"/>
+<rect width="760" height="590" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">getMiss time against size, maps with long keys, int values, ns per operation,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">log-log axes</text>
 <line x1="80" y1="348" x2="740" y2="348" stroke="#f3f4f6"/>
@@ -44,6 +44,13 @@
 <circle cx="344" cy="290" r="4" fill="#6b7280"/>
 <circle cx="608" cy="252" r="4" fill="#6b7280"/>
 <circle cx="740" cy="181" r="4" fill="#6b7280"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4" points="80,294 146,280 212,246 344,225 608,171 740,126"/>
+<rect x="76" y="290" width="8" height="8" fill="#6b7280"/>
+<rect x="142" y="276" width="8" height="8" fill="#6b7280"/>
+<rect x="208" y="242" width="8" height="8" fill="#6b7280"/>
+<rect x="340" y="221" width="8" height="8" fill="#6b7280"/>
+<rect x="604" y="167" width="8" height="8" fill="#6b7280"/>
+<rect x="736" y="122" width="8" height="8" fill="#6b7280"/>
 <polyline fill="none" stroke="#2563eb" stroke-width="2" points="80,325 146,325 212,325 344,325 608,300 740,216"/>
 <circle cx="80" cy="325" r="4" fill="#2563eb"/>
 <circle cx="146" cy="325" r="4" fill="#2563eb"/>
@@ -51,6 +58,13 @@
 <circle cx="344" cy="325" r="4" fill="#2563eb"/>
 <circle cx="608" cy="300" r="4" fill="#2563eb"/>
 <circle cx="740" cy="216" r="4" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4" points="80,296 146,291 212,238 344,229 608,189 740,167"/>
+<rect x="76" y="292" width="8" height="8" fill="#2563eb"/>
+<rect x="142" y="287" width="8" height="8" fill="#2563eb"/>
+<rect x="208" y="234" width="8" height="8" fill="#2563eb"/>
+<rect x="340" y="225" width="8" height="8" fill="#2563eb"/>
+<rect x="604" y="185" width="8" height="8" fill="#2563eb"/>
+<rect x="736" y="163" width="8" height="8" fill="#2563eb"/>
 <polyline fill="none" stroke="#d97706" stroke-width="2" points="80,319 146,319 212,298 344,293 608,227 740,184"/>
 <circle cx="80" cy="319" r="4" fill="#d97706"/>
 <circle cx="146" cy="319" r="4" fill="#d97706"/>
@@ -66,23 +80,31 @@
 <circle cx="608" cy="299" r="4" fill="#16a34a"/>
 <circle cx="740" cy="208" r="4" fill="#16a34a"/>
 <text x="54" y="430" text-anchor="start" fill="#6b7280" font-size="11">structure</text>
-<text x="298" y="430" text-anchor="start" fill="#6b7280" font-size="11">sorted</text>
+<text x="326" y="430" text-anchor="start" fill="#6b7280" font-size="11">sorted</text>
 <line x1="16" y1="444" x2="44" y2="444" stroke="#6b7280" stroke-width="2"/>
 <circle cx="30" cy="444" r="4" fill="#6b7280"/>
 <text x="54" y="448" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentHashMap</text>
-<text x="298" y="448" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="462" x2="44" y2="462" stroke="#2563eb" stroke-width="2"/>
-<circle cx="30" cy="462" r="4" fill="#2563eb"/>
-<text x="54" y="466" text-anchor="start" fill="#111827" font-size="12">j4work LongIntConcurrentHashMap</text>
-<text x="298" y="466" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="480" x2="44" y2="480" stroke="#d97706" stroke-width="2"/>
-<circle cx="30" cy="480" r="4" fill="#d97706"/>
-<text x="54" y="484" text-anchor="start" fill="#111827" font-size="12">fastutil Long2IntOpenHashMap</text>
-<text x="298" y="484" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="498" x2="44" y2="498" stroke="#16a34a" stroke-width="2"/>
-<circle cx="30" cy="498" r="4" fill="#16a34a"/>
-<text x="54" y="502" text-anchor="start" fill="#111827" font-size="12">Eclipse LongIntHashMap</text>
-<text x="298" y="502" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
-<line x1="16" y1="516" x2="44" y2="516" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3"/>
-<text x="54" y="520" text-anchor="start" fill="#6b7280" font-size="12">harness floor (the loop with no container call)</text>
+<text x="326" y="448" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="462" x2="44" y2="462" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="458" width="8" height="8" fill="#6b7280"/>
+<text x="54" y="466" text-anchor="start" fill="#111827" font-size="12">JDK ConcurrentSkipListMap</text>
+<text x="326" y="466" text-anchor="start" fill="#111827" font-size="12">sorted</text>
+<line x1="16" y1="480" x2="44" y2="480" stroke="#2563eb" stroke-width="2"/>
+<circle cx="30" cy="480" r="4" fill="#2563eb"/>
+<text x="54" y="484" text-anchor="start" fill="#111827" font-size="12">j4work LongIntConcurrentHashMap</text>
+<text x="326" y="484" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="498" x2="44" y2="498" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 4"/>
+<rect x="26" y="494" width="8" height="8" fill="#2563eb"/>
+<text x="54" y="502" text-anchor="start" fill="#111827" font-size="12">j4work LongIntConcurrentSkipListMap</text>
+<text x="326" y="502" text-anchor="start" fill="#111827" font-size="12">sorted</text>
+<line x1="16" y1="516" x2="44" y2="516" stroke="#d97706" stroke-width="2"/>
+<circle cx="30" cy="516" r="4" fill="#d97706"/>
+<text x="54" y="520" text-anchor="start" fill="#111827" font-size="12">fastutil Long2IntOpenHashMap</text>
+<text x="326" y="520" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="534" x2="44" y2="534" stroke="#16a34a" stroke-width="2"/>
+<circle cx="30" cy="534" r="4" fill="#16a34a"/>
+<text x="54" y="538" text-anchor="start" fill="#111827" font-size="12">Eclipse LongIntHashMap</text>
+<text x="326" y="538" text-anchor="start" fill="#111827" font-size="12">unsorted</text>
+<line x1="16" y1="552" x2="44" y2="552" stroke="#9ca3af" stroke-width="2" stroke-dasharray="1 3"/>
+<text x="54" y="556" text-anchor="start" fill="#6b7280" font-size="12">harness floor (the loop with no container call)</text>
 </svg>

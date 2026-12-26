@@ -10,32 +10,33 @@
 <text x="708" y="62" text-anchor="start" fill="#111827" font-size="12">floor</text>
 <line x1="334" y1="76" x2="334" y2="212" stroke="#e5e7eb"/>
 <text x="334" y="228" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="408" y1="76" x2="408" y2="212" stroke="#e5e7eb"/>
-<text x="408" y="228" text-anchor="middle" fill="#6b7280" font-size="11">50 B</text>
-<line x1="481" y1="76" x2="481" y2="212" stroke="#e5e7eb"/>
-<text x="481" y="228" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
-<line x1="555" y1="76" x2="555" y2="212" stroke="#e5e7eb"/>
-<text x="555" y="228" text-anchor="middle" fill="#6b7280" font-size="11">150 B</text>
-<line x1="628" y1="76" x2="628" y2="212" stroke="#e5e7eb"/>
-<text x="628" y="228" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
-<line x1="702" y1="76" x2="702" y2="212" stroke="#e5e7eb"/>
-<text x="702" y="228" text-anchor="middle" fill="#6b7280" font-size="11">250 B</text>
-<rect x="334" y="76" width="77" height="16" fill="#111827"/>
+<line x1="406" y1="76" x2="406" y2="212" stroke="#e5e7eb"/>
+<text x="406" y="228" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="479" y1="76" x2="479" y2="212" stroke="#e5e7eb"/>
+<text x="479" y="228" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
+<line x1="551" y1="76" x2="551" y2="212" stroke="#e5e7eb"/>
+<text x="551" y="228" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
+<line x1="624" y1="76" x2="624" y2="212" stroke="#e5e7eb"/>
+<text x="624" y="228" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
+<line x1="696" y1="76" x2="696" y2="212" stroke="#e5e7eb"/>
+<text x="696" y="228" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
+<text x="713" y="228" text-anchor="start" fill="#6b7280" font-size="11">B</text>
+<rect x="334" y="76" width="75" height="16" fill="#111827"/>
 <text x="326" y="88" text-anchor="end" fill="#111827" font-size="12">COW floor: map, holder reference (computed)</text>
-<text x="417" y="88" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">52 B</text>
-<rect x="334" y="98" width="94" height="16" fill="#111827"/>
+<text x="415" y="88" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">52 B</text>
+<rect x="334" y="98" width="93" height="16" fill="#111827"/>
 <text x="326" y="110" text-anchor="end" fill="#111827" font-size="12">COW floor: map, holder object (computed)</text>
-<text x="434" y="110" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
-<rect x="334" y="120" width="283" height="16" fill="#2563eb"/>
+<text x="433" y="110" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">64 B</text>
+<rect x="334" y="120" width="278" height="16" fill="#2563eb"/>
 <text x="326" y="132" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap(SMALL)</text>
-<text x="623" y="132" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">192 B</text>
-<rect x="334" y="142" width="294" height="16" fill="#2563eb"/>
+<text x="618" y="132" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">192 B</text>
+<rect x="334" y="142" width="290" height="16" fill="#2563eb"/>
 <text x="326" y="154" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap(SMALL)</text>
-<text x="634" y="154" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 B</text>
-<rect x="334" y="164" width="330" height="16" fill="#2563eb"/>
+<text x="630" y="154" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">200 B</text>
+<rect x="334" y="164" width="324" height="16" fill="#2563eb"/>
 <text x="326" y="176" text-anchor="end" fill="#111827" font-size="12">ViewlessConcurrentHashMap</text>
-<text x="670" y="176" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">224 B</text>
-<rect x="334" y="186" width="342" height="16" fill="#2563eb"/>
+<text x="664" y="176" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">224 B</text>
+<rect x="334" y="186" width="336" height="16" fill="#2563eb"/>
 <text x="326" y="198" text-anchor="end" fill="#111827" font-size="12">ObjectObjectConcurrentHashMap</text>
-<text x="682" y="198" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">232 B</text>
+<text x="676" y="198" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">232 B</text>
 </svg>

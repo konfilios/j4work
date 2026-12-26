@@ -41,6 +41,22 @@ public final class Fillers {
     }
 
     /**
+     * The row with its builder and its timed factory pinning the building thread's primary random seed first: the
+     * primitive skip lists draw the heights of their index towers from it, so the structure and its measured size are
+     * the same on every run.
+     */
+    public static Row pinningPrimaryRandomSeed(Row row) {
+        final Function<Keys, TimedContainer> timed = row.timed();
+        return new Row(row.key(), keys -> {
+            RawFields.pinPrimaryRandomSeed(PINNED_SEED);
+            return row.builder().apply(keys);
+        }, row.clearer(), row.slotCounter(), keys -> {
+            RawFields.pinPrimaryRandomSeed(PINNED_SEED);
+            return timed.apply(keys);
+        });
+    }
+
+    /**
      * A builder of a generic container that also builds the same container already wrapped for the time scorecard, from
      * the same typed factory, so a row made with {@link #mapOf} or {@link #collectionOf} needs no cast to be timed.
      */

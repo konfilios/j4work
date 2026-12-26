@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import sun.misc.Unsafe;
 
 /**
@@ -16,6 +17,7 @@ public final class RawFields {
 
     private static final Unsafe UNSAFE = loadUnsafe();
     private static final long SECONDARY_SEED_OFFSET = secondarySeedOffset();
+    private static final long PRIMARY_SEED_OFFSET = primarySeedOffset();
 
     private RawFields() {
     }
@@ -40,6 +42,15 @@ public final class RawFields {
         }
     }
 
+    private static long primarySeedOffset() {
+        try {
+            return UNSAFE.objectFieldOffset(Thread.class.getDeclaredField("threadLocalRandomSeed"));
+        } catch (NoSuchFieldException failure) {
+            throw new IllegalStateException("java.lang.Thread has no threadLocalRandomSeed field, which this JDK 21 "
+                    + "generator uses to make primitive skip-list measurements reproducible", failure);
+        }
+    }
+
     /**
      * Sets the calling thread's secondary random seed, from which {@code ConcurrentSkipListMap} draws the coin flips
      * that decide its index levels. A fixed seed makes the structure built by a fixed sequence of insertions, and so
@@ -47,6 +58,19 @@ public final class RawFields {
      */
     public static void pinSecondaryRandomSeed(int seed) {
         UNSAFE.putInt(Thread.currentThread(), SECONDARY_SEED_OFFSET, seed);
+    }
+
+    /**
+     * Sets the calling thread's primary random seed ({@code Thread.threadLocalRandomSeed}), from which
+     * {@code ThreadLocalRandom.current().nextInt()} and {@code nextLong()} draw: the primitive skip lists take the
+     * heights of their index towers from that sequence, where {@code ConcurrentSkipListMap} takes them from the
+     * secondary seed. A fixed seed makes the structure built by a fixed sequence of insertions, and so its measured
+     * size, the same on every run. The thread's generator is initialised first, because its first use would
+     * otherwise replace the pinned seed with a random one.
+     */
+    public static void pinPrimaryRandomSeed(long seed) {
+        ThreadLocalRandom.current();
+        UNSAFE.putLong(Thread.currentThread(), PRIMARY_SEED_OFFSET, seed);
     }
 
     /**

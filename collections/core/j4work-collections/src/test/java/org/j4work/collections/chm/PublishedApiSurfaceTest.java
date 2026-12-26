@@ -29,7 +29,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: the surface of the twenty-eight published types (the thirteen collections and the policy, the thirteen
+ * Gate: the surface of the thirty-eight published types (the twenty-three collections and the policy, the thirteen
  * bases) names only types that a consumer can name, and the exported packages hold nothing else that is public.
  *
  * <p>Every public or protected constructor, method and field of a published type (the ones it declares, and the public
@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Test;
  * thrown types, and type-variable bounds, that are public and are not in a package of this module that the module does
  * not export. The direct superclass of a published type is {@code Object}, another published type or a non-public
  * class of the same package, so that no class of an unexported package is its superclass in the module sense, and the
- * public types of the six exported packages are exactly those. A base's declared constructors and protected members
+ * public types of the eight exported packages are exactly those. A base's declared constructors and protected members
  * are in the scope of the first check; what it inherits from the package-private table class and from the table class
  * below it is not. Every public field and method of a published type, inherited ones included, is declared by one of
  * the published types or by a type that is not of this module (the JDK, for example), so that no member of a hidden
@@ -87,7 +87,7 @@ class PublishedApiSurfaceTest {
         for (final Class<?> type : PublishedApi.ALL) {
             final Class<?> superclass = type.getSuperclass();
             final boolean ok = superclass == Object.class
-                    || !superclass.getPackageName().startsWith(PublishedApi.MODULE_PACKAGE_PREFIX)
+                    || !PublishedApi.isPackageOfThisModule(superclass.getPackageName())
                     || PublishedApi.ALL.contains(superclass)
                     || !Modifier.isPublic(superclass.getModifiers())
                             && superclass.getPackageName().equals(type.getPackageName());
@@ -123,18 +123,18 @@ class PublishedApiSurfaceTest {
                 }
             }
         }
-        assertEquals(28, expected.size());
+        assertEquals(38, expected.size());
         assertEquals(expected, found,
                 "the public types of the exported packages are the published API and nothing else");
     }
 
     @Test
-    void theCountOfThePublishedTypesIsThirteenCollectionsThePolicyTheBasesAndTheCollectors() {
-        assertEquals(13, PublishedApi.COLLECTIONS.size());
+    void theCountOfThePublishedTypesIsTwentyThreeCollectionsThePolicyTheBasesAndTheCollectors() {
+        assertEquals(23, PublishedApi.COLLECTIONS.size());
         assertEquals(13, PublishedApi.BASES.size());
         assertEquals(1, PublishedApi.FACTORIES.size());
-        assertEquals(28, PublishedApi.ALL.size());
-        assertEquals(28, new HashSet<>(PublishedApi.ALL).size());
+        assertEquals(38, PublishedApi.ALL.size());
+        assertEquals(38, new HashSet<>(PublishedApi.ALL).size());
         assertTrue(PublishedApi.ALL.containsAll(PublishedApi.COLLECTIONS));
         assertFalse(PublishedApi.COLLECTIONS.contains(TablePolicy.class));
     }
@@ -168,7 +168,7 @@ class PublishedApiSurfaceTest {
     }
 
     private static void checkDeclarer(Class<?> type, String member, Class<?> declarer, List<String> failures) {
-        final boolean ofThisModule = declarer.getPackageName().startsWith(PublishedApi.MODULE_PACKAGE_PREFIX);
+        final boolean ofThisModule = PublishedApi.isPackageOfThisModule(declarer.getPackageName());
         if (ofThisModule && !PublishedApi.ALL.contains(declarer)) {
             failures.add(type.getName() + " has the " + member + " declared by " + declarer.getName()
                     + ", which is neither a published type nor outside this module");
@@ -207,7 +207,7 @@ class PublishedApiSurfaceTest {
             }
             if (!Modifier.isPublic(named.getModifiers())) {
                 failures.add(where + " names the non-public type " + named.getName());
-            } else if (named.getPackageName().startsWith(PublishedApi.MODULE_PACKAGE_PREFIX)
+            } else if (PublishedApi.isPackageOfThisModule(named.getPackageName())
                     && !PublishedApi.EXPORTED_PACKAGES.contains(named.getPackageName())) {
                 failures.add(where + " names " + named.getName() + " of a package that is not exported");
             }

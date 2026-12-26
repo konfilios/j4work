@@ -1,12 +1,12 @@
 # Sets: hand-stated facts per row
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-4b82e8f1ee48`.
+headers, run `space-c9db66c731cd`.
 
 **What does a lookup touch in each set, and what decides its bytes at ONE?**
 
 Up: [sets](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[lists](../lists/README.md). Data: [space-4b82e8f1ee48.json](../../../../../data/scorecard/space-4b82e8f1ee48.json).
+[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
 
 Not measured. **Lookup objects** is the number of objects a successful lookup touches, container and key included
 (dimension A5). **Minimum** names the constant or parameter that decides the bytes at ONE (dimension A9); the number
@@ -31,6 +31,8 @@ itself is in the ONE column of the key-kind pages. The semantic facts about the 
 | j4work | ObjectConcurrentHashSet(shrink-on-clear) | 4: set, table, node, key | policy initialTableLength = 16 (the default) slots on first add; constructor argument | - |
 | j4work | IntConcurrentHashSet | 3: set, table, node | policy initialTableLength = 16 (the default) slots on first add; constructor argument | - |
 | j4work | LongConcurrentHashSet | 3: set, table, node | policy initialTableLength = 16 (the default) slots on first add; constructor argument | - |
+| j4work | IntConcurrentSkipListSet | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
+| j4work | LongConcurrentSkipListSet | container + the index and node objects on the search path, no key object | structural: the container, and from the first insertion a head node and a head index | The index towers are random coin flips (one element in eight starts a tower); another run gives a structure of about the same size. |
 | extracted | ConcurrentHashMap.newKeySet() | 5: view, map, table, node, key | as the map: 16 slots on first add | - |
 | fastutil | ObjectOpenHashSet | 3: set, key array, key | constant DEFAULT_INITIAL_SIZE = 16 expected entries: a 33-slot key array (32 and the null-key slot) | - |
 | fastutil | ObjectArraySet (linear scan) | linear scan: set, array, then the keys | structural: exact-size array | - |

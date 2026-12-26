@@ -235,6 +235,10 @@ class BarChartTest {
                 Unit.RATIO, bars, List.of(new ReferenceLine(1.0, "equal to the median", true))).svg();
     }
 
+    private static final Pattern AXIS_UNIT = Pattern.compile(
+            "<text x=\"(\\d+)\" y=\"(\\d+)\" text-anchor=\"start\" fill=\"#6b7280\" font-size=\"11\">"
+                    + "([^<]*)</text>");
+
     private static List<String> tickLabels(String svg) {
         final List<String> labels = new ArrayList<>();
         final Matcher matcher = TICK.matcher(svg);
@@ -255,14 +259,13 @@ class BarChartTest {
 
     @Test
     void theLogarithmicAxisHasOneTickPerPowerOfTenUpToTheSmallestPowerAtLeastTheLargestBar() {
-        assertEquals(List.of("1.00×", "10.0×", "100×", "1.00K×"), tickLabels(logChart(1.2, 505)));
-        assertEquals(List.of("1.00×", "10.0×", "100×", "1.00K×", "10.0K×", "100K×"),
-                tickLabels(logChart(3, 38_700)));
-        assertEquals(List.of("1.00×", "10.0×", "100×", "1.00K×", "10.0K×", "100K×", "1.00M×"),
+        assertEquals(List.of("1", "10", "100", "1K"), tickLabels(logChart(1.2, 505)));
+        assertEquals(List.of("1", "10", "100", "1K", "10K", "100K"), tickLabels(logChart(3, 38_700)));
+        assertEquals(List.of("1", "10", "100", "1K", "10K", "100K", "1M"),
                 tickLabels(logChart(3, 689_000)));
-        assertEquals(List.of("1.00×", "10.0×", "100×", "1.00K×"), tickLabels(logChart(2, 1000)),
+        assertEquals(List.of("1", "10", "100", "1K"), tickLabels(logChart(2, 1000)),
                 "a largest bar that is exactly a power of ten ends the axis there");
-        assertEquals(List.of("1.00×", "10.0×", "100×", "1.00K×", "10.0K×"), tickLabels(logChart(2, 1000.5)));
+        assertEquals(List.of("1", "10", "100", "1K", "10K"), tickLabels(logChart(2, 1000.5)));
     }
 
     @Test
@@ -376,5 +379,166 @@ class BarChartTest {
         assertEquals(barStart + barWidth - 1, Integer.parseInt(atEnd.group(1)), "a tick at the value ends the bar");
         final int expectedHalf = barStart + Math.round(barWidth / 2.0f) - 1;
         assertTrue(Math.abs(expectedHalf - Integer.parseInt(atHalf.group(1))) <= 1, "half way, up to rounding");
+    }
+
+    // ---- the density of the linear axis and the unit written once ----
+
+    private static String axisChart(Unit unit, double... values) {
+        final List<Bar> bars = new ArrayList<>();
+        for (int index = 0; index < values.length; index++) {
+            bars.add(new Bar("row" + index, Implementation.JDK, values[index]));
+        }
+        return BarChart.ranked("probe-axis", "Axis probe", DESC, unit, bars, List.of()).svg();
+    }
+
+    private static List<String> axisUnits(String svg) {
+        final List<String> units = new ArrayList<>();
+        final Matcher matcher = AXIS_UNIT.matcher(svg);
+        while (matcher.find()) {
+            units.add(matcher.group(3));
+        }
+        return units;
+    }
+
+    private static int countOccurrences(String svg, String fragment) {
+        return svg.split(Pattern.quote(fragment), -1).length - 1;
+    }
+
+    private static int gridLines(String svg, String colour) {
+        return countOccurrences(svg, "stroke=\"" + colour + "\"/>");
+    }
+
+    @Test
+    void anAxisThatEndsAtOneHundredHasATickEveryTen() {
+        final String svg = axisChart(Unit.NANOSECONDS, 100);
+
+        assertEquals(List.of("0", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100"), tickLabels(svg));
+        assertEquals(11, gridLines(svg, ChartSupport.GRID));
+        assertEquals(0, gridLines(svg, ChartSupport.FINE_GRID), "every line is labelled where the labels fit");
+    }
+
+    @Test
+    void anAxisThatEndsAtOneThousandHasAGridLineEveryHundredInOneMultiple() {
+        final String svg = axisChart(Unit.NANOSECONDS, 1000);
+
+        assertEquals(List.of("0", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1.0"),
+                tickLabels(svg), "the axis is in microseconds, every label with one decimal, the first one 0");
+        assertEquals(11, gridLines(svg, ChartSupport.GRID) + gridLines(svg, ChartSupport.FINE_GRID));
+        assertEquals(List.of("µs"), axisUnits(svg));
+    }
+
+    /**
+     * A row label of this many characters leaves the plot about 180 pixels wide: ten grid lines are 20 pixels apart,
+     * too close for three-character labels, and every second one is 40 pixels apart, enough.
+     */
+    private static final int LONG_LABEL_LENGTH = 68;
+
+    private static String crowdedChart() {
+        final String longLabel = "a".repeat(LONG_LABEL_LENGTH);
+        return BarChart.ranked("probe-crowded", "Crowded axis", DESC, Unit.COUNT,
+                List.of(new Bar(longLabel, Implementation.JDK, 900_000)), List.of()).svg();
+    }
+
+    @Test
+    void whereTheLabelsCollideTheyStayOnACoarserStepAndTheLinesBetweenAreALighterUnlabelledGrid() {
+        final String svg = crowdedChart();
+
+        assertEquals(List.of("0", "200", "400", "600", "800"), tickLabels(svg));
+        assertEquals(5, gridLines(svg, ChartSupport.GRID), "one labelled line per label");
+        assertEquals(5, gridLines(svg, ChartSupport.FINE_GRID), "a grid line at every step of 100, ten in all");
+        assertEquals(List.of("K"), axisUnits(svg));
+    }
+
+    @Test
+    void theSecondaryGridIsLighterThanTheLabelledGridButNotWhite() {
+        final int labelled = Integer.parseInt(ChartSupport.GRID.substring(1), 16);
+        final int fine = Integer.parseInt(ChartSupport.FINE_GRID.substring(1), 16);
+
+        assertTrue(fine > labelled, "the secondary grid is lighter than the labelled grid");
+        assertTrue(fine < 0xffffff, "still visible on the white background");
+    }
+
+    @Test
+    void theTickLabelsOfACrowdedAxisNeverTouch() {
+        final String svg = crowdedChart();
+        final List<Integer> positions = tickPositions(svg);
+        final List<String> labels = tickLabels(svg);
+
+        for (int index = 1; index < positions.size(); index++) {
+            final int half = ChartSupport.textWidth(labels.get(index)) / 2;
+            final int previousHalf = ChartSupport.textWidth(labels.get(index - 1)) / 2;
+            assertTrue(positions.get(index) - half > positions.get(index - 1) + previousHalf);
+        }
+    }
+
+    @Test
+    void noTickLabelCarriesAUnitAndTheUnitStandsOnceRightOfTheLastLabelInsideTheCanvas() {
+        final String svg = chart(bars()).svg();
+        final List<String> labels = tickLabels(svg);
+        final List<Integer> positions = tickPositions(svg);
+
+        for (final String label : labels) {
+            assertTrue(label.matches("[0-9.]+"), "a bare number: " + label);
+        }
+        final Matcher unitText = AXIS_UNIT.matcher(svg);
+        assertTrue(unitText.find());
+        assertEquals("MB", unitText.group(3));
+        assertFalse(unitText.find(), "the unit is written once");
+        final int last = labels.size() - 1;
+        final int lastRight = positions.get(last) + ChartSupport.textWidth(labels.get(last)) / 2;
+        unitText.reset();
+        unitText.find();
+        final int unitLeft = Integer.parseInt(unitText.group(1));
+        assertTrue(unitLeft > lastRight, "the unit stands right of the last tick label");
+        assertTrue(unitLeft + ChartSupport.textWidth("MB") <= BarChart.WIDTH - ChartSupport.MARGIN,
+                "the unit stays inside the canvas margin");
+        assertEquals(baselineOfTickLabel(svg), Integer.parseInt(unitText.group(2)), "on the line of the tick labels");
+    }
+
+    private static int baselineOfTickLabel(String svg) {
+        final Matcher matcher = Pattern.compile("<text x=\"\\d+\" y=\"(\\d+)\" text-anchor=\"middle\" "
+                + "fill=\"#6b7280\" font-size=\"11\">").matcher(svg);
+        assertTrue(matcher.find());
+        return Integer.parseInt(matcher.group(1));
+    }
+
+    @Test
+    void anAxisInKilobytesHasBareLabelsWithTheSameNumberOfDecimals() {
+        final String svg = axisChart(Unit.BYTES, 1500);
+
+        assertEquals(List.of("0", "0.2", "0.4", "0.6", "0.8", "1.0", "1.2", "1.4", "1.6"), tickLabels(svg));
+        assertEquals(List.of("KB"), axisUnits(svg));
+    }
+
+    @Test
+    void anAxisInBytesIsInBytes() {
+        final String svg = axisChart(Unit.BYTES, 500);
+
+        assertEquals(List.of("0", "50", "100", "150", "200", "250", "300", "350", "400", "450", "500"),
+                tickLabels(svg));
+        assertEquals(List.of("B"), axisUnits(svg));
+    }
+
+    @Test
+    void aRatioChartWritesNoUnitOnItsAxis() {
+        final String svg = axisChart(Unit.RATIO, 1.5);
+
+        assertEquals(List.of(), axisUnits(svg));
+        for (final String label : tickLabels(svg)) {
+            assertFalse(label.contains("×"), label);
+        }
+    }
+
+    @Test
+    void theLogarithmicAxisHasNoSecondaryGridAndWritesItsUnitOnceOrNone() {
+        final String ratio = logChart(3, 505);
+        assertEquals(0, gridLines(ratio, ChartSupport.FINE_GRID));
+        assertEquals(List.of(), axisUnits(ratio));
+
+        final String time = BarChart.rankedLogarithmic("probe-log-time", "Log time", DESC, Unit.NANOSECONDS,
+                List.of(new Bar("row", Implementation.JDK, 505)), List.of()).svg();
+        assertEquals(List.of("1", "10", "100", "1K"), tickLabels(time));
+        assertEquals(List.of("ns"), axisUnits(time));
+        assertEquals(0, gridLines(time, ChartSupport.FINE_GRID));
     }
 }

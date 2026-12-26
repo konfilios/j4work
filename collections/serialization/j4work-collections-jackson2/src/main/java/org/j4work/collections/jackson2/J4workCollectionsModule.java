@@ -10,8 +10,10 @@ import com.fasterxml.jackson.databind.Module;
  * <p>A map with {@code int} or {@code long} keys is written as a JSON object whose field names are the keys, and a
  * set of {@code int} or {@code long} elements as a JSON array. The keys, the elements and the primitive values are
  * never boxed. Every implementation of the interfaces of the primitive collections is written; a map or a set is read
- * only into the concurrent hash class of its kind, from the interface, the concurrent interface or that class. The
- * table policy of a collection is not part of the JSON: the collection that is read has the default policy.
+ * only into the concurrent hash class of its kind, from the interface, the concurrent interface or that class, and a
+ * sorted map or set into the concurrent skip list class of its kind, from the sorted interface, the concurrent sorted
+ * interface or that class. The table policy of a collection is not part of the JSON: the collection that is read has
+ * the default policy.
  *
  * <p>Register it with {@code JsonMapper.builder().addModule(new J4workCollectionsModule())}, or let
  * {@code findAndAddModules()} discover it. A map or a set of objects is not handled here: Jackson handles it as a
@@ -22,7 +24,7 @@ public class J4workCollectionsModule extends Module {
     /**
      * The version of this artifact, which the version test compares with the version of the project.
      */
-    static final String VERSION_TEXT = "1.0.0";
+    static final String VERSION_TEXT = "1.1.0";
 
     private static final String MODULE_NAME = "J4workCollectionsModule";
 
@@ -53,5 +55,6 @@ public class J4workCollectionsModule extends Module {
     public void setupModule(SetupContext context) {
         context.addSerializers(new J4workCollectionsSerializers());
         context.addDeserializers(new J4workCollectionsDeserializers());
+        context.addDeserializers(new J4workSortedCollectionsDeserializers());
     }
 }

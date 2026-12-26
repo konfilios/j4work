@@ -24,8 +24,8 @@ eight scopes of the chm module that stand above it.
 | `primitive-map` | The maps from and to primitive types and their views. | 65 | 1,120 | 440 | 290 | 182 | 208 | 140 | 11,317 |
 | `primitive-set` | The sets of primitive elements and their views. | 11 | 134 | 58 | 32 | 14 | 30 | 32 | 1,263 |
 | `primitive-shared` | The nodes, iterators, spliterators and collectors that primitive maps and sets share. | 7 | 78 | 50 | 0 | 0 | 28 | 7 | 616 |
-| `chm-module` | The whole chm module. | 184 | 2,020 | 915 | 387 | 258 | 460 | 326 | 21,250 |
+| `chm-module` | The hash map packages of the module: the eight scopes above together. | 184 | 2,020 | 915 | 387 | 258 | 460 | 326 | 21,250 |
 | `eclipse-module` | The adapters for Eclipse Collections. | 99 | 2,159 | 1,868 | 0 | 112 | 179 | 162 | 13,199 |
 | `fastutil-module` | The adapters for fastutil. | 109 | 1,342 | 905 | 0 | 125 | 312 | 280 | 9,966 |
-| `primitive-module` | The interfaces of the primitive collections. | 32 | 595 | 595 | 0 | 0 | 0 | 6 | 1,486 |
+| `primitive-module` | The interfaces of the primitive collections. | 52 | 825 | 825 | 0 | 0 | 0 | 6 | 1,816 |
 | `function-module` | The functional interfaces over primitive types. | 30 | 30 | 30 | 0 | 0 | 0 | 0 | 166 |

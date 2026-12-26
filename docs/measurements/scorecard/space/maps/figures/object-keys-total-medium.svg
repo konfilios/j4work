@@ -22,14 +22,23 @@
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
 <line x1="356" y1="100" x2="356" y2="654" stroke="#e5e7eb"/>
 <text x="356" y="670" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="397" y1="100" x2="397" y2="654" stroke="#e5e7eb"/>
+<text x="397" y="670" text-anchor="middle" fill="#6b7280" font-size="11">5</text>
 <line x1="439" y1="100" x2="439" y2="654" stroke="#e5e7eb"/>
-<text x="439" y="670" text-anchor="middle" fill="#6b7280" font-size="11">10.0 KB</text>
+<text x="439" y="670" text-anchor="middle" fill="#6b7280" font-size="11">10</text>
+<line x1="480" y1="100" x2="480" y2="654" stroke="#e5e7eb"/>
+<text x="480" y="670" text-anchor="middle" fill="#6b7280" font-size="11">15</text>
 <line x1="522" y1="100" x2="522" y2="654" stroke="#e5e7eb"/>
-<text x="522" y="670" text-anchor="middle" fill="#6b7280" font-size="11">20.0 KB</text>
+<text x="522" y="670" text-anchor="middle" fill="#6b7280" font-size="11">20</text>
+<line x1="563" y1="100" x2="563" y2="654" stroke="#e5e7eb"/>
+<text x="563" y="670" text-anchor="middle" fill="#6b7280" font-size="11">25</text>
 <line x1="604" y1="100" x2="604" y2="654" stroke="#e5e7eb"/>
-<text x="604" y="670" text-anchor="middle" fill="#6b7280" font-size="11">30.0 KB</text>
+<text x="604" y="670" text-anchor="middle" fill="#6b7280" font-size="11">30</text>
+<line x1="646" y1="100" x2="646" y2="654" stroke="#e5e7eb"/>
+<text x="646" y="670" text-anchor="middle" fill="#6b7280" font-size="11">35</text>
 <line x1="687" y1="100" x2="687" y2="654" stroke="#e5e7eb"/>
-<text x="687" y="670" text-anchor="middle" fill="#6b7280" font-size="11">40.0 KB</text>
+<text x="687" y="670" text-anchor="middle" fill="#6b7280" font-size="11">40</text>
+<text x="700" y="670" text-anchor="start" fill="#6b7280" font-size="11">KB</text>
 <rect x="356" y="100" width="221" height="16" fill="#d97706"/>
 <rect x="576" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
 <text x="348" y="112" text-anchor="end" fill="#111827" font-size="12">Object2ObjectArrayMap (linear scan)</text>

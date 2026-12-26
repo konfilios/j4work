@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="226" viewBox="0 0 760 226" font-family="monospace" font-size="12" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="monospace" font-size="12" role="img">
 <title>Structure bytes at TINY (4 entries), long keys, int values, default headers, measured (12 bytes; arrays 16)</title>
-<desc>Structure bytes at TINY (4 entries), long keys, int values, default headers, measured (12 bytes; arrays 16): 4 rows, from 256 B (LongIntConcurrentHashMap) to 496 B (Long2IntOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
-<rect width="760" height="226" fill="#ffffff"/>
+<desc>Structure bytes at TINY (4 entries), long keys, int values, default headers, measured (12 bytes; arrays 16): 6 rows, from 248 B (ConcurrentSkipListMap (boxed)) to 496 B (Long2IntOpenHashMap). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<rect width="760" height="270" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Structure bytes at TINY (4 entries), long keys, int values, default headers,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">measured (12 bytes; arrays 16)</text>
 <rect x="445" y="53" width="10" height="10" fill="#6b7280"/>
@@ -14,32 +14,51 @@
 <text x="686" y="62" text-anchor="start" fill="#111827" font-size="12">fastutil</text>
 <rect x="61" y="76" width="3" height="12" fill="#111827"/>
 <text x="74" y="86" text-anchor="start" fill="#111827" font-size="12">tick: the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders)</text>
-<line x1="204" y1="100" x2="204" y2="192" stroke="#e5e7eb"/>
-<text x="204" y="208" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
-<line x1="304" y1="100" x2="304" y2="192" stroke="#e5e7eb"/>
-<text x="304" y="208" text-anchor="middle" fill="#6b7280" font-size="11">100 B</text>
-<line x1="403" y1="100" x2="403" y2="192" stroke="#e5e7eb"/>
-<text x="403" y="208" text-anchor="middle" fill="#6b7280" font-size="11">200 B</text>
-<line x1="503" y1="100" x2="503" y2="192" stroke="#e5e7eb"/>
-<text x="503" y="208" text-anchor="middle" fill="#6b7280" font-size="11">300 B</text>
-<line x1="602" y1="100" x2="602" y2="192" stroke="#e5e7eb"/>
-<text x="602" y="208" text-anchor="middle" fill="#6b7280" font-size="11">400 B</text>
-<line x1="702" y1="100" x2="702" y2="192" stroke="#e5e7eb"/>
-<text x="702" y="208" text-anchor="middle" fill="#6b7280" font-size="11">500 B</text>
-<rect x="204" y="100" width="255" height="16" fill="#2563eb"/>
-<rect x="458" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="112" text-anchor="end" fill="#111827" font-size="12">LongIntConcurrentHashMap</text>
-<text x="465" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">256 B</text>
-<rect x="204" y="122" width="263" height="16" fill="#16a34a"/>
-<rect x="458" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="134" text-anchor="end" fill="#111827" font-size="12">LongIntHashMap</text>
-<text x="473" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">264 B</text>
-<rect x="204" y="144" width="271" height="16" fill="#6b7280"/>
-<rect x="442" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="156" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
-<text x="481" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">272 B</text>
-<rect x="204" y="166" width="494" height="16" fill="#d97706"/>
-<rect x="689" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
-<text x="196" y="178" text-anchor="end" fill="#111827" font-size="12">Long2IntOpenHashMap</text>
-<text x="704" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">496 B</text>
+<line x1="233" y1="100" x2="233" y2="236" stroke="#e5e7eb"/>
+<text x="233" y="252" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="279" y1="100" x2="279" y2="236" stroke="#e5e7eb"/>
+<text x="279" y="252" text-anchor="middle" fill="#6b7280" font-size="11">50</text>
+<line x1="326" y1="100" x2="326" y2="236" stroke="#e5e7eb"/>
+<text x="326" y="252" text-anchor="middle" fill="#6b7280" font-size="11">100</text>
+<line x1="372" y1="100" x2="372" y2="236" stroke="#e5e7eb"/>
+<text x="372" y="252" text-anchor="middle" fill="#6b7280" font-size="11">150</text>
+<line x1="418" y1="100" x2="418" y2="236" stroke="#e5e7eb"/>
+<text x="418" y="252" text-anchor="middle" fill="#6b7280" font-size="11">200</text>
+<line x1="465" y1="100" x2="465" y2="236" stroke="#e5e7eb"/>
+<text x="465" y="252" text-anchor="middle" fill="#6b7280" font-size="11">250</text>
+<line x1="511" y1="100" x2="511" y2="236" stroke="#e5e7eb"/>
+<text x="511" y="252" text-anchor="middle" fill="#6b7280" font-size="11">300</text>
+<line x1="557" y1="100" x2="557" y2="236" stroke="#e5e7eb"/>
+<text x="557" y="252" text-anchor="middle" fill="#6b7280" font-size="11">350</text>
+<line x1="603" y1="100" x2="603" y2="236" stroke="#e5e7eb"/>
+<text x="603" y="252" text-anchor="middle" fill="#6b7280" font-size="11">400</text>
+<line x1="650" y1="100" x2="650" y2="236" stroke="#e5e7eb"/>
+<text x="650" y="252" text-anchor="middle" fill="#6b7280" font-size="11">450</text>
+<line x1="696" y1="100" x2="696" y2="236" stroke="#e5e7eb"/>
+<text x="696" y="252" text-anchor="middle" fill="#6b7280" font-size="11">500</text>
+<text x="713" y="252" text-anchor="start" fill="#6b7280" font-size="11">B</text>
+<rect x="233" y="100" width="230" height="16" fill="#6b7280"/>
+<rect x="454" y="97" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="112" text-anchor="end" fill="#111827" font-size="12">ConcurrentSkipListMap (boxed)</text>
+<text x="469" y="112" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">248 B</text>
+<rect x="233" y="122" width="237" height="16" fill="#2563eb"/>
+<rect x="469" y="119" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="134" text-anchor="end" fill="#111827" font-size="12">LongIntConcurrentHashMap</text>
+<text x="476" y="134" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">256 B</text>
+<rect x="233" y="144" width="244" height="16" fill="#2563eb"/>
+<rect x="469" y="141" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="156" text-anchor="end" fill="#111827" font-size="12">LongIntConcurrentSkipListMap</text>
+<text x="483" y="156" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">264 B</text>
+<rect x="233" y="166" width="244" height="16" fill="#16a34a"/>
+<rect x="469" y="163" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="178" text-anchor="end" fill="#111827" font-size="12">LongIntHashMap</text>
+<text x="483" y="178" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">264 B</text>
+<rect x="233" y="188" width="252" height="16" fill="#6b7280"/>
+<rect x="454" y="185" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="200" text-anchor="end" fill="#111827" font-size="12">ConcurrentHashMap (boxed)</text>
+<text x="491" y="200" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">272 B</text>
+<rect x="233" y="210" width="459" height="16" fill="#d97706"/>
+<rect x="684" y="207" width="3" height="22" fill="#111827" stroke="#ffffff" stroke-width="1"/>
+<text x="225" y="222" text-anchor="end" fill="#111827" font-size="12">Long2IntOpenHashMap</text>
+<text x="698" y="222" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">496 B</text>
 </svg>

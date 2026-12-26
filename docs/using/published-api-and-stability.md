@@ -13,14 +13,16 @@ documented behaviour.
 | Module | Package | Published types |
 |--------|---------|-----------------|
 | `j4work-function` | `org.j4work.function` | the functional interfaces over a primitive key and a value |
-| `j4work-collections-api` | `org.j4work.collections.primitive.map` | the interfaces of the primitive maps, one per combination of key and value and its concurrent sibling |
-| | `org.j4work.collections.primitive.set` | the interfaces of the primitive sets, one per key and its concurrent sibling |
+| `j4work-collections-api` | `org.j4work.collections.primitive.map` | the interfaces of the primitive maps, one per combination of key and value and its concurrent sibling, and for each the sorted interface (`SortedIntIntMap`) and its concurrent sibling (`ConcurrentSortedIntIntMap`) |
+| | `org.j4work.collections.primitive.set` | the interfaces of the primitive sets, one per key and its concurrent sibling, and for each the sorted interface (`SortedIntSet`) and its concurrent sibling (`ConcurrentSortedIntSet`) |
 | `j4work-collections` | `org.j4work.collections.chm` | `TablePolicy` |
 | | `...chm.generic.map` | `ViewlessConcurrentHashMap`, `ConcurrentHashMapKeySetView`, `AbstractConcurrentHashMap`, `AbstractJavaUtilConcurrentHashMap` |
 | | `...chm.generic.set` | `ObjectConcurrentHashSet`, `AbstractObjectConcurrentHashSet` |
 | | `...chm.primitive` | `PrimitiveCollectors` |
 | | `...chm.primitive.map` | `IntObjectConcurrentHashMap`, `IntIntConcurrentHashMap`, `IntLongConcurrentHashMap`, `IntDoubleConcurrentHashMap`, `LongObjectConcurrentHashMap`, `LongIntConcurrentHashMap`, `LongLongConcurrentHashMap`, `LongDoubleConcurrentHashMap`, `AbstractIntObjectConcurrentHashMap`, `AbstractIntIntConcurrentHashMap`, `AbstractIntLongConcurrentHashMap`, `AbstractIntDoubleConcurrentHashMap`, `AbstractLongObjectConcurrentHashMap`, `AbstractLongIntConcurrentHashMap`, `AbstractLongLongConcurrentHashMap`, `AbstractLongDoubleConcurrentHashMap` |
 | | `...chm.primitive.set` | `IntConcurrentHashSet`, `LongConcurrentHashSet`, `AbstractIntConcurrentHashSet`, `AbstractLongConcurrentHashSet` |
+| | `...skiplist.primitive.map` | `IntObjectConcurrentSkipListMap`, `IntIntConcurrentSkipListMap`, `IntLongConcurrentSkipListMap`, `IntDoubleConcurrentSkipListMap`, `LongObjectConcurrentSkipListMap`, `LongIntConcurrentSkipListMap`, `LongLongConcurrentSkipListMap`, `LongDoubleConcurrentSkipListMap` |
+| | `...skiplist.primitive.set` | `IntConcurrentSkipListSet`, `LongConcurrentSkipListSet` |
 
 ## The Eclipse Collections adapters
 
@@ -122,9 +124,9 @@ not in an exported package.
 
 A stream written by a release 1.x is readable by every later release 1.x. The serial forms the collections are written
 through (`ConcurrentHashMapSerialForm`, `ObjectConcurrentHashSetSerialForm`, `TablePolicySerialForm` and, for each of
-the ten primitive maps and sets, a class named after it such as `IntIntConcurrentHashMapSerialForm`) are not public
-classes, but their names and the names of their fields are part of that promise, because they are what the stream
-records.
+the ten primitive hash maps and sets, a class named after it such as `IntIntConcurrentHashMapSerialForm`, and for the
+ten skip lists such as `IntIntConcurrentSkipListMapSerialForm`) are not public classes, but their names and the names of
+their fields are part of that promise, because they are what the stream records.
 
 In a GraalVM native image each class of a stream must be registered; [the page on native images](native-image.md) says
 what the jars carry and what the application adds.

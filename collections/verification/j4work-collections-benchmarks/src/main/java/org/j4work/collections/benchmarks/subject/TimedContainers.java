@@ -6,6 +6,10 @@ import org.j4work.collections.chm.primitive.map.IntObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.map.LongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.IntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.LongConcurrentHashSet;
+import org.j4work.collections.skiplist.primitive.map.IntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.LongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -116,6 +120,37 @@ public final class TimedContainers {
     }
 
     /**
+     * j4work's int-keyed skip list map.
+     */
+    public static Function<Keys, TimedContainer> ofJ4workIntSkipListMap(
+            Supplier<IntObjectConcurrentSkipListMap<Object>> factory) {
+        return ofContainer(() -> j4workIntSkipListMap(factory.get()));
+    }
+
+    /**
+     * j4work's long-keyed skip list map.
+     */
+    public static Function<Keys, TimedContainer> ofJ4workLongSkipListMap(
+            Supplier<LongObjectConcurrentSkipListMap<Object>> factory) {
+        return ofContainer(() -> j4workLongSkipListMap(factory.get()));
+    }
+
+    /**
+     * j4work's int skip list set.
+     */
+    public static Function<Keys, TimedContainer> ofJ4workIntSkipListSet(Supplier<IntConcurrentSkipListSet> factory) {
+        return ofContainer(() -> j4workIntSkipListSet(factory.get()));
+    }
+
+    /**
+     * j4work's long skip list set.
+     */
+    public static Function<Keys, TimedContainer> ofJ4workLongSkipListSet(
+            Supplier<LongConcurrentSkipListSet> factory) {
+        return ofContainer(() -> j4workLongSkipListSet(factory.get()));
+    }
+
+    /**
      * A fastutil int-keyed map.
      */
     public static Function<Keys, TimedContainer> ofFastutilIntMap(Supplier<Int2ObjectMap<Object>> factory) {
@@ -201,6 +236,26 @@ public final class TimedContainers {
     }
 
     private static TimedContainer j4workLongSet(LongConcurrentHashSet set) {
+        return new LongSetContainer(set::contains, set::add, set::remove, set::size, set::isEmpty, set::clear,
+                () -> drainLongs(set.iterator()));
+    }
+
+    private static TimedContainer j4workIntSkipListMap(IntObjectConcurrentSkipListMap<Object> map) {
+        return new IntMapContainer(map::get, map::containsKey, map::put, map::remove, map::size, map::isEmpty,
+                map::clear, () -> drainInts(map.keyIterator()), () -> drainObjects(map.valueIterator()));
+    }
+
+    private static TimedContainer j4workLongSkipListMap(LongObjectConcurrentSkipListMap<Object> map) {
+        return new LongMapContainer(map::get, map::containsKey, map::put, map::remove, map::size, map::isEmpty,
+                map::clear, () -> drainLongs(map.keyIterator()), () -> drainObjects(map.valueIterator()));
+    }
+
+    private static TimedContainer j4workIntSkipListSet(IntConcurrentSkipListSet set) {
+        return new IntSetContainer(set::contains, set::add, set::remove, set::size, set::isEmpty, set::clear,
+                () -> drainInts(set.iterator()));
+    }
+
+    private static TimedContainer j4workLongSkipListSet(LongConcurrentSkipListSet set) {
         return new LongSetContainer(set::contains, set::add, set::remove, set::size, set::isEmpty, set::clear,
                 () -> drainLongs(set.iterator()));
     }
