@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -242,6 +244,36 @@ class IntDoubleConcurrentSkipListMapContractTest {
         positiveZero.put(1, 0.0);
         negativeZero.put(1, -0.0);
         assertNotEquals(positiveZero, negativeZero);
+    }
+
+    @Test
+    void pollLastEndsAndHandsOverANanHeldByTheGreatestKey() {
+        final IntDoubleConcurrentSkipListMap map = new IntDoubleConcurrentSkipListMap();
+        map.put(1, 10);
+        map.put(2, Double.NaN);
+        final double[] handed = new double[2];
+        final boolean polled = assertTimeoutPreemptively(Duration.ofSeconds(5), () -> map.pollLast((key, value) -> {
+            handed[0] = key;
+            handed[1] = value;
+        }));
+        assertTrue(polled);
+        assertArrayEquals(new double[] {2, Double.NaN}, handed);
+        assertFalse(map.containsKey(2));
+    }
+
+    @Test
+    void pollFirstEndsAndHandsOverANanHeldByTheLeastKey() {
+        final IntDoubleConcurrentSkipListMap map = new IntDoubleConcurrentSkipListMap();
+        map.put(1, Double.NaN);
+        map.put(2, 20);
+        final double[] handed = new double[2];
+        final boolean polled = assertTimeoutPreemptively(Duration.ofSeconds(5), () -> map.pollFirst((key, value) -> {
+            handed[0] = key;
+            handed[1] = value;
+        }));
+        assertTrue(polled);
+        assertArrayEquals(new double[] {1, Double.NaN}, handed);
+        assertFalse(map.containsKey(1));
     }
 
     @Test

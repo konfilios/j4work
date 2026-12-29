@@ -37,14 +37,14 @@ dependency is
 <dependency>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
 </dependency>
 ```
 
 or, with Gradle,
 
 ```kotlin
-implementation("org.j4work.collections:j4work-collections:1.1.0")
+implementation("org.j4work.collections:j4work-collections:1.1.1")
 ```
 
 It brings the interfaces of the primitive maps and sets (`j4work-collections-api`) and their functional
@@ -248,7 +248,7 @@ text is typed:
 
 ## Versioning and compatibility
 
-The latest release is `1.1.0`. Releases follow semantic versioning: a published type or method is not removed or changed
+The latest release is `1.1.1`. Releases follow semantic versioning: a published type or method is not removed or changed
 incompatibly without a deprecation in an earlier release. What is published API and what the promise covers is on
 the page [published API and stability](docs/using/published-api-and-stability.md). The jars run on Java 17 and
 newer; the build compiles with JDK 21 and runs the tests of `j4work-collections` and

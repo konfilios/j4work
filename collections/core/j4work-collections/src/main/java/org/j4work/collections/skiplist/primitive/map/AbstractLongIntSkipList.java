@@ -1161,7 +1161,7 @@ abstract class AbstractLongIntSkipList {
      */
     private static boolean deleteLast(LongIntMapNode node, int expectedValue) {
         synchronized (node) {
-            if (isDeleted(node) || node.next != null || node.value != expectedValue) {
+            if (isDeleted(node) || node.next != null || !sameValue(node.value, expectedValue)) {
                 return false;
             }
             return NEXT.compareAndSet(node, null, new LongIntMapMarker(null));

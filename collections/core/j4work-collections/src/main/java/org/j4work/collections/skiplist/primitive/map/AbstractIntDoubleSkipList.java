@@ -1161,7 +1161,7 @@ abstract class AbstractIntDoubleSkipList {
      */
     private static boolean deleteLast(IntDoubleMapNode node, double expectedValue) {
         synchronized (node) {
-            if (isDeleted(node) || node.next != null || node.value != expectedValue) {
+            if (isDeleted(node) || node.next != null || !sameValue(node.value, expectedValue)) {
                 return false;
             }
             return NEXT.compareAndSet(node, null, new IntDoubleMapMarker(null));

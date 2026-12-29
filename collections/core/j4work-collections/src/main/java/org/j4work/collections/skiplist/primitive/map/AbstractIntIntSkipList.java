@@ -1161,7 +1161,7 @@ abstract class AbstractIntIntSkipList {
      */
     private static boolean deleteLast(IntIntMapNode node, int expectedValue) {
         synchronized (node) {
-            if (isDeleted(node) || node.next != null || node.value != expectedValue) {
+            if (isDeleted(node) || node.next != null || !sameValue(node.value, expectedValue)) {
                 return false;
             }
             return NEXT.compareAndSet(node, null, new IntIntMapMarker(null));
