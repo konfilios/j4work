@@ -144,13 +144,13 @@ results written to a directory of your choice:
         org.j4work.collections.benchmarks.cli.paired.PairedTool chm <rounds> <threads>      # for example: 3 1,4
 
 The paired suites are the subcommands `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`,
-`primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map` and
-`primitive-set` of `PairedTool`, and they follow the same interleaved protocol as the scripts. The optional arguments
-after the threads are the arms, the operations and `aa` for an A/A control, and a `-` keeps the default of that
-position.
-Each run writes `<suite>-paired.txt`, with the medians, minima and maxima of the per-round ratios and the gate verdicts,
-and `<suite>-paired-raw.json`, with every score, into the directory. Record `/proc/loadavg` before and after the run
-next to them: a result is evidence for a gate only if the load is below the bound of [the protocol](#the-protocol).
+`primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set`
+and `skiplist-view-walk` of `PairedTool`, and they follow the same interleaved protocol as the scripts. The optional
+arguments after the threads are the arms, the operations and `aa` for an A/A control, and a `-` keeps the default of
+that position. Each run writes `<suite>-paired.txt`, with the medians, minima and maxima of the per-round ratios and the
+gate verdicts, and `<suite>-paired-raw.json`, with every score, into the directory. Record `/proc/loadavg` before and
+after the run next to them: a result is evidence for a gate only if the load is below the bound of
+[the protocol](#the-protocol).
 
 ## The primitive suites
 

@@ -1,18 +1,18 @@
 # Sets: instance sizes
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-c9db66c731cd`.
+headers, run `space-395b0e57e87e`.
 
 **How many bytes is each object a set allocates?**
 
 Up: [sets](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
+[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
 
 Bytes of one instance, from JOL's layout of the class (alignment padding included): under the default header on JDK 21,
 and measured on JDK 25 with compact object headers (`-XX:+UseCompactObjectHeaders`), which is the tick on each bar.
 Classes that serve both maps and sets, such as the shared table core, are listed on both families' pages.
 
-![Instance size of one object, default header, 19 classes: from 16 B (HashSet) to 152 B (chm.internal.table.CounterCell). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/objects-instance-sizes.svg)
+![Instance size of one object, default header, 23 classes: from 16 B (HashSet) to 152 B (chm.internal.table.CounterCell). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/objects-instance-sizes.svg)
 
 | implementation | class | Default header | Compact headers (JDK 25) |
 |----------------|-------|---------------:|-------------------------:|
@@ -32,6 +32,10 @@ Classes that serve both maps and sets, such as the shared table core, are listed
 | j4work | `org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet` | 24 | 16 |
 | j4work | `org.j4work.collections.skiplist.primitive.set.IntSetNode` | 24 | 16 |
 | j4work | `org.j4work.collections.skiplist.primitive.set.IntSetIndex` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.primitive.set.IntSkipListSetView` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.primitive.set.IntSkipListCursor` | 40 | 32 |
 | j4work | `org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet` | 24 | 16 |
 | j4work | `org.j4work.collections.skiplist.primitive.set.LongSetNode` | 24 | 24 |
 | j4work | `org.j4work.collections.skiplist.primitive.set.LongSetIndex` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.primitive.set.LongSkipListSetView` | 32 | 32 |
+| j4work | `org.j4work.collections.skiplist.primitive.set.LongSkipListCursor` | 48 | 48 |

@@ -37,6 +37,26 @@ import org.j4work.collections.skiplist.primitive.map.LongDoubleConcurrentSkipLis
 import org.j4work.collections.skiplist.primitive.map.LongObjectConcurrentSkipListMap;
 import org.j4work.collections.skiplist.primitive.set.IntConcurrentSkipListSet;
 import org.j4work.collections.skiplist.primitive.set.LongConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.map.IntObjectSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.IntIntSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.IntLongSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.IntDoubleSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.LongObjectSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.LongIntSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor;
+import org.j4work.collections.skiplist.primitive.map.LongDoubleSkipListCursor;
+import org.j4work.collections.skiplist.primitive.set.IntSkipListCursor;
+import org.j4work.collections.skiplist.primitive.set.LongSkipListCursor;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -45,10 +65,10 @@ import java.util.stream.Stream;
 
 /**
  * What the gate tests of the published API share: the twenty-three published collection classes (thirteen hash
- * collections and ten skip lists) and {@code TablePolicy}, the thirteen public abstract bases of the extension layer of
- * the hash collections, and the class of collectors (the thirty-eight types that make the API), the eight exported
- * packages of the module, and one instance of each type. The abstract bases of the skip lists are package-private and
- * not in the list.
+ * collections and ten skip lists) and {@code TablePolicy}, the twenty-three public abstract bases of the extension
+ * layer (thirteen of the hash collections and ten of the skip lists), the class of collectors and the ten cursors of
+ * the skip lists (the fifty-eight types that make the API), the eight exported packages of the module, and one
+ * instance of each type.
  */
 final class PublishedApi {
 
@@ -134,8 +154,9 @@ final class PublishedApi {
             .filter(type -> type != ConcurrentHashMapKeySetView.class).toList();
 
     /**
-     * The thirteen public abstract bases: the generic map base and its java.util layer, the
-     * generic set base, the eight primitive map bases and the two primitive set bases.
+     * The twenty-three public abstract bases. Thirteen of the hash collections: the generic map base and its
+     * java.util layer, the generic set base, the eight primitive map bases and the two primitive set bases. Ten of the
+     * skip lists: eight primitive map bases and two primitive set bases.
      */
     static final List<Class<?>> BASES = List.of(
             AbstractConcurrentHashMap.class, AbstractJavaUtilConcurrentHashMap.class,
@@ -144,7 +165,12 @@ final class PublishedApi {
             AbstractIntDoubleConcurrentHashMap.class, AbstractLongObjectConcurrentHashMap.class,
             AbstractLongIntConcurrentHashMap.class, AbstractLongLongConcurrentHashMap.class,
             AbstractLongDoubleConcurrentHashMap.class, AbstractIntConcurrentHashSet.class,
-            AbstractLongConcurrentHashSet.class);
+            AbstractLongConcurrentHashSet.class,
+            AbstractIntObjectConcurrentSkipListMap.class, AbstractIntIntConcurrentSkipListMap.class,
+            AbstractIntLongConcurrentSkipListMap.class, AbstractIntDoubleConcurrentSkipListMap.class,
+            AbstractLongObjectConcurrentSkipListMap.class, AbstractLongIntConcurrentSkipListMap.class,
+            AbstractLongLongConcurrentSkipListMap.class, AbstractLongDoubleConcurrentSkipListMap.class,
+            AbstractIntConcurrentSkipListSet.class, AbstractLongConcurrentSkipListSet.class);
 
     private static final List<Class<?>> POLICY = List.of(TablePolicy.class);
 
@@ -154,10 +180,21 @@ final class PublishedApi {
     static final List<Class<?>> FACTORIES = List.of(PrimitiveCollectors.class);
 
     /**
-     * The twenty-four types of the published API that are not an extension point (the twenty-three collections and the
-     * table policy), then the thirteen bases, then the class of collectors: thirty-eight types.
+     * The ten cursor classes of the skip lists: eight of the primitive maps and two of the sets. A cursor is neither a
+     * collection nor a base; only the protected factory of a skip list base creates one.
      */
-    static final List<Class<?>> ALL = Stream.of(COLLECTIONS, POLICY, BASES, FACTORIES)
+    static final List<Class<?>> CURSORS = List.of(
+            IntObjectSkipListCursor.class, IntIntSkipListCursor.class,
+            IntLongSkipListCursor.class, IntDoubleSkipListCursor.class,
+            LongObjectSkipListCursor.class, LongIntSkipListCursor.class,
+            LongLongSkipListCursor.class, LongDoubleSkipListCursor.class,
+            IntSkipListCursor.class, LongSkipListCursor.class);
+
+    /**
+     * The twenty-four types of the published API that are not an extension point (the twenty-three collections and the
+     * table policy), then the twenty-three bases, then the class of collectors and the ten cursors: fifty-eight types.
+     */
+    static final List<Class<?>> ALL = Stream.of(COLLECTIONS, POLICY, BASES, FACTORIES, CURSORS)
             .flatMap(List::stream).toList();
 
     private PublishedApi() {
@@ -178,8 +215,8 @@ final class PublishedApi {
     }
 
     /**
-     * A new instance of a collection class, {@code TablePolicy.DEFAULT} for the policy, and null for a base,
-     * which has no public constructor to call.
+     * A new instance of a collection class, {@code TablePolicy.DEFAULT} for the policy, and null for a base or a
+     * cursor, which have no public constructor to call.
      */
     static Object instanceOf(Class<?> type) {
         if (type == TablePolicy.class) {

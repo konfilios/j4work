@@ -87,7 +87,7 @@ class LongObjectSkipListWalker<V> {
                 upcomingValue = value;
                 return;
             }
-            node = AbstractLongObjectSkipList.nextLive(node);
+            node = AbstractLongObjectConcurrentSkipListMap.nextLive(node);
         }
         upcoming = null;
         upcomingValue = null;
@@ -111,7 +111,7 @@ class LongObjectSkipListWalker<V> {
             throw new NoSuchElementException("the walk has no more mappings");
         }
         takenValue = upcomingValue;
-        settle(AbstractLongObjectSkipList.nextLive(node));
+        settle(AbstractLongObjectConcurrentSkipListMap.nextLive(node));
         return node;
     }
 

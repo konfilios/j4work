@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  */
 class IntLongSkipListDescendingWalker {
 
-    private final AbstractIntLongSkipList list;
+    private final AbstractIntLongConcurrentSkipListMap list;
 
     /**
      * The inclusive lower bound: no key below it is shown.
@@ -37,8 +37,8 @@ class IntLongSkipListDescendingWalker {
      * @param greatest the live node of the greatest key to show, or null for an empty walk
      * @param lowerBound the least key to show
      */
-    IntLongSkipListDescendingWalker(AbstractIntLongSkipList list, @Nullable IntLongMapNode greatest,
-            int lowerBound) {
+    IntLongSkipListDescendingWalker(AbstractIntLongConcurrentSkipListMap list,
+            @Nullable IntLongMapNode greatest, int lowerBound) {
         this.list = list;
         this.lowerBound = lowerBound;
         this.upcoming = withinBound(greatest);

@@ -13,6 +13,7 @@ import java.util.Objects;
 import java.util.OptionalDouble;
 import java.util.OptionalLong;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.DoubleBinaryOperator;
 import java.util.function.LongToDoubleFunction;
 import java.util.stream.Stream;
@@ -37,7 +38,8 @@ import org.jspecify.annotations.Nullable;
  * index is half as dense as the JDK's.
  *
  * <p>This map implements {@code ConcurrentSortedLongDoubleMap}, which states what it guarantees to several threads. It
- * does not implement {@code java.util.Map} and has no boxed overload.
+ * does not implement {@code java.util.Map} and has no boxed overload. {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of the mappings between two keys.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -84,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code putEntry}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
+public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleConcurrentSkipListMap
         implements ConcurrentSortedLongDoubleMap, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -152,7 +154,10 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         }
     }
 
-    private static int lengthOf(long[] keys, double[] values) {
+    /**
+     * Returns the common length of the two arrays, which must be there and of one length.
+     */
+    static int lengthOf(long[] keys, double[] values) {
         Objects.requireNonNull(keys, "keys");
         Objects.requireNonNull(values, "values");
         if (keys.length != values.length) {
@@ -162,7 +167,10 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         return keys.length;
     }
 
-    private static long keyOf(Map.Entry<? extends Long, ?> entry) {
+    /**
+     * Returns the key of the entry, which must not be null.
+     */
+    static long keyOf(Map.Entry<? extends Long, ?> entry) {
         final Long key = entry.getKey();
         if (key == null) {
             throw new NullPointerException("source holds a null key");
@@ -170,7 +178,10 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         return key;
     }
 
-    private static double valueOf(Map.Entry<? extends Long, ? extends Double> entry) {
+    /**
+     * Returns the value of the entry, which must not be null.
+     */
+    static double valueOf(Map.Entry<? extends Long, ? extends Double> entry) {
         final Double value = entry.getValue();
         if (value == null) {
             throw new NullPointerException("source maps key " + entry.getKey() + " to null");
@@ -419,7 +430,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoEntries();
     }
 
     /**
@@ -428,10 +439,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public void clear() {
-        LongDoubleMapNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearEntries();
     }
 
     /**
@@ -458,7 +466,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public void forEach(LongDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(new LongDoubleSkipListWalker(firstNode()), action);
+        forEachIn(newWalker(Long.MIN_VALUE, Long.MAX_VALUE), action);
     }
 
     /**
@@ -467,7 +475,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public boolean forEachWhile(LongDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(new LongDoubleSkipListWalker(firstNode()), predicate);
+        return testWhile(newWalker(Long.MIN_VALUE, Long.MAX_VALUE), predicate);
     }
 
     /**
@@ -477,14 +485,22 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public boolean removeIf(LongDoublePredicate filter) {
         Objects.requireNonNull(filter, "filter");
+        return removeMatching(this, newWalker(Long.MIN_VALUE, Long.MAX_VALUE), filter);
+    }
+
+    /**
+     * Removes from the list the mappings of the walk that the filter accepts, each only while it still holds the value
+     * the filter saw; returns whether it removed any.
+     */
+    static boolean removeMatching(AbstractLongDoubleConcurrentSkipListMap list, LongDoubleSkipListWalker walker,
+            LongDoublePredicate filter) {
         boolean changed = false;
-        final LongDoubleSkipListWalker walker = new LongDoubleSkipListWalker(firstNode());
         while (walker.hasNext()) {
             final LongDoubleMapNode node = walker.nextNode();
             final long key = node.key;
             final double value = node.value;
             if (filter.test(key, value)) {
-                changed |= removeEntry(key, value);
+                changed |= list.removeEntry(key, value);
             }
         }
         return changed;
@@ -497,9 +513,16 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public void replaceAll(LongDoubleToDoubleFunction function) {
         Objects.requireNonNull(function, "function");
-        final LongDoubleSkipListWalker walker = new LongDoubleSkipListWalker(firstNode());
+        replaceValues(this, newWalker(Long.MIN_VALUE, Long.MAX_VALUE), function);
+    }
+
+    /**
+     * Replaces the value of each mapping of the walk by the result of the function.
+     */
+    static void replaceValues(AbstractLongDoubleConcurrentSkipListMap list, LongDoubleSkipListWalker walker,
+            LongDoubleToDoubleFunction function) {
         while (walker.hasNext()) {
-            replaceValueOf(walker.nextNode(), function);
+            list.replaceValueOf(walker.nextNode(), function);
         }
     }
 
@@ -510,7 +533,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public PrimitiveIterator.OfLong keyIterator() {
-        return new LongDoubleSkipListKeyIterator(new LongDoubleSkipListWalker(firstNode()));
+        return newKeyIterator(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -518,7 +541,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public PrimitiveIterator.OfDouble valueIterator() {
-        return new LongDoubleSkipListValueIterator(new LongDoubleSkipListWalker(firstNode()));
+        return newValueIterator(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -530,7 +553,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public EnhancedLongStream keyStream() {
-        return keyStreamOf(keyIterator());
+        return keyStreamOf(newKeySpliterator(Long.MIN_VALUE, Long.MAX_VALUE));
     }
 
     /**
@@ -542,7 +565,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public EnhancedDoubleStream valueStream() {
-        return valueStreamOf(valueIterator());
+        return valueStreamOf(newValueSpliterator(Long.MIN_VALUE, Long.MAX_VALUE));
     }
 
     /**
@@ -554,18 +577,23 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public <T> Stream<T> stream(LongDoubleToObjectFunction<? extends T> mapper) {
         Objects.requireNonNull(mapper, "mapper");
-        return StreamSupport.stream(
-                new LongDoubleSkipListMappedSpliterator<>(new LongDoubleSkipListWalker(firstNode()), mapper), false);
+        return StreamSupport.stream(newMappedSpliterator(Long.MIN_VALUE, Long.MAX_VALUE, mapper), false);
     }
 
-    private static void forEachIn(LongDoubleSkipListWalker walker, LongDoubleConsumer action) {
+    /**
+     * Runs the action on each mapping of the walk.
+     */
+    static void forEachIn(LongDoubleSkipListWalker walker, LongDoubleConsumer action) {
         while (walker.hasNext()) {
             final LongDoubleMapNode node = walker.nextNode();
             action.accept(node.key, node.value);
         }
     }
 
-    private static boolean testWhile(LongDoubleSkipListWalker walker, LongDoublePredicate predicate) {
+    /**
+     * Runs the predicate on the mappings of the walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(LongDoubleSkipListWalker walker, LongDoublePredicate predicate) {
         while (walker.hasNext()) {
             final LongDoubleMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -575,21 +603,25 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         return true;
     }
 
-    private static EnhancedLongStream keyStreamOf(PrimitiveIterator.OfLong iterator) {
-        return EnhancedLongStream.of(
-                StreamSupport.longStream(new LongDoubleSkipListKeySpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of keys as a stream.
+     */
+    static EnhancedLongStream keyStreamOf(Spliterator.OfLong spliterator) {
+        return EnhancedLongStream.of(StreamSupport.longStream(spliterator, false));
     }
 
-    private static EnhancedDoubleStream valueStreamOf(PrimitiveIterator.OfDouble iterator) {
-        return EnhancedDoubleStream.of(
-                StreamSupport.doubleStream(new LongDoubleSkipListValueSpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of values as a stream.
+     */
+    static EnhancedDoubleStream valueStreamOf(Spliterator.OfDouble spliterator) {
+        return EnhancedDoubleStream.of(StreamSupport.doubleStream(spliterator, false));
     }
 
     /**
      * Fills {@code initial} with the keys the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static long[] collectKeys(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
+    static long[] collectKeys(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
         long[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -609,7 +641,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      * Fills {@code initial} with the values the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static double[] collectValues(PrimitiveIterator.OfDouble iterator, double[] initial, boolean exact) {
+    static double[] collectValues(PrimitiveIterator.OfDouble iterator, double[] initial, boolean exact) {
         double[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -639,7 +671,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findFirstKey() {
-        return optionalOf(firstNode());
+        return findFirstEntryKey();
     }
 
     /**
@@ -647,7 +679,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findLastKey() {
-        return optionalOf(lastNode());
+        return findLastEntryKey();
     }
 
     /**
@@ -673,7 +705,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findFloorKey(long key) {
-        return optionalOf(floorNode(key, true));
+        return findFloorEntryKey(key);
     }
 
     /**
@@ -681,7 +713,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findCeilingKey(long key) {
-        return optionalOf(ceilingNode(key, true));
+        return findCeilingEntryKey(key);
     }
 
     /**
@@ -689,7 +721,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findLowerKey(long key) {
-        return optionalOf(floorNode(key, false));
+        return findLowerEntryKey(key);
     }
 
     /**
@@ -697,7 +729,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public OptionalLong findHigherKey(long key) {
-        return optionalOf(ceilingNode(key, false));
+        return findHigherEntryKey(key);
     }
 
     /**
@@ -732,14 +764,10 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         return keyOrDefault(ceilingNode(key, false), absentKey);
     }
 
-    private static OptionalLong optionalOf(@Nullable LongDoubleMapNode node) {
-        if (node == null) {
-            return OptionalLong.empty();
-        }
-        return OptionalLong.of(node.key);
-    }
-
-    private static long keyOrDefault(@Nullable LongDoubleMapNode node, long absentKey) {
+    /**
+     * Returns the key of the node, or {@code absentKey} for no node.
+     */
+    static long keyOrDefault(@Nullable LongDoubleMapNode node, long absentKey) {
         if (node == null) {
             return absentKey;
         }
@@ -790,7 +818,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public void forEach(long firstKey, long lastKey, LongDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(rangeWalker(firstKey, lastKey), action);
+        forEachIn(newWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -799,7 +827,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public boolean forEachWhile(long firstKey, long lastKey, LongDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeWalker(firstKey, lastKey), predicate);
+        return testWhile(newWalker(firstKey, lastKey), predicate);
     }
 
     /**
@@ -807,7 +835,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public long[] keysToArray(long firstKey, long lastKey) {
-        return collectKeys(new LongDoubleSkipListKeyIterator(rangeWalker(firstKey, lastKey)), new long[0], true);
+        return collectKeys(newKeyIterator(firstKey, lastKey), new long[0], true);
     }
 
     /**
@@ -815,7 +843,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public EnhancedLongStream keyStream(long firstKey, long lastKey) {
-        return keyStreamOf(new LongDoubleSkipListKeyIterator(rangeWalker(firstKey, lastKey)));
+        return keyStreamOf(newKeySpliterator(firstKey, lastKey));
     }
 
     /**
@@ -823,27 +851,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public boolean removeRange(long firstKey, long lastKey) {
-        final LongDoubleSkipListWalker walker = rangeWalker(firstKey, lastKey);
-        boolean changed = false;
-        while (walker.hasNext()) {
-            changed |= removeEntry(walker.nextNode().key);
-        }
-        return changed;
-    }
-
-    /**
-     * Returns a walk over the mappings from the first key to the last key, both inclusive, positioned when this method
-     * is called.
-     */
-    private LongDoubleSkipListWalker rangeWalker(long firstKey, long lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new LongDoubleSkipListWalker(ceilingNode(firstKey, true), lastKey);
-    }
-
-    private static void requireOrderedBounds(long firstKey, long lastKey) {
-        if (firstKey > lastKey) {
-            throw new IllegalArgumentException("firstKey (" + firstKey + ") is greater than lastKey (" + lastKey + ")");
-        }
+        return removeEntryRange(firstKey, lastKey);
     }
 
     // ---- descending ranges ----
@@ -854,11 +862,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public void forEachDescending(long firstKey, long lastKey, LongDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        final LongDoubleSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
-        while (walker.hasNext()) {
-            final LongDoubleMapNode node = walker.nextNode();
-            action.accept(node.key, node.value);
-        }
+        forEachIn(newDescendingWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -867,7 +871,23 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
     @Override
     public boolean forEachWhileDescending(long firstKey, long lastKey, LongDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        final LongDoubleSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
+        return testWhile(newDescendingWalker(firstKey, lastKey), predicate);
+    }
+
+    /**
+     * Runs the action on each mapping of the descending walk.
+     */
+    static void forEachIn(LongDoubleSkipListDescendingWalker walker, LongDoubleConsumer action) {
+        while (walker.hasNext()) {
+            final LongDoubleMapNode node = walker.nextNode();
+            action.accept(node.key, node.value);
+        }
+    }
+
+    /**
+     * Runs the predicate on the mappings of the descending walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(LongDoubleSkipListDescendingWalker walker, LongDoublePredicate predicate) {
         while (walker.hasNext()) {
             final LongDoubleMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -882,7 +902,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public long[] keysToArrayDescending(long firstKey, long lastKey) {
-        return collectKeys(descendingKeyIterator(firstKey, lastKey), new long[0], true);
+        return collectKeys(newDescendingKeyIterator(firstKey, lastKey), new long[0], true);
     }
 
     /**
@@ -890,20 +910,34 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public EnhancedLongStream keyStreamDescending(long firstKey, long lastKey) {
-        return keyStreamOf(descendingKeyIterator(firstKey, lastKey));
+        return keyStreamOf(new LongDoubleSkipListKeySpliterator(newDescendingKeyIterator(firstKey, lastKey)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongDoubleMap range(long firstKey, long lastKey) {
+        requireOrderedBounds(firstKey, lastKey);
+        return new LongDoubleSkipListMapView(this, firstKey, lastKey);
     }
 
     /**
-     * Returns a walk over the mappings from the last key down to the first key, both inclusive, positioned when this
-     * method is called.
+     * {@inheritDoc}
      */
-    private LongDoubleSkipListDescendingWalker descendingWalker(long firstKey, long lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new LongDoubleSkipListDescendingWalker(this, floorNode(lastKey, true), firstKey);
+    @Override
+    public ConcurrentSortedLongDoubleMap rangeFrom(long firstKey) {
+        return new LongDoubleSkipListMapView(this, firstKey, Long.MAX_VALUE);
     }
 
-    private PrimitiveIterator.OfLong descendingKeyIterator(long firstKey, long lastKey) {
-        return new LongDoubleSkipListDescendingKeyIterator(descendingWalker(firstKey, lastKey));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongDoubleMap rangeUpTo(long lastKey) {
+        return new LongDoubleSkipListMapView(this, Long.MIN_VALUE, lastKey);
     }
 
     // ---- Object methods ----
@@ -913,13 +947,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final LongDoubleSkipListWalker walker = new LongDoubleSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final LongDoubleMapNode node = walker.nextNode();
-            total += Long.hashCode(node.key) ^ Double.hashCode(node.value);
-        }
-        return total;
+        return entriesHashCode(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -927,17 +955,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('{');
-        final LongDoubleSkipListWalker walker = new LongDoubleSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final LongDoubleMapNode node = walker.nextNode();
-            text.append(node.key).append('=').append(node.value);
-            if (walker.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append('}').toString();
+        return entriesToString(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -949,16 +967,7 @@ public class LongDoubleConcurrentSkipListMap extends AbstractLongDoubleSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof LongDoubleMap that && holdsEveryMappingOf(this, that)
-                && holdsEveryMappingOf(that, this);
-    }
-
-    /**
-     * Returns whether every mapping of {@code contained} is in {@code holder} with the same value.
-     */
-    private static boolean holdsEveryMappingOf(LongDoubleMap holder, LongDoubleMap contained) {
-        return contained.forEachWhile((key, value) ->
-                holder.containsKey(key) && sameValue(holder.getOrDefault(key, value), value));
+        return other instanceof LongDoubleMap that && hasSameEntriesAs(Long.MIN_VALUE, Long.MAX_VALUE, that);
     }
 
     /**

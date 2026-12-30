@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2026-12-30
+suite: skiplist-view-walk
+run: 20261230T010613Z
+rounds: 9
+threads: 1,4
+loadavg before: 0.83 1.28 1.51 1/678 3148941
+loadavg after: 3.46 3.07 2.58 2/686 3157855

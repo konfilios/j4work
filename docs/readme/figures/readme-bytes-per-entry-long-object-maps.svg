@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="240" viewBox="0 0 760 240" font-family="monospace" font-size="12" role="img">
 <title>Bytes per entry of a concurrent map with long keys and object values, at 1.05M entries (lower is better)</title>
-<desc>Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-c9db66c731cd: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<desc>Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-395b0e57e87e: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
 <rect width="760" height="240" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Bytes per entry of a concurrent map with long keys and object values,</text>
 <text x="16" y="46" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">at 1.05M entries (lower is better)</text>

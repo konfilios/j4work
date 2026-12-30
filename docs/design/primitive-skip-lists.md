@@ -116,18 +116,60 @@ fails the test.
 
 ## Ranges, order and the descending walk
 
-A range is given as two arguments to the operation that needs it, and both bounds are inclusive. A half-open range of
-whole numbers cannot include the greatest `long` and has no form for "from here to the end", while the closed form
-expresses every range, because `[a, b)` is `[a, b - 1]`. This differs from the half-open default of the JDK and of
-fastutil, which is why the parameters are named `firstKey` and `lastKey` and the Javadoc says so. A first bound above
-the last throws `IllegalArgumentException` that names both. The code never increases or decreases a bound, so there is
-no overflow at the ends of the type.
+A range is given as two arguments, to the operation that needs it or to one of the views, and both bounds are inclusive.
+A half-open range of whole numbers cannot include the greatest `long` and has no form for "from here to the end", while
+the closed form expresses every range, because `[a, b)` is `[a, b - 1]`. This differs from the half-open default of the
+JDK and of fastutil, which is why the parameters are named `firstKey` and `lastKey` and the Javadoc says so. A first
+bound above the last throws `IllegalArgumentException` that names both. The code never increases or decreases a bound,
+so there is no overflow at the ends of the type.
 
 The list is linked one way. A descending range operation starts at the greatest element not above the last bound, which
 is a floor search, and then asks for the greatest element strictly below the one it has just seen, one search per
 element, until the element is below the first bound or there is none. There is no backward link and no extra field in a
 node. The cost is logarithmic per element and the walk is weakly consistent. The documentation says the cost, so that a
 reader who needs a long descending scan can weigh it.
+
+## Views and cursors
+
+A range view, which `range`, `rangeFrom` and `rangeUpTo` return, holds its skip list and two inclusive bounds, and
+nothing else. It copies nothing, so a change made through the view or through the collection is seen by both. An
+operation on one key or element first asks whether it lies within the bounds and only then calls the operation of the
+base. A search for an end or a neighbour is a search of the list from within the bounds, and what it finds outside them
+is no answer. A walk, a poll, a count and a removal of everything in the view are the bounded operations of the base,
+given those bounds. A range asked of a view is cut to the bounds of that view and becomes a view of the same list, so
+views of views do not stack. This is why a view gives the guarantees of the collection itself, and why its `size()`
+walks: the list keeps one count for the whole of it and none for a part. `isEmpty()` is the cheap question, one search.
+
+What a view refuses is an insertion outside its bounds. `add`, `put`, `merge` and every other operation that can insert
+throw an `IllegalArgumentException` that names the key and the bounds, and one that takes a function throws before it
+calls the function. A read of a key outside the bounds has a true answer, that the view holds no such key, and so has a
+removal or a replacement. An insertion has none: it could only be dropped, which would lose it, or be made in the
+collection, where the view that was asked to make it could not show it.
+
+The iterators go one way, and those of a map hand out keys or values. A class that implements an interface of another
+library with iterators that step both ways and entries that write through needs more: a position it can step from in
+either direction, with the key and the value of one mapping together. Looking up the value of a key that an iterator
+returned would be a second search, and could pair the key with a value from another moment. The cursor of a skip list
+(`LongSkipListCursor`, `LongLongSkipListCursor` and their siblings) is that position. It is kept as a boundary key and
+a side, before or after that key, and not as a node, so it stays defined whatever happens to the list. `moveNext` and
+`movePrevious` step over the element or the mapping after or before the position. The cursor also remembers the node it
+stepped over and follows its link while the node is live; once that node has been deleted, the next step searches from
+the boundary. A map's cursor reads the value as it steps, and when the node it found has been deleted before that read,
+it looks again from the position, which has not moved. A step back that cannot use the remembered node is a search, for
+the reason that each element of a [descending range](#ranges-order-and-the-descending-walk) costs one.
+
+A map's cursor can also write. `replaceValue` writes the node of the current mapping without a search, and looks the key
+up only when that node has been deleted, so it replaces the value of the current key if the map holds a mapping of that
+key at that moment. `remove`, which the cursor of a set has too, removes the current key or element by one search, as
+every removal does, and leaves the position where it is, so the walk can go on in either direction. A cursor is weakly
+consistent. It never throws for a change made by another thread, it meets exactly once what stays within the bounds for
+a whole walk in one direction, and it may or may not meet what is added or removed meanwhile. The cursor itself is for
+one thread: its position is its own state, which nothing synchronizes.
+
+A cursor is reached only from a subclass of a base, through the protected `newElementCursor` of a set and
+`newEntryCursor` of a map, which take the two bounds; no public method of the ten collections hands one out. It serves
+adapters and other extensions of the bases, while code that uses the ten classes has iterators, views and the range
+operations. A public method that returns a cursor can be added without breaking a program that uses the classes.
 
 ## What is left out, and why
 
@@ -138,9 +180,13 @@ a call per comparison on the hot path of every search. Descending order is cover
 nothing, because the node and the index are the same size, and an equivalent of a JDK class is not what the library
 publishes.
 
-**No `subMap`, `headMap`, `tailMap` and `descendingMap` views.** In the JDK's class they are a large part of the code
-and need iterator classes of their own, and they are what an entry object exists for. A range given as two arguments
-does the same work without an object, and the sorted interfaces say that no view of a part of the map exists.
+**No `subMap`, `headMap`, `tailMap` and `descendingMap`: three `range` views instead.** Every sorted map and set has
+`range`, `rangeFrom` and `rangeUpTo`, which return a live view typed as the sorted interface of the collection, so that
+a part of it can be handed to code that knows nothing of bounds. Both bounds are inclusive, and the names are not the
+JDK's because `subMap(a, b)` means a half-open range. A view keeps no counter, so its `size()` walks it, as the views of
+the JDK's class do. A range asked of a view is cut to the bounds of that view. There is still no descending view: the
+descending range operations exist, and a descending view would double the view and iterator classes for a walk that
+costs a search per element.
 
 **No entry objects, and no `java.util.Map` or `java.util.Set`.** Absence is never an exception, a boxed null or an entry
 object: an operation returns an optional or takes the key to return when there is none, and a poll hands the key and the
@@ -156,6 +202,14 @@ vocabulary: the bases of the skip lists have the shape of the hash bases, with p
 entry they act on and a public class that is a set of one-line methods, so that a binding to an interface, an adapter or
 a serial form is written the same way for both structures. The contract tests of the primitive interfaces are rendered
 once per implementation, so a skip list runs the tests the hash classes run, and adds its own for order.
+
+**The bases are public.** `AbstractLongConcurrentSkipListSet`, `AbstractLongLongConcurrentSkipListMap` and the other
+eight are public abstract classes in the exported packages of their collections. The collection, its range view and an
+adapter in another module all need the same walks over the list, and public bases let each of them call one set of
+bounded operations instead of walking the list by itself. A walk takes two inclusive bounds, and the whole list is the
+range from the least to the greatest value of the key type, so no operation exists twice. No protected operation hands
+out a node, an index or a marker, or takes one: a caller sees keys, values, iterators and spliterators, and the links of
+the list stay inside the package, where a subclass cannot break them. The bases have no superclass.
 
 ## Equality of values, serialization
 

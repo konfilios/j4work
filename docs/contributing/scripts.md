@@ -73,7 +73,7 @@ A tool that has both sides runs them on separate class paths, which its script a
 
 | Tool | Subcommand | Side | Script |
 |------|------------|------|--------|
-| `paired` | `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`, `primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set` (the suites) | measuring | the `bin/benchmarks-*-paired.sh` scripts |
+| `paired` | `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`, `primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set`, `skiplist-view-walk` (the suites) | measuring | the `bin/benchmarks-*-paired.sh` scripts |
 | `paired` | `parity-chm` | measuring | `bin/benchmarks.sh` |
 | `paired` | `parity-intmap` | measuring | none: run from the benchmarks jar |
 | `timescorecard` | `segment` | measuring | none: run from the benchmarks jar |

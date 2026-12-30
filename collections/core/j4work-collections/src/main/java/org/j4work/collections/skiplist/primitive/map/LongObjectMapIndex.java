@@ -10,7 +10,7 @@ import org.jspecify.annotations.Nullable;
  * lowest one has no {@code down} and holds the key's node of the base list.
  *
  * <p>The {@code right} field is written only by compare-and-set, through the variable handle of
- * {@code AbstractLongObjectSkipList}.
+ * {@code AbstractLongObjectConcurrentSkipListMap}.
  */
 class LongObjectMapIndex<V> {
 

@@ -10,10 +10,10 @@ import org.j4work.function.LongLongPredicate;
 /**
  * A map from {@code long} keys to {@code long} values in ascending key order, extending {@code LongLongMap}. Every
  * traversal ({@code forEach}, {@code forEachWhile}, the iterators), every array and every sequential stream of the map
- * is in key order. Only the range operations whose names end in {@code Descending} traverse in descending order, and no
- * view of a part of the map exists: a range is given as two arguments to the operation that needs it, with both bounds
- * inclusive, because a half-open range of whole numbers cannot include the greatest value, and for whole numbers {@code
- * [a, b)} is {@code [a, b - 1]}.
+ * is in key order. Only the range operations whose names end in {@code Descending} traverse in descending order. A
+ * range operation takes its two bounds as arguments, and {@code range}, {@code rangeFrom} and {@code rangeUpTo} return
+ * a live view of the mappings whose keys lie within bounds. Every bound is inclusive, because a half-open range of
+ * whole numbers cannot include the greatest value, and for whole numbers {@code [a, b)} is {@code [a, b - 1]}.
  *
  * <p>Absence is never an exception, never a boxed null and never an entry object: a method either returns an optional
  * or takes the key to return when there is no such key, and a poll hands the key and the value to a consumer. A range
@@ -215,4 +215,55 @@ public interface SortedLongLongMap extends LongLongMap {
      * @throws IllegalArgumentException if the first key is greater than the last key
      */
     EnhancedLongStream keyStreamDescending(long firstKey, long lastKey);
+
+    // ---- views ----
+
+    /**
+     * Returns a live view of the mappings whose keys lie from the first key to the last key, both inclusive. The view
+     * holds this map and the two bounds and copies nothing: every operation of the view works on the mappings of the
+     * map whose keys lie within the bounds at the moment of the call, so a change made through the view or through the
+     * map is seen by both.
+     *
+     * <p>A key outside the bounds is absent to every operation that cannot insert: {@code getOrDefault},
+     * {@code containsKey}, {@code find}, {@code remove}, {@code removeOrDefault}, {@code replace},
+     * {@code replaceOrDefault} and {@code computeIfPresent} answer as for an absent key and change nothing, and
+     * {@code computeIfPresent} does not call its function.
+     *
+     * <p>Every operation that can insert throws {@code IllegalArgumentException} for a key outside the bounds, before
+     * it calls a function it was given: {@code put}, {@code putOrDefault}, {@code putIfAbsent},
+     * {@code putIfAbsentOrDefault}, {@code computeIfAbsent}, {@code merge}, {@code addAndGet}, {@code getAndAdd},
+     * {@code updateValue}, {@code compute}, {@code computeOptional}, and each mapping of a {@code putAll};
+     * {@code putAll} has then put the mappings before the offending one, as a loop of {@code put} does.
+     *
+     * <p>{@code range}, {@code rangeFrom} and {@code rangeUpTo} of a view check an inverted pair of bounds in the same
+     * way and then cut the asked range to the bounds of the view. When nothing is left, the result is an empty view:
+     * every read finds nothing, {@code isEmpty()} is true, {@code size()} is 0, every insertion throws, and it stays
+     * empty.
+     *
+     * <p>The {@code size()} of a view counts by walking it, in O(log n + size of the view), and is capped at
+     * {@code Integer.MAX_VALUE}; {@code isEmpty()} is one search.
+     *
+     * @param firstKey the least key of the view, inclusive
+     * @param lastKey the greatest key of the view, inclusive
+     * @throws IllegalArgumentException if the first key is greater than the last key
+     */
+    SortedLongLongMap range(long firstKey, long lastKey);
+
+    /**
+     * Returns a live view of the mappings whose keys are greater than or equal to the given one: the view that
+     * {@code range} describes, with the greatest {@code long} as its upper bound (on a view, cut to the bounds of
+     * that view). This method never throws.
+     *
+     * @param firstKey the least key of the view, inclusive
+     */
+    SortedLongLongMap rangeFrom(long firstKey);
+
+    /**
+     * Returns a live view of the mappings whose keys are less than or equal to the given one: the view that
+     * {@code range} describes, with the least {@code long} as its lower bound (on a view, cut to the bounds of that
+     * view). This method never throws.
+     *
+     * @param lastKey the greatest key of the view, inclusive
+     */
+    SortedLongLongMap rangeUpTo(long lastKey);
 }

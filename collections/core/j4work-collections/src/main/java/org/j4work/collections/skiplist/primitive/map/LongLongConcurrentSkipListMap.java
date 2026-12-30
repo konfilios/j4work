@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.OptionalLong;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.LongBinaryOperator;
 import java.util.function.LongUnaryOperator;
 import java.util.stream.Stream;
@@ -35,7 +36,8 @@ import org.jspecify.annotations.Nullable;
  * index is half as dense as the JDK's.
  *
  * <p>This map implements {@code ConcurrentSortedLongLongMap}, which states what it guarantees to several threads. It
- * does not implement {@code java.util.Map} and has no boxed overload.
+ * does not implement {@code java.util.Map} and has no boxed overload. {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of the mappings between two keys.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -82,7 +84,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code putEntry}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
+public class LongLongConcurrentSkipListMap extends AbstractLongLongConcurrentSkipListMap
         implements ConcurrentSortedLongLongMap, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -150,7 +152,10 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         }
     }
 
-    private static int lengthOf(long[] keys, long[] values) {
+    /**
+     * Returns the common length of the two arrays, which must be there and of one length.
+     */
+    static int lengthOf(long[] keys, long[] values) {
         Objects.requireNonNull(keys, "keys");
         Objects.requireNonNull(values, "values");
         if (keys.length != values.length) {
@@ -160,7 +165,10 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         return keys.length;
     }
 
-    private static long keyOf(Map.Entry<? extends Long, ?> entry) {
+    /**
+     * Returns the key of the entry, which must not be null.
+     */
+    static long keyOf(Map.Entry<? extends Long, ?> entry) {
         final Long key = entry.getKey();
         if (key == null) {
             throw new NullPointerException("source holds a null key");
@@ -168,7 +176,10 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         return key;
     }
 
-    private static long valueOf(Map.Entry<? extends Long, ? extends Long> entry) {
+    /**
+     * Returns the value of the entry, which must not be null.
+     */
+    static long valueOf(Map.Entry<? extends Long, ? extends Long> entry) {
         final Long value = entry.getValue();
         if (value == null) {
             throw new NullPointerException("source maps key " + entry.getKey() + " to null");
@@ -417,7 +428,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoEntries();
     }
 
     /**
@@ -426,10 +437,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public void clear() {
-        LongLongMapNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearEntries();
     }
 
     /**
@@ -456,7 +464,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public void forEach(LongLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(new LongLongSkipListWalker(firstNode()), action);
+        forEachIn(newWalker(Long.MIN_VALUE, Long.MAX_VALUE), action);
     }
 
     /**
@@ -465,7 +473,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public boolean forEachWhile(LongLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(new LongLongSkipListWalker(firstNode()), predicate);
+        return testWhile(newWalker(Long.MIN_VALUE, Long.MAX_VALUE), predicate);
     }
 
     /**
@@ -475,14 +483,22 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public boolean removeIf(LongLongPredicate filter) {
         Objects.requireNonNull(filter, "filter");
+        return removeMatching(this, newWalker(Long.MIN_VALUE, Long.MAX_VALUE), filter);
+    }
+
+    /**
+     * Removes from the list the mappings of the walk that the filter accepts, each only while it still holds the value
+     * the filter saw; returns whether it removed any.
+     */
+    static boolean removeMatching(AbstractLongLongConcurrentSkipListMap list, LongLongSkipListWalker walker,
+            LongLongPredicate filter) {
         boolean changed = false;
-        final LongLongSkipListWalker walker = new LongLongSkipListWalker(firstNode());
         while (walker.hasNext()) {
             final LongLongMapNode node = walker.nextNode();
             final long key = node.key;
             final long value = node.value;
             if (filter.test(key, value)) {
-                changed |= removeEntry(key, value);
+                changed |= list.removeEntry(key, value);
             }
         }
         return changed;
@@ -495,9 +511,16 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public void replaceAll(LongLongToLongFunction function) {
         Objects.requireNonNull(function, "function");
-        final LongLongSkipListWalker walker = new LongLongSkipListWalker(firstNode());
+        replaceValues(this, newWalker(Long.MIN_VALUE, Long.MAX_VALUE), function);
+    }
+
+    /**
+     * Replaces the value of each mapping of the walk by the result of the function.
+     */
+    static void replaceValues(AbstractLongLongConcurrentSkipListMap list, LongLongSkipListWalker walker,
+            LongLongToLongFunction function) {
         while (walker.hasNext()) {
-            replaceValueOf(walker.nextNode(), function);
+            list.replaceValueOf(walker.nextNode(), function);
         }
     }
 
@@ -508,7 +531,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public PrimitiveIterator.OfLong keyIterator() {
-        return new LongLongSkipListKeyIterator(new LongLongSkipListWalker(firstNode()));
+        return newKeyIterator(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -516,7 +539,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public PrimitiveIterator.OfLong valueIterator() {
-        return new LongLongSkipListValueIterator(new LongLongSkipListWalker(firstNode()));
+        return newValueIterator(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -528,7 +551,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public EnhancedLongStream keyStream() {
-        return keyStreamOf(keyIterator());
+        return keyStreamOf(newKeySpliterator(Long.MIN_VALUE, Long.MAX_VALUE));
     }
 
     /**
@@ -540,7 +563,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public EnhancedLongStream valueStream() {
-        return valueStreamOf(valueIterator());
+        return valueStreamOf(newValueSpliterator(Long.MIN_VALUE, Long.MAX_VALUE));
     }
 
     /**
@@ -552,18 +575,23 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public <T> Stream<T> stream(LongLongToObjectFunction<? extends T> mapper) {
         Objects.requireNonNull(mapper, "mapper");
-        return StreamSupport.stream(
-                new LongLongSkipListMappedSpliterator<>(new LongLongSkipListWalker(firstNode()), mapper), false);
+        return StreamSupport.stream(newMappedSpliterator(Long.MIN_VALUE, Long.MAX_VALUE, mapper), false);
     }
 
-    private static void forEachIn(LongLongSkipListWalker walker, LongLongConsumer action) {
+    /**
+     * Runs the action on each mapping of the walk.
+     */
+    static void forEachIn(LongLongSkipListWalker walker, LongLongConsumer action) {
         while (walker.hasNext()) {
             final LongLongMapNode node = walker.nextNode();
             action.accept(node.key, node.value);
         }
     }
 
-    private static boolean testWhile(LongLongSkipListWalker walker, LongLongPredicate predicate) {
+    /**
+     * Runs the predicate on the mappings of the walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(LongLongSkipListWalker walker, LongLongPredicate predicate) {
         while (walker.hasNext()) {
             final LongLongMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -573,21 +601,25 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         return true;
     }
 
-    private static EnhancedLongStream keyStreamOf(PrimitiveIterator.OfLong iterator) {
-        return EnhancedLongStream.of(
-                StreamSupport.longStream(new LongLongSkipListKeySpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of keys as a stream.
+     */
+    static EnhancedLongStream keyStreamOf(Spliterator.OfLong spliterator) {
+        return EnhancedLongStream.of(StreamSupport.longStream(spliterator, false));
     }
 
-    private static EnhancedLongStream valueStreamOf(PrimitiveIterator.OfLong iterator) {
-        return EnhancedLongStream.of(
-                StreamSupport.longStream(new LongLongSkipListValueSpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of values as a stream.
+     */
+    static EnhancedLongStream valueStreamOf(Spliterator.OfLong spliterator) {
+        return EnhancedLongStream.of(StreamSupport.longStream(spliterator, false));
     }
 
     /**
      * Fills {@code initial} with the keys the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static long[] collectKeys(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
+    static long[] collectKeys(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
         long[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -607,7 +639,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      * Fills {@code initial} with the values the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static long[] collectValues(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
+    static long[] collectValues(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
         long[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -637,7 +669,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findFirstKey() {
-        return optionalOf(firstNode());
+        return findFirstEntryKey();
     }
 
     /**
@@ -645,7 +677,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findLastKey() {
-        return optionalOf(lastNode());
+        return findLastEntryKey();
     }
 
     /**
@@ -671,7 +703,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findFloorKey(long key) {
-        return optionalOf(floorNode(key, true));
+        return findFloorEntryKey(key);
     }
 
     /**
@@ -679,7 +711,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findCeilingKey(long key) {
-        return optionalOf(ceilingNode(key, true));
+        return findCeilingEntryKey(key);
     }
 
     /**
@@ -687,7 +719,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findLowerKey(long key) {
-        return optionalOf(floorNode(key, false));
+        return findLowerEntryKey(key);
     }
 
     /**
@@ -695,7 +727,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public OptionalLong findHigherKey(long key) {
-        return optionalOf(ceilingNode(key, false));
+        return findHigherEntryKey(key);
     }
 
     /**
@@ -730,14 +762,10 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         return keyOrDefault(ceilingNode(key, false), absentKey);
     }
 
-    private static OptionalLong optionalOf(@Nullable LongLongMapNode node) {
-        if (node == null) {
-            return OptionalLong.empty();
-        }
-        return OptionalLong.of(node.key);
-    }
-
-    private static long keyOrDefault(@Nullable LongLongMapNode node, long absentKey) {
+    /**
+     * Returns the key of the node, or {@code absentKey} for no node.
+     */
+    static long keyOrDefault(@Nullable LongLongMapNode node, long absentKey) {
         if (node == null) {
             return absentKey;
         }
@@ -788,7 +816,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public void forEach(long firstKey, long lastKey, LongLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(rangeWalker(firstKey, lastKey), action);
+        forEachIn(newWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -797,7 +825,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public boolean forEachWhile(long firstKey, long lastKey, LongLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeWalker(firstKey, lastKey), predicate);
+        return testWhile(newWalker(firstKey, lastKey), predicate);
     }
 
     /**
@@ -805,7 +833,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public long[] keysToArray(long firstKey, long lastKey) {
-        return collectKeys(new LongLongSkipListKeyIterator(rangeWalker(firstKey, lastKey)), new long[0], true);
+        return collectKeys(newKeyIterator(firstKey, lastKey), new long[0], true);
     }
 
     /**
@@ -813,7 +841,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public EnhancedLongStream keyStream(long firstKey, long lastKey) {
-        return keyStreamOf(new LongLongSkipListKeyIterator(rangeWalker(firstKey, lastKey)));
+        return keyStreamOf(newKeySpliterator(firstKey, lastKey));
     }
 
     /**
@@ -821,27 +849,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public boolean removeRange(long firstKey, long lastKey) {
-        final LongLongSkipListWalker walker = rangeWalker(firstKey, lastKey);
-        boolean changed = false;
-        while (walker.hasNext()) {
-            changed |= removeEntry(walker.nextNode().key);
-        }
-        return changed;
-    }
-
-    /**
-     * Returns a walk over the mappings from the first key to the last key, both inclusive, positioned when this method
-     * is called.
-     */
-    private LongLongSkipListWalker rangeWalker(long firstKey, long lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new LongLongSkipListWalker(ceilingNode(firstKey, true), lastKey);
-    }
-
-    private static void requireOrderedBounds(long firstKey, long lastKey) {
-        if (firstKey > lastKey) {
-            throw new IllegalArgumentException("firstKey (" + firstKey + ") is greater than lastKey (" + lastKey + ")");
-        }
+        return removeEntryRange(firstKey, lastKey);
     }
 
     // ---- descending ranges ----
@@ -852,11 +860,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public void forEachDescending(long firstKey, long lastKey, LongLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        final LongLongSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
-        while (walker.hasNext()) {
-            final LongLongMapNode node = walker.nextNode();
-            action.accept(node.key, node.value);
-        }
+        forEachIn(newDescendingWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -865,7 +869,23 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
     @Override
     public boolean forEachWhileDescending(long firstKey, long lastKey, LongLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        final LongLongSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
+        return testWhile(newDescendingWalker(firstKey, lastKey), predicate);
+    }
+
+    /**
+     * Runs the action on each mapping of the descending walk.
+     */
+    static void forEachIn(LongLongSkipListDescendingWalker walker, LongLongConsumer action) {
+        while (walker.hasNext()) {
+            final LongLongMapNode node = walker.nextNode();
+            action.accept(node.key, node.value);
+        }
+    }
+
+    /**
+     * Runs the predicate on the mappings of the descending walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(LongLongSkipListDescendingWalker walker, LongLongPredicate predicate) {
         while (walker.hasNext()) {
             final LongLongMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -880,7 +900,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public long[] keysToArrayDescending(long firstKey, long lastKey) {
-        return collectKeys(descendingKeyIterator(firstKey, lastKey), new long[0], true);
+        return collectKeys(newDescendingKeyIterator(firstKey, lastKey), new long[0], true);
     }
 
     /**
@@ -888,20 +908,34 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public EnhancedLongStream keyStreamDescending(long firstKey, long lastKey) {
-        return keyStreamOf(descendingKeyIterator(firstKey, lastKey));
+        return keyStreamOf(new LongLongSkipListKeySpliterator(newDescendingKeyIterator(firstKey, lastKey)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongLongMap range(long firstKey, long lastKey) {
+        requireOrderedBounds(firstKey, lastKey);
+        return new LongLongSkipListMapView(this, firstKey, lastKey);
     }
 
     /**
-     * Returns a walk over the mappings from the last key down to the first key, both inclusive, positioned when this
-     * method is called.
+     * {@inheritDoc}
      */
-    private LongLongSkipListDescendingWalker descendingWalker(long firstKey, long lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new LongLongSkipListDescendingWalker(this, floorNode(lastKey, true), firstKey);
+    @Override
+    public ConcurrentSortedLongLongMap rangeFrom(long firstKey) {
+        return new LongLongSkipListMapView(this, firstKey, Long.MAX_VALUE);
     }
 
-    private PrimitiveIterator.OfLong descendingKeyIterator(long firstKey, long lastKey) {
-        return new LongLongSkipListDescendingKeyIterator(descendingWalker(firstKey, lastKey));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongLongMap rangeUpTo(long lastKey) {
+        return new LongLongSkipListMapView(this, Long.MIN_VALUE, lastKey);
     }
 
     // ---- Object methods ----
@@ -911,13 +945,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final LongLongSkipListWalker walker = new LongLongSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final LongLongMapNode node = walker.nextNode();
-            total += Long.hashCode(node.key) ^ Long.hashCode(node.value);
-        }
-        return total;
+        return entriesHashCode(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -925,17 +953,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('{');
-        final LongLongSkipListWalker walker = new LongLongSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final LongLongMapNode node = walker.nextNode();
-            text.append(node.key).append('=').append(node.value);
-            if (walker.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append('}').toString();
+        return entriesToString(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -947,16 +965,7 @@ public class LongLongConcurrentSkipListMap extends AbstractLongLongSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof LongLongMap that && holdsEveryMappingOf(this, that)
-                && holdsEveryMappingOf(that, this);
-    }
-
-    /**
-     * Returns whether every mapping of {@code contained} is in {@code holder} with the same value.
-     */
-    private static boolean holdsEveryMappingOf(LongLongMap holder, LongLongMap contained) {
-        return contained.forEachWhile((key, value) ->
-                holder.containsKey(key) && sameValue(holder.getOrDefault(key, value), value));
+        return other instanceof LongLongMap that && hasSameEntriesAs(Long.MIN_VALUE, Long.MAX_VALUE, that);
     }
 
     /**

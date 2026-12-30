@@ -3,8 +3,9 @@
 package org.j4work.collections.primitive.map;
 
 /**
- * The concurrent form of {@code SortedLongLongMap}. This interface declares no method; it adds three guarantees to
- * those of {@code ConcurrentLongLongMap}.
+ * The concurrent form of {@code SortedLongLongMap}. This interface declares no method of its own: it redeclares
+ * the three views with its own type. It adds three guarantees to those of {@code ConcurrentLongLongMap}, and a
+ * view of a concurrent map gives the same guarantees as the map.
  *
  * <ul>
  *   <li><b>Traversals are ascending and weakly consistent.</b> Every traversal, array and stream shows the mappings
@@ -20,4 +21,36 @@ package org.j4work.collections.primitive.map;
  * </ul>
  */
 public interface ConcurrentSortedLongLongMap extends SortedLongLongMap, ConcurrentLongLongMap {
+
+    /**
+     * Returns a live view of the mappings whose keys lie from the first key to the last key, both inclusive, as
+     * {@code SortedLongLongMap.range} describes it, typed as a concurrent sorted map: the view gives the
+     * guarantees of this interface.
+     *
+     * @param firstKey the least key of the view, inclusive
+     * @param lastKey the greatest key of the view, inclusive
+     * @throws IllegalArgumentException if the first key is greater than the last key
+     */
+    @Override
+    ConcurrentSortedLongLongMap range(long firstKey, long lastKey);
+
+    /**
+     * Returns a live view of the mappings whose keys are greater than or equal to the given one, as
+     * {@code SortedLongLongMap.rangeFrom} describes it, typed as a concurrent sorted map: the view gives the
+     * guarantees of this interface.
+     *
+     * @param firstKey the least key of the view, inclusive
+     */
+    @Override
+    ConcurrentSortedLongLongMap rangeFrom(long firstKey);
+
+    /**
+     * Returns a live view of the mappings whose keys are less than or equal to the given one, as
+     * {@code SortedLongLongMap.rangeUpTo} describes it, typed as a concurrent sorted map: the view gives the
+     * guarantees of this interface.
+     *
+     * @param lastKey the greatest key of the view, inclusive
+     */
+    @Override
+    ConcurrentSortedLongLongMap rangeUpTo(long lastKey);
 }

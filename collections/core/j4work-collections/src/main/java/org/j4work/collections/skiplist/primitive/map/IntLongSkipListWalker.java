@@ -83,7 +83,7 @@ class IntLongSkipListWalker {
         if (node == null) {
             throw new NoSuchElementException("the walk has no more mappings");
         }
-        upcoming = withinBound(AbstractIntLongSkipList.nextLive(node));
+        upcoming = withinBound(AbstractIntLongConcurrentSkipListMap.nextLive(node));
         return node;
     }
 }

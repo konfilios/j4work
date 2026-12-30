@@ -84,6 +84,7 @@ the harness can use them, and they carry no compatibility promise: they change w
 | `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.jmh.map` | The JMH benchmark classes of the map family and their state helpers. |
 | `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.jmh.scorecard` | The JMH benchmark classes of the time scorecard. |
 | `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.jmh.set` | The JMH benchmark classes of the set family. |
+| `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.jmh.sorted` | The JMH benchmark classes of the sorted collections and their state helpers. |
 | `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.recorder` | The recorders of the time scorecard: tail latency, snapshots, load settling and the companion threads. |
 | `j4work-collections-benchmarks` | `org.j4work.collections.benchmarks.subject` | The things that are measured: the rows (the factories that build the containers), the arms and the timed containers. |
 | `j4work-collections-concurrency-tests` | `org.j4work.collections.verification.jcstress.chm` | The jcstress tests of the hash map and the set, and the set and the element type that the stored-instance tests of the set share with the Lincheck tests. |

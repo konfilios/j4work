@@ -22,10 +22,12 @@ import org.junit.jupiter.params.provider.MethodSource;
 /**
  * The twenty sorted interfaces, one parameterised case per kind (two sets, eight maps): a sorted interface is an
  * interface that extends exactly its base; a concurrent sorted interface extends exactly its sorted interface and the
- * concurrent interface of the base and declares no method; no method is {@code default} or {@code static}; no sorted
- * method redeclares a method of the base or of the concurrent base; every ascending range operation has a descending
- * form with the same parameters; and no signature names a type outside the JDK, the function module, this module and
- * JSpecify.
+ * concurrent interface of the base and declares nothing but the views ({@code range}, {@code rangeFrom},
+ * {@code rangeUpTo}) of its sorted interface, redeclared with the same parameters and its own type as the result; every
+ * sorted interface declares all three views; no method is {@code default} or {@code static}, the bridges that the
+ * compiler adds for a redeclared view aside; no sorted method redeclares a method of the base or of the concurrent
+ * base; every ascending range operation has a descending form with the same parameters; and no signature names a type
+ * outside the JDK, the function module, this module and JSpecify.
  */
 class SortedPrimitiveInterfacesTest {
 
@@ -38,6 +40,7 @@ class SortedPrimitiveInterfacesTest {
             "stream");
     private static final List<String> ASCENDING_OPERATIONS_OF_MAP = List.of("forEach", "forEachWhile", "keysToArray",
             "keyStream");
+    private static final List<String> VIEW_METHODS = List.of("range", "rangeFrom", "rangeUpTo");
 
     private static Stream<String> baseNames() {
         final List<String> names = new ArrayList<>();
@@ -75,6 +78,31 @@ class SortedPrimitiveInterfacesTest {
         return signatures;
     }
 
+    private static Set<String> viewSignaturesOf(Class<?> sorted) {
+        final List<String> signatures = new ArrayList<>();
+        for (final Method method : sorted.getDeclaredMethods()) {
+            if (VIEW_METHODS.contains(method.getName())) {
+                signatures.add(signature(method));
+            }
+        }
+        return Set.copyOf(signatures);
+    }
+
+    /**
+     * The signatures a concurrent sorted interface declares in its source, each of which must return that interface:
+     * the bridges of the compiler are left out.
+     */
+    private static Set<String> redeclaredSignaturesOf(Class<?> concurrentSorted) {
+        final List<String> signatures = new ArrayList<>();
+        for (final Method method : concurrentSorted.getDeclaredMethods()) {
+            if (!method.isBridge()) {
+                assertEquals(concurrentSorted, method.getReturnType(), method + " does not return its interface");
+                signatures.add(signature(method));
+            }
+        }
+        return Set.copyOf(signatures);
+    }
+
     @ParameterizedTest
     @MethodSource("baseNames")
     void theSortedInterfaceExtendsExactlyItsBase(String baseName) throws ClassNotFoundException {
@@ -87,7 +115,7 @@ class SortedPrimitiveInterfacesTest {
 
     @ParameterizedTest
     @MethodSource("baseNames")
-    void theConcurrentSortedInterfaceExtendsItsSortedAndConcurrentBasesAndDeclaresNoMethod(String baseName)
+    void theConcurrentSortedInterfaceExtendsItsSortedAndConcurrentBasesAndDeclaresOnlyTheViews(String baseName)
             throws ClassNotFoundException {
         final Class<?> sorted = sortedOf(baseName);
         final Class<?> concurrentBase = Class.forName(prefixed(baseName, "Concurrent"));
@@ -97,8 +125,10 @@ class SortedPrimitiveInterfacesTest {
         assertEquals(2, concurrentSorted.getInterfaces().length);
         assertEquals(Set.of(sorted, concurrentBase), Set.copyOf(List.of(concurrentSorted.getInterfaces())),
                 concurrentSorted + " must extend exactly its sorted interface and its concurrent base");
-        assertEquals(List.of(), List.of(concurrentSorted.getDeclaredMethods()),
-                concurrentSorted + " declares a method");
+        final Set<String> views = viewSignaturesOf(sorted);
+        assertEquals(VIEW_METHODS.size(), views.size(), sorted + " does not declare the three views");
+        assertEquals(views, redeclaredSignaturesOf(concurrentSorted),
+                concurrentSorted + " must redeclare the views of its sorted interface and declare nothing else");
     }
 
     @ParameterizedTest
@@ -106,7 +136,7 @@ class SortedPrimitiveInterfacesTest {
     void noMethodIsDefaultOrStatic(String baseName) throws ClassNotFoundException {
         for (final Class<?> type : List.of(sortedOf(baseName), concurrentSortedOf(baseName))) {
             for (final Method method : type.getMethods()) {
-                assertTrue(Modifier.isAbstract(method.getModifiers()) && !method.isDefault(),
+                assertTrue(method.isBridge() || Modifier.isAbstract(method.getModifiers()) && !method.isDefault(),
                         method + " is not an abstract method");
             }
             for (final Method method : type.getDeclaredMethods()) {

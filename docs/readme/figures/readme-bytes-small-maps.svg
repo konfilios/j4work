@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="332" viewBox="0 0 760 332" font-family="monospace" font-size="12" role="img">
 <title>Bytes of a small concurrent map, empty and holding one entry (lower is better)</title>
-<desc>Heap bytes of a map with object keys, empty and with one entry, measured with JOL in run space-c9db66c731cd: empty: JDK ConcurrentHashMap 64 B, JCTools NonBlockingHashMap 1.11 KB, j4work ViewlessConcurrentHashMap(SMALL) 48 B; one entry: JDK ConcurrentHashMap 272 B, JCTools NonBlockingHashMap 1.21 KB, j4work ViewlessConcurrentHashMap(SMALL) 200 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
+<desc>Heap bytes of a map with object keys, empty and with one entry, measured with JOL in run space-395b0e57e87e: empty: JDK ConcurrentHashMap 64 B, JCTools NonBlockingHashMap 1.11 KB, j4work ViewlessConcurrentHashMap(SMALL) 48 B; one entry: JDK ConcurrentHashMap 272 B, JCTools NonBlockingHashMap 1.21 KB, j4work ViewlessConcurrentHashMap(SMALL) 200 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.</desc>
 <rect width="760" height="332" fill="#ffffff"/>
 <text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">Bytes of a small concurrent map, empty and holding one entry (lower is better)</text>
 <line x1="16" y1="36" x2="744" y2="36" stroke="#d1d5db" stroke-width="1"/>

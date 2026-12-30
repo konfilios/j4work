@@ -27,5 +27,5 @@ eight scopes of the chm module that stand above it.
 | `chm-module` | The hash map packages of the module: the eight scopes above together. | 184 | 2,020 | 915 | 387 | 258 | 460 | 326 | 21,250 |
 | `eclipse-module` | The adapters for Eclipse Collections. | 99 | 2,159 | 1,868 | 0 | 112 | 179 | 162 | 13,199 |
 | `fastutil-module` | The adapters for fastutil. | 109 | 1,342 | 905 | 0 | 125 | 312 | 280 | 9,966 |
-| `primitive-module` | The interfaces of the primitive collections. | 52 | 825 | 825 | 0 | 0 | 0 | 6 | 1,816 |
+| `primitive-module` | The interfaces of the primitive collections. | 52 | 885 | 885 | 0 | 0 | 0 | 6 | 1,906 |
 | `function-module` | The functional interfaces over primitive types. | 30 | 30 | 30 | 0 | 0 | 0 | 0 | 166 |

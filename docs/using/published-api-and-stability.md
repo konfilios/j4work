@@ -21,8 +21,13 @@ documented behaviour.
 | | `...chm.primitive` | `PrimitiveCollectors` |
 | | `...chm.primitive.map` | `IntObjectConcurrentHashMap`, `IntIntConcurrentHashMap`, `IntLongConcurrentHashMap`, `IntDoubleConcurrentHashMap`, `LongObjectConcurrentHashMap`, `LongIntConcurrentHashMap`, `LongLongConcurrentHashMap`, `LongDoubleConcurrentHashMap`, `AbstractIntObjectConcurrentHashMap`, `AbstractIntIntConcurrentHashMap`, `AbstractIntLongConcurrentHashMap`, `AbstractIntDoubleConcurrentHashMap`, `AbstractLongObjectConcurrentHashMap`, `AbstractLongIntConcurrentHashMap`, `AbstractLongLongConcurrentHashMap`, `AbstractLongDoubleConcurrentHashMap` |
 | | `...chm.primitive.set` | `IntConcurrentHashSet`, `LongConcurrentHashSet`, `AbstractIntConcurrentHashSet`, `AbstractLongConcurrentHashSet` |
-| | `...skiplist.primitive.map` | `IntObjectConcurrentSkipListMap`, `IntIntConcurrentSkipListMap`, `IntLongConcurrentSkipListMap`, `IntDoubleConcurrentSkipListMap`, `LongObjectConcurrentSkipListMap`, `LongIntConcurrentSkipListMap`, `LongLongConcurrentSkipListMap`, `LongDoubleConcurrentSkipListMap` |
-| | `...skiplist.primitive.set` | `IntConcurrentSkipListSet`, `LongConcurrentSkipListSet` |
+| | `...skiplist.primitive.map` | `IntObjectConcurrentSkipListMap`, `IntIntConcurrentSkipListMap`, `IntLongConcurrentSkipListMap`, `IntDoubleConcurrentSkipListMap`, `LongObjectConcurrentSkipListMap`, `LongIntConcurrentSkipListMap`, `LongLongConcurrentSkipListMap`, `LongDoubleConcurrentSkipListMap`, `AbstractIntObjectConcurrentSkipListMap`, `AbstractIntIntConcurrentSkipListMap`, `AbstractIntLongConcurrentSkipListMap`, `AbstractIntDoubleConcurrentSkipListMap`, `AbstractLongObjectConcurrentSkipListMap`, `AbstractLongIntConcurrentSkipListMap`, `AbstractLongLongConcurrentSkipListMap`, `AbstractLongDoubleConcurrentSkipListMap`, `IntObjectSkipListCursor`, `IntIntSkipListCursor`, `IntLongSkipListCursor`, `IntDoubleSkipListCursor`, `LongObjectSkipListCursor`, `LongIntSkipListCursor`, `LongLongSkipListCursor`, `LongDoubleSkipListCursor` |
+| | `...skiplist.primitive.set` | `IntConcurrentSkipListSet`, `LongConcurrentSkipListSet`, `AbstractIntConcurrentSkipListSet`, `AbstractLongConcurrentSkipListSet`, `IntSkipListCursor`, `LongSkipListCursor` |
+
+A cursor of a skip list is a position within a range of keys that steps over the elements or mappings forwards and
+backwards, and in a map replaces the value or removes the mapping it has stepped over. It is reached from a subclass of
+a skip list base, through the protected `newElementCursor` of a set base or `newEntryCursor` of a map base; no public
+method of a collection or of a view hands one out.
 
 ## The Eclipse Collections adapters
 
@@ -134,10 +139,11 @@ what the jars carry and what the application adds.
 ## Subclassing
 
 Subclassing a published class is allowed and is at the subclasser's own risk: protected members and behaviour under
-overriding are outside the stability promise. This holds for every class, the thirteen public abstract bases included.
-The bases are the classes the collections are built on; they are public so that the library's own collections, which
-live in several packages and modules, can extend them, and their protected operations are not part of the stability
-promise.
+overriding are outside the stability promise. This holds for every class, the twenty-three public abstract bases
+included. The bases are the classes the collections are built on. Those of the hash collections are public so that the
+library's own collections, which live in several packages and modules, can extend them; those of the skip lists are
+public so that a class in another module can call the operations that a collection and its range view call. The
+protected operations of all of them are not part of the stability promise.
 
 Three things a subclass meets; the first two are stated in the Javadoc of the generic maps and the generic set:
 
@@ -146,8 +152,8 @@ Three things a subclass meets; the first two are stated in the Javadoc of the ge
 - The generic maps and the generic set, and the primitive maps and sets, are serialized through a proxy that brings
   back the published class, and the proxy is not inherited. A subclass that is to be serializable declares its own
   serial form; otherwise writing it throws `NotSerializableException`, which names the subclass.
-- The protected members a subclass inherits come from the classes the collections are built on, and the signatures of
-  some of them name types of packages the module does not export.
+- The protected members a subclass of a hash base inherits come from the classes the collections are built on, and the
+  signatures of some of them name types of packages the module does not export.
 
 ## `final`
 
@@ -169,15 +175,16 @@ the results pages for the [maps](../measurements/experiments/results-2026-11-ope
 - The packages below `chm.internal`: the table class `ConcurrentHashTable`, its nodes, `BinUpdate`, `Traverser` and the
   bucket machinery. Their types are public where the packages of the module need to see
   each other, the module does not export them.
-- The table class of each package that holds bases (`GenericMapTable`, `GenericSetTable`, `PrimitiveMapTable` and
-  `PrimitiveSetTable`). Each is package-private and sits between `ConcurrentHashTable` and the public bases of its
+- The table class of each package that holds hash bases (`GenericMapTable`, `GenericSetTable`, `PrimitiveMapTable`
+  and `PrimitiveSetTable`). Each is package-private and sits between `ConcurrentHashTable` and the public bases of its
   package, the shape of `StringBuilder` and `AbstractStringBuilder`.
 
-The bases extend a package-private table class and not a public class of an unexported package for two reasons. The
-compiler's `exports` lint rejects a published class that extends a public class of an unexported package, and a public
-method declared in such a class cannot be invoked by reflection from another module. With a package-private superclass
-the compiler generates a bridge in the published class for every non-final public method it inherits, and reflection
-works. A `public final` method would get no bridge, so no public method of a base is `final`.
+The bases of the hash collections extend a package-private table class and not a public class of an unexported
+package for two reasons. The compiler's `exports` lint rejects a published class that extends a public class of an
+unexported package, and a public method declared in such a class cannot be invoked by reflection from another module.
+With a package-private superclass the compiler generates a bridge in the published class for every non-final public
+method it inherits, and reflection works. A `public final` method would get no bridge, so no public method of a base is
+`final`.
 
 The exports are enforced only on the module path. A consumer that puts the jar on the class path can reach every
 public class, the internal ones included; nothing there is supported. See
@@ -198,7 +205,7 @@ Seven tests of the hash map module hold this page to the code:
   holds nothing that no longer exists.
 - `TablePolicyPublishedMembersTest`: the public fields and methods of `TablePolicy` are exactly its four settings, their
   defaults and the methods of a value, and the class has no public constructor.
-- `PublishedApiPageTest`: the table of this page names exactly the public types of the six exported packages.
+- `PublishedApiPageTest`: the table of this page names exactly the public types of the eight exported packages.
 - `PublishedTradeOffsTest`: the Trade-offs block in the Javadoc of a published type has no heading whose text is only
   "n/a"; a class writes the headings that apply to it and leaves the others out.
 - `SerialStreamsTest`: the streams recorded with release 1.0, one for each serializable class, are read back with

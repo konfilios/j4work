@@ -5,12 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.j4work.collections.measurement.format.MiniJson;
 import org.j4work.collections.reports.chart.ChartFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.stream.Stream;
@@ -61,7 +63,7 @@ class ScorecardMarkdownTest {
     void everyPageNamesItsQuestionFirstAndEveryFolderHasOnePagePerQuestion() throws IOException {
         final Map<String, String> pages = site().pages();
 
-        assertEquals(new TreeSet<>(java.util.List.of("README.md", "lists/README.md", "lists/cleared.md",
+        assertEquals(new TreeSet<>(List.of("README.md", "lists/README.md", "lists/cleared.md",
                 "lists/facts.md", "lists/object-keys.md",
                 "maps/README.md", "maps/cleared.md", "maps/facts.md", "maps/int-keys.md",
                 "maps/object-keys.md", "maps/objects.md", "sets/README.md", "sets/cleared.md",
@@ -74,6 +76,29 @@ class ScorecardMarkdownTest {
         assertFalse(pages.containsKey("sets/objects.md"), "the fixture audits no set class, so no instance-size page");
         assertFalse(pages.containsKey("lists/int-keys.md"), "a list has no primitive form, so no int page");
         assertFalse(pages.containsKey("maps/long-keys.md"), "no primitive long row in the fixture, so no long page");
+    }
+
+    @Test
+    void aClassWhoseNameSaysNoFamilyIsListedByItsSkipListPackageAndASharedOneOnBothPages() throws IOException {
+        final String mapCursor = "org.j4work.collections.skiplist.primitive.map.IntIntSkipListCursor";
+        final String setCursor = "org.j4work.collections.skiplist.primitive.set.IntSkipListCursor";
+        final String shared = "org.j4work.collections.chm.internal.table.CounterCell";
+        final Map<String, Object> document = ScorecardView.asMap(MiniJson.parse(resource("fixture-run.json")));
+        final Map<String, Object> sizes = ScorecardView.asMap(document.get("instanceSizes"));
+        for (final String className : List.of(mapCursor, setCursor, shared)) {
+            sizes.put(className, Map.of("CURRENT", 24L, "COMPACT", 16L));
+        }
+
+        final Map<String, String> pages = ScorecardMarkdown.render(document, "fixture-run.json").pages();
+
+        final String maps = pages.get("maps/objects.md");
+        final String sets = pages.get("sets/objects.md");
+        assertTrue(maps.contains("`" + mapCursor + "`"), maps);
+        assertFalse(maps.contains("`" + setCursor + "`"), maps);
+        assertTrue(maps.contains("`" + shared + "`"), maps);
+        assertTrue(sets.contains("`" + setCursor + "`"), sets);
+        assertFalse(sets.contains("`" + mapCursor + "`"), sets);
+        assertTrue(sets.contains("`" + shared + "`"), sets);
     }
 
     @Test

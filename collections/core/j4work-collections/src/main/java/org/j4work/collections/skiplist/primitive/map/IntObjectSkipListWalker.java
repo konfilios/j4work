@@ -87,7 +87,7 @@ class IntObjectSkipListWalker<V> {
                 upcomingValue = value;
                 return;
             }
-            node = AbstractIntObjectSkipList.nextLive(node);
+            node = AbstractIntObjectConcurrentSkipListMap.nextLive(node);
         }
         upcoming = null;
         upcomingValue = null;
@@ -111,7 +111,7 @@ class IntObjectSkipListWalker<V> {
             throw new NoSuchElementException("the walk has no more mappings");
         }
         takenValue = upcomingValue;
-        settle(AbstractIntObjectSkipList.nextLive(node));
+        settle(AbstractIntObjectConcurrentSkipListMap.nextLive(node));
         return node;
     }
 

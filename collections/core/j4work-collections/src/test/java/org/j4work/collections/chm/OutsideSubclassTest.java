@@ -16,16 +16,26 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.j4work.collections.chm.extension.OutsideGenericMap;
 import org.j4work.collections.chm.extension.OutsideIntDoubleMap;
+import org.j4work.collections.chm.extension.OutsideIntDoubleSkipListMap;
 import org.j4work.collections.chm.extension.OutsideIntIntMap;
+import org.j4work.collections.chm.extension.OutsideIntIntSkipListMap;
 import org.j4work.collections.chm.extension.OutsideIntLongMap;
+import org.j4work.collections.chm.extension.OutsideIntLongSkipListMap;
 import org.j4work.collections.chm.extension.OutsideIntObjectMap;
+import org.j4work.collections.chm.extension.OutsideIntObjectSkipListMap;
 import org.j4work.collections.chm.extension.OutsideIntSet;
+import org.j4work.collections.chm.extension.OutsideIntSkipListSet;
 import org.j4work.collections.chm.extension.OutsideJavaUtilMap;
 import org.j4work.collections.chm.extension.OutsideLongDoubleMap;
+import org.j4work.collections.chm.extension.OutsideLongDoubleSkipListMap;
 import org.j4work.collections.chm.extension.OutsideLongIntMap;
+import org.j4work.collections.chm.extension.OutsideLongIntSkipListMap;
 import org.j4work.collections.chm.extension.OutsideLongLongMap;
+import org.j4work.collections.chm.extension.OutsideLongLongSkipListMap;
 import org.j4work.collections.chm.extension.OutsideLongObjectMap;
+import org.j4work.collections.chm.extension.OutsideLongObjectSkipListMap;
 import org.j4work.collections.chm.extension.OutsideLongSet;
+import org.j4work.collections.chm.extension.OutsideLongSkipListSet;
 import org.j4work.collections.chm.extension.OutsideObjectSet;
 import org.junit.jupiter.api.Test;
 
@@ -43,7 +53,11 @@ class OutsideSubclassTest {
             OutsideGenericMap.class, OutsideJavaUtilMap.class, OutsideObjectSet.class, OutsideIntObjectMap.class,
             OutsideIntIntMap.class, OutsideIntLongMap.class, OutsideIntDoubleMap.class, OutsideLongObjectMap.class,
             OutsideLongIntMap.class, OutsideLongLongMap.class, OutsideLongDoubleMap.class, OutsideIntSet.class,
-            OutsideLongSet.class);
+            OutsideLongSet.class,
+            OutsideIntObjectSkipListMap.class, OutsideIntIntSkipListMap.class, OutsideIntLongSkipListMap.class,
+            OutsideIntDoubleSkipListMap.class, OutsideLongObjectSkipListMap.class, OutsideLongIntSkipListMap.class,
+            OutsideLongLongSkipListMap.class, OutsideLongDoubleSkipListMap.class,
+            OutsideIntSkipListSet.class, OutsideLongSkipListSet.class);
 
     @Test
     void everyBaseHasAnOutsideSubclass() {
@@ -69,6 +83,34 @@ class OutsideSubclassTest {
         assertEquals(2, new OutsideLongIntMap().probe());
         assertEquals(2L, new OutsideLongLongMap().probe());
         assertEquals(2.5, new OutsideLongDoubleMap().probe());
+    }
+
+    @Test
+    void probesOfTheSkipListSubclassesReadWhatTheyWrote() {
+        assertTrue(new OutsideIntSkipListSet().probe());
+        assertTrue(new OutsideLongSkipListSet().probe());
+        assertEquals("one", new OutsideIntObjectSkipListMap().probe());
+        assertEquals(2, new OutsideIntIntSkipListMap().probe());
+        assertEquals(2L, new OutsideIntLongSkipListMap().probe());
+        assertEquals(2.5, new OutsideIntDoubleSkipListMap().probe());
+        assertEquals("one", new OutsideLongObjectSkipListMap().probe());
+        assertEquals(2, new OutsideLongIntSkipListMap().probe());
+        assertEquals(2L, new OutsideLongLongSkipListMap().probe());
+        assertEquals(2.5, new OutsideLongDoubleSkipListMap().probe());
+    }
+
+    @Test
+    void cursorsOfTheSkipListSubclassesStepForwardAndBack() {
+        assertEquals(2, new OutsideIntSkipListSet().cursorProbe());
+        assertEquals(2L, new OutsideLongSkipListSet().cursorProbe());
+        assertEquals(2, new OutsideIntObjectSkipListMap().cursorProbe());
+        assertEquals(2, new OutsideIntIntSkipListMap().cursorProbe());
+        assertEquals(2, new OutsideIntLongSkipListMap().cursorProbe());
+        assertEquals(2, new OutsideIntDoubleSkipListMap().cursorProbe());
+        assertEquals(2L, new OutsideLongObjectSkipListMap().cursorProbe());
+        assertEquals(2L, new OutsideLongIntSkipListMap().cursorProbe());
+        assertEquals(2L, new OutsideLongLongSkipListMap().cursorProbe());
+        assertEquals(2L, new OutsideLongDoubleSkipListMap().cursorProbe());
     }
 
     @Test

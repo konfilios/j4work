@@ -9,10 +9,11 @@ import org.jspecify.annotations.Nullable;
  * follows. A node is deleted when its value is null; the node after a deleted node is then a marker
  * ({@link LongObjectMapMarker}), appended by whoever unlinks it.
  *
- * <p>The key never changes. The {@code value} is volatile and written only by compare-and-set, through the variable
- * handle of {@code AbstractLongObjectSkipList}, from the value that was read: so a replacement and a removal of one
- * key can never both succeed, and no monitor is taken. The {@code next} field is volatile, so that a walk of the base
- * list never reuses a stale read; it is written only by compare-and-set, through the same class.
+ * <p>The key never changes. The {@code value} is volatile and written only by compare-and-set, through the
+ * variable handle of {@code AbstractLongObjectConcurrentSkipListMap}, from the value that was read: so a
+ * replacement and a removal of one key can never both succeed, and no monitor is taken. The {@code next} field
+ * is volatile, so that a walk of the base list never reuses a stale read; it is written only by compare-and-set,
+ * through the same class.
  *
  * @param <V> the value type; a stored value is never null
  */

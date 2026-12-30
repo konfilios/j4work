@@ -1,0 +1,21 @@
+{
+  "schema": "javakit-results-transcription-1",
+  "page": "results-2026-12-30-skiplist-view-walk.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: the walk through a range view, nine rounds, with the control operation/operation",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "view/operation", "operation/operation"],
+      "rows": [
+        ["objectMapWalk", "1", "0.98 [0.97, 1.01]", "1.00 [0.98, 1.04]"],
+        ["primitiveMapWalk", "1", "1.00 [0.98, 1.04]", "1.00 [0.97, 1.03]"],
+        ["setWalk", "1", "1.00 [0.98, 1.02]", "0.99 [0.96, 1.02]"],
+        ["objectMapWalk", "4", "0.97 [0.93, 1.05]", "1.05 [0.90, 1.06]"],
+        ["primitiveMapWalk", "4", "1.03 [0.95, 1.07]", "0.99 [0.96, 1.08]"],
+        ["setWalk", "4", "1.04 [0.87, 1.14]", "0.98 [0.93, 1.21]"]
+      ]
+    }
+  ]
+}

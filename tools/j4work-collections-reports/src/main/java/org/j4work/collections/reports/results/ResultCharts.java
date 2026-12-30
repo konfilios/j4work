@@ -61,6 +61,7 @@ public final class ResultCharts {
             Map.entry("eclipse", Implementation.ECLIPSE),
             Map.entry("keyset", Implementation.J4WORK), Map.entry("set", Implementation.J4WORK),
             Map.entry("stored", Implementation.J4WORK), Map.entry("adapter", Implementation.J4WORK),
+            Map.entry("operation", Implementation.J4WORK), Map.entry("view", Implementation.J4WORK),
             Map.entry("base", Implementation.J4WORK), Map.entry("class", Implementation.J4WORK),
             Map.entry("interface", Implementation.J4WORK), Map.entry("iterator", Implementation.J4WORK),
             Map.entry("foreach", Implementation.J4WORK), Map.entry("stream", Implementation.J4WORK),

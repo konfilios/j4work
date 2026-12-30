@@ -13,6 +13,7 @@ import java.util.Objects;
 import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.DoubleBinaryOperator;
 import java.util.function.IntToDoubleFunction;
 import java.util.stream.Stream;
@@ -37,7 +38,8 @@ import org.jspecify.annotations.Nullable;
  * index is half as dense as the JDK's.
  *
  * <p>This map implements {@code ConcurrentSortedIntDoubleMap}, which states what it guarantees to several threads. It
- * does not implement {@code java.util.Map} and has no boxed overload.
+ * does not implement {@code java.util.Map} and has no boxed overload. {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of the mappings between two keys.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -84,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code putEntry}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
+public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleConcurrentSkipListMap
         implements ConcurrentSortedIntDoubleMap, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -152,7 +154,10 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         }
     }
 
-    private static int lengthOf(int[] keys, double[] values) {
+    /**
+     * Returns the common length of the two arrays, which must be there and of one length.
+     */
+    static int lengthOf(int[] keys, double[] values) {
         Objects.requireNonNull(keys, "keys");
         Objects.requireNonNull(values, "values");
         if (keys.length != values.length) {
@@ -162,7 +167,10 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         return keys.length;
     }
 
-    private static int keyOf(Map.Entry<? extends Integer, ?> entry) {
+    /**
+     * Returns the key of the entry, which must not be null.
+     */
+    static int keyOf(Map.Entry<? extends Integer, ?> entry) {
         final Integer key = entry.getKey();
         if (key == null) {
             throw new NullPointerException("source holds a null key");
@@ -170,7 +178,10 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         return key;
     }
 
-    private static double valueOf(Map.Entry<? extends Integer, ? extends Double> entry) {
+    /**
+     * Returns the value of the entry, which must not be null.
+     */
+    static double valueOf(Map.Entry<? extends Integer, ? extends Double> entry) {
         final Double value = entry.getValue();
         if (value == null) {
             throw new NullPointerException("source maps key " + entry.getKey() + " to null");
@@ -419,7 +430,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoEntries();
     }
 
     /**
@@ -428,10 +439,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public void clear() {
-        IntDoubleMapNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearEntries();
     }
 
     /**
@@ -458,7 +466,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public void forEach(IntDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(new IntDoubleSkipListWalker(firstNode()), action);
+        forEachIn(newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), action);
     }
 
     /**
@@ -467,7 +475,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public boolean forEachWhile(IntDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(new IntDoubleSkipListWalker(firstNode()), predicate);
+        return testWhile(newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), predicate);
     }
 
     /**
@@ -477,14 +485,22 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public boolean removeIf(IntDoublePredicate filter) {
         Objects.requireNonNull(filter, "filter");
+        return removeMatching(this, newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), filter);
+    }
+
+    /**
+     * Removes from the list the mappings of the walk that the filter accepts, each only while it still holds the value
+     * the filter saw; returns whether it removed any.
+     */
+    static boolean removeMatching(AbstractIntDoubleConcurrentSkipListMap list, IntDoubleSkipListWalker walker,
+            IntDoublePredicate filter) {
         boolean changed = false;
-        final IntDoubleSkipListWalker walker = new IntDoubleSkipListWalker(firstNode());
         while (walker.hasNext()) {
             final IntDoubleMapNode node = walker.nextNode();
             final int key = node.key;
             final double value = node.value;
             if (filter.test(key, value)) {
-                changed |= removeEntry(key, value);
+                changed |= list.removeEntry(key, value);
             }
         }
         return changed;
@@ -497,9 +513,16 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public void replaceAll(IntDoubleToDoubleFunction function) {
         Objects.requireNonNull(function, "function");
-        final IntDoubleSkipListWalker walker = new IntDoubleSkipListWalker(firstNode());
+        replaceValues(this, newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), function);
+    }
+
+    /**
+     * Replaces the value of each mapping of the walk by the result of the function.
+     */
+    static void replaceValues(AbstractIntDoubleConcurrentSkipListMap list, IntDoubleSkipListWalker walker,
+            IntDoubleToDoubleFunction function) {
         while (walker.hasNext()) {
-            replaceValueOf(walker.nextNode(), function);
+            list.replaceValueOf(walker.nextNode(), function);
         }
     }
 
@@ -510,7 +533,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public PrimitiveIterator.OfInt keyIterator() {
-        return new IntDoubleSkipListKeyIterator(new IntDoubleSkipListWalker(firstNode()));
+        return newKeyIterator(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -518,7 +541,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public PrimitiveIterator.OfDouble valueIterator() {
-        return new IntDoubleSkipListValueIterator(new IntDoubleSkipListWalker(firstNode()));
+        return newValueIterator(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -530,7 +553,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public EnhancedIntStream keyStream() {
-        return keyStreamOf(keyIterator());
+        return keyStreamOf(newKeySpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE));
     }
 
     /**
@@ -542,7 +565,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public EnhancedDoubleStream valueStream() {
-        return valueStreamOf(valueIterator());
+        return valueStreamOf(newValueSpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE));
     }
 
     /**
@@ -554,18 +577,23 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public <T> Stream<T> stream(IntDoubleToObjectFunction<? extends T> mapper) {
         Objects.requireNonNull(mapper, "mapper");
-        return StreamSupport.stream(
-                new IntDoubleSkipListMappedSpliterator<>(new IntDoubleSkipListWalker(firstNode()), mapper), false);
+        return StreamSupport.stream(newMappedSpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE, mapper), false);
     }
 
-    private static void forEachIn(IntDoubleSkipListWalker walker, IntDoubleConsumer action) {
+    /**
+     * Runs the action on each mapping of the walk.
+     */
+    static void forEachIn(IntDoubleSkipListWalker walker, IntDoubleConsumer action) {
         while (walker.hasNext()) {
             final IntDoubleMapNode node = walker.nextNode();
             action.accept(node.key, node.value);
         }
     }
 
-    private static boolean testWhile(IntDoubleSkipListWalker walker, IntDoublePredicate predicate) {
+    /**
+     * Runs the predicate on the mappings of the walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(IntDoubleSkipListWalker walker, IntDoublePredicate predicate) {
         while (walker.hasNext()) {
             final IntDoubleMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -575,21 +603,25 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         return true;
     }
 
-    private static EnhancedIntStream keyStreamOf(PrimitiveIterator.OfInt iterator) {
-        return EnhancedIntStream.of(
-                StreamSupport.intStream(new IntDoubleSkipListKeySpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of keys as a stream.
+     */
+    static EnhancedIntStream keyStreamOf(Spliterator.OfInt spliterator) {
+        return EnhancedIntStream.of(StreamSupport.intStream(spliterator, false));
     }
 
-    private static EnhancedDoubleStream valueStreamOf(PrimitiveIterator.OfDouble iterator) {
-        return EnhancedDoubleStream.of(
-                StreamSupport.doubleStream(new IntDoubleSkipListValueSpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of values as a stream.
+     */
+    static EnhancedDoubleStream valueStreamOf(Spliterator.OfDouble spliterator) {
+        return EnhancedDoubleStream.of(StreamSupport.doubleStream(spliterator, false));
     }
 
     /**
      * Fills {@code initial} with the keys the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static int[] collectKeys(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
+    static int[] collectKeys(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
         int[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -609,7 +641,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      * Fills {@code initial} with the values the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static double[] collectValues(PrimitiveIterator.OfDouble iterator, double[] initial, boolean exact) {
+    static double[] collectValues(PrimitiveIterator.OfDouble iterator, double[] initial, boolean exact) {
         double[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -639,7 +671,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findFirstKey() {
-        return optionalOf(firstNode());
+        return findFirstEntryKey();
     }
 
     /**
@@ -647,7 +679,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findLastKey() {
-        return optionalOf(lastNode());
+        return findLastEntryKey();
     }
 
     /**
@@ -673,7 +705,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findFloorKey(int key) {
-        return optionalOf(floorNode(key, true));
+        return findFloorEntryKey(key);
     }
 
     /**
@@ -681,7 +713,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findCeilingKey(int key) {
-        return optionalOf(ceilingNode(key, true));
+        return findCeilingEntryKey(key);
     }
 
     /**
@@ -689,7 +721,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findLowerKey(int key) {
-        return optionalOf(floorNode(key, false));
+        return findLowerEntryKey(key);
     }
 
     /**
@@ -697,7 +729,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public OptionalInt findHigherKey(int key) {
-        return optionalOf(ceilingNode(key, false));
+        return findHigherEntryKey(key);
     }
 
     /**
@@ -732,14 +764,10 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         return keyOrDefault(ceilingNode(key, false), absentKey);
     }
 
-    private static OptionalInt optionalOf(@Nullable IntDoubleMapNode node) {
-        if (node == null) {
-            return OptionalInt.empty();
-        }
-        return OptionalInt.of(node.key);
-    }
-
-    private static int keyOrDefault(@Nullable IntDoubleMapNode node, int absentKey) {
+    /**
+     * Returns the key of the node, or {@code absentKey} for no node.
+     */
+    static int keyOrDefault(@Nullable IntDoubleMapNode node, int absentKey) {
         if (node == null) {
             return absentKey;
         }
@@ -790,7 +818,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public void forEach(int firstKey, int lastKey, IntDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(rangeWalker(firstKey, lastKey), action);
+        forEachIn(newWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -799,7 +827,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public boolean forEachWhile(int firstKey, int lastKey, IntDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeWalker(firstKey, lastKey), predicate);
+        return testWhile(newWalker(firstKey, lastKey), predicate);
     }
 
     /**
@@ -807,7 +835,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public int[] keysToArray(int firstKey, int lastKey) {
-        return collectKeys(new IntDoubleSkipListKeyIterator(rangeWalker(firstKey, lastKey)), new int[0], true);
+        return collectKeys(newKeyIterator(firstKey, lastKey), new int[0], true);
     }
 
     /**
@@ -815,7 +843,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public EnhancedIntStream keyStream(int firstKey, int lastKey) {
-        return keyStreamOf(new IntDoubleSkipListKeyIterator(rangeWalker(firstKey, lastKey)));
+        return keyStreamOf(newKeySpliterator(firstKey, lastKey));
     }
 
     /**
@@ -823,27 +851,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public boolean removeRange(int firstKey, int lastKey) {
-        final IntDoubleSkipListWalker walker = rangeWalker(firstKey, lastKey);
-        boolean changed = false;
-        while (walker.hasNext()) {
-            changed |= removeEntry(walker.nextNode().key);
-        }
-        return changed;
-    }
-
-    /**
-     * Returns a walk over the mappings from the first key to the last key, both inclusive, positioned when this method
-     * is called.
-     */
-    private IntDoubleSkipListWalker rangeWalker(int firstKey, int lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new IntDoubleSkipListWalker(ceilingNode(firstKey, true), lastKey);
-    }
-
-    private static void requireOrderedBounds(int firstKey, int lastKey) {
-        if (firstKey > lastKey) {
-            throw new IllegalArgumentException("firstKey (" + firstKey + ") is greater than lastKey (" + lastKey + ")");
-        }
+        return removeEntryRange(firstKey, lastKey);
     }
 
     // ---- descending ranges ----
@@ -854,11 +862,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public void forEachDescending(int firstKey, int lastKey, IntDoubleConsumer action) {
         Objects.requireNonNull(action, "action");
-        final IntDoubleSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
-        while (walker.hasNext()) {
-            final IntDoubleMapNode node = walker.nextNode();
-            action.accept(node.key, node.value);
-        }
+        forEachIn(newDescendingWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -867,7 +871,23 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
     @Override
     public boolean forEachWhileDescending(int firstKey, int lastKey, IntDoublePredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        final IntDoubleSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
+        return testWhile(newDescendingWalker(firstKey, lastKey), predicate);
+    }
+
+    /**
+     * Runs the action on each mapping of the descending walk.
+     */
+    static void forEachIn(IntDoubleSkipListDescendingWalker walker, IntDoubleConsumer action) {
+        while (walker.hasNext()) {
+            final IntDoubleMapNode node = walker.nextNode();
+            action.accept(node.key, node.value);
+        }
+    }
+
+    /**
+     * Runs the predicate on the mappings of the descending walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(IntDoubleSkipListDescendingWalker walker, IntDoublePredicate predicate) {
         while (walker.hasNext()) {
             final IntDoubleMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -882,7 +902,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public int[] keysToArrayDescending(int firstKey, int lastKey) {
-        return collectKeys(descendingKeyIterator(firstKey, lastKey), new int[0], true);
+        return collectKeys(newDescendingKeyIterator(firstKey, lastKey), new int[0], true);
     }
 
     /**
@@ -890,20 +910,34 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public EnhancedIntStream keyStreamDescending(int firstKey, int lastKey) {
-        return keyStreamOf(descendingKeyIterator(firstKey, lastKey));
+        return keyStreamOf(new IntDoubleSkipListKeySpliterator(newDescendingKeyIterator(firstKey, lastKey)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntDoubleMap range(int firstKey, int lastKey) {
+        requireOrderedBounds(firstKey, lastKey);
+        return new IntDoubleSkipListMapView(this, firstKey, lastKey);
     }
 
     /**
-     * Returns a walk over the mappings from the last key down to the first key, both inclusive, positioned when this
-     * method is called.
+     * {@inheritDoc}
      */
-    private IntDoubleSkipListDescendingWalker descendingWalker(int firstKey, int lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new IntDoubleSkipListDescendingWalker(this, floorNode(lastKey, true), firstKey);
+    @Override
+    public ConcurrentSortedIntDoubleMap rangeFrom(int firstKey) {
+        return new IntDoubleSkipListMapView(this, firstKey, Integer.MAX_VALUE);
     }
 
-    private PrimitiveIterator.OfInt descendingKeyIterator(int firstKey, int lastKey) {
-        return new IntDoubleSkipListDescendingKeyIterator(descendingWalker(firstKey, lastKey));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntDoubleMap rangeUpTo(int lastKey) {
+        return new IntDoubleSkipListMapView(this, Integer.MIN_VALUE, lastKey);
     }
 
     // ---- Object methods ----
@@ -913,13 +947,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final IntDoubleSkipListWalker walker = new IntDoubleSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final IntDoubleMapNode node = walker.nextNode();
-            total += Integer.hashCode(node.key) ^ Double.hashCode(node.value);
-        }
-        return total;
+        return entriesHashCode(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -927,17 +955,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('{');
-        final IntDoubleSkipListWalker walker = new IntDoubleSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final IntDoubleMapNode node = walker.nextNode();
-            text.append(node.key).append('=').append(node.value);
-            if (walker.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append('}').toString();
+        return entriesToString(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -949,16 +967,7 @@ public class IntDoubleConcurrentSkipListMap extends AbstractIntDoubleSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof IntDoubleMap that && holdsEveryMappingOf(this, that)
-                && holdsEveryMappingOf(that, this);
-    }
-
-    /**
-     * Returns whether every mapping of {@code contained} is in {@code holder} with the same value.
-     */
-    private static boolean holdsEveryMappingOf(IntDoubleMap holder, IntDoubleMap contained) {
-        return contained.forEachWhile((key, value) ->
-                holder.containsKey(key) && sameValue(holder.getOrDefault(key, value), value));
+        return other instanceof IntDoubleMap that && hasSameEntriesAs(Integer.MIN_VALUE, Integer.MAX_VALUE, that);
     }
 
     /**

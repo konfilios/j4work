@@ -1,0 +1,47 @@
+protected <T> java.util.Spliterator<T> org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newMappedSpliterator(long,long,org.j4work.function.LongIntToObjectFunction<? extends T>) | returns java.util.Spliterator<T> | params long, long, org.j4work.function.LongIntToObjectFunction<? extends T>
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.containsEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.containsEntryValue(int) | returns boolean | params int
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.containsEntryValue(long,long,int) | returns boolean | params long, long, int
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.hasNoEntries() | returns boolean | params -
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.hasSameEntriesAs(long,long,org.j4work.collections.primitive.map.LongIntMap) | returns boolean | params long, long, org.j4work.collections.primitive.map.LongIntMap
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.pollFirstEntry(long,long,org.j4work.function.LongIntConsumer) | returns boolean | params long, long, org.j4work.function.LongIntConsumer
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.pollLastEntry(long,long,org.j4work.function.LongIntConsumer) | returns boolean | params long, long, org.j4work.function.LongIntConsumer
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.putEntry(long,int,boolean) | returns boolean | params long, int, boolean
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.removeEntry(long) | returns boolean | params long
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.removeEntry(long,int) | returns boolean | params long, int
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.removeEntryRange(long,long) | returns boolean | params long, long
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.replaceEntry(long,int) | returns boolean | params long, int
+protected boolean org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.replaceEntry(long,int,int) | returns boolean | params long, int, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.addToEntry(long,int) | returns int | params long, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.computeEntryIfAbsent(long,java.util.function.LongToIntFunction) | returns int | params long, java.util.function.LongToIntFunction
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.computeEntryIfPresentValue(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.computeEntryValue(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.entriesHashCode(long,long) | returns int | params long, long
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findEntryValue(long,int) | returns int | params long, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.getAndAddToEntry(long,int,int) | returns int | params long, int, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.mergeEntry(long,int,java.util.function.IntBinaryOperator) | returns int | params long, int, java.util.function.IntBinaryOperator
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.putEntryValue(long,int,boolean,int) | returns int | params long, int, boolean, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.removeEntryValue(long,int) | returns int | params long, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.replaceEntryValue(long,int,int) | returns int | params long, int, int
+protected int org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.updateEntry(long,int,org.j4work.function.LongIntToIntFunction) | returns int | params long, int, org.j4work.function.LongIntToIntFunction
+protected java.lang.String org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.entriesToString(long,long) | returns java.lang.String | params long, long
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.computeEntryOptional(long,org.j4work.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>) | returns java.util.OptionalInt | params long, org.j4work.function.LongObjectToObjectFunction<java.util.OptionalInt, java.util.OptionalInt>
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findEntryOptional(long) | returns java.util.OptionalInt | params long
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findCeilingEntryKey(long) | returns java.util.OptionalLong | params long
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findFirstEntryKey() | returns java.util.OptionalLong | params -
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findFloorEntryKey(long) | returns java.util.OptionalLong | params long
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findHigherEntryKey(long) | returns java.util.OptionalLong | params long
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findLastEntryKey() | returns java.util.OptionalLong | params -
+protected java.util.OptionalLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.findLowerEntryKey(long) | returns java.util.OptionalLong | params long
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newValueIterator(long,long) | returns java.util.PrimitiveIterator$OfInt | params long, long
+protected java.util.PrimitiveIterator$OfLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newDescendingKeyIterator(long,long) | returns java.util.PrimitiveIterator$OfLong | params long, long
+protected java.util.PrimitiveIterator$OfLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newKeyIterator(long,long) | returns java.util.PrimitiveIterator$OfLong | params long, long
+protected java.util.Spliterator$OfInt org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newValueSpliterator(long,long) | returns java.util.Spliterator$OfInt | params long, long
+protected java.util.Spliterator$OfLong org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newKeySpliterator(long,long) | returns java.util.Spliterator$OfLong | params long, long
+protected long org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.countEntries(long,long) | returns long | params long, long
+protected long org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.longEntryCount() | returns long | params -
+protected org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap() | params -
+protected org.j4work.collections.skiplist.primitive.map.LongIntSkipListCursor org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.newEntryCursor(long,long) | returns org.j4work.collections.skiplist.primitive.map.LongIntSkipListCursor | params long, long
+protected void org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.clearEntries() | returns void | params -
+protected void org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.readEntries(java.io.ObjectInputStream) throws java.io.IOException | returns void | params java.io.ObjectInputStream
+protected void org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap.writeEntries(java.io.ObjectOutputStream) throws java.io.IOException | returns void | params java.io.ObjectOutputStream

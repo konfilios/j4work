@@ -102,13 +102,15 @@ have no value. All interfaces are in the module `j4work-collections-api`, the ma
 
 Each of the ten base interfaces has a sorted extension, in two levels, in the same module and the same packages.
 `SortedIntIntMap` extends `IntIntMap` and declares the operations that need an order (the ends, the neighbours of a key,
-polls and ranges, ascending and descending); `ConcurrentSortedIntIntMap` extends `SortedIntIntMap` and
-`ConcurrentIntIntMap`, declares no method and adds the guarantees of an ordered traversal and of the two polls. The
-names follow the kind: `SortedIntObjectMap<V>`, `ConcurrentSortedLongSet` and so on, ten sorted and ten concurrent
-sorted interfaces. They are implemented by the ten skip list classes; the hash classes implement the plain and the
-concurrent interface only. A variable that needs an ordered collection declares the concurrent sorted interface, as a
-shared hash collection declares the concurrent one, and a method that only reads declares the plain sorted one. [Sorted
-collections](sorted-collections.md) lists the operations and the guarantees.
+polls, ranges, ascending and descending, and views); `ConcurrentSortedIntIntMap` extends `SortedIntIntMap` and
+`ConcurrentIntIntMap`, declares no method of its own and adds the guarantees of an ordered traversal and of the two
+polls. The names follow the kind: `SortedIntObjectMap<V>`, `ConcurrentSortedLongSet` and so on, ten sorted and ten
+concurrent sorted interfaces. They are implemented by the ten skip list classes; the hash classes implement the plain
+and the concurrent interface only. A variable that needs an ordered collection declares the concurrent sorted interface,
+as a shared hash collection declares the concurrent one, and a method that only reads declares the plain sorted one.
+[Sorted collections](sorted-collections.md) lists the operations and the guarantees. Every sorted map and set has live
+views of a range, `range`, `rangeFrom` and `rangeUpTo`, and each concurrent sorted interface redeclares these three
+with its own type.
 
 ## What does not implement them
 

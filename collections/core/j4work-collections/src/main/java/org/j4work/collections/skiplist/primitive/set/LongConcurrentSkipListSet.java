@@ -12,6 +12,7 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.OptionalLong;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.LongConsumer;
 import java.util.function.LongPredicate;
 import java.util.stream.StreamSupport;
@@ -27,7 +28,9 @@ import org.jspecify.annotations.Nullable;
  * appends a marker to its node. The index is half as dense as the JDK's.
  *
  * <p>This set implements {@code ConcurrentSortedLongSet}, which states what it guarantees to several threads. It does
- * not implement {@code java.util.Set} and has no boxed overload.
+ * not implement {@code java.util.Set} and has no boxed overload. Its {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of a part of it, with inclusive bounds, that copy nothing; the {@code size()} of
+ * a view counts by walking it.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -58,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code addElement}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class LongConcurrentSkipListSet extends AbstractLongSkipList
+public class LongConcurrentSkipListSet extends AbstractLongConcurrentSkipListSet
         implements ConcurrentSortedLongSet, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -132,7 +135,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
         return new LongConcurrentSkipListSet(elements);
     }
 
-    private static long elementOf(@Nullable Long element) {
+    static long elementOf(@Nullable Long element) {
         if (element == null) {
             throw new NullPointerException("elements holds a null element");
         }
@@ -309,10 +312,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public void clear() {
-        LongSetNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearElements();
     }
 
     // ---- size ----
@@ -330,7 +330,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoElements();
     }
 
     // ---- the ends ----
@@ -340,7 +340,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findFirst() {
-        return optionalOf(firstNode());
+        return findFirstElement();
     }
 
     /**
@@ -348,7 +348,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findLast() {
-        return optionalOf(lastNode());
+        return findLastElement();
     }
 
     /**
@@ -374,7 +374,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findFloor(long element) {
-        return optionalOf(floorNode(element, true));
+        return findFloorElement(element);
     }
 
     /**
@@ -382,7 +382,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findCeiling(long element) {
-        return optionalOf(ceilingNode(element, true));
+        return findCeilingElement(element);
     }
 
     /**
@@ -390,7 +390,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findLower(long element) {
-        return optionalOf(floorNode(element, false));
+        return findLowerElement(element);
     }
 
     /**
@@ -398,7 +398,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public OptionalLong findHigher(long element) {
-        return optionalOf(ceilingNode(element, false));
+        return findHigherElement(element);
     }
 
     /**
@@ -451,14 +451,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
         return optionalOf(removeLastNode());
     }
 
-    private static OptionalLong optionalOf(@Nullable LongSetNode node) {
-        if (node == null) {
-            return OptionalLong.empty();
-        }
-        return OptionalLong.of(node.key);
-    }
-
-    private static long elementOrDefault(@Nullable LongSetNode node, long absentValue) {
+    static long elementOrDefault(@Nullable LongSetNode node, long absentValue) {
         if (node == null) {
             return absentValue;
         }
@@ -490,7 +483,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public PrimitiveIterator.OfLong iterator() {
-        return new LongSkipListIterator(this, firstNode());
+        return newElementIterator(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -502,7 +495,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public EnhancedLongStream stream() {
-        return streamOf(iterator());
+        return streamOf(newElementSpliterator(Long.MIN_VALUE, Long.MAX_VALUE));
     }
 
     /**
@@ -524,13 +517,13 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
         return collect(iterator(), into, false);
     }
 
-    private static void forEachRemaining(PrimitiveIterator.OfLong iterator, LongConsumer action) {
+    static void forEachRemaining(PrimitiveIterator.OfLong iterator, LongConsumer action) {
         while (iterator.hasNext()) {
             action.accept(iterator.nextLong());
         }
     }
 
-    private static boolean testWhile(PrimitiveIterator.OfLong iterator, LongPredicate predicate) {
+    static boolean testWhile(PrimitiveIterator.OfLong iterator, LongPredicate predicate) {
         while (iterator.hasNext()) {
             if (!predicate.test(iterator.nextLong())) {
                 return false;
@@ -539,8 +532,8 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
         return true;
     }
 
-    private static EnhancedLongStream streamOf(PrimitiveIterator.OfLong iterator) {
-        return EnhancedLongStream.of(StreamSupport.longStream(new LongSkipListSpliterator(iterator), false));
+    static EnhancedLongStream streamOf(Spliterator.OfLong spliterator) {
+        return EnhancedLongStream.of(StreamSupport.longStream(spliterator, false));
     }
 
     /**
@@ -548,7 +541,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      * trimmed to the element count when the walk grew past {@code initial} or {@code exact} says the length must be the
      * count.
      */
-    private static long[] collect(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
+    static long[] collect(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
         long[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -579,7 +572,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
     @Override
     public void forEach(long firstElement, long lastElement, LongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachRemaining(rangeIterator(firstElement, lastElement), action);
+        forEachRemaining(newElementIterator(firstElement, lastElement), action);
     }
 
     /**
@@ -588,7 +581,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
     @Override
     public boolean forEachWhile(long firstElement, long lastElement, LongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeIterator(firstElement, lastElement), predicate);
+        return testWhile(newElementIterator(firstElement, lastElement), predicate);
     }
 
     /**
@@ -596,7 +589,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public long[] toArray(long firstElement, long lastElement) {
-        return collect(rangeIterator(firstElement, lastElement), new long[0], true);
+        return collect(newElementIterator(firstElement, lastElement), new long[0], true);
     }
 
     /**
@@ -604,7 +597,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public EnhancedLongStream stream(long firstElement, long lastElement) {
-        return streamOf(rangeIterator(firstElement, lastElement));
+        return streamOf(newElementSpliterator(firstElement, lastElement));
     }
 
     /**
@@ -612,28 +605,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public boolean removeRange(long firstElement, long lastElement) {
-        final PrimitiveIterator.OfLong iterator = rangeIterator(firstElement, lastElement);
-        boolean changed = false;
-        while (iterator.hasNext()) {
-            changed |= removeElement(iterator.nextLong());
-        }
-        return changed;
-    }
-
-    /**
-     * Returns an iterator over the elements from the first element to the last element, both inclusive, positioned when
-     * this method is called.
-     */
-    private PrimitiveIterator.OfLong rangeIterator(long firstElement, long lastElement) {
-        requireOrderedBounds(firstElement, lastElement);
-        return new LongSkipListIterator(this, ceilingNode(firstElement, true), lastElement);
-    }
-
-    private static void requireOrderedBounds(long firstElement, long lastElement) {
-        if (firstElement > lastElement) {
-            throw new IllegalArgumentException("firstElement (" + firstElement + ") is greater than lastElement ("
-                    + lastElement + ")");
-        }
+        return removeElementRange(firstElement, lastElement);
     }
 
     // ---- descending ranges ----
@@ -644,7 +616,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
     @Override
     public void forEachDescending(long firstElement, long lastElement, LongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachRemaining(descendingIterator(firstElement, lastElement), action);
+        forEachRemaining(newDescendingElementIterator(firstElement, lastElement), action);
     }
 
     /**
@@ -653,7 +625,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
     @Override
     public boolean forEachWhileDescending(long firstElement, long lastElement, LongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(descendingIterator(firstElement, lastElement), predicate);
+        return testWhile(newDescendingElementIterator(firstElement, lastElement), predicate);
     }
 
     /**
@@ -661,7 +633,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public long[] toArrayDescending(long firstElement, long lastElement) {
-        return collect(descendingIterator(firstElement, lastElement), new long[0], true);
+        return collect(newDescendingElementIterator(firstElement, lastElement), new long[0], true);
     }
 
     /**
@@ -669,16 +641,34 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public EnhancedLongStream streamDescending(long firstElement, long lastElement) {
-        return streamOf(descendingIterator(firstElement, lastElement));
+        return streamOf(new LongSkipListSpliterator(newDescendingElementIterator(firstElement, lastElement)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongSet range(long firstElement, long lastElement) {
+        requireOrderedBounds(firstElement, lastElement);
+        return new LongSkipListSetView(this, firstElement, lastElement);
     }
 
     /**
-     * Returns an iterator over the elements from the last element down to the first element, both inclusive,
-     * positioned when this method is called.
+     * {@inheritDoc}
      */
-    private PrimitiveIterator.OfLong descendingIterator(long firstElement, long lastElement) {
-        requireOrderedBounds(firstElement, lastElement);
-        return new LongSkipListDescendingIterator(this, floorNode(lastElement, true), firstElement);
+    @Override
+    public ConcurrentSortedLongSet rangeFrom(long firstElement) {
+        return new LongSkipListSetView(this, firstElement, Long.MAX_VALUE);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedLongSet rangeUpTo(long lastElement) {
+        return new LongSkipListSetView(this, Long.MIN_VALUE, lastElement);
     }
 
     // ---- Object methods ----
@@ -688,12 +678,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final PrimitiveIterator.OfLong iterator = iterator();
-        while (iterator.hasNext()) {
-            total += Long.hashCode(iterator.nextLong());
-        }
-        return total;
+        return elementsHashCode(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -701,16 +686,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('[');
-        final PrimitiveIterator.OfLong iterator = iterator();
-        while (iterator.hasNext()) {
-            text.append(iterator.nextLong());
-            if (iterator.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append(']').toString();
+        return elementsToString(Long.MIN_VALUE, Long.MAX_VALUE);
     }
 
     /**
@@ -722,7 +698,7 @@ public class LongConcurrentSkipListSet extends AbstractLongSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof LongSet that && containsAll(that) && that.containsAll(this);
+        return other instanceof LongSet that && hasSameElementsAs(Long.MIN_VALUE, Long.MAX_VALUE, that);
     }
 
     /**

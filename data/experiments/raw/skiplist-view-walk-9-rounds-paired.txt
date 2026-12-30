@@ -1,0 +1,28 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.83 -> 3.31
+  round 2: load1 3.31 -> 3.40
+  round 3: load1 3.40 -> 3.47
+  round 4: load1 3.47 -> 3.47
+  round 5: load1 3.47 -> 3.53
+  round 6: load1 3.53 -> 3.37
+  round 7: load1 3.37 -> 4.09
+  round 8: load1 4.09 -> 4.03
+  round 9: load1 4.03 -> 3.46
+
+view/operation is the time of a walk through a range view, the making of the view included, over the time of the range operation with the same bounds. Its limit is judged only on a quiet host, with the control operation/operation#2 beside it; it is not a build gate.
+
+operation            threads ratio                   median     min     max  gate
+objectMapWalk              1 view/operation           0.978   0.966   1.008  ok (<= 1.02)
+objectMapWalk              1 operation/operation      1.000   0.977   1.038  
+objectMapWalk              4 view/operation           0.967   0.927   1.047  ok (<= 1.05)
+objectMapWalk              4 operation/operation      1.046   0.900   1.065  
+primitiveMapWalk           1 view/operation           1.001   0.984   1.036  ok (<= 1.02)
+primitiveMapWalk           1 operation/operation      1.000   0.967   1.028  
+primitiveMapWalk           4 view/operation           1.034   0.950   1.069  ok (<= 1.05)
+primitiveMapWalk           4 operation/operation      0.986   0.957   1.085  
+setWalk                    1 view/operation           0.999   0.975   1.021  ok (<= 1.02)
+setWalk                    1 operation/operation      0.989   0.960   1.023  
+setWalk                    4 view/operation           1.042   0.874   1.138  ok (<= 1.05)
+setWalk                    4 operation/operation      0.978   0.929   1.209  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

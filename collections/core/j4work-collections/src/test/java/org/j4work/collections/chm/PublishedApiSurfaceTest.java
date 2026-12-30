@@ -29,8 +29,9 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: the surface of the thirty-eight published types (the twenty-three collections and the policy, the thirteen
- * bases) names only types that a consumer can name, and the exported packages hold nothing else that is public.
+ * Gate: the surface of the fifty-eight published types (the twenty-three collections and the policy, the twenty-three
+ * bases, the class of collectors and the ten cursors) names only types that a consumer can name, and the exported
+ * packages hold nothing else that is public.
  *
  * <p>Every public or protected constructor, method and field of a published type (the ones it declares, and the public
  * ones it inherits as {@code getMethods()} and {@code getFields()} report them) has parameter, return, field and
@@ -123,18 +124,19 @@ class PublishedApiSurfaceTest {
                 }
             }
         }
-        assertEquals(38, expected.size());
+        assertEquals(58, expected.size());
         assertEquals(expected, found,
                 "the public types of the exported packages are the published API and nothing else");
     }
 
     @Test
-    void theCountOfThePublishedTypesIsTwentyThreeCollectionsThePolicyTheBasesAndTheCollectors() {
+    void theCountOfThePublishedTypesIsCollectionsThePolicyTheBasesTheCollectorsAndTheCursors() {
         assertEquals(23, PublishedApi.COLLECTIONS.size());
-        assertEquals(13, PublishedApi.BASES.size());
+        assertEquals(23, PublishedApi.BASES.size());
         assertEquals(1, PublishedApi.FACTORIES.size());
-        assertEquals(38, PublishedApi.ALL.size());
-        assertEquals(38, new HashSet<>(PublishedApi.ALL).size());
+        assertEquals(10, PublishedApi.CURSORS.size());
+        assertEquals(58, PublishedApi.ALL.size());
+        assertEquals(58, new HashSet<>(PublishedApi.ALL).size());
         assertTrue(PublishedApi.ALL.containsAll(PublishedApi.COLLECTIONS));
         assertFalse(PublishedApi.COLLECTIONS.contains(TablePolicy.class));
     }

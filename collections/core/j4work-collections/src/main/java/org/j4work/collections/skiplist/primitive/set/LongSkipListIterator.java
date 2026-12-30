@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  */
 class LongSkipListIterator implements PrimitiveIterator.OfLong {
 
-    private final AbstractLongSkipList list;
+    private final AbstractLongConcurrentSkipListSet list;
 
     private final boolean bounded;
 
@@ -44,7 +44,7 @@ class LongSkipListIterator implements PrimitiveIterator.OfLong {
      * @param list the list, which {@code remove} deletes from
      * @param first the first live node to show, or null for an empty walk
      */
-    LongSkipListIterator(AbstractLongSkipList list, @Nullable LongSetNode first) {
+    LongSkipListIterator(AbstractLongConcurrentSkipListSet list, @Nullable LongSetNode first) {
         this.list = list;
         this.bounded = false;
         this.upperBound = 0L;
@@ -58,7 +58,7 @@ class LongSkipListIterator implements PrimitiveIterator.OfLong {
      * @param first the first live node to show, or null for an empty walk
      * @param upperBound the greatest element to show
      */
-    LongSkipListIterator(AbstractLongSkipList list, @Nullable LongSetNode first, long upperBound) {
+    LongSkipListIterator(AbstractLongConcurrentSkipListSet list, @Nullable LongSetNode first, long upperBound) {
         this.list = list;
         this.bounded = true;
         this.upperBound = upperBound;
@@ -91,7 +91,7 @@ class LongSkipListIterator implements PrimitiveIterator.OfLong {
             throw new NoSuchElementException("the iterator has no more elements");
         }
         lastReturned = node;
-        upcoming = withinBound(AbstractLongSkipList.nextLive(node));
+        upcoming = withinBound(AbstractLongConcurrentSkipListSet.nextLive(node));
         return node.key;
     }
 

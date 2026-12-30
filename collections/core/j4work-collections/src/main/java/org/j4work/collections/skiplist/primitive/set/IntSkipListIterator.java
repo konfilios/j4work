@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  */
 class IntSkipListIterator implements PrimitiveIterator.OfInt {
 
-    private final AbstractIntSkipList list;
+    private final AbstractIntConcurrentSkipListSet list;
 
     private final boolean bounded;
 
@@ -44,7 +44,7 @@ class IntSkipListIterator implements PrimitiveIterator.OfInt {
      * @param list the list, which {@code remove} deletes from
      * @param first the first live node to show, or null for an empty walk
      */
-    IntSkipListIterator(AbstractIntSkipList list, @Nullable IntSetNode first) {
+    IntSkipListIterator(AbstractIntConcurrentSkipListSet list, @Nullable IntSetNode first) {
         this.list = list;
         this.bounded = false;
         this.upperBound = 0;
@@ -58,7 +58,7 @@ class IntSkipListIterator implements PrimitiveIterator.OfInt {
      * @param first the first live node to show, or null for an empty walk
      * @param upperBound the greatest element to show
      */
-    IntSkipListIterator(AbstractIntSkipList list, @Nullable IntSetNode first, int upperBound) {
+    IntSkipListIterator(AbstractIntConcurrentSkipListSet list, @Nullable IntSetNode first, int upperBound) {
         this.list = list;
         this.bounded = true;
         this.upperBound = upperBound;
@@ -91,7 +91,7 @@ class IntSkipListIterator implements PrimitiveIterator.OfInt {
             throw new NoSuchElementException("the iterator has no more elements");
         }
         lastReturned = node;
-        upcoming = withinBound(AbstractIntSkipList.nextLive(node));
+        upcoming = withinBound(AbstractIntConcurrentSkipListSet.nextLive(node));
         return node.key;
     }
 

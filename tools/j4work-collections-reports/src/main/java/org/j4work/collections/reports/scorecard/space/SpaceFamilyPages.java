@@ -38,6 +38,11 @@ public final class SpaceFamilyPages {
     private static final String README = "README.md";
     private static final String FLOOR_PREFIX = "COW floor: ";
     private static final String VIEWLESS = "ViewlessConcurrentHashMap";
+    /**
+     * The packages whose every class serves one family, also a class whose name does not say which.
+     */
+    private static final String SKIP_LIST_MAP_PACKAGE = "org.j4work.collections.skiplist.primitive.map.";
+    private static final String SKIP_LIST_SET_PACKAGE = "org.j4work.collections.skiplist.primitive.set.";
     private static final int TOTAL = 0;
     private static final int STRUCTURE = 1;
     private static final int OBJECTS = 3;
@@ -1001,8 +1006,9 @@ public final class SpaceFamilyPages {
     /**
      * Whether an audited class is listed on this family's page. A class is of the family its name says: a name with
      * {@code ArrayList} is a list, one with {@code Set} (the key-set views included) a set, one with {@code Map} a map.
-     * A class with none of those (the shared table core, the counter cell, the traverser and the shared bin classes)
-     * serves both maps and sets and is listed on both pages, never on the list page.
+     * A class whose name says none of those is of the family of its skip list package, where it is in one (the
+     * cursors). Every other such class (the shared table core, the counter cell, the traverser and the shared bin
+     * classes) serves both maps and sets and is listed on both pages, never on the list page.
      */
     private boolean belongsToPage(String className) {
         final String name = className.substring(className.lastIndexOf('.') + 1);
@@ -1012,6 +1018,10 @@ public final class SpaceFamilyPages {
         } else if (name.contains("Set")) {
             classFamily = "set";
         } else if (name.contains("Map")) {
+            classFamily = "map";
+        } else if (className.startsWith(SKIP_LIST_SET_PACKAGE)) {
+            classFamily = "set";
+        } else if (className.startsWith(SKIP_LIST_MAP_PACKAGE)) {
             classFamily = "map";
         } else {
             return !"list".equals(family);

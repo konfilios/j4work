@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Guards the declared members of the thirteen public bases: the public and protected constructors, methods and
+ * Guards the declared members of the twenty-three public bases: the public and protected constructors, methods and
  * fields that a base declares itself are compared, as sorted signature lines, with a committed file per base. Adding,
  * removing or changing one fails the test until the file is changed with it, so that a change of those members that a
  * subclass in another module depends on is made on purpose and reviewed as such. Nullness is part of the contract

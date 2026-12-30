@@ -37,7 +37,9 @@ would box every key. The skip list class and the hash class of the same kind imp
 
 The sorted interfaces follow the two levels of the [primitive interfaces](primitive-interfaces.md). `SortedIntIntMap`
 extends `IntIntMap` and declares what needs an order. `ConcurrentSortedIntIntMap` extends both `SortedIntIntMap` and
-`ConcurrentIntIntMap`, declares no method, and states what the implementation guarantees to several threads.
+`ConcurrentIntIntMap`, and states what the implementation guarantees to several threads. No concurrent sorted
+interface, of a map or of a set, declares a method of its own: each redeclares the three views, described below, with
+its own type as the result.
 
 On top of the ordinary operations of the plain interface, a sorted interface declares:
 
@@ -56,6 +58,16 @@ On top of the ordinary operations of the plain interface, a sorted interface dec
   `[a, b - 1]`, and the closed form can include the greatest `int` or `long` and say "from here to the end", which the
   half-open form cannot. A range whose first key is greater than its last key is refused with an
   `IllegalArgumentException`; equal bounds give the range of that one key.
+- **Views.** Every sorted collection has `range`, `rangeFrom` and `rangeUpTo`: `range(firstKey, lastKey)`,
+  `rangeFrom(firstKey)` and `rangeUpTo(lastKey)` of a map, with elements as the bounds for a set. Each returns a live
+  view of what lies within inclusive bounds. The view is itself a sorted map or set; it copies nothing, and a change
+  made through it or through the collection is seen by both. A key or an element outside the bounds is absent to every
+  read and removal of the view, and to the `replace` forms and `computeIfPresent` of a map, which does not call its
+  function. Every operation that can insert one throws `IllegalArgumentException`, a map's before it calls a function.
+  `range` refuses an inverted pair of bounds like the other range operations, while the three methods called on a view
+  cut the asked range to the bounds of that view, which may leave an empty one. A view keeps no counter, so its
+  `size()` counts by walking it; `isEmpty()` is one search. The polls of a view of a map take the least or greatest key
+  within the bounds and hand over the value that was removed. A view is not serializable.
 - **Descending traversal.** The range operations have a descending form whose name ends in `Descending`:
   `forEachDescending`, `forEachWhileDescending`, `keysToArrayDescending` and `keyStreamDescending` (for a set
   `toArrayDescending` and `streamDescending`). They take the same two bounds in the same order, `firstKey` first, and
@@ -66,12 +78,13 @@ On top of the ordinary operations of the plain interface, a sorted interface dec
   `pollLast()` return an `OptionalInt` (`OptionalLong`).
 
 Absence is never an exception, never a boxed null and never an entry object: a method returns an optional, or takes the
-key to return when there is none. No view of a part of the collection exists; a range is two arguments to the operation
-that needs it.
+key to return when there is none. A part of a collection is given as two arguments to the operation that needs it, or
+taken as a view.
 
 ## What several threads see
 
-Every operation on one key is atomic, as for the hash classes. The concurrent sorted interfaces add three statements:
+Every operation on one key is atomic, as for the hash classes. A view of a concurrent sorted collection gives the same
+guarantees as the collection. The concurrent sorted interfaces add three statements:
 
 - **Traversals are ascending and weakly consistent.** A traversal, an array or a stream shows the mappings in ascending
   key order, never throws for a change made by another thread, and may or may not show that change. The descending
@@ -122,8 +135,13 @@ int below50 = stockByPrice.floorKeyOrDefault(50, -1);        // -1: no key is at
 stockByPrice.forEach(100, 200, (price, stock) -> System.out.println(price + " -> " + stock)); // 100, then 180
 int[] pricesDescending = stockByPrice.keysToArrayDescending(0, 1_000);                           // 250, 180, 100
 
+ConcurrentSortedIntIntMap upTo200 = stockByPrice.range(0, 200);  // a live view of the prices from 0 to 200
+int stockAt250 = upTo200.getOrDefault(250, 0);               // 0: 250 is outside the view
+// upTo200.put(300, 1) is refused with an IllegalArgumentException
+upTo200.remove(180);                                         // stockByPrice no longer has 180 either
+
 boolean polled = stockByPrice.pollFirst((price, stock) -> System.out.println("sold " + stock + " at " + price));
-stockByPrice.removeRange(150, 300);                          // removes 180 and 250
+stockByPrice.removeRange(150, 300);                          // removes 250; 180 is already gone
 
 ConcurrentSortedLongSet deadlines = LongConcurrentSkipListSet.of(30L, 10L, 20L);
 long next = deadlines.pollFirst().orElse(-1L);               // 10, removed from the set
@@ -141,4 +159,5 @@ The JSON of the primitive maps and sets is described on the [Jackson modules](ja
 
 The space and the time of the sorted classes, beside the JDK's `ConcurrentSkipListMap` and `ConcurrentSkipListSet`, are
 measured in the [scorecards](../measurements/scorecard/README.md); this page states no figure, so that the numbers stay
-in one place.
+in one place. A walk through a range view was also measured against the range operation with the same bounds, on
+[its own results page](../measurements/experiments/results-2026-12-30-skiplist-view-walk.md).

@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  */
 class LongSkipListDescendingIterator implements PrimitiveIterator.OfLong {
 
-    private final AbstractLongSkipList list;
+    private final AbstractLongConcurrentSkipListSet list;
 
     /**
      * The inclusive lower bound: no element below it is shown.
@@ -37,7 +37,8 @@ class LongSkipListDescendingIterator implements PrimitiveIterator.OfLong {
      * @param greatest the live node of the greatest element to show, or null for an empty walk
      * @param lowerBound the least element to show
      */
-    LongSkipListDescendingIterator(AbstractLongSkipList list, @Nullable LongSetNode greatest, long lowerBound) {
+    LongSkipListDescendingIterator(
+            AbstractLongConcurrentSkipListSet list, @Nullable LongSetNode greatest, long lowerBound) {
         this.list = list;
         this.lowerBound = lowerBound;
         this.upcoming = withinBound(greatest);

@@ -1,0 +1,26 @@
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.addElement(int) | returns boolean | params int
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.containsElement(int) | returns boolean | params int
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.hasNoElements() | returns boolean | params -
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.hasSameElementsAs(int,int,org.j4work.collections.primitive.set.IntSet) | returns boolean | params int, int, org.j4work.collections.primitive.set.IntSet
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.removeElement(int) | returns boolean | params int
+protected boolean org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.removeElementRange(int,int) | returns boolean | params int, int
+protected int org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.elementsHashCode(int,int) | returns int | params int, int
+protected java.lang.String org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.elementsToString(int,int) | returns java.lang.String | params int, int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findCeilingElement(int) | returns java.util.OptionalInt | params int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findFirstElement() | returns java.util.OptionalInt | params -
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findFloorElement(int) | returns java.util.OptionalInt | params int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findHigherElement(int) | returns java.util.OptionalInt | params int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findLastElement() | returns java.util.OptionalInt | params -
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.findLowerElement(int) | returns java.util.OptionalInt | params int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.pollFirstElement(int,int) | returns java.util.OptionalInt | params int, int
+protected java.util.OptionalInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.pollLastElement(int,int) | returns java.util.OptionalInt | params int, int
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.newDescendingElementIterator(int,int) | returns java.util.PrimitiveIterator$OfInt | params int, int
+protected java.util.PrimitiveIterator$OfInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.newElementIterator(int,int) | returns java.util.PrimitiveIterator$OfInt | params int, int
+protected java.util.Spliterator$OfInt org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.newElementSpliterator(int,int) | returns java.util.Spliterator$OfInt | params int, int
+protected long org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.countElements(int,int) | returns long | params int, int
+protected long org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.longElementCount() | returns long | params -
+protected org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet() | params -
+protected org.j4work.collections.skiplist.primitive.set.IntSkipListCursor org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.newElementCursor(int,int) | returns org.j4work.collections.skiplist.primitive.set.IntSkipListCursor | params int, int
+protected void org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.clearElements() | returns void | params -
+protected void org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.readElements(java.io.ObjectInputStream) throws java.io.IOException | returns void | params java.io.ObjectInputStream
+protected void org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet.writeElements(java.io.ObjectOutputStream) throws java.io.IOException | returns void | params java.io.ObjectOutputStream

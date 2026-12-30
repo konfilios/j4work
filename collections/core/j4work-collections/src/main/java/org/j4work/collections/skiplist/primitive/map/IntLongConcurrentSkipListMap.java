@@ -13,6 +13,7 @@ import java.util.Objects;
 import java.util.OptionalLong;
 import java.util.OptionalInt;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.LongBinaryOperator;
 import java.util.function.IntToLongFunction;
 import java.util.stream.Stream;
@@ -37,7 +38,8 @@ import org.jspecify.annotations.Nullable;
  * index is half as dense as the JDK's.
  *
  * <p>This map implements {@code ConcurrentSortedIntLongMap}, which states what it guarantees to several threads. It
- * does not implement {@code java.util.Map} and has no boxed overload.
+ * does not implement {@code java.util.Map} and has no boxed overload. {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of the mappings between two keys.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -84,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code putEntry}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
+public class IntLongConcurrentSkipListMap extends AbstractIntLongConcurrentSkipListMap
         implements ConcurrentSortedIntLongMap, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -152,7 +154,10 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         }
     }
 
-    private static int lengthOf(int[] keys, long[] values) {
+    /**
+     * Returns the common length of the two arrays, which must be there and of one length.
+     */
+    static int lengthOf(int[] keys, long[] values) {
         Objects.requireNonNull(keys, "keys");
         Objects.requireNonNull(values, "values");
         if (keys.length != values.length) {
@@ -162,7 +167,10 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         return keys.length;
     }
 
-    private static int keyOf(Map.Entry<? extends Integer, ?> entry) {
+    /**
+     * Returns the key of the entry, which must not be null.
+     */
+    static int keyOf(Map.Entry<? extends Integer, ?> entry) {
         final Integer key = entry.getKey();
         if (key == null) {
             throw new NullPointerException("source holds a null key");
@@ -170,7 +178,10 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         return key;
     }
 
-    private static long valueOf(Map.Entry<? extends Integer, ? extends Long> entry) {
+    /**
+     * Returns the value of the entry, which must not be null.
+     */
+    static long valueOf(Map.Entry<? extends Integer, ? extends Long> entry) {
         final Long value = entry.getValue();
         if (value == null) {
             throw new NullPointerException("source maps key " + entry.getKey() + " to null");
@@ -419,7 +430,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoEntries();
     }
 
     /**
@@ -428,10 +439,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public void clear() {
-        IntLongMapNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearEntries();
     }
 
     /**
@@ -458,7 +466,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public void forEach(IntLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(new IntLongSkipListWalker(firstNode()), action);
+        forEachIn(newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), action);
     }
 
     /**
@@ -467,7 +475,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public boolean forEachWhile(IntLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(new IntLongSkipListWalker(firstNode()), predicate);
+        return testWhile(newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), predicate);
     }
 
     /**
@@ -477,14 +485,22 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public boolean removeIf(IntLongPredicate filter) {
         Objects.requireNonNull(filter, "filter");
+        return removeMatching(this, newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), filter);
+    }
+
+    /**
+     * Removes from the list the mappings of the walk that the filter accepts, each only while it still holds the value
+     * the filter saw; returns whether it removed any.
+     */
+    static boolean removeMatching(AbstractIntLongConcurrentSkipListMap list, IntLongSkipListWalker walker,
+            IntLongPredicate filter) {
         boolean changed = false;
-        final IntLongSkipListWalker walker = new IntLongSkipListWalker(firstNode());
         while (walker.hasNext()) {
             final IntLongMapNode node = walker.nextNode();
             final int key = node.key;
             final long value = node.value;
             if (filter.test(key, value)) {
-                changed |= removeEntry(key, value);
+                changed |= list.removeEntry(key, value);
             }
         }
         return changed;
@@ -497,9 +513,16 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public void replaceAll(IntLongToLongFunction function) {
         Objects.requireNonNull(function, "function");
-        final IntLongSkipListWalker walker = new IntLongSkipListWalker(firstNode());
+        replaceValues(this, newWalker(Integer.MIN_VALUE, Integer.MAX_VALUE), function);
+    }
+
+    /**
+     * Replaces the value of each mapping of the walk by the result of the function.
+     */
+    static void replaceValues(AbstractIntLongConcurrentSkipListMap list, IntLongSkipListWalker walker,
+            IntLongToLongFunction function) {
         while (walker.hasNext()) {
-            replaceValueOf(walker.nextNode(), function);
+            list.replaceValueOf(walker.nextNode(), function);
         }
     }
 
@@ -510,7 +533,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public PrimitiveIterator.OfInt keyIterator() {
-        return new IntLongSkipListKeyIterator(new IntLongSkipListWalker(firstNode()));
+        return newKeyIterator(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -518,7 +541,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public PrimitiveIterator.OfLong valueIterator() {
-        return new IntLongSkipListValueIterator(new IntLongSkipListWalker(firstNode()));
+        return newValueIterator(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -530,7 +553,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public EnhancedIntStream keyStream() {
-        return keyStreamOf(keyIterator());
+        return keyStreamOf(newKeySpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE));
     }
 
     /**
@@ -542,7 +565,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public EnhancedLongStream valueStream() {
-        return valueStreamOf(valueIterator());
+        return valueStreamOf(newValueSpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE));
     }
 
     /**
@@ -554,18 +577,23 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public <T> Stream<T> stream(IntLongToObjectFunction<? extends T> mapper) {
         Objects.requireNonNull(mapper, "mapper");
-        return StreamSupport.stream(
-                new IntLongSkipListMappedSpliterator<>(new IntLongSkipListWalker(firstNode()), mapper), false);
+        return StreamSupport.stream(newMappedSpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE, mapper), false);
     }
 
-    private static void forEachIn(IntLongSkipListWalker walker, IntLongConsumer action) {
+    /**
+     * Runs the action on each mapping of the walk.
+     */
+    static void forEachIn(IntLongSkipListWalker walker, IntLongConsumer action) {
         while (walker.hasNext()) {
             final IntLongMapNode node = walker.nextNode();
             action.accept(node.key, node.value);
         }
     }
 
-    private static boolean testWhile(IntLongSkipListWalker walker, IntLongPredicate predicate) {
+    /**
+     * Runs the predicate on the mappings of the walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(IntLongSkipListWalker walker, IntLongPredicate predicate) {
         while (walker.hasNext()) {
             final IntLongMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -575,21 +603,25 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         return true;
     }
 
-    private static EnhancedIntStream keyStreamOf(PrimitiveIterator.OfInt iterator) {
-        return EnhancedIntStream.of(
-                StreamSupport.intStream(new IntLongSkipListKeySpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of keys as a stream.
+     */
+    static EnhancedIntStream keyStreamOf(Spliterator.OfInt spliterator) {
+        return EnhancedIntStream.of(StreamSupport.intStream(spliterator, false));
     }
 
-    private static EnhancedLongStream valueStreamOf(PrimitiveIterator.OfLong iterator) {
-        return EnhancedLongStream.of(
-                StreamSupport.longStream(new IntLongSkipListValueSpliterator(iterator), false));
+    /**
+     * Wraps the spliterator of values as a stream.
+     */
+    static EnhancedLongStream valueStreamOf(Spliterator.OfLong spliterator) {
+        return EnhancedLongStream.of(StreamSupport.longStream(spliterator, false));
     }
 
     /**
      * Fills {@code initial} with the keys the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static int[] collectKeys(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
+    static int[] collectKeys(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
         int[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -609,7 +641,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      * Fills {@code initial} with the values the iterator shows and grows into a copy when it fills up. The result is
      * trimmed to the count when the walk grew past {@code initial} or {@code exact} says the length must be the count.
      */
-    private static long[] collectValues(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
+    static long[] collectValues(PrimitiveIterator.OfLong iterator, long[] initial, boolean exact) {
         long[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -639,7 +671,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findFirstKey() {
-        return optionalOf(firstNode());
+        return findFirstEntryKey();
     }
 
     /**
@@ -647,7 +679,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findLastKey() {
-        return optionalOf(lastNode());
+        return findLastEntryKey();
     }
 
     /**
@@ -673,7 +705,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findFloorKey(int key) {
-        return optionalOf(floorNode(key, true));
+        return findFloorEntryKey(key);
     }
 
     /**
@@ -681,7 +713,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findCeilingKey(int key) {
-        return optionalOf(ceilingNode(key, true));
+        return findCeilingEntryKey(key);
     }
 
     /**
@@ -689,7 +721,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findLowerKey(int key) {
-        return optionalOf(floorNode(key, false));
+        return findLowerEntryKey(key);
     }
 
     /**
@@ -697,7 +729,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public OptionalInt findHigherKey(int key) {
-        return optionalOf(ceilingNode(key, false));
+        return findHigherEntryKey(key);
     }
 
     /**
@@ -732,14 +764,10 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         return keyOrDefault(ceilingNode(key, false), absentKey);
     }
 
-    private static OptionalInt optionalOf(@Nullable IntLongMapNode node) {
-        if (node == null) {
-            return OptionalInt.empty();
-        }
-        return OptionalInt.of(node.key);
-    }
-
-    private static int keyOrDefault(@Nullable IntLongMapNode node, int absentKey) {
+    /**
+     * Returns the key of the node, or {@code absentKey} for no node.
+     */
+    static int keyOrDefault(@Nullable IntLongMapNode node, int absentKey) {
         if (node == null) {
             return absentKey;
         }
@@ -790,7 +818,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public void forEach(int firstKey, int lastKey, IntLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachIn(rangeWalker(firstKey, lastKey), action);
+        forEachIn(newWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -799,7 +827,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public boolean forEachWhile(int firstKey, int lastKey, IntLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeWalker(firstKey, lastKey), predicate);
+        return testWhile(newWalker(firstKey, lastKey), predicate);
     }
 
     /**
@@ -807,7 +835,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public int[] keysToArray(int firstKey, int lastKey) {
-        return collectKeys(new IntLongSkipListKeyIterator(rangeWalker(firstKey, lastKey)), new int[0], true);
+        return collectKeys(newKeyIterator(firstKey, lastKey), new int[0], true);
     }
 
     /**
@@ -815,7 +843,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public EnhancedIntStream keyStream(int firstKey, int lastKey) {
-        return keyStreamOf(new IntLongSkipListKeyIterator(rangeWalker(firstKey, lastKey)));
+        return keyStreamOf(newKeySpliterator(firstKey, lastKey));
     }
 
     /**
@@ -823,27 +851,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public boolean removeRange(int firstKey, int lastKey) {
-        final IntLongSkipListWalker walker = rangeWalker(firstKey, lastKey);
-        boolean changed = false;
-        while (walker.hasNext()) {
-            changed |= removeEntry(walker.nextNode().key);
-        }
-        return changed;
-    }
-
-    /**
-     * Returns a walk over the mappings from the first key to the last key, both inclusive, positioned when this method
-     * is called.
-     */
-    private IntLongSkipListWalker rangeWalker(int firstKey, int lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new IntLongSkipListWalker(ceilingNode(firstKey, true), lastKey);
-    }
-
-    private static void requireOrderedBounds(int firstKey, int lastKey) {
-        if (firstKey > lastKey) {
-            throw new IllegalArgumentException("firstKey (" + firstKey + ") is greater than lastKey (" + lastKey + ")");
-        }
+        return removeEntryRange(firstKey, lastKey);
     }
 
     // ---- descending ranges ----
@@ -854,11 +862,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public void forEachDescending(int firstKey, int lastKey, IntLongConsumer action) {
         Objects.requireNonNull(action, "action");
-        final IntLongSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
-        while (walker.hasNext()) {
-            final IntLongMapNode node = walker.nextNode();
-            action.accept(node.key, node.value);
-        }
+        forEachIn(newDescendingWalker(firstKey, lastKey), action);
     }
 
     /**
@@ -867,7 +871,23 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
     @Override
     public boolean forEachWhileDescending(int firstKey, int lastKey, IntLongPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        final IntLongSkipListDescendingWalker walker = descendingWalker(firstKey, lastKey);
+        return testWhile(newDescendingWalker(firstKey, lastKey), predicate);
+    }
+
+    /**
+     * Runs the action on each mapping of the descending walk.
+     */
+    static void forEachIn(IntLongSkipListDescendingWalker walker, IntLongConsumer action) {
+        while (walker.hasNext()) {
+            final IntLongMapNode node = walker.nextNode();
+            action.accept(node.key, node.value);
+        }
+    }
+
+    /**
+     * Runs the predicate on the mappings of the descending walk until it answers false; returns whether it never did.
+     */
+    static boolean testWhile(IntLongSkipListDescendingWalker walker, IntLongPredicate predicate) {
         while (walker.hasNext()) {
             final IntLongMapNode node = walker.nextNode();
             if (!predicate.test(node.key, node.value)) {
@@ -882,7 +902,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public int[] keysToArrayDescending(int firstKey, int lastKey) {
-        return collectKeys(descendingKeyIterator(firstKey, lastKey), new int[0], true);
+        return collectKeys(newDescendingKeyIterator(firstKey, lastKey), new int[0], true);
     }
 
     /**
@@ -890,20 +910,34 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public EnhancedIntStream keyStreamDescending(int firstKey, int lastKey) {
-        return keyStreamOf(descendingKeyIterator(firstKey, lastKey));
+        return keyStreamOf(new IntLongSkipListKeySpliterator(newDescendingKeyIterator(firstKey, lastKey)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntLongMap range(int firstKey, int lastKey) {
+        requireOrderedBounds(firstKey, lastKey);
+        return new IntLongSkipListMapView(this, firstKey, lastKey);
     }
 
     /**
-     * Returns a walk over the mappings from the last key down to the first key, both inclusive, positioned when this
-     * method is called.
+     * {@inheritDoc}
      */
-    private IntLongSkipListDescendingWalker descendingWalker(int firstKey, int lastKey) {
-        requireOrderedBounds(firstKey, lastKey);
-        return new IntLongSkipListDescendingWalker(this, floorNode(lastKey, true), firstKey);
+    @Override
+    public ConcurrentSortedIntLongMap rangeFrom(int firstKey) {
+        return new IntLongSkipListMapView(this, firstKey, Integer.MAX_VALUE);
     }
 
-    private PrimitiveIterator.OfInt descendingKeyIterator(int firstKey, int lastKey) {
-        return new IntLongSkipListDescendingKeyIterator(descendingWalker(firstKey, lastKey));
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntLongMap rangeUpTo(int lastKey) {
+        return new IntLongSkipListMapView(this, Integer.MIN_VALUE, lastKey);
     }
 
     // ---- Object methods ----
@@ -913,13 +947,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final IntLongSkipListWalker walker = new IntLongSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final IntLongMapNode node = walker.nextNode();
-            total += Integer.hashCode(node.key) ^ Long.hashCode(node.value);
-        }
-        return total;
+        return entriesHashCode(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -927,17 +955,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('{');
-        final IntLongSkipListWalker walker = new IntLongSkipListWalker(firstNode());
-        while (walker.hasNext()) {
-            final IntLongMapNode node = walker.nextNode();
-            text.append(node.key).append('=').append(node.value);
-            if (walker.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append('}').toString();
+        return entriesToString(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -949,16 +967,7 @@ public class IntLongConcurrentSkipListMap extends AbstractIntLongSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof IntLongMap that && holdsEveryMappingOf(this, that)
-                && holdsEveryMappingOf(that, this);
-    }
-
-    /**
-     * Returns whether every mapping of {@code contained} is in {@code holder} with the same value.
-     */
-    private static boolean holdsEveryMappingOf(IntLongMap holder, IntLongMap contained) {
-        return contained.forEachWhile((key, value) ->
-                holder.containsKey(key) && sameValue(holder.getOrDefault(key, value), value));
+        return other instanceof IntLongMap that && hasSameEntriesAs(Integer.MIN_VALUE, Integer.MAX_VALUE, that);
     }
 
     /**

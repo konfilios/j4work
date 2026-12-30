@@ -10,10 +10,10 @@ import org.j4work.collections.primitive.stream.EnhancedLongStream;
 /**
  * A set of {@code long} elements in ascending order, extending {@code LongSet}. Every traversal ({@code forEach},
  * {@code forEachWhile}, the iterator), every array and every sequential stream of the set is in that order. Only the
- * range operations whose names end in {@code Descending} traverse in descending order, and no view of a part of the set
- * exists: a range is given as two arguments to the operation that needs it, with both bounds inclusive, because a
- * half-open range of whole numbers cannot include the greatest value, and for whole numbers {@code [a, b)} is {@code
- * [a, b - 1]}.
+ * range operations whose names end in {@code Descending} traverse in descending order. A range operation takes its two
+ * bounds as arguments, and {@code range}, {@code rangeFrom} and {@code rangeUpTo} return a live view of the elements
+ * within bounds. Every bound is inclusive, because a half-open range of whole numbers cannot include the greatest
+ * value, and for whole numbers {@code [a, b)} is {@code [a, b - 1]}.
  *
  * <p>Absence is never an exception and never a boxed null: a method either returns an optional or takes the value to
  * return when there is no such element. A range operation throws {@code IllegalArgumentException} when the first
@@ -215,4 +215,49 @@ public interface SortedLongSet extends LongSet {
      * @throws IllegalArgumentException if the first element is greater than the last element
      */
     EnhancedLongStream streamDescending(long firstElement, long lastElement);
+
+    // ---- views ----
+
+    /**
+     * Returns a live view of the elements from the first element to the last element, both inclusive. The view holds
+     * this set and the two bounds and copies nothing: every operation of the view works on the elements of the set
+     * that lie within the bounds at the moment of the call, so a change made through the view or through the set is
+     * seen by both.
+     *
+     * <p>Reading or removing one element outside the bounds answers as for an absent element: {@code contains} and
+     * {@code remove} return false. An {@code add} of an element outside the bounds, and each element outside them that
+     * is given to {@code addAll}, throws {@code IllegalArgumentException}; {@code addAll} has then added the elements
+     * before the offending one, as a loop of {@code add} does.
+     *
+     * <p>{@code range}, {@code rangeFrom} and {@code rangeUpTo} of a view check an inverted pair of bounds in the same
+     * way and then cut the asked range to the bounds of the view. When nothing is left, the result is an empty view:
+     * every read finds nothing, {@code isEmpty()} is true, {@code size()} is 0, every insertion throws, and it stays
+     * empty.
+     *
+     * <p>The {@code size()} of a view counts by walking it, in O(log n + size of the view), and is capped at
+     * {@code Integer.MAX_VALUE}; {@code isEmpty()} is one search.
+     *
+     * @param firstElement the least element of the view, inclusive
+     * @param lastElement the greatest element of the view, inclusive
+     * @throws IllegalArgumentException if the first element is greater than the last element
+     */
+    SortedLongSet range(long firstElement, long lastElement);
+
+    /**
+     * Returns a live view of the elements that are greater than or equal to the given one: the view that {@code range}
+     * describes, with the greatest {@code long} as its upper bound (on a view, cut to the bounds of that view). This
+     * method never throws.
+     *
+     * @param firstElement the least element of the view, inclusive
+     */
+    SortedLongSet rangeFrom(long firstElement);
+
+    /**
+     * Returns a live view of the elements that are less than or equal to the given one: the view that {@code range}
+     * describes, with the least {@code long} as its lower bound (on a view, cut to the bounds of that view). This
+     * method never throws.
+     *
+     * @param lastElement the greatest element of the view, inclusive
+     */
+    SortedLongSet rangeUpTo(long lastElement);
 }

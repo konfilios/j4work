@@ -12,6 +12,7 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.OptionalInt;
 import java.util.PrimitiveIterator;
+import java.util.Spliterator;
 import java.util.function.IntConsumer;
 import java.util.function.IntPredicate;
 import java.util.stream.StreamSupport;
@@ -27,7 +28,9 @@ import org.jspecify.annotations.Nullable;
  * appends a marker to its node. The index is half as dense as the JDK's.
  *
  * <p>This set implements {@code ConcurrentSortedIntSet}, which states what it guarantees to several threads. It does
- * not implement {@code java.util.Set} and has no boxed overload.
+ * not implement {@code java.util.Set} and has no boxed overload. Its {@code range}, {@code rangeFrom} and
+ * {@code rangeUpTo} return live views of a part of it, with inclusive bounds, that copy nothing; the {@code size()} of
+ * a view counts by walking it.
  *
  * <p><b>Trade-offs.</b>
  * <ul>
@@ -58,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * through the protected {@code addElement}, which a subclass can override; such an override runs before the fields of
  * the subclass are initialised.
  */
-public class IntConcurrentSkipListSet extends AbstractIntSkipList
+public class IntConcurrentSkipListSet extends AbstractIntConcurrentSkipListSet
         implements ConcurrentSortedIntSet, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -132,7 +135,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
         return new IntConcurrentSkipListSet(elements);
     }
 
-    private static int elementOf(@Nullable Integer element) {
+    static int elementOf(@Nullable Integer element) {
         if (element == null) {
             throw new NullPointerException("elements holds a null element");
         }
@@ -309,10 +312,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public void clear() {
-        IntSetNode removed = removeFirstNode();
-        while (removed != null) {
-            removed = removeFirstNode();
-        }
+        clearElements();
     }
 
     // ---- size ----
@@ -330,7 +330,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public boolean isEmpty() {
-        return firstNode() == null;
+        return hasNoElements();
     }
 
     // ---- the ends ----
@@ -340,7 +340,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findFirst() {
-        return optionalOf(firstNode());
+        return findFirstElement();
     }
 
     /**
@@ -348,7 +348,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findLast() {
-        return optionalOf(lastNode());
+        return findLastElement();
     }
 
     /**
@@ -374,7 +374,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findFloor(int element) {
-        return optionalOf(floorNode(element, true));
+        return findFloorElement(element);
     }
 
     /**
@@ -382,7 +382,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findCeiling(int element) {
-        return optionalOf(ceilingNode(element, true));
+        return findCeilingElement(element);
     }
 
     /**
@@ -390,7 +390,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findLower(int element) {
-        return optionalOf(floorNode(element, false));
+        return findLowerElement(element);
     }
 
     /**
@@ -398,7 +398,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public OptionalInt findHigher(int element) {
-        return optionalOf(ceilingNode(element, false));
+        return findHigherElement(element);
     }
 
     /**
@@ -451,14 +451,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
         return optionalOf(removeLastNode());
     }
 
-    private static OptionalInt optionalOf(@Nullable IntSetNode node) {
-        if (node == null) {
-            return OptionalInt.empty();
-        }
-        return OptionalInt.of(node.key);
-    }
-
-    private static int elementOrDefault(@Nullable IntSetNode node, int absentValue) {
+    static int elementOrDefault(@Nullable IntSetNode node, int absentValue) {
         if (node == null) {
             return absentValue;
         }
@@ -490,7 +483,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public PrimitiveIterator.OfInt iterator() {
-        return new IntSkipListIterator(this, firstNode());
+        return newElementIterator(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -502,7 +495,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public EnhancedIntStream stream() {
-        return streamOf(iterator());
+        return streamOf(newElementSpliterator(Integer.MIN_VALUE, Integer.MAX_VALUE));
     }
 
     /**
@@ -524,13 +517,13 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
         return collect(iterator(), into, false);
     }
 
-    private static void forEachRemaining(PrimitiveIterator.OfInt iterator, IntConsumer action) {
+    static void forEachRemaining(PrimitiveIterator.OfInt iterator, IntConsumer action) {
         while (iterator.hasNext()) {
             action.accept(iterator.nextInt());
         }
     }
 
-    private static boolean testWhile(PrimitiveIterator.OfInt iterator, IntPredicate predicate) {
+    static boolean testWhile(PrimitiveIterator.OfInt iterator, IntPredicate predicate) {
         while (iterator.hasNext()) {
             if (!predicate.test(iterator.nextInt())) {
                 return false;
@@ -539,8 +532,8 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
         return true;
     }
 
-    private static EnhancedIntStream streamOf(PrimitiveIterator.OfInt iterator) {
-        return EnhancedIntStream.of(StreamSupport.intStream(new IntSkipListSpliterator(iterator), false));
+    static EnhancedIntStream streamOf(Spliterator.OfInt spliterator) {
+        return EnhancedIntStream.of(StreamSupport.intStream(spliterator, false));
     }
 
     /**
@@ -548,7 +541,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      * trimmed to the element count when the walk grew past {@code initial} or {@code exact} says the length must be the
      * count.
      */
-    private static int[] collect(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
+    static int[] collect(PrimitiveIterator.OfInt iterator, int[] initial, boolean exact) {
         int[] result = initial;
         int count = 0;
         while (iterator.hasNext()) {
@@ -579,7 +572,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
     @Override
     public void forEach(int firstElement, int lastElement, IntConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachRemaining(rangeIterator(firstElement, lastElement), action);
+        forEachRemaining(newElementIterator(firstElement, lastElement), action);
     }
 
     /**
@@ -588,7 +581,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
     @Override
     public boolean forEachWhile(int firstElement, int lastElement, IntPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(rangeIterator(firstElement, lastElement), predicate);
+        return testWhile(newElementIterator(firstElement, lastElement), predicate);
     }
 
     /**
@@ -596,7 +589,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public int[] toArray(int firstElement, int lastElement) {
-        return collect(rangeIterator(firstElement, lastElement), new int[0], true);
+        return collect(newElementIterator(firstElement, lastElement), new int[0], true);
     }
 
     /**
@@ -604,7 +597,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public EnhancedIntStream stream(int firstElement, int lastElement) {
-        return streamOf(rangeIterator(firstElement, lastElement));
+        return streamOf(newElementSpliterator(firstElement, lastElement));
     }
 
     /**
@@ -612,28 +605,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public boolean removeRange(int firstElement, int lastElement) {
-        final PrimitiveIterator.OfInt iterator = rangeIterator(firstElement, lastElement);
-        boolean changed = false;
-        while (iterator.hasNext()) {
-            changed |= removeElement(iterator.nextInt());
-        }
-        return changed;
-    }
-
-    /**
-     * Returns an iterator over the elements from the first element to the last element, both inclusive, positioned when
-     * this method is called.
-     */
-    private PrimitiveIterator.OfInt rangeIterator(int firstElement, int lastElement) {
-        requireOrderedBounds(firstElement, lastElement);
-        return new IntSkipListIterator(this, ceilingNode(firstElement, true), lastElement);
-    }
-
-    private static void requireOrderedBounds(int firstElement, int lastElement) {
-        if (firstElement > lastElement) {
-            throw new IllegalArgumentException("firstElement (" + firstElement + ") is greater than lastElement ("
-                    + lastElement + ")");
-        }
+        return removeElementRange(firstElement, lastElement);
     }
 
     // ---- descending ranges ----
@@ -644,7 +616,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
     @Override
     public void forEachDescending(int firstElement, int lastElement, IntConsumer action) {
         Objects.requireNonNull(action, "action");
-        forEachRemaining(descendingIterator(firstElement, lastElement), action);
+        forEachRemaining(newDescendingElementIterator(firstElement, lastElement), action);
     }
 
     /**
@@ -653,7 +625,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
     @Override
     public boolean forEachWhileDescending(int firstElement, int lastElement, IntPredicate predicate) {
         Objects.requireNonNull(predicate, "predicate");
-        return testWhile(descendingIterator(firstElement, lastElement), predicate);
+        return testWhile(newDescendingElementIterator(firstElement, lastElement), predicate);
     }
 
     /**
@@ -661,7 +633,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public int[] toArrayDescending(int firstElement, int lastElement) {
-        return collect(descendingIterator(firstElement, lastElement), new int[0], true);
+        return collect(newDescendingElementIterator(firstElement, lastElement), new int[0], true);
     }
 
     /**
@@ -669,16 +641,34 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public EnhancedIntStream streamDescending(int firstElement, int lastElement) {
-        return streamOf(descendingIterator(firstElement, lastElement));
+        return streamOf(new IntSkipListSpliterator(newDescendingElementIterator(firstElement, lastElement)));
+    }
+
+    // ---- views ----
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntSet range(int firstElement, int lastElement) {
+        requireOrderedBounds(firstElement, lastElement);
+        return new IntSkipListSetView(this, firstElement, lastElement);
     }
 
     /**
-     * Returns an iterator over the elements from the last element down to the first element, both inclusive,
-     * positioned when this method is called.
+     * {@inheritDoc}
      */
-    private PrimitiveIterator.OfInt descendingIterator(int firstElement, int lastElement) {
-        requireOrderedBounds(firstElement, lastElement);
-        return new IntSkipListDescendingIterator(this, floorNode(lastElement, true), firstElement);
+    @Override
+    public ConcurrentSortedIntSet rangeFrom(int firstElement) {
+        return new IntSkipListSetView(this, firstElement, Integer.MAX_VALUE);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ConcurrentSortedIntSet rangeUpTo(int lastElement) {
+        return new IntSkipListSetView(this, Integer.MIN_VALUE, lastElement);
     }
 
     // ---- Object methods ----
@@ -688,12 +678,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public int hashCode() {
-        int total = 0;
-        final PrimitiveIterator.OfInt iterator = iterator();
-        while (iterator.hasNext()) {
-            total += Integer.hashCode(iterator.nextInt());
-        }
-        return total;
+        return elementsHashCode(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -701,16 +686,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
      */
     @Override
     public String toString() {
-        final StringBuilder text = new StringBuilder();
-        text.append('[');
-        final PrimitiveIterator.OfInt iterator = iterator();
-        while (iterator.hasNext()) {
-            text.append(iterator.nextInt());
-            if (iterator.hasNext()) {
-                text.append(", ");
-            }
-        }
-        return text.append(']').toString();
+        return elementsToString(Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /**
@@ -722,7 +698,7 @@ public class IntConcurrentSkipListSet extends AbstractIntSkipList
         if (other == this) {
             return true;
         }
-        return other instanceof IntSet that && containsAll(that) && that.containsAll(this);
+        return other instanceof IntSet that && hasSameElementsAs(Integer.MIN_VALUE, Integer.MAX_VALUE, that);
     }
 
     /**

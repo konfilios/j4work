@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  */
 class IntSkipListDescendingIterator implements PrimitiveIterator.OfInt {
 
-    private final AbstractIntSkipList list;
+    private final AbstractIntConcurrentSkipListSet list;
 
     /**
      * The inclusive lower bound: no element below it is shown.
@@ -37,7 +37,8 @@ class IntSkipListDescendingIterator implements PrimitiveIterator.OfInt {
      * @param greatest the live node of the greatest element to show, or null for an empty walk
      * @param lowerBound the least element to show
      */
-    IntSkipListDescendingIterator(AbstractIntSkipList list, @Nullable IntSetNode greatest, int lowerBound) {
+    IntSkipListDescendingIterator(
+            AbstractIntConcurrentSkipListSet list, @Nullable IntSetNode greatest, int lowerBound) {
         this.list = list;
         this.lowerBound = lowerBound;
         this.upcoming = withinBound(greatest);

@@ -1,6 +1,6 @@
 # Maps: time scorecard
 
-INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-c9db66c731cd`.
+INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-395b0e57e87e`.
 
 Up: [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
 [time-fixture.json](../../../../../data/scorecard/time-fixture.json).

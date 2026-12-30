@@ -49,13 +49,14 @@ JDK collections, fastutil, Eclipse Collections and JCTools is on the results pag
 one of the eight sorted primitive maps or the two sorted primitive sets (`IntConcurrentSkipListMap` and its siblings,
 `IntConcurrentSkipListSet`, `LongConcurrentSkipListSet`). They box no key and no primitive value, and they give what a
 hash class cannot: the smallest or the greatest key, the nearest key below or above a given one, a range of keys in
-ascending or descending order, and a poll of the least or the greatest key. **I need the smallest key** and **I scan
-ranges** are the same need: both are answered by the [sorted collections](sorted-collections.md), which say what several
-threads see while a range is walked. The order is the natural ascending order of the key; there is no comparator. For
-object keys use the JDK's `ConcurrentSkipListMap` or `ConcurrentSkipListSet`: this library does not publish a skip list
-with object keys, because it would be an equivalent of the JDK's class. Where the keys need no order, a hash class is
-the better choice: a hash class has the operations of its kind without the ones that need an order. The time and the
-space of the sorted classes beside the JDK's skip lists and the hash classes are measured in the [evaluation
+ascending or descending order, and a poll of the least or the greatest key. A part of such a collection can also be
+handed on as a live view. **I need the smallest key** and **I scan ranges** are the same need: both are answered by the
+[sorted collections](sorted-collections.md), which say what several threads see while a range is walked. The order is
+the natural ascending order of the key; there is no comparator. For object keys use the JDK's `ConcurrentSkipListMap`
+or `ConcurrentSkipListSet`: this library does not publish a skip list with object keys, because it would be an
+equivalent of the JDK's class. Where the keys need no order, a hash class is the better choice: a hash class has the
+operations of its kind without the ones that need an order. The time and the space of the sorted classes beside the
+JDK's skip lists and the hash classes are measured in the [evaluation
 framework](../measurements/scorecard/README.md).
 
 ## How `ViewlessConcurrentHashMap` differs from `java.util.concurrent.ConcurrentHashMap`

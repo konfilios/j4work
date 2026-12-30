@@ -27,6 +27,6 @@ class RecordedPagesTest {
 
     @Test
     void theInternalPagesOfThePastAreNotOnThePublicList() {
-        assertEquals(19, RecordedPages.stems().size());
+        assertEquals(20, RecordedPages.stems().size());
     }
 }

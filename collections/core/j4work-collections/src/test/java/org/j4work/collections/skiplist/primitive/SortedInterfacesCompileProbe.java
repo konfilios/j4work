@@ -116,6 +116,9 @@ final class SortedInterfacesCompileProbe {
         set.toArrayDescending(1L, 9L);
         set.streamDescending(1L, 9L);
         set.removeRange(1L, 9L);
+        final SortedLongSet rangeView = set.range(1L, 9L);
+        final SortedLongSet fromView = set.rangeFrom(1L);
+        final SortedLongSet upToView = set.rangeUpTo(9L);
     }
 
     static void probeConcurrentSortedLongSet(ConcurrentSortedLongSet set) {
@@ -173,6 +176,9 @@ final class SortedInterfacesCompileProbe {
         set.toArrayDescending(1L, 9L);
         set.streamDescending(1L, 9L);
         set.removeRange(1L, 9L);
+        final ConcurrentSortedLongSet rangeView = set.range(1L, 9L);
+        final ConcurrentSortedLongSet fromView = set.rangeFrom(1L);
+        final ConcurrentSortedLongSet upToView = set.rangeUpTo(9L);
     }
 
     static void probeSortedIntSet(SortedIntSet set) {
@@ -230,6 +236,9 @@ final class SortedInterfacesCompileProbe {
         set.toArrayDescending(1, 9);
         set.streamDescending(1, 9);
         set.removeRange(1, 9);
+        final SortedIntSet rangeView = set.range(1, 9);
+        final SortedIntSet fromView = set.rangeFrom(1);
+        final SortedIntSet upToView = set.rangeUpTo(9);
     }
 
     static void probeConcurrentSortedIntSet(ConcurrentSortedIntSet set) {
@@ -287,6 +296,9 @@ final class SortedInterfacesCompileProbe {
         set.toArrayDescending(1, 9);
         set.streamDescending(1, 9);
         set.removeRange(1, 9);
+        final ConcurrentSortedIntSet rangeView = set.range(1, 9);
+        final ConcurrentSortedIntSet fromView = set.rangeFrom(1);
+        final ConcurrentSortedIntSet upToView = set.rangeUpTo(9);
     }
 
     static void probeSortedLongLongMap(SortedLongLongMap map) {
@@ -372,6 +384,9 @@ final class SortedInterfacesCompileProbe {
         map.keysToArrayDescending(1L, 9L);
         map.keyStreamDescending(1L, 9L);
         map.removeRange(1L, 9L);
+        final SortedLongLongMap rangeView = map.range(1L, 9L);
+        final SortedLongLongMap fromView = map.rangeFrom(1L);
+        final SortedLongLongMap upToView = map.rangeUpTo(9L);
     }
 
     static void probeConcurrentSortedLongLongMap(ConcurrentSortedLongLongMap map) {
@@ -457,5 +472,8 @@ final class SortedInterfacesCompileProbe {
         map.keysToArrayDescending(1L, 9L);
         map.keyStreamDescending(1L, 9L);
         map.removeRange(1L, 9L);
+        final ConcurrentSortedLongLongMap rangeView = map.range(1L, 9L);
+        final ConcurrentSortedLongLongMap fromView = map.rangeFrom(1L);
+        final ConcurrentSortedLongLongMap upToView = map.rangeUpTo(9L);
     }
 }

@@ -5,7 +5,7 @@ Up: [measurements](../README.md).
 The `pretask` arm that several of these reports compare against lives in the internal area of the working repository
 and is not built from this tree.
 
-These are the dated reports of the paired benchmark runs of the hash map family. A report is the dated record of one
+These are the dated reports of the paired benchmark runs of the collections. A report is the dated record of one
 measurement: it keeps the numbers of its own run and is not rewritten when the code moves on or when a later run
 supersedes it. The newer report links to the older one and says what it replaces. How a run is made and judged is on
 the [method](../method.md) page, and the data of every run is in the [measurements
@@ -32,3 +32,4 @@ directory](../../../data/README.md).
 | [What a primitive stream costs against the JDK's boxed stream, 2026-12-11](results-2026-12-11-primitive-stream-vs-jdk.md) | 2026-12-11 | Does a sequential sum over the unboxed stream of an int set differ from the JDK's boxed stream? 1.02 at 10,000 entries and 0.99 at 1,000,000, no difference that the measurement can show. Reported, not gated. |
 | [Eclipse Collections adapters, 2026-12-05](results-2026-12-05-eclipse-adapters.md) | 2026-12-05 | Does the int-to-int adapter cost time over the map it is built on, and what does an operation of each adapter allocate? Within 1.05 on 16 of 18 cells, `getMiss` over at both thread counts through the call by Eclipse's interface type; every adapter allocates what the method of our own class beneath it does. |
 | [fastutil adapters, 2026-12-08](results-2026-12-08-fastutil-adapters.md) | 2026-12-08 | Does the int-to-int fastutil adapter cost time over the map it is built on, and what does an operation of each adapter allocate? Within 1.05 on 17 of 22 cells; `getMiss` is over through the call by fastutil's interface type, `getMissDependent` and `removeThenPut` at one thread are over for a cause the measurement does not establish; for a map used by one thread at a time fastutil's own map is faster. |
+| [What a walk through a range view costs, 2026-12-30](results-2026-12-30-skiplist-view-walk.md) | 2026-12-30 | Does walking a part of a sorted collection through a range view cost more than the range operation with the same bounds? 0.98 to 1.00 at 1 thread and 0.97 to 1.04 at 4, within the limit on every cell; what a call through the view costs is not separable from the noise. |

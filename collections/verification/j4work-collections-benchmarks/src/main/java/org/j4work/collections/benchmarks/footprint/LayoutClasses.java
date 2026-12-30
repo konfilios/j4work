@@ -98,8 +98,8 @@ public final class LayoutClasses {
     }
 
     /**
-     * The primitive skip list classes with their node and index classes, which are package-private: the maps of each
-     * key kind and value kind, then the set of each key kind.
+     * The primitive skip list classes with their node and index classes, which are package-private, and the classes of
+     * their range views and cursors: the maps of each key kind and value kind, then the set of each key kind.
      */
     private static List<String> skipListNames() {
         final List<String> names = new ArrayList<>();
@@ -109,11 +109,15 @@ public final class LayoutClasses {
                 names.add(stem + "ConcurrentSkipListMap");
                 names.add(stem + "MapNode");
                 names.add(stem + "MapIndex");
+                names.add(stem + "SkipListMapView");
+                names.add(stem + "SkipListCursor");
             }
             final String stem = SKIP_LIST_SET_PACKAGE + keyKind;
             names.add(stem + "ConcurrentSkipListSet");
             names.add(stem + "SetNode");
             names.add(stem + "SetIndex");
+            names.add(stem + "SkipListSetView");
+            names.add(stem + "SkipListCursor");
         }
         return List.copyOf(names);
     }

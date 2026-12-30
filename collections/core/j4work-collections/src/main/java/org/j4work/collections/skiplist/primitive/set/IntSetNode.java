@@ -10,7 +10,7 @@ import org.jspecify.annotations.Nullable;
  * compare-and-set on {@code next} is the moment the element is gone.
  *
  * <p>The element of a node never changes. The {@code next} field is written only by compare-and-set, through the
- * variable handle of {@code AbstractIntSkipList}.
+ * variable handle of {@code AbstractIntConcurrentSkipListSet}.
  */
 class IntSetNode {
 

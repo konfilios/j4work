@@ -36,8 +36,10 @@ import org.jspecify.annotations.NullMarked;
  * {@code j4work-collections-api} module, and {@code skiplist.primitive.map} the eight maps with {@code int} and
  * {@code long} keys and {@code int}, {@code long}, {@code double} or object values, such as
  * {@code LongObjectConcurrentSkipListMap}, which implement the matching {@code ConcurrentSorted...Map} interfaces of
- * that module. The abstract base of each class and the nodes, indexes and iterators it is built on are package-private,
- * so these two packages export exactly those ten classes.
+ * that module. Each of the ten classes has a public abstract base in its package, and each base a public cursor class,
+ * such as {@code IntSkipListCursor} and {@code LongObjectSkipListCursor}, that a subclass gets from a protected
+ * factory of the base. The nodes, indexes and iterators they are built on are package-private, so these two packages
+ * export exactly those ten classes, their bases and their cursors.
  */
 @NullMarked
 module org.j4work.collections {

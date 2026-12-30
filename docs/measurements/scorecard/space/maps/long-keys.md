@@ -1,12 +1,12 @@
 # Maps: long keys, object values
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-c9db66c731cd`.
+headers, run `space-395b0e57e87e`.
 
 **Which map costs least for long keys, object values, boxed or primitive, at each size?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-c9db66c731cd.json](../../../../../data/scorecard/space-c9db66c731cd.json).
+[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
 
 Input data: long keys of 1,000,000 and above: the specialised structures take them as primitives, the generic structures
 as distinct boxed Long objects outside the box cache; values (maps) are Integer objects for every row. How to read the

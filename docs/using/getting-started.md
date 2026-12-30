@@ -19,14 +19,14 @@ The library is on Maven Central, and the dependency is
 <dependency>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
 </dependency>
 ```
 
 or, with Gradle,
 
 ```kotlin
-implementation("org.j4work.collections:j4work-collections:1.1.0")
+implementation("org.j4work.collections:j4work-collections:1.2.0")
 ```
 
 It brings two more jars with it: `j4work-collections-api`, the interfaces of the primitive maps and sets, and
@@ -45,7 +45,7 @@ A program that uses several artifacts writes their version once by importing the
     <dependency>
       <groupId>org.j4work</groupId>
       <artifactId>j4work-bom</artifactId>
-      <version>1.1.0</version>
+      <version>1.2.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
