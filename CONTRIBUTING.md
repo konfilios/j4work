@@ -16,6 +16,8 @@ project is built to a small set of written rules, and a change that does not fol
 - [published API and stability](docs/using/published-api-and-stability.md): what may not change without
   a deprecation.
 
+A vulnerability is not reported in an issue: the [security policy](SECURITY.md) says how to report one.
+
 ## Build and test
 
     ./mvnw verify
@@ -45,5 +47,5 @@ that you wrote the change or have the right to submit it under the licence above
 
 ## How a pull request is handled
 
-A pull request is reviewed here. Before it is merged, it is built in full and, where the change touches a
-measured path, measured. Your commit is merged with you as its author.
+A pull request is reviewed here. GitHub runs the full build for every pull request. Before it is merged, it is
+built in full and, where the change touches a measured path, measured. Your commit is merged with you as its author.

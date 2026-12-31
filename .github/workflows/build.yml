@@ -1,0 +1,50 @@
+name: build
+
+on:
+  push:
+    branches:
+      - main
+      - 'release-*'
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer commit cancels the running build of a pull request, never the running build of a branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    # A copy of the repository on another host does not run this job.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-24.04
+    # A hosted job ends at 6 hours.
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          # The last version is the default.
+          java-version: |
+            17
+            21
+          cache: maven
+      # The build runs on Java 21, and the tests of the two core modules run a second time on Java 17.
+      - name: Build and verify
+        run: JAVA17_HOME="$JAVA_HOME_17_X64" ./mvnw -B -ntp verify
+      # Also after a cancelled run, because a run that reaches the time limit ends as cancelled.
+      - name: Upload the test reports
+        if: ${{ !success() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: |
+            **/target/surefire-reports/
+            **/target/failsafe-reports/
+          retention-days: 14
+          if-no-files-found: ignore

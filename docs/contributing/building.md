@@ -46,6 +46,13 @@ The gates and what each of them proves are on [gates](gates.md). The jcstress te
 their own script. The tests of the interactive table player run on node and are not part of the Maven build either,
 see [scripts](scripts.md).
 
+## The build on GitHub
+
+GitHub builds the repository for every push to `main` or to a `release-*` branch and for every pull request, as the
+[build workflow](../../.github/workflows/build.yml) says. It runs `./mvnw verify` on Java 21, and the tests of
+`j4work-function` and `j4work-collections` run a second time on Java 17. When the build fails or is
+cancelled, the test reports are kept with the run for 14 days.
+
 ## The generated pages of the manual
 
 The chapter pages `NN-*.md` of [the manual](../how-it-works/README.md), its state figures, its protocol figures and the
