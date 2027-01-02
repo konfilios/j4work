@@ -33,7 +33,9 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BiConsumer;
 import java.util.function.IntFunction;
+import java.util.function.UnaryOperator;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -134,6 +136,39 @@ class LongObjectConcurrentSkipListMapContractTest {
         assertEquals(0, map.keysToArray().length);
         assertEquals(0, map.valuesToArray(new String[0]).length);
         assertTrue(map.isEmpty());
+    }
+
+    /**
+     * Runs an update whose function, on its first call, writes an equal but distinct object to the key, as another
+     * thread could. The function must be called again with that object, or the write between would be lost.
+     */
+    private static void assertSeesTheEqualObjectWrittenMeanwhile(
+            BiConsumer<LongObjectConcurrentSkipListMap<List<String>>, UnaryOperator<List<String>>> update) {
+        final List<String> first = new ArrayList<>(List.of("same"));
+        final List<String> second = new ArrayList<>(List.of("same"));
+        final LongObjectConcurrentSkipListMap<List<String>> map = new LongObjectConcurrentSkipListMap<>();
+        map.put(1, first);
+        final List<List<String>> seen = new ArrayList<>();
+        update.accept(map, old -> {
+            seen.add(old);
+            if (seen.size() == 1) {
+                map.put(1, second);
+            }
+            return List.of("result");
+        });
+        assertEquals(2, seen.size());
+        assertSame(first, seen.get(0));
+        assertSame(second, seen.get(1));
+        assertEquals(List.of("result"), map.get(1));
+    }
+
+    @Test
+    void aComputationIsNotWrittenOverAnEqualObjectThatWasWrittenMeanwhile() {
+        assertSeesTheEqualObjectWrittenMeanwhile((map, change) -> map.compute(1, (key, old) -> change.apply(old)));
+        assertSeesTheEqualObjectWrittenMeanwhile(
+                (map, change) -> map.computeIfPresent(1, (key, old) -> change.apply(old)));
+        assertSeesTheEqualObjectWrittenMeanwhile(
+                (map, change) -> map.merge(1, List.of("given"), (old, given) -> change.apply(old)));
     }
 
     @Test

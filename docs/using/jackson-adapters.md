@@ -78,26 +78,27 @@ be registered with one mapper in either order, as with Jackson 3.
 
 ## fastutil adapters
 
-The twelve classes of `j4work-collections-fastutil` need no module and no artifact beyond the adapters themselves.
+The twenty-two classes of `j4work-collections-fastutil` need no module and no artifact beyond the adapters themselves.
 fastutil's interfaces extend `java.util.Map` and `java.util.Set`, so Jackson writes and reads the adapters as it does
-any map and set, with a plain mapper, and the keys and values are boxed on the way. A map is a JSON object and a set
-is a JSON array, and a class is read back into itself and equal to what was written.
+any map and set, with a plain mapper, and the keys and values are boxed on the way. A map is a JSON object and a set is
+a JSON array, and a class is read back into itself and equal to what was written.
 
 A key that occurs twice in the JSON object keeps the last value, and a JSON `null` as the value of an object-valued map
 is stored, as for fastutil's own `Int2ObjectOpenHashMap`. Jackson's own fastutil module may be registered beside the
 adapters: the JSON is the same with or without it. The [design page](../design/jackson-support.md) gives the reasons,
 including why there is no artifact that would write and read these classes without boxing.
 
-In the Jackson 2 line the same twelve classes need no module either: a plain Jackson 2 mapper writes them as a JSON
+In the Jackson 2 line the same twenty-two classes need no module either: a plain Jackson 2 mapper writes them as a JSON
 object or array and reads them back equal, a duplicate key keeps the last value and a JSON `null` is stored.
 
 ## In a GraalVM native image
 
 The Eclipse artifact needs no reachability metadata. With GraalVM Community 25 the ten Eclipse adapter classes round
-trip through JSON with `J4workCollectionsEclipseModule`, found by `findAndAddModules()` as well, and the twelve fastutil
-adapter classes round trip with a plain mapper; neither needed reachability metadata from the jars of the library.
+trip through JSON with `J4workCollectionsEclipseModule`, found by `findAndAddModules()` as well, and the twenty-two
+fastutil adapter classes round trip with a plain mapper; neither needed reachability metadata from the jars of the
+library.
 
 The Jackson 2 artifacts need none either. The natively compiled tests round trip our own kinds with
 `J4workCollectionsModule` and the ten Eclipse adapter classes with `J4workCollectionsEclipseModule`, both found by
-`findAndAddModules()`, and the twelve fastutil classes with a plain Jackson 2 mapper, with no metadata from the jars of
-the library.
+`findAndAddModules()`, and the twenty-two fastutil classes with a plain Jackson 2 mapper, with no metadata from the jars
+of the library.

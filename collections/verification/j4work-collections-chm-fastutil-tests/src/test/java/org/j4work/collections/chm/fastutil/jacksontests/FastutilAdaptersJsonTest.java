@@ -23,6 +23,16 @@ import org.j4work.collections.chm.fastutil.FastutilLong2ObjectConcurrentHashMap;
 import org.j4work.collections.chm.fastutil.FastutilLongConcurrentHashSet;
 import org.j4work.collections.chm.fastutil.FastutilObject2ObjectConcurrentHashMap;
 import org.j4work.collections.chm.fastutil.FastutilObjectConcurrentHashSet;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -32,10 +42,10 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.datatype.fastutil.FastutilModule;
 
 /**
- * Every public adapter class of the fastutil module (the eight primitive maps, the two primitive sets, the object map
- * and the object set) is written and read by a plain Jackson mapper, and by a mapper with Jackson's own fastutil module
- * registered, with the same JSON: the adapters implement fastutil's interfaces, which extend the JDK's map and set, so
- * Jackson needs no module of ours for them.
+ * Every public adapter class of the fastutil module (the eight primitive maps, the two primitive hash sets, the object
+ * map, the object set, the two sorted sets and the eight sorted maps) is written and read by a plain Jackson mapper,
+ * and by a mapper with Jackson's own fastutil module registered, with the same JSON: the adapters implement fastutil's
+ * interfaces, which extend the JDK's map and set, so Jackson needs no module of ours for them.
  */
 class FastutilAdaptersJsonTest {
 
@@ -55,6 +65,15 @@ class FastutilAdaptersJsonTest {
                 Arguments.of("Long2Long", FastutilLong2LongConcurrentHashMap.class, "1", "10", "20"),
                 Arguments.of("Long2Double", FastutilLong2DoubleConcurrentHashMap.class, "1", "1.5", "2.5"),
                 Arguments.of("Long2Object", FastutilLong2ObjectConcurrentHashMap.class, "1", "\"a\"", "\"b\""),
+                Arguments.of("Int2IntSorted", FastutilInt2IntConcurrentSkipListMap.class, "1", "10", "20"),
+                Arguments.of("Int2LongSorted", FastutilInt2LongConcurrentSkipListMap.class, "1", "10", "20"),
+                Arguments.of("Int2DoubleSorted", FastutilInt2DoubleConcurrentSkipListMap.class, "1", "1.5", "2.5"),
+                Arguments.of("Int2ObjectSorted", FastutilInt2ObjectConcurrentSkipListMap.class, "1", "\"a\"", "\"b\""),
+                Arguments.of("Long2IntSorted", FastutilLong2IntConcurrentSkipListMap.class, "1", "10", "20"),
+                Arguments.of("Long2LongSorted", FastutilLong2LongConcurrentSkipListMap.class, "1", "10", "20"),
+                Arguments.of("Long2DoubleSorted", FastutilLong2DoubleConcurrentSkipListMap.class, "1", "1.5", "2.5"),
+                Arguments.of("Long2ObjectSorted", FastutilLong2ObjectConcurrentSkipListMap.class, "1", "\"a\"",
+                        "\"b\""),
                 Arguments.of("Object2Object", FastutilObject2ObjectConcurrentHashMap.class, "k", "\"a\"", "\"b\""));
     }
 
@@ -66,7 +85,9 @@ class FastutilAdaptersJsonTest {
         return Stream.of(
                 Arguments.of("IntSet", FastutilIntConcurrentHashSet.class, "[1,2]"),
                 Arguments.of("LongSet", FastutilLongConcurrentHashSet.class, "[1,2]"),
-                Arguments.of("ObjectSet", FastutilObjectConcurrentHashSet.class, "[\"a\",\"b\"]"));
+                Arguments.of("ObjectSet", FastutilObjectConcurrentHashSet.class, "[\"a\",\"b\"]"),
+                Arguments.of("IntSortedSet", FastutilIntConcurrentSkipListSet.class, "[1,2]"),
+                Arguments.of("LongSortedSet", FastutilLongConcurrentSkipListSet.class, "[1,2]"));
     }
 
     private static Map<?, ?> asMap(Object value) {

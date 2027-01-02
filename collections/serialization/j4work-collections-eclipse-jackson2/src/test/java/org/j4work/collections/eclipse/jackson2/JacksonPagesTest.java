@@ -75,8 +75,8 @@ class JacksonPagesTest {
                     + "order, as with Jackson 3.",
             "The Jackson 2 artifacts need none either. The natively compiled tests round trip our own kinds with "
                     + "`J4workCollectionsModule` and the ten Eclipse adapter classes with "
-                    + "`J4workCollectionsEclipseModule`, both found by `findAndAddModules()`, and the twelve fastutil "
-                    + "classes with a plain Jackson 2 mapper, with no metadata from the jars of the library.");
+                    + "`J4workCollectionsEclipseModule`, both found by `findAndAddModules()`, and the twenty-two "
+                    + "fastutil classes with a plain Jackson 2 mapper, with no metadata from the jars of the library.");
 
     private static final List<String> DESIGN_SENTENCES = List.of(
             "Two things differ. Where Jackson 3 reads a primitive adapter map from `{\"1\":10,\"2\":20}` as an empty "

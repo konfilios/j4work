@@ -15,6 +15,7 @@ public final class LayoutClasses {
 
     private static final String SKIP_LIST_MAP_PACKAGE = "org.j4work.collections.skiplist.primitive.map.";
     private static final String SKIP_LIST_SET_PACKAGE = "org.j4work.collections.skiplist.primitive.set.";
+    private static final String FASTUTIL_SORTED_PACKAGE = "org.j4work.collections.skiplist.fastutil.";
     private static final List<String> KEY_KINDS = List.of("Int", "Long");
     private static final List<String> VALUE_KINDS = List.of("Int", "Long", "Double", "Object");
 
@@ -58,7 +59,9 @@ public final class LayoutClasses {
             "org.j4work.collections.chm.internal.table.CounterCell",
             "org.j4work.collections.chm.internal.table.Traverser");
 
-    private static final List<String> NAMES = Stream.concat(LIBRARY_NAMES.stream(), skipListNames().stream()).toList();
+    private static final List<String> NAMES = Stream.of(LIBRARY_NAMES, skipListNames(), fastutilSortedNames())
+            .flatMap(List::stream)
+            .toList();
 
     private LayoutClasses() {
     }
@@ -118,6 +121,24 @@ public final class LayoutClasses {
             names.add(stem + "SetIndex");
             names.add(stem + "SkipListSetView");
             names.add(stem + "SkipListCursor");
+        }
+        return List.copyOf(names);
+    }
+
+    /**
+     * The sorted adapters over fastutil's interfaces and the classes of their range views: the maps of each key kind
+     * and value kind, then the set of each key kind.
+     */
+    private static List<String> fastutilSortedNames() {
+        final List<String> names = new ArrayList<>();
+        for (final String keyKind : KEY_KINDS) {
+            for (final String valueKind : VALUE_KINDS) {
+                final String stem = keyKind + "2" + valueKind;
+                names.add(FASTUTIL_SORTED_PACKAGE + "Fastutil" + stem + "ConcurrentSkipListMap");
+                names.add(FASTUTIL_SORTED_PACKAGE + stem + "SortedMapView");
+            }
+            names.add(FASTUTIL_SORTED_PACKAGE + "Fastutil" + keyKind + "ConcurrentSkipListSet");
+            names.add(FASTUTIL_SORTED_PACKAGE + keyKind + "SortedSetView");
         }
         return List.copyOf(names);
     }

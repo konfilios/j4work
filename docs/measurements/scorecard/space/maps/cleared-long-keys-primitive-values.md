@@ -1,12 +1,12 @@
 # Maps: what clear() leaves behind, long keys with primitive values
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **How much does a map keep after clear(), for long keys with primitive values?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[lists](../lists/README.md). Data: [space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 Structure bytes of the container after it was filled to the named class and cleared, default header, with a tick at the
 figure under compact object headers. A table that is kept shows up here; read it against the same implementation at

@@ -49,19 +49,20 @@ package, and none names a type of Eclipse Collections' implementation.
 
 ## The fastutil adapters
 
-The module `j4work-collections-fastutil` (automatic module name `org.j4work.collections.fastutil`) publishes
-twelve classes in one package. They are the adapters of the concurrent maps and sets to the interfaces of fastutil; the
-same promise holds for them as for the types above: they change only under semantic versioning, and nothing is removed
+The module `j4work-collections-fastutil` (automatic module name `org.j4work.collections.fastutil`) publishes twenty
+classes in two packages. They are the adapters of the concurrent maps and sets to the interfaces of fastutil; the same
+promise holds for them as for the types above: they change only under semantic versioning, and nothing is removed
 without a deprecation in an earlier release. The subclassing rule is the same too: subclassing an adapter is allowed and
 at the subclasser's own risk, protected members and behaviour under overriding are outside the promise, and the serial
 form of an adapter is not inherited by a subclass. The adapters extend published bases of the table above. The module
-has no module descriptor, so every public type of its jar is reachable, and the twelve classes are the only public
+has no module descriptor, so every public type of its jar is reachable, and the twenty-two classes are the only public
 types of the jar; no signature of them names a class of fastutil's implementation, only its interfaces and abstract
 types.
 
 | Package | Published types |
 |---------|-----------------|
 | `org.j4work.collections.chm.fastutil` | `FastutilInt2ObjectConcurrentHashMap`, `FastutilInt2IntConcurrentHashMap`, `FastutilInt2LongConcurrentHashMap`, `FastutilInt2DoubleConcurrentHashMap`, `FastutilLong2ObjectConcurrentHashMap`, `FastutilLong2IntConcurrentHashMap`, `FastutilLong2LongConcurrentHashMap`, `FastutilLong2DoubleConcurrentHashMap`, `FastutilObject2ObjectConcurrentHashMap`, `FastutilIntConcurrentHashSet`, `FastutilLongConcurrentHashSet`, `FastutilObjectConcurrentHashSet` |
+| `org.j4work.collections.skiplist.fastutil` | `FastutilIntConcurrentSkipListSet`, `FastutilLongConcurrentSkipListSet`, `FastutilInt2IntConcurrentSkipListMap`, `FastutilInt2LongConcurrentSkipListMap`, `FastutilInt2DoubleConcurrentSkipListMap`, `FastutilLong2IntConcurrentSkipListMap`, `FastutilLong2LongConcurrentSkipListMap`, `FastutilLong2DoubleConcurrentSkipListMap`, `FastutilInt2ObjectConcurrentSkipListMap`, `FastutilLong2ObjectConcurrentSkipListMap` |
 
 ## The Jackson 3 module
 
@@ -217,6 +218,6 @@ core's, and `EclipsePublishedApiPageTest` holds the table of the section "The Ec
 the twelve types and the four exported packages.
 
 The fastutil module has the same gates: `FastutilPublishedApiSurfaceTest` and `FastutilPublishedApiReflectionTest` hold
-the surface of its twelve adapters, `FastutilPublishedFinalsTest` the `final` rule above, and
-`FastutilPublishedApiPageTest` holds the table of the section "The fastutil adapters" to exactly the twelve types and
-the one package.
+the surface of its twenty-two adapters, `FastutilPublishedFinalsTest` the `final` rule above, and
+`FastutilPublishedApiPageTest` holds the table of the section "The fastutil adapters" to exactly the twenty-two types
+and the two packages.

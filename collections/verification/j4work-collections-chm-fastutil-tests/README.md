@@ -1,10 +1,11 @@
 # j4work-collections-chm-fastutil-tests
 
-fastutil's own parameterised tests of an int-keyed map, run against the adapters of
-`j4work-collections-fastutil`. fastutil has two such tests, `Int2IntMapGenericTest` and
-`Int2ObjectMapGenericTest`; the first runs against `FastutilInt2IntConcurrentHashMap` and the second against
-`FastutilInt2ObjectConcurrentHashMap`, each through a binder in `src/test/java` that supplies the map and switches on
-every capability the base knows (`KEY_SET_MODIFY` and `ITERATOR_MODIFY`). The other kinds of map have no test upstream.
+fastutil's own parameterised tests of an int-keyed map, run against the adapters of `j4work-collections-fastutil`.
+fastutil has two such tests. `Int2IntMapGenericTest` runs against `FastutilInt2IntConcurrentHashMap` and
+`FastutilInt2IntConcurrentSkipListMap`, and `Int2ObjectMapGenericTest` against `FastutilInt2ObjectConcurrentHashMap` and
+`FastutilInt2ObjectConcurrentSkipListMap`, each through a binder in `src/test/java` that supplies the map and switches
+on every capability the base knows (`KEY_SET_MODIFY` and `ITERATOR_MODIFY`). The other kinds of map have no test
+upstream.
 
 ## The rule
 

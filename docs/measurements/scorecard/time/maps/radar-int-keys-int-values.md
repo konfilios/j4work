@@ -2,7 +2,7 @@
 
 Measured with JMH and a tail recorder on a quiet host (8 processors, 7.90 GB of memory, JDK 21.0.13.1; 8 processors,
 7.90 GB of memory, JDK 21.0.13) from 2026-11-18 to 2026-12-25, run `time-5de3cc3283b2`, read with the space run
-`space-395b0e57e87e`.
+`space-30f6471502b0`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
 [time-5de3cc3283b2.json](../../../../../data/scorecard/time-5de3cc3283b2.json).

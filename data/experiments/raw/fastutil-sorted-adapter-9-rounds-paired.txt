@@ -1,0 +1,46 @@
+interleaved paired run, 9 rounds; host load1 per round:
+  round 1: load1 0.16 -> 3.26
+  round 2: load1 3.26 -> 3.28
+  round 3: load1 3.28 -> 3.42
+  round 4: load1 3.42 -> 3.39
+  round 5: load1 3.39 -> 3.46
+  round 6: load1 3.46 -> 3.27
+  round 7: load1 3.27 -> 3.55
+  round 8: load1 3.55 -> 3.27
+  round 9: load1 3.27 -> 3.27
+
+Expectation (reported, not a build gate): fastutilSortedAdapter/j4work at most 1.05 on every operation, at one thread and at four; the other ratios are informational. In the range walks that ratio is everything the adapter adds over the cursor it is built on, the view included; a user of the library's own classes walks a range with forEach of the range view, which is not compared here.
+
+operation            threads ratio                   median     min     max  gate
+mapGetHit                  1 fastutilSortedAdapter/j4work   1.024   1.006   1.049  ok (<= 1.05)
+mapGetHit                  1 fastutilSortedAdapter/fastutilSynchronized   1.554   1.507   1.591  
+mapGetHit                  1 j4work/j4work            0.996   0.981   1.026  
+mapGetHit                  4 fastutilSortedAdapter/j4work   1.004   0.988   1.032  ok (<= 1.05)
+mapGetHit                  4 fastutilSortedAdapter/fastutilSynchronized   0.191   0.114   0.261  
+mapGetHit                  4 j4work/j4work            1.000   0.976   1.028  
+mapGetMiss                 1 fastutilSortedAdapter/j4work   0.997   0.959   1.040  ok (<= 1.05)
+mapGetMiss                 1 fastutilSortedAdapter/fastutilSynchronized   1.312   1.287   1.381  
+mapGetMiss                 1 j4work/j4work            0.998   0.969   1.030  
+mapGetMiss                 4 fastutilSortedAdapter/j4work   1.005   0.979   1.020  ok (<= 1.05)
+mapGetMiss                 4 fastutilSortedAdapter/fastutilSynchronized   0.111   0.082   0.189  
+mapGetMiss                 4 j4work/j4work            1.001   0.978   1.030  
+mapRangeWalk               1 fastutilSortedAdapter/j4work   1.389   1.288   1.436  OVER (> 1.05)
+mapRangeWalk               1 fastutilSortedAdapter/fastutilSynchronized   1.167   1.115   1.209  
+mapRangeWalk               1 j4work/j4work            0.999   0.929   1.085  
+mapRangeWalk               4 fastutilSortedAdapter/j4work   1.261   1.234   1.284  OVER (> 1.05)
+mapRangeWalk               4 fastutilSortedAdapter/fastutilSynchronized   0.000   0.000   0.000  
+mapRangeWalk               4 j4work/j4work            1.014   0.972   1.058  
+mapRemoveThenPut           1 fastutilSortedAdapter/j4work   0.991   0.967   1.014  ok (<= 1.05)
+mapRemoveThenPut           1 fastutilSortedAdapter/fastutilSynchronized   1.790   1.779   1.827  
+mapRemoveThenPut           1 j4work/j4work            0.995   0.974   1.012  
+mapRemoveThenPut           4 fastutilSortedAdapter/j4work   1.015   0.981   1.046  ok (<= 1.05)
+mapRemoveThenPut           4 fastutilSortedAdapter/fastutilSynchronized   0.237   0.100   0.423  
+mapRemoveThenPut           4 j4work/j4work            1.000   0.966   1.052  
+setRangeWalk               1 fastutilSortedAdapter/j4work   1.024   0.912   1.057  ok (<= 1.05)
+setRangeWalk               1 fastutilSortedAdapter/fastutilSynchronized   0.661   0.651   0.678  
+setRangeWalk               1 j4work/j4work            1.009   0.903   1.128  
+setRangeWalk               4 fastutilSortedAdapter/j4work   1.026   0.972   1.198  ok (<= 1.05)
+setRangeWalk               4 fastutilSortedAdapter/fastutilSynchronized   0.000   0.000   0.000  
+setRangeWalk               4 j4work/j4work            1.000   0.883   1.165  
+
+A ratio above 1 means the numerator arm is slower (average time per operation). A gated ratio is judged on its median over the rounds.

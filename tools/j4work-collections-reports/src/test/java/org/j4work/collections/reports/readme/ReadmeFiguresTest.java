@@ -79,7 +79,7 @@ class ReadmeFiguresTest {
     void aFigureNamesItsSourceCell() throws IOException {
         final String source = figures().get("jctools-set-per-element").source();
 
-        assertTrue(source.contains("space-395b0e57e87e") && source.contains("JCTools NonBlockingHashSet")
+        assertTrue(source.contains("space-30f6471502b0") && source.contains("JCTools NonBlockingHashSet")
                 && source.contains("int-keys HUGE"), source);
     }
 

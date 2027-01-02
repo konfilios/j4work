@@ -1,18 +1,18 @@
 # Maps: instance sizes
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **How many bytes is each object a map allocates?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[lists](../lists/README.md). Data: [space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 Bytes of one instance, from JOL's layout of the class (alignment padding included): under the default header on JDK 21,
 and measured on JDK 25 with compact object headers (`-XX:+UseCompactObjectHeaders`), which is the tick on each bar.
 Classes that serve both maps and sets, such as the shared table core, are listed on both families' pages.
 
-![Instance size of one object, default header, 70 classes: from 24 B (concurrent.ConcurrentSkipListMap$Node) to 152 B (chm.internal.table.CounterCell). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/objects-instance-sizes.svg)
+![Instance size of one object, default header, 86 classes: from 24 B (concurrent.ConcurrentSkipListMap$Node) to 152 B (chm.internal.table.CounterCell). A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](figures/objects-instance-sizes.svg)
 
 | implementation | class | Default header | Compact headers (JDK 25) |
 |----------------|-------|---------------:|-------------------------:|
@@ -86,3 +86,19 @@ Classes that serve both maps and sets, such as the shared table core, are listed
 | j4work | `org.j4work.collections.skiplist.primitive.map.LongObjectMapIndex` | 24 | 24 |
 | j4work | `org.j4work.collections.skiplist.primitive.map.LongObjectSkipListMapView` | 32 | 32 |
 | j4work | `org.j4work.collections.skiplist.primitive.map.LongObjectSkipListCursor` | 56 | 48 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilInt2IntConcurrentSkipListMap` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Int2IntSortedMapView` | 32 | 32 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilInt2LongConcurrentSkipListMap` | 32 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Int2LongSortedMapView` | 40 | 32 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilInt2DoubleConcurrentSkipListMap` | 32 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Int2DoubleSortedMapView` | 40 | 32 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilInt2ObjectConcurrentSkipListMap` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Int2ObjectSortedMapView` | 32 | 32 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilLong2IntConcurrentSkipListMap` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Long2IntSortedMapView` | 40 | 40 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap` | 32 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView` | 48 | 40 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilLong2DoubleConcurrentSkipListMap` | 32 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Long2DoubleSortedMapView` | 48 | 40 |
+| j4work | `org.j4work.collections.skiplist.fastutil.FastutilLong2ObjectConcurrentSkipListMap` | 24 | 24 |
+| j4work | `org.j4work.collections.skiplist.fastutil.Long2ObjectSortedMapView` | 40 | 40 |

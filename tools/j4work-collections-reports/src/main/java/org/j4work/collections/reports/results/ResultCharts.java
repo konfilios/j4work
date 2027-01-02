@@ -74,6 +74,7 @@ public final class ResultCharts {
             Map.entry("eclipsesynchronized", Implementation.ECLIPSE),
             Map.entry("fastutiladapter", Implementation.J4WORK),
             Map.entry("fastutiladapterdirect", Implementation.J4WORK),
+            Map.entry("fastutilsortedadapter", Implementation.J4WORK),
             Map.entry("fastutilsynchronized", Implementation.FASTUTIL),
             Map.entry("extracted", Implementation.EXTRACTED), Map.entry("fastutil", Implementation.FASTUTIL),
             Map.entry("jctools", Implementation.JCTOOLS), Map.entry("hashmap", Implementation.JDK));

@@ -1,12 +1,12 @@
 # Space scorecard: lists
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **Which list is cheapest in memory, and what decides it?** One page per comparison, each with one question.
 
 Up: [space scorecard](../README.md). Other families: [maps](../maps/README.md), [sets](../sets/README.md). Data:
-[space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 ## The pages
 

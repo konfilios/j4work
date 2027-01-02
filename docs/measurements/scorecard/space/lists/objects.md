@@ -1,12 +1,12 @@
 # Lists: instance sizes
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **How many bytes is each object a list allocates?**
 
 Up: [lists](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[sets](../sets/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[sets](../sets/README.md). Data: [space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 Bytes of one instance, from JOL's layout of the class (alignment padding included): under the default header on JDK 21,
 and measured on JDK 25 with compact object headers (`-XX:+UseCompactObjectHeaders`), which is the tick on each bar.

@@ -11,16 +11,27 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 import java.util.TreeMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet;
 import org.junit.jupiter.api.Test;
 
 /**
- * Every default method of the interfaces that an adapter implements (the fastutil map, its function, and
- * {@code java.util.Map} with the JDK function types) is overridden by a class of this module, unless it is a
- * read-only default that calls one overridden method, which is listed by name with its reason in
- * {@link #isRecordedDefault(Method)}. A default that is left over would be built from a lookup and a write and would
- * not be atomic; deleting the override of any method fails this test naming it. It covers all eight map adapters. The
- * three set adapters are held to the same by their own tests, which list every default they accept by interface, name
- * and parameters with its reason and fail on a default that is not listed and on a listed one that no longer exists.
+ * Every default method of the interfaces that an adapter implements (the fastutil map, its function, and {@code
+ * java.util.Map} with the JDK function types) is overridden by a class of this module, unless it is a read-only
+ * default that calls one overridden method, which is listed by name with its reason in {@link
+ * #isRecordedDefault(Method)}. A default that is left over would be built from a lookup and a write and would not be
+ * atomic; deleting the override of any method fails this test naming it. It covers all eight map adapters. The three
+ * hash set adapters and the two sorted set adapters are held to the same by their own tests, which list every default
+ * they accept by interface, name and parameters with its reason and fail on a default that is not listed and on a
+ * listed one that no longer exists.
  */
 class FastutilDefaultsCoverageTest {
 
@@ -33,8 +44,28 @@ class FastutilDefaultsCoverageTest {
             FastutilLong2DoubleConcurrentHashMap.class, FastutilInt2ObjectConcurrentHashMap.class,
             FastutilLong2ObjectConcurrentHashMap.class);
 
+    private static final List<Class<?>> SORTED_MAP_ADAPTERS = List.of(
+            FastutilInt2IntConcurrentSkipListMap.class,
+            FastutilInt2LongConcurrentSkipListMap.class,
+            FastutilInt2DoubleConcurrentSkipListMap.class,
+            FastutilInt2ObjectConcurrentSkipListMap.class,
+            FastutilLong2IntConcurrentSkipListMap.class,
+            FastutilLong2LongConcurrentSkipListMap.class,
+            FastutilLong2DoubleConcurrentSkipListMap.class,
+            FastutilLong2ObjectConcurrentSkipListMap.class);
+
+    private static final String SORTED_ADAPTER_PACKAGE = "org.j4work.collections.skiplist.fastutil.";
+
     private static final List<Class<?>> SET_ADAPTERS =
             List.of(FastutilIntConcurrentHashSet.class, FastutilLongConcurrentHashSet.class);
+
+    private static final List<Class<?>> SORTED_SET_ADAPTERS =
+            List.of(FastutilIntConcurrentSkipListSet.class, FastutilLongConcurrentSkipListSet.class);
+
+    /**
+     * The first Java release whose {@code SortedSet} has the default methods of a sequenced collection.
+     */
+    private static final int SEQUENCED_COLLECTIONS_RELEASE = 21;
 
     private static final Class<?> OBJECT_SET_ADAPTER = FastutilObjectConcurrentHashSet.class;
 
@@ -107,7 +138,8 @@ class FastutilDefaultsCoverageTest {
 
     private static boolean isOverriddenInThisModule(Class<?> adapter, Method method) throws NoSuchMethodException {
         final Method resolved = adapter.getMethod(method.getName(), method.getParameterTypes());
-        return resolved.getDeclaringClass().getName().startsWith(ADAPTER_PACKAGE);
+        final String declaring = resolved.getDeclaringClass().getName();
+        return declaring.startsWith(ADAPTER_PACKAGE) || declaring.startsWith(SORTED_ADAPTER_PACKAGE);
     }
 
     @Test
@@ -116,6 +148,44 @@ class FastutilDefaultsCoverageTest {
             final List<String> leftOver = defaultsLeftOver(adapter);
             assertTrue(leftOver.isEmpty(), adapter.getSimpleName() + " leaves these defaults without an override: "
                     + leftOver);
+        }
+    }
+
+    /**
+     * The defaults that a sorted map adapter keeps beyond the recorded ones of every map, by name, each with the
+     * reason that it needs no override. None reads and then writes. Every default that writes is overridden.
+     */
+    private static Map<String, String> acceptedSortedMapDefaults() {
+        final Map<String, String> accepted = new LinkedHashMap<>();
+        accepted.put("Long2LongSortedMap.firstKey", "boxes the overridden first key");
+        accepted.put("Long2LongSortedMap.lastKey", "boxes the overridden last key");
+        accepted.put("Long2LongSortedMap.subMap", "unboxes and calls the overridden subMap");
+        accepted.put("Long2LongSortedMap.headMap", "unboxes and calls the overridden headMap");
+        accepted.put("Long2LongSortedMap.tailMap", "unboxes and calls the overridden tailMap");
+        if (Runtime.version().feature() >= SEQUENCED_COLLECTIONS_RELEASE) {
+            accepted.put("SortedMap.reversed", "a view over this map, made without reading it");
+            accepted.put("SequencedMap.sequencedKeySet", "a view over this map, made without reading it");
+            accepted.put("SequencedMap.sequencedValues", "a view over this map, made without reading it");
+            accepted.put("SequencedMap.sequencedEntrySet", "a view over this map, made without reading it");
+            accepted.put("SortedMap.putFirst", "always throws");
+            accepted.put("SortedMap.putLast", "always throws");
+            accepted.put("SequencedMap.putFirst", "replaced by that of SortedMap, which always throws");
+            accepted.put("SequencedMap.putLast", "replaced by that of SortedMap, which always throws");
+        }
+        return accepted;
+    }
+
+    @Test
+    void everyDefaultOfTheSortedMapInterfacesIsOverriddenOrAccepted() throws NoSuchMethodException {
+        for (final Class<?> adapter : SORTED_MAP_ADAPTERS) {
+            // the accepted names are written for long to long: the interface of each map is named for its own pair
+            final String pair = adapter.getSimpleName().replace("Fastutil", "").replace("ConcurrentSkipListMap", "");
+            final Set<String> leftOver = new LinkedHashSet<>(defaultsLeftOver(adapter));
+            for (final String accepted : acceptedSortedMapDefaults().keySet()) {
+                leftOver.remove(accepted.replace("Long2Long", pair));
+            }
+            assertTrue(leftOver.isEmpty(), adapter.getSimpleName() + " leaves these defaults without an override and"
+                    + " without a recorded reason: " + leftOver);
         }
     }
 
@@ -206,6 +276,52 @@ class FastutilDefaultsCoverageTest {
         for (final Class<?> adapter : SET_ADAPTERS) {
             final String type = adapter.getSimpleName().startsWith("FastutilInt") ? "Int" : "Long";
             final Set<String> stale = new LinkedHashSet<>(acceptedSetDefaults(type).keySet());
+            stale.removeAll(inheritedDefaults(adapter).keySet());
+            assertTrue(stale.isEmpty(), adapter.getSimpleName() + " has these recorded defaults that it no longer"
+                    + " inherits as defaults: " + stale);
+        }
+    }
+
+    /**
+     * The defaults a sorted set adapter keeps: those of the hash set adapter of the same element type, the boxed
+     * methods of the sorted interface, and on a Java release that has them the methods of a sequenced collection that
+     * do not write. {@code removeFirst} and {@code removeLast} read and then write and are not accepted.
+     */
+    private static Map<String, String> acceptedSortedSetDefaults(String type) {
+        final String boxed = type.equals("Int") ? "Integer" : type;
+        final Map<String, String> accepted = new LinkedHashMap<>(acceptedSetDefaults(type));
+        accepted.put(type + "SortedSet.subSet(" + boxed + ", " + boxed + ")",
+                "unboxes and calls the overridden subSet");
+        accepted.put(type + "SortedSet.headSet(" + boxed + ")", "unboxes and calls the overridden headSet");
+        accepted.put(type + "SortedSet.tailSet(" + boxed + ")", "unboxes and calls the overridden tailSet");
+        accepted.put(type + "SortedSet.first()", "one call of the overridden first element");
+        accepted.put(type + "SortedSet.last()", "one call of the overridden last element");
+        if (Runtime.version().feature() >= SEQUENCED_COLLECTIONS_RELEASE) {
+            accepted.put("SortedSet.getFirst()", "one call of first");
+            accepted.put("SortedSet.getLast()", "one call of last");
+            accepted.put("SortedSet.addFirst(Object)", "always throws");
+            accepted.put("SortedSet.addLast(Object)", "always throws");
+            accepted.put("SortedSet.reversed()", "a view over this set, made without reading it");
+        }
+        return accepted;
+    }
+
+    @Test
+    void everyDefaultOfTheSortedSetInterfacesIsOverriddenOrAccepted() throws NoSuchMethodException {
+        for (final Class<?> adapter : SORTED_SET_ADAPTERS) {
+            final String type = adapter.getSimpleName().startsWith("FastutilInt") ? "Int" : "Long";
+            final Set<String> leftOver = new LinkedHashSet<>(inheritedDefaults(adapter).keySet());
+            leftOver.removeAll(acceptedSortedSetDefaults(type).keySet());
+            assertTrue(leftOver.isEmpty(), adapter.getSimpleName() + " leaves these defaults without an override and"
+                    + " without a recorded reason: " + leftOver);
+        }
+    }
+
+    @Test
+    void everyAcceptedDefaultOfTheSortedSetsStillExists() throws NoSuchMethodException {
+        for (final Class<?> adapter : SORTED_SET_ADAPTERS) {
+            final String type = adapter.getSimpleName().startsWith("FastutilInt") ? "Int" : "Long";
+            final Set<String> stale = new LinkedHashSet<>(acceptedSortedSetDefaults(type).keySet());
             stale.removeAll(inheritedDefaults(adapter).keySet());
             assertTrue(stale.isEmpty(), adapter.getSimpleName() + " has these recorded defaults that it no longer"
                     + " inherits as defaults: " + stale);

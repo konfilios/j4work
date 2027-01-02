@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="175" viewBox="0 0 760 175" font-family="monospace" font-size="12" role="img">
+<title>fastutilSortedAdapter / fastutilSynchronized by operation, 4 threads</title>
+<desc>fastutilSortedAdapter / fastutilSynchronized by operation, 4 threads: 3 bars, from 0.110× (mapGetMiss) to 0.240× (mapRemoveThenPut)</desc>
+<rect width="760" height="175" fill="#ffffff"/>
+<text x="16" y="28" text-anchor="start" fill="#111827" font-size="13" font-weight="bold">fastutilSortedAdapter / fastutilSynchronized by operation, 4 threads</text>
+<rect x="16" y="35" width="10" height="10" fill="#2563eb"/>
+<text x="32" y="44" text-anchor="start" fill="#111827" font-size="12">j4work</text>
+<line x1="140" y1="71" x2="140" y2="141" stroke="#e5e7eb"/>
+<text x="140" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0</text>
+<line x1="195" y1="71" x2="195" y2="141" stroke="#e5e7eb"/>
+<text x="195" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.1</text>
+<line x1="251" y1="71" x2="251" y2="141" stroke="#e5e7eb"/>
+<text x="251" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.2</text>
+<line x1="306" y1="71" x2="306" y2="141" stroke="#e5e7eb"/>
+<text x="306" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.3</text>
+<line x1="362" y1="71" x2="362" y2="141" stroke="#e5e7eb"/>
+<text x="362" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.4</text>
+<line x1="417" y1="71" x2="417" y2="141" stroke="#e5e7eb"/>
+<text x="417" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.5</text>
+<line x1="472" y1="71" x2="472" y2="141" stroke="#e5e7eb"/>
+<text x="472" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.6</text>
+<line x1="528" y1="71" x2="528" y2="141" stroke="#e5e7eb"/>
+<text x="528" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.7</text>
+<line x1="583" y1="71" x2="583" y2="141" stroke="#e5e7eb"/>
+<text x="583" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.8</text>
+<line x1="639" y1="71" x2="639" y2="141" stroke="#e5e7eb"/>
+<text x="639" y="157" text-anchor="middle" fill="#6b7280" font-size="11">0.9</text>
+<line x1="694" y1="71" x2="694" y2="141" stroke="#e5e7eb"/>
+<text x="694" y="157" text-anchor="middle" fill="#6b7280" font-size="11">1.0</text>
+<line x1="694" y1="69" x2="694" y2="141" stroke="#111827" stroke-width="1"/>
+<text x="694" y="67" text-anchor="middle" fill="#111827" font-size="11">1.0</text>
+<rect x="140" y="71" width="61" height="16" fill="#2563eb"/>
+<text x="132" y="83" text-anchor="end" fill="#111827" font-size="12">mapGetMiss</text>
+<text x="207" y="83" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.110×</text>
+<rect x="140" y="93" width="105" height="16" fill="#2563eb"/>
+<text x="132" y="105" text-anchor="end" fill="#111827" font-size="12">mapGetHit</text>
+<text x="251" y="105" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.190×</text>
+<rect x="140" y="115" width="133" height="16" fill="#2563eb"/>
+<text x="132" y="127" text-anchor="end" fill="#111827" font-size="12">mapRemoveThenPut</text>
+<text x="279" y="127" text-anchor="start" fill="#111827" font-size="12" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">0.240×</text>
+</svg>

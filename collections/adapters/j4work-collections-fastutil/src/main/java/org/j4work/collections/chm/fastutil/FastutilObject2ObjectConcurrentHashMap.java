@@ -1070,11 +1070,11 @@ public class FastutilObject2ObjectConcurrentHashMap<K extends @Nullable Object, 
             final StringBuilder text = new StringBuilder("{");
             final Iterator<Object> keys = newKeyIterator();
             while (keys.hasNext()) {
-                if (text.length() > 1) {
-                    text.append(", ");
-                }
                 final Object stored = keys.next();
                 text.append(stored == this ? "(this collection)" : unmaskedKey(stored));
+                if (keys.hasNext()) {
+                    text.append(", ");
+                }
             }
             return text.append('}').toString();
         }
@@ -1155,11 +1155,11 @@ public class FastutilObject2ObjectConcurrentHashMap<K extends @Nullable Object, 
             final StringBuilder text = new StringBuilder("{");
             final Iterator<Object> stored = newValueIterator();
             while (stored.hasNext()) {
-                if (text.length() > 1) {
-                    text.append(", ");
-                }
                 final Object value = stored.next();
                 text.append(value == this ? "(this collection)" : unmaskedValue(value));
+                if (stored.hasNext()) {
+                    text.append(", ");
+                }
             }
             return text.append('}').toString();
         }

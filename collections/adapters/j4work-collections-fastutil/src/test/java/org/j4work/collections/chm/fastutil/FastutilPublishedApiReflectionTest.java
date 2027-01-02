@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
  * the public class for every non-final public method it inherits from a package-private class, and reflection then
  * works; a public method without a bridge is reported with a non-public declaring class and cannot be invoked, and a
  * public method declared in a public class of a package that is not exported cannot be invoked on the module path.
- * This test reads {@code getMethods()} of each of the twelve adapters, judges the declaring class of every method,
+ * This test reads {@code getMethods()} of each of the twenty-two adapters, judges the declaring class of every method,
  * and invokes the methods that every adapter has.
  */
 class FastutilPublishedApiReflectionTest {
@@ -61,7 +61,9 @@ class FastutilPublishedApiReflectionTest {
             assertEquals(Boolean.TRUE, invoke(type, instance, "isEmpty"), name + ".isEmpty()");
             assertNotNull(invoke(type, instance, "toString"), name + ".toString()");
             assertEquals(invoke(type, instance, "hashCode"), instance.hashCode(), name + ".hashCode()");
-            assertEquals(TablePolicy.DEFAULT, invoke(type, instance, "policy"), name + ".policy()");
+            if (!FastutilPublishedApi.SKIP_LIST_ADAPTERS.contains(type)) {
+                assertEquals(TablePolicy.DEFAULT, invoke(type, instance, "policy"), name + ".policy()");
+            }
         }
     }
 

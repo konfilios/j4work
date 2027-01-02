@@ -123,6 +123,7 @@ class IntLongConcurrentSkipListMapContractTest {
         assertTrue(map.isEmpty());
     }
 
+
     @Test
     void theConstructorsEnterTheirMappings() {
         final IntLongConcurrentSkipListMap fromArrays =

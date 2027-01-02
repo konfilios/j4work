@@ -126,6 +126,7 @@ class IntDoubleConcurrentSkipListMapContractTest {
         assertTrue(map.isEmpty());
     }
 
+
     @Test
     void theConstructorsEnterTheirMappings() {
         final IntDoubleConcurrentSkipListMap fromArrays =

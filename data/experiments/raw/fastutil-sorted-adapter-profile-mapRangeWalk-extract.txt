@@ -1,0 +1,95 @@
+extract of the console of run 20270101T113308Z, mapRangeWalk of FastutilSortedAdapterBenchmark, arm fastutilSortedAdapter, one thread
+the last inlining tree of the optimizing compiler that holds the walk, then the allocation lines of the profiler
+
+                              @ 8   org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap::subMap (10 bytes)   inline (hot)
+                               \-> TypeProfile (517/517 counts) = org/j4work/collections/skiplist/fastutil/FastutilLong2LongConcurrentSkipListMap
+                                @ 1   org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap::whole (17 bytes)   low call site frequency
+                                @ 6   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::subMap (103 bytes)   too big
+                              @ 17   it.unimi.dsi.fastutil.longs.Long2LongMaps::fastIterator (33 bytes)   inline (hot)
+                                @ 1   it.unimi.dsi.fastutil.longs.Long2LongMap::long2LongEntrySet (0 bytes)   virtual call
+                                @ 18   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntrySet::fastIterator (5 bytes)   inline (hot)
+                                  @ 1   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntrySet::fastIterator (8 bytes)   inline (hot)
+                                    @ 4   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::fastEntries (10 bytes)   inline (hot)
+                                      @ 6   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::fastEntriesAt (29 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::isRangeEmpty (25 bytes)   low call site frequency
+                                        @ 7   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::noEntries (11 bytes)   never executed
+                                        @ 22   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapView::walkFrom (18 bytes)   low call site frequency
+                                        @ 25   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapFastEntryIterator::<init> (26 bytes)   inline (hot)
+                                          @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                          @ 19   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntry::<init> (21 bytes)   inline (hot)
+                                            @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                @ 27   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntrySet::iterator (5 bytes)   inline (hot)
+                                  @ 1   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntrySet::iterator (8 bytes)   never executed
+                              @ 27   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapFastEntryIterator::hasNext (8 bytes)   inline (hot)
+                               \-> TypeProfile (516625/516625 counts) = org/j4work/collections/skiplist/fastutil/Long2LongSortedMapFastEntryIterator
+                                @ 4   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::hasNext (67 bytes)   inline (hot)
+                                  @ 10   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::bringCursorBack (28 bytes)   inline (hot)
+                                  @ 17   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::moveNext (46 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::nodeAfterPosition (51 bytes)   inline (hot)
+                                      @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                        @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                      @ 24   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::nextLive (26 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                      @ 47   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::ceilingOf (24 bytes)   low call site frequency
+                                    @ 23   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::takeAsCurrent (34 bytes)   inline (hot)
+                                      @ 6   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                  @ 30   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::key (8 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+                                  @ 41   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::value (10 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+                              @ 37   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapFastEntryIterator::next (5 bytes)   inline (hot)
+                                @ 1   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapFastEntryIterator::next (33 bytes)   inline (hot)
+                                  @ 4   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::moveNext (31 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::hasNext (67 bytes)   inline (hot)
+                                      @ 10   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::bringCursorBack (28 bytes)   inline (hot)
+                                      @ 17   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::moveNext (46 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::nodeAfterPosition (51 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                          @ 24   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::nextLive (26 bytes)   inline (hot)
+                                            @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                              @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                          @ 47   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::ceilingOf (24 bytes)   low call site frequency
+                                        @ 23   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::takeAsCurrent (34 bytes)   inline (hot)
+                                          @ 6   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                      @ 30   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::key (8 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+                                      @ 41   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::value (10 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+                                    @ 27   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::passOver (37 bytes)   inline (hot)
+                                  @ 15   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::key (5 bytes)   accessor
+                                  @ 22   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::value (5 bytes)   accessor
+                                  @ 25   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntry::reset (11 bytes)   inline (hot)
+                              @ 51   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntry::getLongKey (5 bytes)   accessor
+                              @ 58   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapEntry::getLongValue (5 bytes)   accessor
+                              @ 27   org.j4work.collections.skiplist.fastutil.Long2LongSortedMapFastEntryIterator::hasNext (8 bytes)   inline (hot)
+                                @ 4   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::hasNext (67 bytes)   inline (hot)
+                                  @ 10   org.j4work.collections.skiplist.fastutil.Long2LongSkipListMapWalk::bringCursorBack (28 bytes)   inline (hot)
+                                  @ 17   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::moveNext (46 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::nodeAfterPosition (51 bytes)   inline (hot)
+                                      @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                        @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                      @ 24   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::nextLive (26 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                      @ 47   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::ceilingOf (24 bytes)   low call site frequency
+                                    @ 23   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::takeAsCurrent (34 bytes)   inline (hot)
+                                      @ 6   org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap::isDeleted (8 bytes)   inline (hot)
+                                  @ 30   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::key (8 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+                                  @ 41   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::value (10 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.primitive.map.LongLongSkipListCursor::requireCurrentNode (15 bytes)   inline (hot)
+
+                 gc.alloc.rate.norm: 320.076 B/op
+                 gc.alloc.rate.norm: 320.075 B/op
+                 gc.alloc.rate.norm: 320.076 B/op
+                 gc.alloc.rate.norm: 320.075 B/op
+                 gc.alloc.rate.norm: 320.069 B/op
+                 gc.alloc.rate.norm: 320.070 B/op
+                 gc.alloc.rate.norm: 320.069 B/op
+                 gc.alloc.rate.norm: 320.065 B/op
+                 gc.alloc.rate.norm: 320.074 B/op
+                 gc.alloc.rate.norm: 320.074 B/op
+Secondary result "org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterBenchmark.mapRangeWalk:gc.alloc.rate.norm":
+FastutilSortedAdapterBenchmark.mapRangeWalk:gc.alloc.rate.norm  fastutilSortedAdapter  avgt   10    320.072 ±   0.006    B/op

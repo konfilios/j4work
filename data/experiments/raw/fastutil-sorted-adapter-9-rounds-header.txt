@@ -1,0 +1,8 @@
+host: quiet-host-a
+date: 2027-01-01
+suite: fastutil-sorted-adapter
+run: 20270101T104107Z
+rounds: 9
+threads: 1,4
+loadavg before: 0.16 0.81 1.96 1/730 3289330
+loadavg after: 3.27 2.64 2.43 2/735 3310215

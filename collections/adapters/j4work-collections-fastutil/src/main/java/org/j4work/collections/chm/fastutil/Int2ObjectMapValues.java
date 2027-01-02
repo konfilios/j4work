@@ -97,11 +97,11 @@ class Int2ObjectMapValues<V extends @Nullable Object> extends AbstractObjectColl
         final StringBuilder text = new StringBuilder("{");
         final ObjectIterator<V> values = iterator();
         while (values.hasNext()) {
-            if (text.length() > 1) {
-                text.append(", ");
-            }
             final Object value = values.next();
             text.append(value == this ? "(this collection)" : String.valueOf(value));
+            if (values.hasNext()) {
+                text.append(", ");
+            }
         }
         return text.append('}').toString();
     }

@@ -4,7 +4,7 @@
     {"id": "bin", "classes": 11, "methods": 77, "public": 29, "protected": 0, "packagePrivate": 10, "private": 38, "constructors": 11, "codeLines": 978},
     {"id": "chm-module", "classes": 184, "methods": 2020, "public": 915, "protected": 387, "packagePrivate": 258, "private": 460, "constructors": 326, "codeLines": 21250},
     {"id": "eclipse-module", "classes": 99, "methods": 2159, "public": 1868, "protected": 0, "packagePrivate": 112, "private": 179, "constructors": 162, "codeLines": 13199},
-    {"id": "fastutil-module", "classes": 109, "methods": 1342, "public": 905, "protected": 0, "packagePrivate": 125, "private": 312, "constructors": 280, "codeLines": 9966},
+    {"id": "fastutil-module", "classes": 215, "methods": 3657, "public": 2485, "protected": 0, "packagePrivate": 473, "private": 699, "constructors": 421, "codeLines": 24997},
     {"id": "function-module", "classes": 30, "methods": 30, "public": 30, "protected": 0, "packagePrivate": 0, "private": 0, "constructors": 0, "codeLines": 166},
     {"id": "generic-map", "classes": 54, "methods": 348, "public": 227, "protected": 30, "packagePrivate": 17, "private": 74, "constructors": 79, "codeLines": 4405},
     {"id": "generic-set", "classes": 10, "methods": 75, "public": 36, "protected": 18, "packagePrivate": 3, "private": 18, "constructors": 27, "codeLines": 877},

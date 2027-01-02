@@ -33,6 +33,12 @@ Like the hash classes, they implement no `java.util` interface and have no boxed
 would box every key. The skip list class and the hash class of the same kind implement the same plain interface
 (`IntIntMap`, `LongSet`, and so on), so code written against that interface runs on either.
 
+A program written against fastutil's sorted collections uses the adapters on the same skip lists:
+`FastutilIntConcurrentSkipListSet` and `FastutilLongConcurrentSkipListSet` implement `IntSortedSet` and `LongSortedSet`,
+and eight maps such as `FastutilLong2LongConcurrentSkipListMap` implement `Long2LongSortedMap` and its siblings. Their
+bounds, views and operations are fastutil's and differ from what this page describes; the fastutil adapters page says
+how for the [sets](fastutil-adapters.md#the-sorted-sets) and for the [maps](fastutil-adapters.md#the-sorted-maps).
+
 ## Two interface levels
 
 The sorted interfaces follow the two levels of the [primitive interfaces](primitive-interfaces.md). `SortedIntIntMap`

@@ -14,3 +14,4 @@ org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveStreamPairedRun
 org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveCollectPairedRun
 org.j4work.collections.benchmarks.cli.paired.suite.PrimitiveStreamVsJdkPairedRun
 org.j4work.collections.benchmarks.cli.paired.suite.SkipListViewWalkPairedRun
+org.j4work.collections.benchmarks.cli.paired.suite.FastutilSortedAdapterPairedRun

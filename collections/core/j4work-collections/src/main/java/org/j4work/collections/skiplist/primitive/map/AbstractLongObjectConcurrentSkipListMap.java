@@ -806,7 +806,7 @@ public abstract class AbstractLongObjectConcurrentSkipListMap<V> {
                 return value;
             }
             final V merged = remappingFunction.apply(previous, value);
-            if (replaceNode(key, previous, merged) != null) {
+            if (exchangeValue(key, previous, merged)) {
                 return merged;
             }
         }
@@ -831,7 +831,7 @@ public abstract class AbstractLongObjectConcurrentSkipListMap<V> {
                 return null;
             }
             final V computed = remappingFunction.apply(key, current);
-            if (replaceNode(key, current, computed) != null) {
+            if (exchangeValue(key, current, computed)) {
                 return computed;
             }
         }
@@ -876,12 +876,29 @@ public abstract class AbstractLongObjectConcurrentSkipListMap<V> {
     }
 
     /**
+     * Writes the result of a computation, or deletes the mapping if it is null, provided that the key still has the
+     * very object the result was computed from. The compare-and-set is from that object and not from an equal one:
+     * another thread may have written an object that is equal and carries a different state, and that write would be
+     * lost. Returns false if the value is another object by now or the key is gone; the caller then computes again.
+     */
+    private boolean exchangeValue(long key, V current, @Nullable V computed) {
+        final LongObjectMapNode<V> node = findLiveNode(key);
+        if (node == null || !VALUE.compareAndSet(node, current, computed)) {
+            return false;
+        }
+        if (computed == null) {
+            finishRemoval(key);
+        }
+        return true;
+    }
+
+    /**
      * Writes the result of a computation for a key whose value was {@code current} when it was read: a replacement or
      * a removal for a present key, an insertion for an absent one. Returns false if another thread got in between.
      */
     private boolean settleComputation(long key, @Nullable V current, @Nullable V computed) {
         if (current != null) {
-            return replaceNode(key, current, computed) != null;
+            return exchangeValue(key, current, computed);
         }
         if (computed == null) {
             return true;

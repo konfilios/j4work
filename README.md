@@ -1,5 +1,6 @@
 # j4work
 
+[![Build](https://github.com/konfilios/j4work/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/konfilios/j4work/actions/workflows/build.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/org.j4work.collections/j4work-collections)](https://central.sonatype.com/artifact/org.j4work.collections/j4work-collections)
 [![Javadoc](https://javadoc.io/badge2/org.j4work.collections/j4work-collections/javadoc.svg)](https://javadoc.io/doc/org.j4work.collections/j4work-collections)
 [![Licence](https://img.shields.io/badge/licence-Apache--2.0%20and%20GPL--2.0%20with%20Classpath%20Exception-blue)](#licence)
@@ -37,14 +38,14 @@ dependency is
 <dependency>
   <groupId>org.j4work.collections</groupId>
   <artifactId>j4work-collections</artifactId>
-  <version>1.2.0</version>
+  <version>1.3.0</version>
 </dependency>
 ```
 
 or, with Gradle,
 
 ```kotlin
-implementation("org.j4work.collections:j4work-collections:1.2.0")
+implementation("org.j4work.collections:j4work-collections:1.3.0")
 ```
 
 It brings the interfaces of the primitive maps and sets (`j4work-collections-api`) and their functional
@@ -144,8 +145,10 @@ boolean added = ids.add(42L);           // true
 boolean present = ids.contains(42L);    // true
 ```
 
-The twelve classes, and what to depend on when the program already has the full fastutil jar, are on the page of the
-[fastutil adapters](docs/using/fastutil-adapters.md).
+The module also has the sorted sets `FastutilIntConcurrentSkipListSet` and `FastutilLongConcurrentSkipListSet`, which
+implement `IntSortedSet` and `LongSortedSet`, and eight sorted maps such as `FastutilLong2LongConcurrentSkipListMap`,
+which implement `Long2LongSortedMap` and its siblings. The twenty-two classes, and what to depend on when the program
+already has the full fastutil jar, are on the page of the [fastutil adapters](docs/using/fastutil-adapters.md).
 
 ## At a glance
 
@@ -158,26 +161,26 @@ bytes, the same on every machine, and a tick on a bar of a size chart marks the 
 compact object headers (`-XX:+UseCompactObjectHeaders`). Times are single-threaded and shown as multiples of the JDK's
 time in the same cell, because absolute times depend on the machine.
 
-![Bytes per entry at 1.05M entries, keys and values included, measured with JOL in run space-395b0e57e87e: long keys and long values: JDK ConcurrentHashMap&lt;Long,Long&gt; 88 B, j4work LongLongConcurrentHashMap 48 B; int keys and int values: JDK ConcurrentHashMap&lt;Integer,Integer&gt; 72 B, j4work IntIntConcurrentHashMap 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-entry-primitive-maps.svg)
+![Bytes per entry at 1.05M entries, keys and values included, measured with JOL in run space-30f6471502b0: long keys and long values: JDK ConcurrentHashMap&lt;Long,Long&gt; 88 B, j4work LongLongConcurrentHashMap 48 B; int keys and int values: JDK ConcurrentHashMap&lt;Integer,Integer&gt; 72 B, j4work IntIntConcurrentHashMap 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-entry-primitive-maps.svg)
 
 Lower is better. The JDK map boxes every key and every value; the j4work maps store them as primitives.
 
-![Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-395b0e57e87e: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-entry-long-object-maps.svg)
+![Bytes per entry at 1.05M entries, keys and values included (the values are separate objects, one per entry; the JDK's map boxes the Long keys), measured with JOL in run space-30f6471502b0: long keys and object values: JDK ConcurrentHashMap&lt;Long,Object&gt; 80 B, j4work LongObjectConcurrentHashMap 56 B, JCTools NonBlockingHashMapLong 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-entry-long-object-maps.svg)
 
 Lower is better. For a map with `long` keys and object values (a `Map<Long, V>`), `LongObjectConcurrentHashMap` takes
 56 B per entry against 80 B for the JDK's map with boxed `Long` keys (0.70×). JCTools' `NonBlockingHashMapLong` takes
 40 B (0.50× of the JDK map) and is the smallest of the three.
 
-![Bytes per element at 1.05M entries, elements included (boxed Integer elements in the generic sets, boxed Integer or Long elements in the JDK's set where it is drawn beside the primitive sets), measured with JOL in run space-395b0e57e87e: sets of Integer elements: JDK ConcurrentHashMap.newKeySet() 56 B, JCTools NonBlockingHashSet 40 B, j4work ObjectConcurrentHashSet 48 B; sets of int elements: JDK ConcurrentHashMap.newKeySet()&lt;Integer&gt; 56 B, j4work IntConcurrentHashSet 32 B; sets of long elements: JDK ConcurrentHashMap.newKeySet()&lt;Long&gt; 64 B, j4work LongConcurrentHashSet 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-element-sets.svg)
+![Bytes per element at 1.05M entries, elements included (boxed Integer elements in the generic sets, boxed Integer or Long elements in the JDK's set where it is drawn beside the primitive sets), measured with JOL in run space-30f6471502b0: sets of Integer elements: JDK ConcurrentHashMap.newKeySet() 56 B, JCTools NonBlockingHashSet 40 B, j4work ObjectConcurrentHashSet 48 B; sets of int elements: JDK ConcurrentHashMap.newKeySet()&lt;Integer&gt; 56 B, j4work IntConcurrentHashSet 32 B; sets of long elements: JDK ConcurrentHashMap.newKeySet()&lt;Long&gt; 64 B, j4work LongConcurrentHashSet 40 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-per-element-sets.svg)
 
 Lower is better. The JDK's `newKeySet()` keeps a map behind the set; `ObjectConcurrentHashSet` is its own table. JCTools'
 `NonBlockingHashSet` holds objects, so it is drawn for the Integer elements only.
 
-![Heap bytes of a map with object keys, empty and with one entry, measured with JOL in run space-395b0e57e87e: empty: JDK ConcurrentHashMap 64 B, JCTools NonBlockingHashMap 1.11 KB, j4work ViewlessConcurrentHashMap(SMALL) 48 B; one entry: JDK ConcurrentHashMap 272 B, JCTools NonBlockingHashMap 1.21 KB, j4work ViewlessConcurrentHashMap(SMALL) 200 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-small-maps.svg)
+![Heap bytes of a map with object keys, empty and with one entry, measured with JOL in run space-30f6471502b0: empty: JDK ConcurrentHashMap 64 B, JCTools NonBlockingHashMap 1.11 KB, j4work ViewlessConcurrentHashMap(SMALL) 48 B; one entry: JDK ConcurrentHashMap 272 B, JCTools NonBlockingHashMap 1.21 KB, j4work ViewlessConcurrentHashMap(SMALL) 200 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-small-maps.svg)
 
 Lower is better. A program with very many small maps pays this per map.
 
-![Heap bytes of a set of int keys (boxed Integer elements for the object sets), empty and with one element, measured with JOL in run space-395b0e57e87e: empty: JDK ConcurrentHashMap.newKeySet() 104 B, JCTools NonBlockingHashSet 1.13 KB, j4work ObjectConcurrentHashSet 48 B, j4work IntConcurrentHashSet 48 B; one element: JDK ConcurrentHashMap.newKeySet() 232 B, JCTools NonBlockingHashSet 1.18 KB, j4work ObjectConcurrentHashSet 168 B, j4work IntConcurrentHashSet 152 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-small-sets.svg)
+![Heap bytes of a set of int keys (boxed Integer elements for the object sets), empty and with one element, measured with JOL in run space-30f6471502b0: empty: JDK ConcurrentHashMap.newKeySet() 104 B, JCTools NonBlockingHashSet 1.13 KB, j4work ObjectConcurrentHashSet 48 B, j4work IntConcurrentHashSet 48 B; one element: JDK ConcurrentHashMap.newKeySet() 232 B, JCTools NonBlockingHashSet 1.18 KB, j4work ObjectConcurrentHashSet 168 B, j4work IntConcurrentHashSet 152 B. A tick on a bar marks the same structure on JDK 25 with compact object headers (-XX:+UseCompactObjectHeaders), measured.](docs/readme/figures/readme-bytes-small-sets.svg)
 
 Lower is better. The same for sets.
 
@@ -239,7 +242,7 @@ If another library suits your program better, use it. What we measured:
 Every figure and every chart above is rendered by `bin/readme.sh` from two committed data files, and no number in the
 text is typed:
 
-- The space data: [space](data/scorecard/space-395b0e57e87e.json).
+- The space data: [space](data/scorecard/space-30f6471502b0.json).
 - The time data: [time](data/scorecard/time-5de3cc3283b2.json).
 - The memory is measured again by `bin/scorecard-space.sh` (JOL, deterministic, JDK 21 and JDK 25).
 - The times are measured again by the segments of the [time scorecard](docs/measurements/scorecard/README.md), merged
@@ -248,7 +251,7 @@ text is typed:
 
 ## Versioning and compatibility
 
-The latest release is `1.2.0`. Releases follow semantic versioning: a published type or method is not removed or changed
+The latest release is `1.3.0`. Releases follow semantic versioning: a published type or method is not removed or changed
 incompatibly without a deprecation in an earlier release. What is published API and what the promise covers is on
 the page [published API and stability](docs/using/published-api-and-stability.md). The jars run on Java 17 and
 newer; the build compiles with JDK 21 and runs the tests of `j4work-collections` and
@@ -264,8 +267,8 @@ newer; the build compiles with JDK 21 and runs the tests of `j4work-collections`
 - [Packages](docs/contributing/packages.md) and the [glossary](docs/glossary.md).
 - [Eclipse Collections adapters](docs/using/eclipse-collections-adapters.md): the twelve classes that implement the
   mutable interfaces of Eclipse Collections on the library's tables, and where they differ from Eclipse's own.
-- [fastutil adapters](docs/using/fastutil-adapters.md): the twelve classes that implement the interfaces of fastutil
-  on the library's tables, and where they differ from fastutil's own.
+- [fastutil adapters](docs/using/fastutil-adapters.md): the twenty-two classes that implement the interfaces of fastutil
+  on the library's hash tables and skip lists, and where they differ from fastutil's own.
 
 ## Build from source
 

@@ -50,10 +50,11 @@ class PairedToolTest {
     }
 
     @Test
-    void thePublicModuleHoldsExactlyTheSixteenSuitesSortedByName() {
-        assertEquals(List.of("bulk", "chm", "eclipse-adapter", "fastutil-adapter", "interface-call",
-                "intmap", "parity-chm", "parity-intmap", "primitive-collect", "primitive-map", "primitive-set",
-                "primitive-stream", "primitive-stream-vs-jdk", "set", "skiplist-view-walk", "stored-instance"),
+    void thePublicModuleHoldsExactlyTheSeventeenSuitesSortedByName() {
+        assertEquals(List.of("bulk", "chm", "eclipse-adapter", "fastutil-adapter", "fastutil-sorted-adapter",
+                "interface-call", "intmap", "parity-chm", "parity-intmap", "primitive-collect", "primitive-map",
+                "primitive-set", "primitive-stream", "primitive-stream-vs-jdk", "set", "skiplist-view-walk",
+                "stored-instance"),
                 List.copyOf(PairedTool.suites().keySet()));
     }
 
@@ -82,7 +83,8 @@ class PairedToolTest {
             final IllegalArgumentException refused = assertThrows(IllegalArgumentException.class,
                     () -> PairedTool.dispatch(spies, args));
             assertTrue(refused.getMessage().startsWith("usage: PairedTool <bulk|chm|eclipse-adapter|fastutil-adapter|"
-                    + "interface-call|intmap|parity-chm|parity-intmap|primitive-collect|primitive-map|"
+                    + "fastutil-sorted-adapter|interface-call|intmap|parity-chm|parity-intmap|primitive-collect|"
+                    + "primitive-map|"
                     + "primitive-set|primitive-stream|primitive-stream-vs-jdk|set|skiplist-view-walk|stored-instance>"),
                     refused.getMessage());
         }
@@ -96,7 +98,7 @@ class PairedToolTest {
 
     @Test
     void everySuiteIsAServiceUnderItsOwnName() {
-        assertEquals(16, PairedTool.suites().size());
+        assertEquals(17, PairedTool.suites().size());
         for (final Map.Entry<String, PairedSuite> suite : PairedTool.suites().entrySet()) {
             assertEquals(suite.getKey(), suite.getValue().name());
         }

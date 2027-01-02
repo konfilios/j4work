@@ -1,13 +1,13 @@
 # Maps: built for many small tables
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **What does a map built for many small tables cost at EMPTY, ONE, TINY and SMALL, and what does dropping the cached
 views save?**
 
 Up: [maps](README.md), [space scorecard](../README.md). Other families: [sets](../sets/README.md),
-[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[lists](../lists/README.md). Data: [space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 The `SMALL` policy gives the first table two slots instead of sixteen. This page measures what that buys for object
 keys, next to what dropping the three cached view references of the map (`keySet`, `values`, `entrySet`) saves:

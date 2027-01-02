@@ -716,16 +716,13 @@ public class FastutilObjectConcurrentHashSet<K extends @Nullable Object> extends
         final StringBuilder text = new StringBuilder("{");
         final Iterator<Object> elements = newElementIterator();
         while (elements.hasNext()) {
-            appendElement(text, elements.next());
+            final Object stored = elements.next();
+            text.append(stored == this ? "(this collection)" : String.valueOf(unmasked(stored)));
+            if (elements.hasNext()) {
+                text.append(", ");
+            }
         }
         return text.append('}').toString();
-    }
-
-    private void appendElement(StringBuilder text, Object stored) {
-        if (text.length() > 1) {
-            text.append(", ");
-        }
-        text.append(stored == this ? "(this collection)" : String.valueOf(unmasked(stored)));
     }
 
     // ---- serialization ----

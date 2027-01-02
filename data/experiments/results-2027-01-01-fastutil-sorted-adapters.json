@@ -1,0 +1,42 @@
+{
+  "schema": "j4work-collections-results-transcription-1",
+  "page": "results-2027-01-01-fastutil-sorted-adapters.md",
+  "tables": [
+    {
+      "index": 0,
+      "title": "Table 1: the sorted fastutil adapter against the skip list it is built on, nine rounds, with the control j4work/j4work",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "fastutilSortedAdapter/j4work", "j4work/j4work"],
+      "rows": [
+        ["mapGetHit", "1", "1.02 [1.01, 1.05]", "1.00 [0.98, 1.03]"],
+        ["mapGetHit", "4", "1.00 [0.99, 1.03]", "1.00 [0.98, 1.03]"],
+        ["mapGetMiss", "1", "1.00 [0.96, 1.04]", "1.00 [0.97, 1.03]"],
+        ["mapGetMiss", "4", "1.00 [0.98, 1.02]", "1.00 [0.98, 1.03]"],
+        ["mapRangeWalk", "1", "1.39 [1.29, 1.44]", "1.00 [0.93, 1.09]"],
+        ["mapRangeWalk", "4", "1.26 [1.23, 1.28]", "1.01 [0.97, 1.06]"],
+        ["mapRemoveThenPut", "1", "0.99 [0.97, 1.01]", "0.99 [0.97, 1.01]"],
+        ["mapRemoveThenPut", "4", "1.01 [0.98, 1.05]", "1.00 [0.97, 1.05]"],
+        ["setRangeWalk", "1", "1.02 [0.91, 1.06]", "1.01 [0.90, 1.13]"],
+        ["setRangeWalk", "4", "1.03 [0.97, 1.20]", "1.00 [0.88, 1.16]"]
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Table 2: the sorted fastutil adapter against the synchronized tree of fastutil, nine rounds",
+      "kind": "ratio",
+      "arms": "",
+      "columns": ["operation", "threads", "fastutilSortedAdapter/fastutilSynchronized"],
+      "rows": [
+        ["mapGetHit", "1", "1.55 [1.51, 1.59]"],
+        ["mapGetHit", "4", "0.19 [0.11, 0.26]"],
+        ["mapGetMiss", "1", "1.31 [1.29, 1.38]"],
+        ["mapGetMiss", "4", "0.11 [0.08, 0.19]"],
+        ["mapRangeWalk", "1", "1.17 [1.12, 1.21]"],
+        ["mapRemoveThenPut", "1", "1.79 [1.78, 1.83]"],
+        ["mapRemoveThenPut", "4", "0.24 [0.10, 0.42]"],
+        ["setRangeWalk", "1", "0.66 [0.65, 0.68]"]
+      ]
+    }
+  ]
+}

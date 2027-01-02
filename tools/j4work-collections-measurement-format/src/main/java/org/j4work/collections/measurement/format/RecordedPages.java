@@ -3,7 +3,7 @@ package org.j4work.collections.measurement.format;
 import java.util.Set;
 
 /**
- * The recorded pages of the public tree, by page stem: the twenty results pages of the experiments. A page that was
+ * The recorded pages of the public tree, by page stem: the twenty-one results pages of the experiments. A page that was
  * recorded keeps the digits its verdicts were drawn on, so a generator that renders such a page or its charts uses
  * {@link PageForm#RECORDED}. A page that is not on this list is written in {@link PageForm#CURRENT}. Pages of other
  * places name their own form when they are rendered.
@@ -30,7 +30,8 @@ public final class RecordedPages {
             "results-2026-11-primitive-maps",
             "results-2026-11-primitive-sets",
             "results-2026-11-table-policy",
-            "results-2026-12-30-skiplist-view-walk");
+            "results-2026-12-30-skiplist-view-walk",
+            "results-2027-01-01-fastutil-sorted-adapters");
 
     private RecordedPages() {
     }

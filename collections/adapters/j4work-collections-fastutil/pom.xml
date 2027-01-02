@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.j4work</groupId>
     <artifactId>j4work-parent</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
     <relativePath>../../../pom.xml</relativePath>
   </parent>
   <groupId>org.j4work.collections</groupId>
@@ -110,7 +110,7 @@
             <configuration>
               <failOnViolation>true</failOnViolation>
               <consoleOutput>true</consoleOutput>
-              <includes>org/j4work/collections/chm/fastutil/**/*.java</includes>
+              <includes>org/j4work/collections/chm/fastutil/**/*.java,org/j4work/collections/skiplist/fastutil/**/*.java</includes>
               <sourceDirectories>
                 <sourceDirectory>${project.basedir}/src/main/java</sourceDirectory>
               </sourceDirectories>

@@ -126,6 +126,7 @@ class LongDoubleConcurrentSkipListMapContractTest {
         assertTrue(map.isEmpty());
     }
 
+
     @Test
     void theConstructorsEnterTheirMappings() {
         final LongDoubleConcurrentSkipListMap fromArrays =

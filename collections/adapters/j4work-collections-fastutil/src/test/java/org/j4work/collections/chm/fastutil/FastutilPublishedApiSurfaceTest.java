@@ -28,8 +28,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: the surface of the twelve published adapters names only types that a consumer can name, each adapter extends
- * a published base of the core module, and the jar holds no public type but the twelve adapters.
+ * Gate: the surface of the twenty-two published adapters names only types that a consumer can name, each adapter
+ * extends a published base of the core module, and the jar holds no public type but the twenty-two adapters.
  *
  * <p>Every public or protected constructor, method and field of an adapter (the ones it declares, and the public ones
  * it inherits as {@code getMethods()} and {@code getFields()} report them) has parameter, return, field and thrown
@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Test;
  * that is not published, and that are not a class of fastutil's implementation: fastutil's interfaces and its abstract
  * types are allowed, a class that can be instantiated is not. The direct superclass of each adapter is the published
  * base of the core module that {@link FastutilPublishedApi#BASE_OF} names. The module has no module descriptor, so
- * every public type of its jar is reachable, and the public types of the jar are exactly the twelve adapters.
+ * every public type of its jar is reachable, and the public types of the jar are exactly the twenty-two adapters.
  */
 class FastutilPublishedApiSurfaceTest {
 
@@ -78,7 +78,7 @@ class FastutilPublishedApiSurfaceTest {
     }
 
     @Test
-    void theJarHoldsNoPublicTypeButTheTwelveAdapters() throws IOException, URISyntaxException,
+    void theJarHoldsNoPublicTypeButTheTwentyTwoAdapters() throws IOException, URISyntaxException,
             ClassNotFoundException {
         final Path classesDirectory = Path.of(FastutilPublishedApi.ADAPTERS.get(0).getProtectionDomain()
                 .getCodeSource().getLocation().toURI());
@@ -100,8 +100,8 @@ class FastutilPublishedApiSurfaceTest {
                 }
             }
         }
-        assertEquals(12, expected.size());
-        assertEquals(expected, found, "the public types of the jar are the twelve adapters and nothing else");
+        assertEquals(22, expected.size());
+        assertEquals(expected, found, "the public types of the jar are the twenty-two adapters and nothing else");
     }
 
     /**

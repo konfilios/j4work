@@ -144,13 +144,13 @@ results written to a directory of your choice:
         org.j4work.collections.benchmarks.cli.paired.PairedTool chm <rounds> <threads>      # for example: 3 1,4
 
 The paired suites are the subcommands `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`,
-`primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set`
-and `skiplist-view-walk` of `PairedTool`, and they follow the same interleaved protocol as the scripts. The optional
-arguments after the threads are the arms, the operations and `aa` for an A/A control, and a `-` keeps the default of
-that position. Each run writes `<suite>-paired.txt`, with the medians, minima and maxima of the per-round ratios and the
-gate verdicts, and `<suite>-paired-raw.json`, with every score, into the directory. Record `/proc/loadavg` before and
-after the run next to them: a result is evidence for a gate only if the load is below the bound of
-[the protocol](#the-protocol).
+`primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `fastutil-sorted-adapter`, `bulk`, `intmap`,
+`primitive-map`, `primitive-set` and `skiplist-view-walk` of `PairedTool`, and they follow the same interleaved protocol
+as the scripts. The optional arguments after the threads are the arms, the operations and `aa` for an A/A control, and a
+`-` keeps the default of that position. Each run writes `<suite>-paired.txt`, with the medians, minima and maxima of the
+per-round ratios and the gate verdicts, and `<suite>-paired-raw.json`, with every score, into the directory. Record
+`/proc/loadavg` before and after the run next to them: a result is evidence for a gate only if the load is below the
+bound of [the protocol](#the-protocol).
 
 ## The primitive suites
 
@@ -243,6 +243,9 @@ needs Linux `perf` and `kernel.perf_event_paranoid` at most 1.
 - [fastutil adapters, 2026-12-08](experiments/results-2026-12-08-fastutil-adapters.md): the int-to-int fastutil
   adapter against the map it is built on and against fastutil's synchronized map, and the allocation per operation of
   the twelve adapters
+- [Sorted fastutil adapters, 2027-01-01](experiments/results-2027-01-01-fastutil-sorted-adapters.md): the long-to-long
+  sorted map and the long sorted set against the skip list they are built on and against fastutil's synchronized tree,
+  time
 - [Space scorecard: maps](scorecard/space/maps/README.md) and [sets](scorecard/space/sets/README.md)
 
 Result pages are append-only and dated. A new run is a new page; an old page is never rewritten, only linked from a

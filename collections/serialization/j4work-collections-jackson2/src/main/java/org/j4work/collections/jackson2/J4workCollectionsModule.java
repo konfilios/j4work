@@ -24,7 +24,7 @@ public class J4workCollectionsModule extends Module {
     /**
      * The version of this artifact, which the version test compares with the version of the project.
      */
-    static final String VERSION_TEXT = "1.2.0";
+    static final String VERSION_TEXT = "1.3.0";
 
     private static final String MODULE_NAME = "J4workCollectionsModule";
 

@@ -1,12 +1,12 @@
 # Sets: hand-stated facts per row
 
 Deep sizes measured with JOL 0.17 on JDK 21.0.13.1 with the default headers and on JDK 25.0.5.1 with compact object
-headers, run `space-395b0e57e87e`.
+headers, run `space-30f6471502b0`.
 
 **What does a lookup touch in each set, and what decides its bytes at ONE?**
 
 Up: [sets](README.md), [space scorecard](../README.md). Other families: [maps](../maps/README.md),
-[lists](../lists/README.md). Data: [space-395b0e57e87e.json](../../../../../data/scorecard/space-395b0e57e87e.json).
+[lists](../lists/README.md). Data: [space-30f6471502b0.json](../../../../../data/scorecard/space-30f6471502b0.json).
 
 Not measured. **Lookup objects** is the number of objects a successful lookup touches, container and key included
 (dimension A5). **Minimum** names the constant or parameter that decides the bytes at ONE (dimension A9); the number

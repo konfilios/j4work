@@ -19,9 +19,9 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * The surface of the twelve published adapters: no class of fastutil's implementation appears in a public or protected
- * signature (fastutil's interfaces and abstract types may, as far as an adapter implements them), and the one
- * suppression of the checker for a stored null occurs once, on the method {@code value} of {@code StoredNull}.
+ * The surface of the twenty-two published adapters: no class of fastutil's implementation appears in a public or
+ * protected signature (fastutil's interfaces and abstract types may, as far as an adapter implements them), and the
+ * one suppression of the checker for a stored null occurs once, on the method {@code value} of {@code StoredNull}.
  */
 class FastutilAdaptersSurfaceTest {
 
@@ -86,20 +86,23 @@ class FastutilAdaptersSurfaceTest {
     }
 
     @Test
-    void theNullAwaySuppressionOccursOnceOnTheMethodValueOfStoredNull() throws IOException {
+    void theNullAwaySuppressionOccursOnlyOnTheMethodValueOfEachStoredNull() throws IOException {
         final List<String> occurrences = new ArrayList<>();
         try (Stream<Path> paths = Files.walk(MAIN_SOURCES)) {
             for (final Path source : paths.filter(path -> path.toString().endsWith(".java")).toList()) {
                 final List<String> lines = Files.readAllLines(source);
                 for (int index = 0; index < lines.size(); index++) {
                     if (lines.get(index).contains("@SuppressWarnings(\"NullAway\")")) {
-                        occurrences.add(source.getFileName() + ": " + lines.get(index).trim() + " | "
-                                + methodNameAfter(lines, index));
+                        occurrences.add(MAIN_SOURCES.relativize(source).toString().replace('\\', '/') + ": "
+                                + lines.get(index).trim() + " | " + methodNameAfter(lines, index));
                     }
                 }
             }
         }
-        assertEquals(List.of("StoredNull.java: " + STORED_NULL_SUPPRESSION + " | value"), occurrences);
+        final String expected = "org/j4work/collections/%s/fastutil/StoredNull.java: " + STORED_NULL_SUPPRESSION
+                + " | value";
+        assertEquals(List.of(expected.formatted("chm"), expected.formatted("skiplist")),
+                occurrences.stream().sorted().toList());
     }
 
     private static String methodNameAfter(List<String> lines, int annotationLine) {

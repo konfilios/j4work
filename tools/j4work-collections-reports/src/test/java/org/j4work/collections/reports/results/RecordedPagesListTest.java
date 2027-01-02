@@ -13,7 +13,7 @@ import org.j4work.collections.reports.RepositoryRoot;
 import org.junit.jupiter.api.Test;
 
 /**
- * The list of recorded pages against the experiment reports of the public tree: the twenty pages that were recorded
+ * The list of recorded pages against the experiment reports of the public tree: the twenty-one pages that were recorded
  * are the pages of the directory, so a page added later is not silently treated as recorded, and a recorded page
  * cannot fall off the list.
  */
@@ -39,10 +39,11 @@ class RecordedPagesListTest {
             "results-2026-11-primitive-maps",
             "results-2026-11-primitive-sets",
             "results-2026-11-table-policy",
-            "results-2026-12-30-skiplist-view-walk");
+            "results-2026-12-30-skiplist-view-walk",
+            "results-2027-01-01-fastutil-sorted-adapters");
 
     @Test
-    void thePublicListHoldsExactlyTheTwentyRecordedExperimentPages() {
+    void thePublicListHoldsExactlyTheTwentyOneRecordedExperimentPages() {
         assertEquals(new TreeSet<>(RECORDED), new TreeSet<>(RecordedPages.stems()));
     }
 

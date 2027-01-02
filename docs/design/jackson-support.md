@@ -85,7 +85,7 @@ adapters, `EclipseObjectObjectConcurrentHashMap` and `EclipseObjectConcurrentHas
 
 ## The fastutil adapters have no artifact
 
-The interfaces of fastutil extend `java.util.Map` and `java.util.Set`. Jackson therefore writes and reads the twelve
+The interfaces of fastutil extend `java.util.Map` and `java.util.Set`. Jackson therefore writes and reads the twenty-two
 adapters of `j4work-collections-fastutil` as it does any map and set, with a plain mapper and with no module, and
 registering Jackson's fastutil module beside them changes nothing in the JSON. The keys and the values are boxed on the
 way.
@@ -139,7 +139,7 @@ newer line is tested, not promised: the round trips of the fastutil adapters and
 ## The Jackson 2 line has no fastutil artifact either
 
 For the same reason as in Jackson 3, the fastutil adapters have no artifact in the Jackson 2 line. A plain Jackson 2
-mapper writes and reads the twelve adapters, with the last value of a duplicate key and a stored `null`, so there is
+mapper writes and reads the twenty-two adapters, with the last value of a duplicate key and a stored `null`, so there is
 nothing that a module of ours has to make work, and an artifact would differ from plain Jackson only in avoiding the
 boxing, which has not been measured. Jackson's own 2.x datatype modules, as listed at Maven Central when this page was
 written (December 2026), include none for fastutil, so there is no module of Jackson to register beside the adapters

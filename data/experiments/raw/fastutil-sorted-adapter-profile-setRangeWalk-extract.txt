@@ -1,0 +1,150 @@
+extract of the console of run 20270101T113347Z, setRangeWalk of FastutilSortedAdapterBenchmark, arm fastutilSortedAdapter, one thread
+the last inlining tree of the optimizing compiler that holds the walk, then the allocation lines of the profiler
+
+                              @ 7   java.lang.System::nanoTime (0 bytes)   (intrinsic)
+                              @ 19   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterBenchmark::setRangeWalk (26 bytes)   force inline by CompileCommand
+                                @ 5   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterThread::nextStart (27 bytes)   inline (hot)
+                                @ 20   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedArm::walkSet (51 bytes)   inline (hot)
+                                 \-> TypeProfile (112432/112432 counts) = org/j4work/collections/benchmarks/jmh/sorted/FastutilSortedArm
+                                  @ 8   org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet::subSet (33 bytes)   inline (hot)
+                                   \-> TypeProfile (1335/1335 counts) = org/j4work/collections/skiplist/fastutil/FastutilLongConcurrentSkipListSet
+                                    @ 29   org.j4work.collections.skiplist.fastutil.LongSortedSetView::<init> (27 bytes)   inline (hot)
+                                      @ 1   it.unimi.dsi.fastutil.longs.AbstractLongSortedSet::<init> (5 bytes)   inline (hot)
+                                        @ 1   it.unimi.dsi.fastutil.longs.AbstractLongSet::<init> (5 bytes)   inline (hot)
+                                          @ 1   it.unimi.dsi.fastutil.longs.AbstractLongCollection::<init> (5 bytes)   inline (hot)
+                                            @ 1   java.util.AbstractCollection::<init> (5 bytes)   inline (hot)
+                                              @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                  @ 13   org.j4work.collections.skiplist.fastutil.LongSortedSetView::iterator (10 bytes)   inline (hot)
+                                    @ 6   org.j4work.collections.skiplist.fastutil.LongSortedSetView::iteratorFrom (29 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.fastutil.LongSortedSetView::isRangeEmpty (25 bytes)   low call site frequency
+                                      @ 20   org.j4work.collections.skiplist.fastutil.LongSortedSetView::lastBound (20 bytes)   low call site frequency
+                                      @ 25   org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet::iteratorBetween (19 bytes)   inline (hot)
+                                        @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::newElementCursor (16 bytes)   low call site frequency
+                                        @ 15   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::<init> (30 bytes)   inline (hot)
+                                          @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                          @ 26   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::moveCursorToGap (49 bytes)   inline (hot)
+                                            @ 29   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::positionBefore (7 bytes)   inline (hot)
+                                              @ 3   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::positionAt (66 bytes)   inline (hot)
+                                  @ 25   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                    @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                    @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                      @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                    @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                                  @ 37   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::nextLong (27 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                      @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                      @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                          @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                            @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                              @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                          @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                        @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                      @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                                    @ 23   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::passOver (32 bytes)   inline (hot)
+                                  @ 25   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                    @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                    @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                      @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                    @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                              @ 22   org.openjdk.jmh.infra.Blackhole::consume (19 bytes)   force inline by CompileCommand
+                                @ 7   org.openjdk.jmh.infra.Blackhole::consumeCompiler (1 bytes)   (intrinsic)
+                              @ 19   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterBenchmark::setRangeWalk (26 bytes)   force inline by CompileCommand
+                                @ 5   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterThread::nextStart (27 bytes)   inline (hot)
+                                @ 20   org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedArm::walkSet (51 bytes)   inline (hot)
+                                 \-> TypeProfile (112432/112432 counts) = org/j4work/collections/benchmarks/jmh/sorted/FastutilSortedArm
+                                  @ 8   org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet::subSet (33 bytes)   inline (hot)
+                                   \-> TypeProfile (1335/1335 counts) = org/j4work/collections/skiplist/fastutil/FastutilLongConcurrentSkipListSet
+                                    @ 29   org.j4work.collections.skiplist.fastutil.LongSortedSetView::<init> (27 bytes)   inline (hot)
+                                      @ 1   it.unimi.dsi.fastutil.longs.AbstractLongSortedSet::<init> (5 bytes)   inline (hot)
+                                        @ 1   it.unimi.dsi.fastutil.longs.AbstractLongSet::<init> (5 bytes)   inline (hot)
+                                          @ 1   it.unimi.dsi.fastutil.longs.AbstractLongCollection::<init> (5 bytes)   inline (hot)
+                                            @ 1   java.util.AbstractCollection::<init> (5 bytes)   inline (hot)
+                                              @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                  @ 13   org.j4work.collections.skiplist.fastutil.LongSortedSetView::iterator (10 bytes)   inline (hot)
+                                    @ 6   org.j4work.collections.skiplist.fastutil.LongSortedSetView::iteratorFrom (29 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.fastutil.LongSortedSetView::isRangeEmpty (25 bytes)   low call site frequency
+                                      @ 20   org.j4work.collections.skiplist.fastutil.LongSortedSetView::lastBound (20 bytes)   low call site frequency
+                                      @ 25   org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet::iteratorBetween (19 bytes)   inline (hot)
+                                        @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::newElementCursor (16 bytes)   low call site frequency
+                                        @ 15   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::<init> (30 bytes)   inline (hot)
+                                          @ 1   java.lang.Object::<init> (1 bytes)   inline (hot)
+                                          @ 26   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::moveCursorToGap (49 bytes)   inline (hot)
+                                            @ 29   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::positionBefore (7 bytes)   inline (hot)
+                                              @ 3   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::positionAt (66 bytes)   inline (hot)
+                                  @ 25   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                    @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                    @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                      @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                    @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                                  @ 37   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::nextLong (27 bytes)   inline (hot)
+                                    @ 1   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                      @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                      @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                          @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                            @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                              @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                          @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                        @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                      @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                        @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                                    @ 23   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::passOver (32 bytes)   inline (hot)
+                                  @ 25   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::hasNext (56 bytes)   inline (hot)
+                                    @ 10   org.j4work.collections.skiplist.fastutil.LongSkipListSetIterator::bringCursorBack (28 bytes)   inline (hot)
+                                    @ 17   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::moveNext (31 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::nextNode (74 bytes)   inline (hot)
+                                        @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                          @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 24   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::nextLive (26 bytes)   inline (hot)
+                                          @ 10   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isLive (20 bytes)   inline (hot)
+                                            @ 8   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::isDeleted (8 bytes)   inline (hot)
+                                        @ 70   org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet::ceilingNode (37 bytes)   already compiled into a medium method
+                                      @ 26   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::stepOver (19 bytes)   inline (hot)
+                                    @ 30   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::element (8 bytes)   inline (hot)
+                                      @ 1   org.j4work.collections.skiplist.primitive.set.LongSkipListCursor::currentNode (21 bytes)   inline (hot)
+                              @ 22   org.openjdk.jmh.infra.Blackhole::consume (19 bytes)   force inline by CompileCommand
+                                @ 7   org.openjdk.jmh.infra.Blackhole::consumeCompiler (1 bytes)   (intrinsic)
+                              @ 39   java.lang.System::nanoTime (0 bytes)   (intrinsic)
+
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.040 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+                 gc.alloc.rate.norm: 88.041 B/op
+Secondary result "org.j4work.collections.benchmarks.jmh.sorted.FastutilSortedAdapterBenchmark.setRangeWalk:gc.alloc.rate.norm":
+FastutilSortedAdapterBenchmark.setRangeWalk:gc.alloc.rate.norm  fastutilSortedAdapter  avgt   10    88.041 ±  0.001    B/op

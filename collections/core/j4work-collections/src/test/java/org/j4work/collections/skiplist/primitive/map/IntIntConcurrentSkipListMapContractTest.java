@@ -123,6 +123,7 @@ class IntIntConcurrentSkipListMapContractTest {
         assertTrue(map.isEmpty());
     }
 
+
     @Test
     void theConstructorsEnterTheirMappings() {
         final IntIntConcurrentSkipListMap fromArrays =

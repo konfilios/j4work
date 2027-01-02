@@ -16,33 +16,59 @@ import org.j4work.collections.chm.primitive.map.AbstractLongLongConcurrentHashMa
 import org.j4work.collections.chm.primitive.map.AbstractLongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.AbstractIntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.AbstractLongConcurrentHashSet;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractIntObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongDoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongIntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongLongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.map.AbstractLongObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.primitive.set.AbstractIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.primitive.set.AbstractLongConcurrentSkipListSet;
 
 /**
- * What the gate tests of the published API of the fastutil adapter module share: the twelve published adapter classes,
- * the base of the core module that each one extends, the one package that this module publishes, the five that the
- * core module exports, and one instance of each adapter.
+ * What the gate tests of the published API of the fastutil adapter module share: the twenty published adapter
+ * classes, the base of the core module that each one extends, the two packages that this module publishes, those that
+ * the core module exports, and one instance of each adapter.
  */
 final class FastutilPublishedApi {
 
     /**
-     * The one package of this module; the module has no module descriptor, so it is the only package of the jar.
+     * The two packages of this module; the module has no module descriptor, so they are the only packages of the jar.
      */
-    static final String PACKAGE = "org.j4work.collections.chm.fastutil";
+    static final Set<String> PACKAGES = Set.of(
+            "org.j4work.collections.chm.fastutil",
+            "org.j4work.collections.skiplist.fastutil");
 
     /**
-     * The five packages that the module descriptor of the core module exports.
+     * The packages that the module descriptor of the core module exports.
      */
     static final Set<String> CORE_EXPORTED_PACKAGES = Set.of(
             "org.j4work.collections.chm",
             "org.j4work.collections.chm.generic.map",
             "org.j4work.collections.chm.generic.set",
+            "org.j4work.collections.chm.primitive",
             "org.j4work.collections.chm.primitive.map",
-            "org.j4work.collections.chm.primitive.set");
+            "org.j4work.collections.chm.primitive.set",
+            "org.j4work.collections.skiplist.primitive.map",
+            "org.j4work.collections.skiplist.primitive.set");
 
     /**
-     * The prefix of every package of the core module and of this one, exported or not.
+     * The prefixes of every package of the core module and of this one, exported or not.
      */
-    static final String MODULE_PACKAGE_PREFIX = "org.j4work.collections.chm";
+    static final List<String> MODULE_PACKAGE_PREFIXES =
+            List.of("org.j4work.collections.chm", "org.j4work.collections.skiplist");
 
     /**
      * The prefix of fastutil's packages, whose interfaces and abstract types the adapters publish and whose
@@ -65,11 +91,34 @@ final class FastutilPublishedApi {
             Map.entry(FastutilObject2ObjectConcurrentHashMap.class, AbstractConcurrentHashMap.class),
             Map.entry(FastutilIntConcurrentHashSet.class, AbstractIntConcurrentHashSet.class),
             Map.entry(FastutilLongConcurrentHashSet.class, AbstractLongConcurrentHashSet.class),
-            Map.entry(FastutilObjectConcurrentHashSet.class, AbstractObjectConcurrentHashSet.class));
+            Map.entry(FastutilObjectConcurrentHashSet.class, AbstractObjectConcurrentHashSet.class),
+            Map.entry(FastutilIntConcurrentSkipListSet.class, AbstractIntConcurrentSkipListSet.class),
+            Map.entry(FastutilLongConcurrentSkipListSet.class, AbstractLongConcurrentSkipListSet.class),
+            Map.entry(FastutilInt2ObjectConcurrentSkipListMap.class, AbstractIntObjectConcurrentSkipListMap.class),
+            Map.entry(FastutilInt2IntConcurrentSkipListMap.class, AbstractIntIntConcurrentSkipListMap.class),
+            Map.entry(FastutilInt2LongConcurrentSkipListMap.class, AbstractIntLongConcurrentSkipListMap.class),
+            Map.entry(FastutilInt2DoubleConcurrentSkipListMap.class, AbstractIntDoubleConcurrentSkipListMap.class),
+            Map.entry(FastutilLong2ObjectConcurrentSkipListMap.class, AbstractLongObjectConcurrentSkipListMap.class),
+            Map.entry(FastutilLong2IntConcurrentSkipListMap.class, AbstractLongIntConcurrentSkipListMap.class),
+            Map.entry(FastutilLong2LongConcurrentSkipListMap.class, AbstractLongLongConcurrentSkipListMap.class),
+            Map.entry(FastutilLong2DoubleConcurrentSkipListMap.class, AbstractLongDoubleConcurrentSkipListMap.class));
 
     /**
-     * The twelve published adapter classes: eight primitive-keyed maps, the generic map, two primitive sets and the
-     * generic set.
+     * The adapters of the skip list sets and maps, which have no table policy.
+     */
+    static final Set<Class<?>> SKIP_LIST_ADAPTERS = Set.of(FastutilIntConcurrentSkipListSet.class,
+            FastutilLongConcurrentSkipListSet.class, FastutilInt2IntConcurrentSkipListMap.class,
+            FastutilInt2LongConcurrentSkipListMap.class,
+            FastutilInt2DoubleConcurrentSkipListMap.class,
+            FastutilLong2IntConcurrentSkipListMap.class,
+            FastutilLong2LongConcurrentSkipListMap.class,
+            FastutilLong2DoubleConcurrentSkipListMap.class,
+            FastutilInt2ObjectConcurrentSkipListMap.class,
+            FastutilLong2ObjectConcurrentSkipListMap.class);
+
+    /**
+     * The twenty-two published adapter classes: eight primitive-keyed maps, the generic map, two primitive hash sets,
+     * the generic set, two sorted sets and eight sorted maps.
      */
     static final List<Class<?>> ADAPTERS = List.of(
             FastutilInt2ObjectConcurrentHashMap.class,
@@ -83,7 +132,17 @@ final class FastutilPublishedApi {
             FastutilObject2ObjectConcurrentHashMap.class,
             FastutilIntConcurrentHashSet.class,
             FastutilLongConcurrentHashSet.class,
-            FastutilObjectConcurrentHashSet.class);
+            FastutilObjectConcurrentHashSet.class,
+            FastutilIntConcurrentSkipListSet.class,
+            FastutilLongConcurrentSkipListSet.class,
+            FastutilInt2ObjectConcurrentSkipListMap.class,
+            FastutilInt2IntConcurrentSkipListMap.class,
+            FastutilInt2LongConcurrentSkipListMap.class,
+            FastutilInt2DoubleConcurrentSkipListMap.class,
+            FastutilLong2ObjectConcurrentSkipListMap.class,
+            FastutilLong2IntConcurrentSkipListMap.class,
+            FastutilLong2LongConcurrentSkipListMap.class,
+            FastutilLong2DoubleConcurrentSkipListMap.class);
 
     /**
      * The one instance of each adapter, from its public no-argument constructor.
@@ -100,7 +159,17 @@ final class FastutilPublishedApi {
             Map.entry(FastutilObject2ObjectConcurrentHashMap.class, FastutilObject2ObjectConcurrentHashMap::new),
             Map.entry(FastutilIntConcurrentHashSet.class, FastutilIntConcurrentHashSet::new),
             Map.entry(FastutilLongConcurrentHashSet.class, FastutilLongConcurrentHashSet::new),
-            Map.entry(FastutilObjectConcurrentHashSet.class, FastutilObjectConcurrentHashSet::new));
+            Map.entry(FastutilObjectConcurrentHashSet.class, FastutilObjectConcurrentHashSet::new),
+            Map.entry(FastutilIntConcurrentSkipListSet.class, FastutilIntConcurrentSkipListSet::new),
+            Map.entry(FastutilLongConcurrentSkipListSet.class, FastutilLongConcurrentSkipListSet::new),
+            Map.entry(FastutilInt2ObjectConcurrentSkipListMap.class, FastutilInt2ObjectConcurrentSkipListMap::new),
+            Map.entry(FastutilInt2IntConcurrentSkipListMap.class, FastutilInt2IntConcurrentSkipListMap::new),
+            Map.entry(FastutilInt2LongConcurrentSkipListMap.class, FastutilInt2LongConcurrentSkipListMap::new),
+            Map.entry(FastutilInt2DoubleConcurrentSkipListMap.class, FastutilInt2DoubleConcurrentSkipListMap::new),
+            Map.entry(FastutilLong2ObjectConcurrentSkipListMap.class, FastutilLong2ObjectConcurrentSkipListMap::new),
+            Map.entry(FastutilLong2IntConcurrentSkipListMap.class, FastutilLong2IntConcurrentSkipListMap::new),
+            Map.entry(FastutilLong2LongConcurrentSkipListMap.class, FastutilLong2LongConcurrentSkipListMap::new),
+            Map.entry(FastutilLong2DoubleConcurrentSkipListMap.class, FastutilLong2DoubleConcurrentSkipListMap::new));
 
     private FastutilPublishedApi() {
     }
@@ -109,14 +178,14 @@ final class FastutilPublishedApi {
      * Whether a package belongs to the core module or to this module, exported or not.
      */
     static boolean isOfTheTwoModules(String packageName) {
-        return packageName.startsWith(MODULE_PACKAGE_PREFIX);
+        return MODULE_PACKAGE_PREFIXES.stream().anyMatch(packageName::startsWith);
     }
 
     /**
      * Whether a package is published by this module or exported by the core module.
      */
     static boolean isPublishedByTheTwoModules(String packageName) {
-        return PACKAGE.equals(packageName) || CORE_EXPORTED_PACKAGES.contains(packageName);
+        return PACKAGES.contains(packageName) || CORE_EXPORTED_PACKAGES.contains(packageName);
     }
 
     /**

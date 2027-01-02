@@ -13,17 +13,17 @@ import org.junit.jupiter.api.Test;
 /**
  * Gate: the section "fastutil adapters" of {@code docs/using/jackson-adapters.md} and the sections of
  * {@code docs/design/jackson-support.md} that concern fastutil state what {@code FastutilAdaptersJsonTest} runs: the
- * twelve classes, a plain mapper, the same JSON with Jackson's fastutil module beside them, the last value of a
+ * twenty-two classes, a plain mapper, the same JSON with Jackson's fastutil module beside them, the last value of a
  * duplicate key and a stored null. That test pins the behaviour; this one ties the sentences of the pages to it. The
  * sentence that an artifact for unboxed reading and writing is not measured has no behaviour to pin, and the test
  * checks that the page says so.
  */
 class FastutilPagesJsonTest {
 
-    private static final int CLASSES_OF_THE_MODULE = 12;
+    private static final int CLASSES_OF_THE_MODULE = 22;
 
     private static final List<String> USING_SENTENCES = List.of(
-            "The twelve classes of `j4work-collections-fastutil` need no module and no artifact beyond the "
+            "The twenty-two classes of `j4work-collections-fastutil` need no module and no artifact beyond the "
                     + "adapters themselves.",
             "fastutil's interfaces extend `java.util.Map` and `java.util.Set`, so Jackson writes and reads the "
                     + "adapters as it does any map and set, with a plain mapper",
@@ -39,7 +39,7 @@ class FastutilPagesJsonTest {
             "Such an artifact can be added without changing the JSON");
 
     @Test
-    void theTwelveClassesOfThePagesAreTheTwelveOfTheJsonTest() {
+    void theTwentyTwoClassesOfThePagesAreThoseOfTheJsonTest() {
         assertEquals(CLASSES_OF_THE_MODULE,
                 FastutilAdaptersJsonTest.mapKinds().count() + FastutilAdaptersJsonTest.setKinds().count());
     }

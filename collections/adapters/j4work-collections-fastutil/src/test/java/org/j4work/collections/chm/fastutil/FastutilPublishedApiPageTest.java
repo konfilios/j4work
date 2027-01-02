@@ -16,12 +16,12 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 /**
- * Gate: the page that says what is published names exactly the twelve adapters and the one package of this module.
+ * Gate: the page that says what is published names exactly the twenty-two adapters and the two packages of this module.
  *
  * <p>The page {@code docs/using/published-api-and-stability.md} has a section "The fastutil adapters" with
  * a table of two columns. The first cell of each row is a backticked package name and the last cell holds the
  * backticked simple names of the types of that package. This test compares the package names with
- * {@link FastutilPublishedApi#PACKAGE} and the type names with the simple names of
+ * {@link FastutilPublishedApi#PACKAGES} and the type names with the simple names of
  * {@link FastutilPublishedApi#ADAPTERS}, in both directions, and the message names each one that the page lacks and
  * each name it has too many.
  */
@@ -34,7 +34,7 @@ class FastutilPublishedApiPageTest {
     private static final Pattern BACKTICKED_NAME = Pattern.compile("`([A-Za-z][A-Za-z0-9.]*)`");
 
     @Test
-    void theTableOfTheSectionNamesExactlyTheTwelveAdapters() throws IOException {
+    void theTableOfTheSectionNamesExactlyTheTwentyTwoAdapters() throws IOException {
         final Set<String> expected = new TreeSet<>();
         for (final Class<?> type : FastutilPublishedApi.ADAPTERS) {
             expected.add(type.getSimpleName());
@@ -49,15 +49,15 @@ class FastutilPublishedApiPageTest {
     }
 
     @Test
-    void theTableOfTheSectionNamesExactlyTheOnePackage() throws IOException {
+    void theTableOfTheSectionNamesExactlyTheTwoPackages() throws IOException {
         final Set<String> named = new TreeSet<>();
         for (final List<String> cells : rowsOfTheSection(readPage())) {
             named.addAll(backtickedNames(cells.get(0)));
         }
 
-        assertEquals(Set.of(), difference(Set.of(FastutilPublishedApi.PACKAGE), named),
+        assertEquals(Set.of(), difference(FastutilPublishedApi.PACKAGES, named),
                 "packages that the page does not name");
-        assertEquals(Set.of(), difference(named, Set.of(FastutilPublishedApi.PACKAGE)),
+        assertEquals(Set.of(), difference(named, FastutilPublishedApi.PACKAGES),
                 "packages on the page that the module does not publish");
     }
 

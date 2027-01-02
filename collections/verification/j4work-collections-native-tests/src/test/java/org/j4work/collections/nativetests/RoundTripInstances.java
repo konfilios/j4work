@@ -40,6 +40,16 @@ import org.j4work.collections.chm.primitive.map.LongLongConcurrentHashMap;
 import org.j4work.collections.chm.primitive.map.LongObjectConcurrentHashMap;
 import org.j4work.collections.chm.primitive.set.IntConcurrentHashSet;
 import org.j4work.collections.chm.primitive.set.LongConcurrentHashSet;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilInt2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilIntConcurrentSkipListSet;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2DoubleConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2IntConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2LongConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLong2ObjectConcurrentSkipListMap;
+import org.j4work.collections.skiplist.fastutil.FastutilLongConcurrentSkipListSet;
 import org.j4work.collections.skiplist.primitive.map.IntDoubleConcurrentSkipListMap;
 import org.j4work.collections.skiplist.primitive.map.IntIntConcurrentSkipListMap;
 import org.j4work.collections.skiplist.primitive.map.IntLongConcurrentSkipListMap;
@@ -233,5 +243,46 @@ class RoundTripInstances {
         objectSet.add(ONE);
         instances.addAll(List.of(intInt, intLong, intDouble, intObject, longInt, longLong, longDouble, longObject,
                 objectObject, intSet, longSet, objectSet));
+        addFastutilSortedSets(instances);
+        addFastutilSortedIntMaps(instances);
+        addFastutilSortedLongMaps(instances);
+    }
+
+    private static void addFastutilSortedSets(final List<Object> instances) {
+        final FastutilIntConcurrentSkipListSet intSet = new FastutilIntConcurrentSkipListSet();
+        intSet.add(1);
+        final FastutilLongConcurrentSkipListSet longSet = new FastutilLongConcurrentSkipListSet();
+        longSet.add(1L);
+        instances.addAll(List.of(intSet, longSet, intSet.subSet(0, 2), longSet.subSet(0L, 2L)));
+    }
+
+    private static void addFastutilSortedIntMaps(final List<Object> instances) {
+        final FastutilInt2IntConcurrentSkipListMap intInt = new FastutilInt2IntConcurrentSkipListMap();
+        intInt.put(1, FIRST_VALUE);
+        final FastutilInt2LongConcurrentSkipListMap intLong = new FastutilInt2LongConcurrentSkipListMap();
+        intLong.put(1, FIRST_VALUE);
+        final FastutilInt2DoubleConcurrentSkipListMap intDouble = new FastutilInt2DoubleConcurrentSkipListMap();
+        intDouble.put(1, FRACTION);
+        final FastutilInt2ObjectConcurrentSkipListMap<String> intObject =
+                new FastutilInt2ObjectConcurrentSkipListMap<>();
+        intObject.put(1, TWO);
+        intObject.put(2, null);
+        instances.addAll(List.of(intInt, intLong, intDouble, intObject,
+                intInt.subMap(0, 2), intLong.subMap(0, 2), intDouble.subMap(0, 2), intObject.subMap(0, 3)));
+    }
+
+    private static void addFastutilSortedLongMaps(final List<Object> instances) {
+        final FastutilLong2IntConcurrentSkipListMap longInt = new FastutilLong2IntConcurrentSkipListMap();
+        longInt.put(1L, FIRST_VALUE);
+        final FastutilLong2LongConcurrentSkipListMap longLong = new FastutilLong2LongConcurrentSkipListMap();
+        longLong.put(1L, FIRST_VALUE);
+        final FastutilLong2DoubleConcurrentSkipListMap longDouble = new FastutilLong2DoubleConcurrentSkipListMap();
+        longDouble.put(1L, FRACTION);
+        final FastutilLong2ObjectConcurrentSkipListMap<String> longObject =
+                new FastutilLong2ObjectConcurrentSkipListMap<>();
+        longObject.put(1L, TWO);
+        longObject.put(2L, null);
+        instances.addAll(List.of(longInt, longLong, longDouble, longObject,
+                longInt.subMap(0L, 2L), longLong.subMap(0L, 2L), longDouble.subMap(0L, 2L), longObject.subMap(0L, 3L)));
     }
 }

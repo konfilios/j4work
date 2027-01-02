@@ -28,8 +28,6 @@ class FastutilPublishedFinalsTest {
      */
     private static final Map<String, String> FINALS = Map.of();
 
-    private static final String THIS_MODULE_PREFIX = "org.j4work.collections.chm.fastutil";
-
     private static String methodEntry(Method method) {
         final String parameters = Arrays.stream(method.getParameterTypes())
                 .map(Class::getSimpleName)
@@ -47,7 +45,7 @@ class FastutilPublishedFinalsTest {
 
     private static void addFinalMethods(Class<?> type, Set<String> entries) {
         Class<?> current = type;
-        while (current != null && current.getPackageName().startsWith(THIS_MODULE_PREFIX)) {
+        while (current != null && FastutilPublishedApi.PACKAGES.contains(current.getPackageName())) {
             for (final Method method : current.getDeclaredMethods()) {
                 if (isFinalMethodOfTheSurface(method)) {
                     entries.add(methodEntry(method));

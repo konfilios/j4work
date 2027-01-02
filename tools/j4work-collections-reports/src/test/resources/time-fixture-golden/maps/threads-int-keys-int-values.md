@@ -1,6 +1,6 @@
 # Maps: scaling from one to four threads, int keys, int values
 
-INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-395b0e57e87e`.
+INVENTED TEST DATA, NOT A MEASUREMENT: run `time-dbf13a510d7d`, read with the space run `space-30f6471502b0`.
 
 Up: [maps](README.md), [time scorecard](../README.md). Other families: [sets](../sets/README.md). Data:
 [time-fixture.json](../../../../../data/scorecard/time-fixture.json).

@@ -51,6 +51,7 @@ judged is on the [benchmark method](../measurements/method.md).
 | `bin/benchmarks-stored-instance-paired.sh` | The same for the stored-instance operations of the generic set: `stored` is `ObjectConcurrentHashSet` through `findElement`, `addElementOrGet` and `removeElementAndGet`, `set` is the same set through its boolean operations and `jdk` is a `ConcurrentHashMap` used as a pool. |
 | `bin/benchmarks-eclipse-adapter-paired.sh` | The same for the cost of the Eclipse adapter layer: `j4work` is `IntIntConcurrentHashMap`, `adapter` is `EclipseIntIntConcurrentHashMap`, the same map behind Eclipse's `MutableIntIntMap`, and `eclipseSynchronized` is Eclipse's own `IntIntHashMap` made thread-safe by `asSynchronized()`. |
 | `bin/benchmarks-fastutil-adapter-paired.sh` | The same for the cost of the fastutil adapter layer: `j4work` is `IntIntConcurrentHashMap`, `fastutilAdapter` is `FastutilInt2IntConcurrentHashMap`, the same map behind fastutil's `Int2IntMap`, and `fastutilSynchronized` is fastutil's own `Int2IntOpenHashMap` made thread-safe by `Int2IntMaps.synchronize`. |
+| `bin/benchmarks-fastutil-sorted-adapter-paired.sh` | The same for the cost of the fastutil sorted adapters: `j4work` is the long-to-long skip list map and the long skip list set, `fastutilSortedAdapter` is `FastutilLong2LongConcurrentSkipListMap` and `FastutilLongConcurrentSkipListSet`, the same structures behind fastutil's sorted interfaces, and `fastutilSynchronized` is fastutil's own `Long2LongRBTreeMap` and `LongRBTreeSet` behind its `synchronize` wrappers. |
 | `bin/benchmarks-bulk-paired.sh` | The same for the parallel bulk operations of the arms `j4work`, `extracted` and `jdk`. |
 | `bin/benchmarks-intmap-paired.sh` | The same for the int-keyed maps against the JDK map, fastutil and JCTools; fastutil is not concurrent and runs at one thread only. It has no gate. |
 | `bin/benchmarks-primitive-map-paired.sh` | The same for the primitive maps against the JDK map, fastutil, Eclipse Collections and JCTools. |
@@ -73,7 +74,7 @@ A tool that has both sides runs them on separate class paths, which its script a
 
 | Tool | Subcommand | Side | Script |
 |------|------------|------|--------|
-| `paired` | `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`, `primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set`, `skiplist-view-walk` (the suites) | measuring | the `bin/benchmarks-*-paired.sh` scripts |
+| `paired` | `chm`, `set`, `stored-instance`, `interface-call`, `primitive-stream`, `primitive-collect`, `primitive-stream-vs-jdk`, `fastutil-adapter`, `fastutil-sorted-adapter`, `bulk`, `intmap`, `primitive-map`, `primitive-set`, `skiplist-view-walk` (the suites) | measuring | the `bin/benchmarks-*-paired.sh` scripts |
 | `paired` | `parity-chm` | measuring | `bin/benchmarks.sh` |
 | `paired` | `parity-intmap` | measuring | none: run from the benchmarks jar |
 | `timescorecard` | `segment` | measuring | none: run from the benchmarks jar |
